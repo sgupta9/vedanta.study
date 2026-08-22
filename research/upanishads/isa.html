@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Īśa Upanishad: complete verse-by-verse study with Sanskrit, word-to-word, translation and Śaṅkara-bhāṣya-based commentary.">
+  <meta property="og:title" content="Īśa Upanishad — Study Companion — Vedanta Study">
+  <meta property="og:description" content="Īśa Upanishad: complete verse-by-verse study with Sanskrit, word-to-word, translation and Śaṅkara-bhāṣya-based commentary.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/common/images/og_image2.jpg">
+  <title>Īśa Upanishad — Study Companion — Vedanta Study</title>
+  <link rel="stylesheet" href="../../common/css/styles.css">
+  <link rel="stylesheet" href="../../common/css/upanishad.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+<body>
+<!-- ── Announcement Bar ─────────────────────────────── -->
+<div class="announcement-bar" id="announcementBar">
+  <span>&#x1F514; Online Vedanta Classes Now Enrolling &mdash;
+    <a href="#" onclick="openModal(); return false;">Know More &rarr;</a>
+  </span>
+  <button class="announcement-close" onclick="closeAnnouncement()" aria-label="Close announcement">&#x2715;</button>
+</div>
+
+<!-- ── Header ──────────────────────────────────────── -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="../../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="../../research.html" class="nav-link active" data-nav="research">Research</a>
+      <a href="../../activity.html" class="nav-link" data-nav="activity">Activity</a>
+      <a href="../../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Breathing room below the sticky header before page content begins -->
+<div class="header-spacer" aria-hidden="true"></div>
+
+<div class="page-subnav">
+  <div class="container page-subnav-inner">
+    <span class="page-subnav-crumb"><a href="../../research.html">Research</a> / <a href="../upanishad.html">The Upaniṣads</a> / <span>Īśa Upanishad</span></span>
+  </div>
+</div>
+<div class="header-spacer" aria-hidden="true"></div>
+  <main>
+    <div class="container">
+      <nav class="upd-breadcrumb" aria-label="Breadcrumb">
+        <a href="../../research.html">Research</a> &rsaquo; <a href="../../research/upanishad.html">Upaniṣads</a> &rsaquo; Īśa Upanishad
+      </nav>
+      <section class="upd-hero">
+        <div class="upd-hero-inner">
+          <span class="upd-hero-icon"><svg viewBox="0 0 48 48" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="5" fill="currentColor" stroke="none" opacity="0.85"/><path d="M24 4v5M24 39v5M4 24h5M39 24h5M9.9 9.9l3.5 3.5M34.6 34.6l3.5 3.5M38.1 9.9l-3.5 3.5M13.4 34.6l-3.5 3.5"/></svg></span>
+          <div>
+            <h1>Īśa Upanishad</h1>
+            <div class="upd-dev-title">ईशावास्योपनिषत्</div>
+          </div>
+        </div>
+        <div class="upd-chips"><span class="upd-chip"><b>Veda:</b> Śukla Yajurveda</span><span class="upd-chip"><b>Structure:</b> 1 chapter</span><span class="upd-chip"><b>Mantras:</b> 18</span><span class="upd-chip"><b>Key topics:</b> Īśvara, renunciation, karma, knowledge</span></div>
+      </section>
+      <div class="upd-about">
+        The Īśāvāsya (or Īśa) Upaniṣad forms the fortieth and final chapter of the Vājasaneyī Saṁhitā of the Śukla Yajurveda — uniquely, an Upaniṣad embedded in the mantra portion of the Veda itself. Its eighteen mantras compress the whole of Vedānta: the vision of the Lord pervading all (1), the harmonizing of action and knowledge (2, 9–11), the nature of the Ātman (4–8), meditation and rebirth (12–14), and the dying seeker's prayer (15–18). Śaṅkara's bhāṣya reads it as teaching two distinct paths — knowledge for the renunciate, action-with-meditation for the rest — while the text's genius is that it refuses to let either half of life exclude the other.
+        <div class="upd-keymsg"><i class="fas fa-om" aria-hidden="true"></i> See all as pervaded by God; live in the world without attachment.</div>
+      </div>
+      <div class="upd-toolbar">
+        <div class="up-search-wrap">
+          <input type="search" id="updSearch" class="up-search" placeholder="Search within this Upaniṣad…" aria-label="Search mantras">
+          <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+        </div>
+        <button class="btn btn-ghost" id="expandAll">Expand all</button>
+        <button class="btn btn-ghost" id="collapseAll">Collapse all</button>
+      </div>
+
+      <h2 class="upd-section-head">The eighteen mantras <span class="sec-sub">complete — all 18 mantras</span></h2>
+      <div class="mantra" id="mantra-isa-1">
+        <button class="mantra-toggle" aria-expanded="false">
+          <span class="mantra-no">1</span>
+          <span class="mantra-key">See the Lord pervading everything; enjoy through renunciation, covet nothing.</span>
+          <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
+        </button>
+        <div class="mantra-body">
+          <div class="m-label">Mūla — Devanāgarī</div>
+          <p class="m-dev">ईशा वास्यमिदं सर्वं यत्किञ्च जगत्यां जगत् ।<br>तेन त्यक्तेन भुञ्जीथा मा गृधः कस्यस्विद्धनम् ॥ १ ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">īśā vāsyam idaṁ sarvaṁ yat kiñca jagatyāṁ jagat |<br>tena tyaktena bhuñjīthā mā gṛdhaḥ kasya svid dhanam || 1 ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+          <tr><td>īśā</td><td>by the Lord, the Ruler (īś, to rule)</td></tr>
+          <tr><td>vāsyam</td><td>is to be covered, clothed, pervaded</td></tr>
+          <tr><td>idam sarvam</td><td>all this</td></tr>
+          <tr><td>yat kiñca</td><td>whatsoever</td></tr>
+          <tr><td>jagatyām jagat</td><td>moves in this moving world</td></tr>
+          <tr><td>tena tyaktena</td><td>through that renunciation / what is given up</td></tr>
+          <tr><td>bhuñjīthāḥ</td><td>protect yourself, enjoy</td></tr>
+          <tr><td>mā gṛdhaḥ</td><td>do not covet</td></tr>
+          <tr><td>kasya svid dhanam</td><td>anyone's wealth — for whose is wealth?</td></tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">All this — whatever moves in this moving world — is to be covered by the Lord. Protect yourself through that renunciation; do not covet, for whose indeed is wealth?</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb" aria-hidden="true"></i> See the Lord pervading everything; enjoy through renunciation, covet nothing.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">Śaṅkara reads vāsyam as 'to be covered': the whole world of names and forms is to be mentally clothed in the awareness of one's own Self as the Lord, the way bad odour is covered by sandal paste. For the knower, renunciation (tyāga) is the natural consequence — nothing remains to be desired, since nothing is other than oneself. The closing question 'whose is wealth?' dissolves ownership itself: nothing ever belonged to anyone.<span class="comm-src">Source: Śaṅkara-bhāṣya on Īśa 1 (tr. Gambhirananda, Eight Upaniṣads Vol. 1)</span></p>
+        </div>
+      </div>
+      <div class="mantra" id="mantra-isa-2">
+        <button class="mantra-toggle" aria-expanded="false">
+          <span class="mantra-no">2</span>
+          <span class="mantra-key">For one who must act, act for a hundred years — action so done does not bind.</span>
+          <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
+        </button>
+        <div class="mantra-body">
+          <div class="m-label">Mūla — Devanāgarī</div>
+          <p class="m-dev">कुर्वन्नेवेह कर्माणि जिजीविषेच्छतं समाः ।<br>एवं त्वयि नान्यथेतोऽस्ति न कर्म लिप्यते नरे ॥ २ ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">kurvann eveha karmāṇi jijīviṣec chataṁ samāḥ |<br>evaṁ tvayi nānyatheto 'sti na karma lipyate nare || 2 ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+          <tr><td>kurvan eva</td><td>verily doing, performing</td></tr>
+          <tr><td>iha</td><td>here (in this world)</td></tr>
+          <tr><td>karmāṇi</td><td>actions (rites, duties)</td></tr>
+          <tr><td>jijīviṣet</td><td>one should wish to live</td></tr>
+          <tr><td>śatam samāḥ</td><td>a hundred years</td></tr>
+          <tr><td>evam tvayi</td><td>thus for you</td></tr>
+          <tr><td>na anyathā itaḥ asti</td><td>there is no way other than this</td></tr>
+          <tr><td>na karma lipyate</td><td>action does not cling, stain</td></tr>
+          <tr><td>nare</td><td>to the man</td></tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">Performing action here alone, one should wish to live a hundred years. For a person such as you, there is no way other than this whereby action does not cling.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb" aria-hidden="true"></i> For one who must act, act for a hundred years — action so done does not bind.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">Where mantra 1 spoke to the renunciate-knower, mantra 2 addresses the one who cannot yet renounce: for such a person the right course is a full life of prescribed action performed as duty. Śaṅkara stresses the division of adhikāra — the two mantras address two eligibilities, not one contradictory teaching. Acted upon in this dedicated spirit, karma purifies rather than binds.<span class="comm-src">Source: Śaṅkara-bhāṣya on Īśa 2; cf. Gītā 3.5–9 on the same theme</span></p>
+        </div>
+      </div>
+      <div class="mantra" id="mantra-isa-3">
+        <button class="mantra-toggle" aria-expanded="false">
+          <span class="mantra-no">3</span>
+          <span class="mantra-key">Those who slay the Self — who live ignoring it — go to sunless, demoniac worlds.</span>
+          <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
+        </button>
+        <div class="mantra-body">
+          <div class="m-label">Mūla — Devanāgarī</div>
+          <p class="m-dev">असुर्या नाम ते लोका अन्धेन तमसावृताः ।<br>तांस्ते प्रेत्याभिगच्छन्ति ये के चात्महनो जनाः ॥ ३ ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">asuryā nāma te lokā andhena tamasāvṛtāḥ |<br>tāṁs te pretyābhigacchanti ye ke cātmahano janāḥ || 3 ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+          <tr><td>asuryāḥ nāma</td><td>demoniac indeed, sunless</td></tr>
+          <tr><td>te lokāḥ</td><td>those worlds</td></tr>
+          <tr><td>andhena tamasā</td><td>by blinding darkness</td></tr>
+          <tr><td>āvṛtāḥ</td><td>covered, enveloped</td></tr>
+          <tr><td>tān</td><td>to those (worlds)</td></tr>
+          <tr><td>pretya</td><td>after departing (dying)</td></tr>
+          <tr><td>abhigacchanti</td><td>they go</td></tr>
+          <tr><td>ye ke ca</td><td>whosoever</td></tr>
+          <tr><td>ātma-hanaḥ</td><td>slayers of the Self</td></tr>
+          <tr><td>janāḥ</td><td>people</td></tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">Sunless indeed are those worlds, covered in blinding darkness. To them, after death, go those people who slay the Self.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb" aria-hidden="true"></i> Those who slay the Self — who live ignoring it — go to sunless, demoniac worlds.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The 'slayer of the Self' is not a literal killer: Śaṅkara explains that the ever-present Ātman is 'slain' when it is veiled by ignorance — one who lives as though the Self did not exist has, in effect, murdered it, and reaps birth after birth of un-illumined existence. The mantra is the Upaniṣad's negative motivation: the cost of ignoring the very first verse.<span class="comm-src">Source: Śaṅkara-bhāṣya on Īśa 3</span></p>
+        </div>
+      </div>
+      <div class="mantra" id="mantra-isa-4">
+        <button class="mantra-toggle" aria-expanded="false">
+          <span class="mantra-no">4</span>
+          <span class="mantra-key">The Self is one, unmoving, yet swifter than the mind — the senses never overtake it.</span>
+          <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
+        </button>
+        <div class="mantra-body">
+          <div class="m-label">Mūla — Devanāgarī</div>
+          <p class="m-dev">अनेजदेकं मनसो जवीयो नैनद्देवा आप्नुवन्पूर्वमर्षत् ।<br>तद्धावतोऽन्यानत्येति तिष्ठत्तस्मिन्नपो मातरिश्वा दधाति ॥ ४ ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">anejad ekaṁ manaso javīyo nainad devā āpnuvan pūrvam arṣat |<br>tad dhāvato 'nyān atyeti tiṣṭhat tasminn apo mātariśvā dadhāti || 4 ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+          <tr><td>anejat</td><td>unmoving (na + ejṛ, to shake)</td></tr>
+          <tr><td>ekam</td><td>one</td></tr>
+          <tr><td>manasaḥ javīyaḥ</td><td>swifter than the mind</td></tr>
+          <tr><td>na enat devāḥ āpnuvan</td><td>the gods (senses) could not overtake it</td></tr>
+          <tr><td>pūrvam arṣat</td><td>it went before</td></tr>
+          <tr><td>tat</td><td>that</td></tr>
+          <tr><td>dhāvataḥ anyān atyeti</td><td>standing, it outruns others who run</td></tr>
+          <tr><td>tiṣṭhat</td><td>(itself) standing still</td></tr>
+          <tr><td>tasmin</td><td>in it, on its basis</td></tr>
+          <tr><td>apaḥ</td><td>the waters / all actions</td></tr>
+          <tr><td>mātariśvā</td><td>the wind, cosmic prāṇa</td></tr>
+          <tr><td>dadhāti</td><td>supports, allots</td></tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">Unmoving, one, swifter than the mind — the senses could not overtake it, for it went before them. Standing still, it outruns all who run; in it, the cosmic energy supports all activity.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb" aria-hidden="true"></i> The Self is one, unmoving, yet swifter than the mind — the senses never overtake it.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The classic paradox-language of the Upaniṣads: the Self does not move because it is already everywhere; it is 'swifter than mind' because wherever the mind arrives, consciousness is there first. 'Devāḥ' Śaṅkara glosses as the sense-organs (from div, to illumine). Mātariśvā — the cosmic prāṇa or Hiraṇyagarbha — administers the whole web of action only on the changeless substratum of that Self.<span class="comm-src">Source: Śaṅkara-bhāṣya on Īśa 4</span></p>
+        </div>
+      </div>
+      <div class="mantra" id="mantra-isa-5">
+        <button class="mantra-toggle" aria-expanded="false">
+          <span class="mantra-no">5</span>
+          <span class="mantra-key">It moves and moves not; it is far and near; within all this and outside it all.</span>
+          <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
+        </button>
+        <div class="mantra-body">
+          <div class="m-label">Mūla — Devanāgarī</div>
+          <p class="m-dev">तदेजति तन्नैजति तद्दूरे तद्वन्तिके ।<br>तदन्तरस्य सर्वस्य तदु सर्वस्यास्य बाह्यतः ॥ ५ ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">tad ejati tan naijati tad dūre tad v antike |<br>tad antar asya sarvasya tad u sarvasyāsya bāhyataḥ || 5 ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+          <tr><td>tat ejati</td><td>it moves</td></tr>
+          <tr><td>tat na ejati</td><td>it moves not</td></tr>
+          <tr><td>tat dūre</td><td>it is far</td></tr>
+          <tr><td>tat u antike</td><td>it is verily near</td></tr>
+          <tr><td>tat antaḥ asya sarvasya</td><td>it is within all this</td></tr>
+          <tr><td>tat u sarvasya asya bāhyataḥ</td><td>it is also outside all this</td></tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">It moves, and it moves not; it is far, and it is near; it is within all this, and it is outside all this.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb" aria-hidden="true"></i> It moves and moves not; it is far and near; within all this and outside it all.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">Far for the ignorant — unreachable even in millions of years, says Śaṅkara — and nearer than near for the wise, being their very Self. It 'moves' only through its apparent conditioning by moving bodies; in itself it is motionless. Inside as the witness of every experience, outside as the all-pervading reality: the mantra deliberately breaks the intellect's either/or categories.<span class="comm-src">Source: Śaṅkara-bhāṣya on Īśa 5</span></p>
+        </div>
+      </div>
+      <div class="mantra" id="mantra-isa-6">
+        <button class="mantra-toggle" aria-expanded="false">
+          <span class="mantra-no">6</span>
+          <span class="mantra-key">Who sees all beings in the Self and the Self in all beings shrinks from none.</span>
+          <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
+        </button>
+        <div class="mantra-body">
+          <div class="m-label">Mūla — Devanāgarī</div>
+          <p class="m-dev">यस्तु सर्वाणि भूतान्यात्मन्येवानुपश्यति ।<br>सर्वभूतेषु चात्मानं ततो न विजुगुप्सते ॥ ६ ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">yas tu sarvāṇi bhūtāny ātmany evānupaśyati |<br>sarva-bhūteṣu cātmānaṁ tato na vijugupsate || 6 ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+          <tr><td>yaḥ tu</td><td>but he who</td></tr>
+          <tr><td>sarvāṇi bhūtāni</td><td>all beings</td></tr>
+          <tr><td>ātmani eva</td><td>in the Self alone</td></tr>
+          <tr><td>anupaśyati</td><td>sees (anu — following the teaching)</td></tr>
+          <tr><td>sarva-bhūteṣu ca</td><td>and in all beings</td></tr>
+          <tr><td>ātmānam</td><td>the Self</td></tr>
+          <tr><td>tataḥ</td><td>thereafter, from that</td></tr>
+          <tr><td>na vijugupsate</td><td>does not shrink away, does not hate</td></tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">But he who sees all beings in the very Self, and the Self in all beings — he thereafter shrinks from nothing.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb" aria-hidden="true"></i> Who sees all beings in the Self and the Self in all beings shrinks from none.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">Anupaśyati — 'sees following' the teaching of the śāstra and teacher: not physical sight but realized vision. Hatred, disgust and fear all require a second thing; when everything is seen as one's own Self, the very basis of aversion collapses. This mantra and the next are, for Śaṅkara, the fruit of mantra 1 stated as direct experience.<span class="comm-src">Source: Śaṅkara-bhāṣya on Īśa 6</span></p>
+        </div>
+      </div>
+      <div class="mantra" id="mantra-isa-7">
+        <button class="mantra-toggle" aria-expanded="false">
+          <span class="mantra-no">7</span>
+          <span class="mantra-key">For the seer of oneness — what delusion, what sorrow can there be?</span>
+          <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
+        </button>
+        <div class="mantra-body">
+          <div class="m-label">Mūla — Devanāgarī</div>
+          <p class="m-dev">यस्मिन्सर्वाणि भूतान्यात्मैवाभूद्विजानतः ।<br>तत्र को मोहः कः शोक एकत्वमनुपश्यतः ॥ ७ ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">yasmin sarvāṇi bhūtāny ātmaivābhūd vijānataḥ |<br>tatra ko mohaḥ kaḥ śoka ekatvam anupaśyataḥ || 7 ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+          <tr><td>yasmin</td><td>in which (state)</td></tr>
+          <tr><td>sarvāṇi bhūtāni</td><td>all beings</td></tr>
+          <tr><td>ātmā eva abhūt</td><td>have become the Self alone</td></tr>
+          <tr><td>vijānataḥ</td><td>of the one who knows</td></tr>
+          <tr><td>tatra</td><td>there, then</td></tr>
+          <tr><td>kaḥ mohaḥ</td><td>what delusion?</td></tr>
+          <tr><td>kaḥ śokaḥ</td><td>what sorrow?</td></tr>
+          <tr><td>ekatvam anupaśyataḥ</td><td>for the one who sees oneness</td></tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">When, for the knower, all beings have become the Self alone — then what delusion, what sorrow, for the one who sees oneness?</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb" aria-hidden="true"></i> For the seer of oneness — what delusion, what sorrow can there be?</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">Sorrow and delusion — śoka and moha, the same pair the Gītā opens by treating — are diagnosed as effects of ignorance of oneness. The questions are rhetorical negations: they have no possible object. Śaṅkara notes this verse shows the total uprooting of saṁsāra, with its causes, for the knower of Brahman.<span class="comm-src">Source: Śaṅkara-bhāṣya on Īśa 7; echoed at Bṛhadāraṇyaka 4.4.14</span></p>
+        </div>
+      </div>
+      <div class="mantra" id="mantra-isa-8">
+        <button class="mantra-toggle" aria-expanded="false">
+          <span class="mantra-no">8</span>
+          <span class="mantra-key">The Self is radiant, bodiless, taintless — the seer, the ruler, self-existent.</span>
+          <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
+        </button>
+        <div class="mantra-body">
+          <div class="m-label">Mūla — Devanāgarī</div>
+          <p class="m-dev">स पर्यगाच्छुक्रमकायमव्रणमस्नाविरं शुद्धमपापविद्धम् ।<br>कविर्मनीषी परिभूः स्वयम्भूर्याथातथ्यतोऽर्थान् व्यदधाच्छाश्वतीभ्यः समाभ्यः ॥ ८ ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">sa paryagāc chukram akāyam avraṇam asnāviraṁ śuddham apāpa-viddham |<br>kavir manīṣī paribhūḥ svayambhūr yāthātathyato 'rthān vyadadhāc chāśvatībhyaḥ samābhyaḥ || 8 ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+          <tr><td>saḥ paryagāt</td><td>he (the Self) is all-pervading</td></tr>
+          <tr><td>śukram</td><td>radiant, pure</td></tr>
+          <tr><td>akāyam</td><td>bodiless</td></tr>
+          <tr><td>avraṇam</td><td>without wound, scatheless</td></tr>
+          <tr><td>asnāviram</td><td>without sinews</td></tr>
+          <tr><td>śuddham</td><td>pure</td></tr>
+          <tr><td>apāpa-viddham</td><td>unpierced by evil</td></tr>
+          <tr><td>kaviḥ</td><td>the seer (of all, krānta-darśī)</td></tr>
+          <tr><td>manīṣī</td><td>ruler of the mind, omniscient</td></tr>
+          <tr><td>paribhūḥ</td><td>transcendent, above all</td></tr>
+          <tr><td>svayambhūḥ</td><td>self-existent</td></tr>
+          <tr><td>yāthātathyataḥ</td><td>according to their true nature</td></tr>
+          <tr><td>arthān vyadadhāt</td><td>has duly allotted the objects/duties</td></tr>
+          <tr><td>śāśvatībhyaḥ samābhyaḥ</td><td>for eternal years</td></tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">He, the all-pervading, is radiant, bodiless, scatheless, without sinews, pure, unpierced by evil — the seer, the master of the mind, transcendent, self-existent. He has duly allotted their functions to the eternal years.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb" aria-hidden="true"></i> The Self is radiant, bodiless, taintless — the seer, the ruler, self-existent.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">Eight negations and affirmations in one breath: 'bodiless, without sinews, without wound' deny the gross body; 'pure, unpierced by evil' deny the subtle; what remains is the self-luminous witness. Being self-existent, the Self depends on nothing — yet it is on its basis that the cosmic order (the 'eternal years,' the Prajāpatis and cycles) is faithfully arranged. Metaphysics and cosmic ethics meet in one verse.<span class="comm-src">Source: Śaṅkara-bhāṣya on Īśa 8</span></p>
+        </div>
+      </div>
+      <div class="mantra" id="mantra-isa-9">
+        <button class="mantra-toggle" aria-expanded="false">
+          <span class="mantra-no">9</span>
+          <span class="mantra-key">Into blinding darkness go worshippers of ignorance; into greater darkness, those delighting in knowledge alone.</span>
+          <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
+        </button>
+        <div class="mantra-body">
+          <div class="m-label">Mūla — Devanāgarī</div>
+          <p class="m-dev">अन्धं तमः प्रविशन्ति येऽविद्यामुपासते ।<br>ततो भूय इव ते तमो य उ विद्यायां रताः ॥ ९ ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">andhaṁ tamaḥ praviśanti ye 'vidyām upāsate |<br>tato bhūya iva te tamo ya u vidyāyāṁ ratāḥ || 9 ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+          <tr><td>andham tamaḥ</td><td>blinding darkness</td></tr>
+          <tr><td>praviśanti</td><td>they enter</td></tr>
+          <tr><td>ye</td><td>those who</td></tr>
+          <tr><td>avidyām upāsate</td><td>worship avidyā (ritual action alone)</td></tr>
+          <tr><td>tataḥ bhūyaḥ iva</td><td>into greater still, as it were</td></tr>
+          <tr><td>te tamaḥ</td><td>that darkness</td></tr>
+          <tr><td>ye u</td><td>but those who</td></tr>
+          <tr><td>vidyāyām ratāḥ</td><td>delight in vidyā (deity-knowledge alone)</td></tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">Into blinding darkness enter those who worship ignorance; into darkness greater still, as it were, those who delight in knowledge.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb" aria-hidden="true"></i> Into blinding darkness go worshippers of ignorance; into greater darkness, those delighting in knowledge alone.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">A famously debated verse. In Śaṅkara's reading, avidyā here means karma — ritual action — and vidyā means upāsanā, meditative knowledge of deities; neither, pursued exclusively, liberates. Karma alone yields the 'darkness' of continued mortality; deity-knowledge alone yields subtler but still bound states. The critique is of exclusivity, preparing the synthesis of mantra 11.<span class="comm-src">Source: Śaṅkara-bhāṣya on Īśa 9 (avidyā = karma; vidyā = devatā-jñāna)</span></p>
+        </div>
+      </div>
+      <div class="mantra" id="mantra-isa-10">
+        <button class="mantra-toggle" aria-expanded="false">
+          <span class="mantra-no">10</span>
+          <span class="mantra-key">Knowledge and action bear different fruits — so we have heard from the wise.</span>
+          <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
+        </button>
+        <div class="mantra-body">
+          <div class="m-label">Mūla — Devanāgarī</div>
+          <p class="m-dev">अन्यदेवाहुर्विद्ययाऽन्यदाहुरविद्यया ।<br>इति शुश्रुम धीराणां ये नस्तद्विचचक्षिरे ॥ १० ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">anyad evāhur vidyayā 'nyad āhur avidyayā |<br>iti śuśruma dhīrāṇāṁ ye nas tad vicacakṣire || 10 ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+          <tr><td>anyat eva</td><td>one thing indeed, quite distinct</td></tr>
+          <tr><td>āhuḥ</td><td>they say (is attained)</td></tr>
+          <tr><td>vidyayā</td><td>by knowledge/meditation</td></tr>
+          <tr><td>anyat</td><td>another thing</td></tr>
+          <tr><td>avidyayā</td><td>by action</td></tr>
+          <tr><td>iti śuśruma</td><td>thus have we heard</td></tr>
+          <tr><td>dhīrāṇām</td><td>from the wise, the steadfast</td></tr>
+          <tr><td>ye naḥ tat vicacakṣire</td><td>who explained that to us</td></tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">Distinct, they say, is the result of knowledge; distinct, they say, the result of action — thus have we heard from the wise who explained it to us.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb" aria-hidden="true"></i> Knowledge and action bear different fruits — so we have heard from the wise.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">An appeal to the unbroken teaching lineage (śuśruma — 'we have heard'): the results of upāsanā (attainment of higher realms, deva-loka) and of karma (the world of the manes, continued becoming) are categorically different, so neither can substitute for the other. The verse establishes the premise the next mantra resolves.<span class="comm-src">Source: Śaṅkara-bhāṣya on Īśa 10</span></p>
+        </div>
+      </div>
+      <div class="mantra" id="mantra-isa-11">
+        <button class="mantra-toggle" aria-expanded="false">
+          <span class="mantra-no">11</span>
+          <span class="mantra-key">Knowing both together — by action cross death, by knowledge attain immortality.</span>
+          <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
+        </button>
+        <div class="mantra-body">
+          <div class="m-label">Mūla — Devanāgarī</div>
+          <p class="m-dev">विद्यां चाविद्यां च यस्तद्वेदोभयं सह ।<br>अविद्यया मृत्युं तीर्त्वा विद्ययाऽमृतमश्नुते ॥ ११ ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">vidyāṁ cāvidyāṁ ca yas tad vedobhayaṁ saha |<br>avidyayā mṛtyuṁ tīrtvā vidyayā 'mṛtam aśnute || 11 ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+          <tr><td>vidyām ca avidyām ca</td><td>knowledge and action both</td></tr>
+          <tr><td>yaḥ</td><td>who</td></tr>
+          <tr><td>tat ubhayam saha</td><td>those two together</td></tr>
+          <tr><td>veda</td><td>knows (practises)</td></tr>
+          <tr><td>avidyayā</td><td>by action</td></tr>
+          <tr><td>mṛtyum tīrtvā</td><td>having crossed death</td></tr>
+          <tr><td>vidyayā</td><td>by knowledge/meditation</td></tr>
+          <tr><td>amṛtam aśnute</td><td>attains immortality (relative deathlessness)</td></tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">He who knows these two — knowledge and action — together, crosses death through action and attains immortality through knowledge.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb" aria-hidden="true"></i> Knowing both together — by action cross death, by knowledge attain immortality.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The famous samuccaya (combination) verse. For Śaṅkara: action purifies and carries one across 'death' — the natural pull of unrighteous tendencies — while deity-meditation lifts one to relative 'immortality,' the state of Hiraṇyagarbha; absolute liberation still requires Self-knowledge beyond both. Later Vedāntins read here the whole architecture of karma-yoga preparing jñāna: act to purify, know to be free.<span class="comm-src">Source: Śaṅkara-bhāṣya on Īśa 11 (amṛta here = relative immortality)</span></p>
+        </div>
+      </div>
+      <div class="mantra" id="mantra-isa-12">
+        <button class="mantra-toggle" aria-expanded="false">
+          <span class="mantra-no">12</span>
+          <span class="mantra-key">Darkness for worshippers of the Unmanifest alone; greater darkness for the Manifest alone.</span>
+          <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
+        </button>
+        <div class="mantra-body">
+          <div class="m-label">Mūla — Devanāgarī</div>
+          <p class="m-dev">अन्धं तमः प्रविशन्ति येऽसम्भूतिमुपासते ।<br>ततो भूय इव ते तमो य उ सम्भूत्यां रताः ॥ १२ ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">andhaṁ tamaḥ praviśanti ye 'sambhūtim upāsate |<br>tato bhūya iva te tamo ya u sambhūtyāṁ ratāḥ || 12 ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+          <tr><td>asambhūtim</td><td>the Unmanifest (prakṛti, the un-become)</td></tr>
+          <tr><td>upāsate</td><td>they worship</td></tr>
+          <tr><td>sambhūtyām ratāḥ</td><td>those attached to the Manifest (Hiraṇyagarbha, the become)</td></tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">Into blinding darkness enter those who worship the Unmanifest; into darkness greater still, as it were, those who delight in the Manifest.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb" aria-hidden="true"></i> Darkness for worshippers of the Unmanifest alone; greater darkness for the Manifest alone.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">A parallel critique on the cosmological plane. Asambhūti Śaṅkara identifies as unmanifest prakṛti, sambhūti as the manifested Hiraṇyagarbha (kārya-brahman). Fixation on either — dissolution into the unmanifest cause, or attainment of the highest manifest effect — is still within the created order, hence 'darkness' relative to liberation.<span class="comm-src">Source: Śaṅkara-bhāṣya on Īśa 12</span></p>
+        </div>
+      </div>
+      <div class="mantra" id="mantra-isa-13">
+        <button class="mantra-toggle" aria-expanded="false">
+          <span class="mantra-no">13</span>
+          <span class="mantra-key">The fruits of the Manifest and the Unmanifest differ — so the wise have taught.</span>
+          <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
+        </button>
+        <div class="mantra-body">
+          <div class="m-label">Mūla — Devanāgarī</div>
+          <p class="m-dev">अन्यदेवाहुः सम्भवादन्यदाहुरसम्भवात् ।<br>इति शुश्रुम धीराणां ये नस्तद्विचचक्षिरे ॥ १३ ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">anyad evāhuḥ sambhavād anyad āhur asambhavāt |<br>iti śuśruma dhīrāṇāṁ ye nas tad vicacakṣire || 13 ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+          <tr><td>anyat eva āhuḥ</td><td>one result, they say</td></tr>
+          <tr><td>sambhavāt</td><td>from (worship of) the Manifest</td></tr>
+          <tr><td>anyat asambhavāt</td><td>another from the Unmanifest</td></tr>
+          <tr><td>iti śuśruma dhīrāṇām</td><td>thus have we heard from the wise</td></tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">Distinct, they say, is the result from the Manifest; distinct, they say, the result from the Unmanifest — thus have we heard from the wise who explained it to us.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb" aria-hidden="true"></i> The fruits of the Manifest and the Unmanifest differ — so the wise have taught.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">Structurally identical to mantra 10, now applied to cosmological meditation: worship of Hiraṇyagarbha yields extraordinary powers (aṇimā and the rest, in Śaṅkara's gloss), absorption in prakṛti yields dissolution into the unmanifest. Different means, different — and both limited — ends.<span class="comm-src">Source: Śaṅkara-bhāṣya on Īśa 13</span></p>
+        </div>
+      </div>
+      <div class="mantra" id="mantra-isa-14">
+        <button class="mantra-toggle" aria-expanded="false">
+          <span class="mantra-no">14</span>
+          <span class="mantra-key">Knowing both together — by the perishable cross death, by the Manifest reach relative immortality.</span>
+          <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
+        </button>
+        <div class="mantra-body">
+          <div class="m-label">Mūla — Devanāgarī</div>
+          <p class="m-dev">सम्भूतिं च विनाशं च यस्तद्वेदोभयं सह ।<br>विनाशेन मृत्युं तीर्त्वा सम्भूत्याऽमृतमश्नुते ॥ १४ ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">sambhūtiṁ ca vināśaṁ ca yas tad vedobhayaṁ saha |<br>vināśena mṛtyuṁ tīrtvā sambhūtyā 'mṛtam aśnute || 14 ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+          <tr><td>sambhūtim ca vināśam ca</td><td>the Manifest and the Perishable</td></tr>
+          <tr><td>yaḥ tat veda ubhayam saha</td><td>who knows both together</td></tr>
+          <tr><td>vināśena</td><td>through the perishable (Hiraṇyagarbha-worship)</td></tr>
+          <tr><td>mṛtyum tīrtvā</td><td>crossing death</td></tr>
+          <tr><td>sambhūtyā</td><td>through (absorption in) the Unmanifest</td></tr>
+          <tr><td>amṛtam aśnute</td><td>attains (relative) immortality</td></tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">He who knows these two — the Manifest and Destruction — together, crosses death through Destruction and attains immortality through the Unmanifest.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb" aria-hidden="true"></i> Knowing both together — by the perishable cross death, by the Manifest reach relative immortality.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">Śaṅkara reads 'sambhūti' here as elliptical for asambhūti (the Unmanifest), and 'vināśa' as the perishable Manifest named by its property. The combined meditation carries the aspirant past ordinary mortality to prakṛti-laya — absorption into the unmanifest — the highest attainment within saṁsāra, still short of mokṣa. The triads 9–11 and 12–14 are deliberate mirrors: combine, don't absolutize.<span class="comm-src">Source: Śaṅkara-bhāṣya on Īśa 14</span></p>
+        </div>
+      </div>
+      <div class="mantra" id="mantra-isa-15">
+        <button class="mantra-toggle" aria-expanded="false">
+          <span class="mantra-no">15</span>
+          <span class="mantra-key">A golden lid covers the face of Truth — remove it, O Sun, that I may see.</span>
+          <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
+        </button>
+        <div class="mantra-body">
+          <div class="m-label">Mūla — Devanāgarī</div>
+          <p class="m-dev">हिरण्मयेन पात्रेण सत्यस्यापिहितं मुखम् ।<br>तत्त्वं पूषन्नपावृणु सत्यधर्माय दृष्टये ॥ १५ ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">hiraṇmayena pātreṇa satyasyāpihitaṁ mukham |<br>tat tvaṁ pūṣann apāvṛṇu satya-dharmāya dṛṣṭaye || 15 ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+          <tr><td>hiraṇmayena pātreṇa</td><td>by a golden vessel, lid</td></tr>
+          <tr><td>satyasya</td><td>of the Truth</td></tr>
+          <tr><td>apihitam mukham</td><td>the face is covered</td></tr>
+          <tr><td>tat tvam pūṣan</td><td>that, O Pūṣan (Sun, the nourisher)</td></tr>
+          <tr><td>apāvṛṇu</td><td>remove, uncover</td></tr>
+          <tr><td>satya-dharmāya</td><td>for one whose dharma is truth</td></tr>
+          <tr><td>dṛṣṭaye</td><td>for the seeing</td></tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">The face of Truth is covered by a golden lid. O Pūṣan, remove it, for one devoted to truth, that he may see.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb" aria-hidden="true"></i> A golden lid covers the face of Truth — remove it, O Sun, that I may see.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The dying devotee's prayer begins. The 'golden lid' is the very brilliance of the solar orb — the dazzling attractiveness of manifest glory that hides the Puruṣa within it. Even light can conceal, when we stop at it. Śaṅkara frames mantras 15–18 as the prayer of one who has combined action and meditation, seeking the way of the gods (devayāna) at death.<span class="comm-src">Source: Śaṅkara-bhāṣya on Īśa 15; the verse recurs at Bṛhadāraṇyaka 5.15.1</span></p>
+        </div>
+      </div>
+      <div class="mantra" id="mantra-isa-16">
+        <button class="mantra-toggle" aria-expanded="false">
+          <span class="mantra-no">16</span>
+          <span class="mantra-key">Gather your rays, O Sun — that Person within you, that I am.</span>
+          <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
+        </button>
+        <div class="mantra-body">
+          <div class="m-label">Mūla — Devanāgarī</div>
+          <p class="m-dev">पूषन्नेकर्षे यम सूर्य प्राजापत्य व्यूह रश्मीन् समूह तेजः ।<br>यत्ते रूपं कल्याणतमं तत्ते पश्यामि योऽसावसौ पुरुषः सोऽहमस्मि ॥ १६ ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">pūṣann ekarṣe yama sūrya prājāpatya vyūha raśmīn samūha tejaḥ |<br>yat te rūpaṁ kalyāṇatamaṁ tat te paśyāmi yo 'sāv asau puruṣaḥ so 'ham asmi || 16 ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+          <tr><td>pūṣan</td><td>O Nourisher</td></tr>
+          <tr><td>ekarṣe</td><td>O sole Seer/Traveller</td></tr>
+          <tr><td>yama</td><td>O Controller</td></tr>
+          <tr><td>sūrya</td><td>O Sun</td></tr>
+          <tr><td>prājāpatya</td><td>O son of Prajāpati</td></tr>
+          <tr><td>vyūha raśmīn</td><td>withdraw your rays</td></tr>
+          <tr><td>samūha tejaḥ</td><td>gather in your light</td></tr>
+          <tr><td>yat te rūpam kalyāṇatamam</td><td>that most auspicious form of yours</td></tr>
+          <tr><td>tat te paśyāmi</td><td>that I behold</td></tr>
+          <tr><td>yaḥ asau asau puruṣaḥ</td><td>the Person who is there (in the sun)</td></tr>
+          <tr><td>saḥ aham asmi</td><td>He — I am</td></tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">O Nourisher, sole Seer, Controller, Sun, son of Prajāpati — withdraw your rays, gather in your light. That most auspicious form of yours, that I behold. The Person who is there — He I am.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb" aria-hidden="true"></i> Gather your rays, O Sun — that Person within you, that I am.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The climax: so 'ham asmi, 'He am I.' The prayer moves from asking the light to soften, to beholding the auspicious form, to the recognition that the Puruṣa in the sun and the person within one's own heart are one Self. Śaṅkara notes the identity of adhidaiva and adhyātma — the cosmic and the individual — as the constant teaching of Vedānta.<span class="comm-src">Source: Śaṅkara-bhāṣya on Īśa 16</span></p>
+        </div>
+      </div>
+      <div class="mantra" id="mantra-isa-17">
+        <button class="mantra-toggle" aria-expanded="false">
+          <span class="mantra-no">17</span>
+          <span class="mantra-key">Let the breath merge in cosmic air, the body end in ash — O mind, remember what has been done.</span>
+          <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
+        </button>
+        <div class="mantra-body">
+          <div class="m-label">Mūla — Devanāgarī</div>
+          <p class="m-dev">वायुरनिलममृतमथेदं भस्मान्तं शरीरम् ।<br>ॐ क्रतो स्मर कृतं स्मर क्रतो स्मर कृतं स्मर ॥ १७ ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">vāyur anilam amṛtam athedaṁ bhasmāntaṁ śarīram |<br>oṁ krato smara kṛtaṁ smara krato smara kṛtaṁ smara || 17 ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+          <tr><td>vāyuḥ</td><td>(let this) vital breath</td></tr>
+          <tr><td>anilam amṛtam</td><td>(merge into) the immortal cosmic air</td></tr>
+          <tr><td>atha</td><td>and now</td></tr>
+          <tr><td>idam śarīram</td><td>this body</td></tr>
+          <tr><td>bhasmāntam</td><td>end in ashes</td></tr>
+          <tr><td>om</td><td>Om (Brahman as sound)</td></tr>
+          <tr><td>krato</td><td>O mind, O will (kratu — resolve)</td></tr>
+          <tr><td>smara</td><td>remember</td></tr>
+          <tr><td>kṛtam smara</td><td>remember what has been done</td></tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">Let this breath merge into the immortal cosmic air; let this body end in ashes. Om! O will, remember — remember what has been done. O will, remember — remember what has been done.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb" aria-hidden="true"></i> Let the breath merge in cosmic air, the body end in ash — O mind, remember what has been done.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The deathbed mantra, still recited in Hindu last rites. As the individual prāṇa returns to the cosmic and the body to its elements, what carries forward is kratu — the shaped resolve of a lifetime, its accumulated meditation and deeds. The repetition enacts urgency. Śaṅkara: at the final moment, what one has practised is all one has; hence the lifelong discipline of remembrance, sealed with Om.<span class="comm-src">Source: Śaṅkara-bhāṣya on Īśa 17; cf. Gītā 8.5–6 on the final thought</span></p>
+        </div>
+      </div>
+      <div class="mantra" id="mantra-isa-18">
+        <button class="mantra-toggle" aria-expanded="false">
+          <span class="mantra-no">18</span>
+          <span class="mantra-key">Lead us by the good path, O Agni; remove crooked sin from us — we offer salutation upon salutation.</span>
+          <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
+        </button>
+        <div class="mantra-body">
+          <div class="m-label">Mūla — Devanāgarī</div>
+          <p class="m-dev">अग्ने नय सुपथा राये अस्मान् विश्वानि देव वयुनानि विद्वान् ।<br>युयोध्यस्मज्जुहुराणमेनो भूयिष्ठां ते नमउक्तिं विधेम ॥ १८ ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">agne naya supathā rāye asmān viśvāni deva vayunāni vidvān |<br>yuyodhy asmaj juhurāṇam eno bhūyiṣṭhāṁ te nama-uktiṁ vidhema || 18 ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+          <tr><td>agne</td><td>O Agni (Fire, leader of the gods)</td></tr>
+          <tr><td>naya</td><td>lead</td></tr>
+          <tr><td>supathā</td><td>by the good path</td></tr>
+          <tr><td>rāye</td><td>to the wealth (fruit of our deeds)</td></tr>
+          <tr><td>asmān</td><td>us</td></tr>
+          <tr><td>viśvāni vayunāni</td><td>all deeds/ways</td></tr>
+          <tr><td>deva vidvān</td><td>O god, knowing (them all)</td></tr>
+          <tr><td>yuyodhi</td><td>remove, separate</td></tr>
+          <tr><td>asmat</td><td>from us</td></tr>
+          <tr><td>juhurāṇam enaḥ</td><td>the crooked, deceitful sin</td></tr>
+          <tr><td>bhūyiṣṭhām te</td><td>most abundant, to you</td></tr>
+          <tr><td>nama-uktim vidhema</td><td>we offer the word of salutation</td></tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">O Agni, knowing all our deeds, lead us by the good path to the wealth of our actions. Remove from us the crooked sin. To you we offer the fullest word of salutation.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb" aria-hidden="true"></i> Lead us by the good path, O Agni; remove crooked sin from us — we offer salutation upon salutation.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The Upaniṣad closes as it must for the combined path: with prayer, humility and surrender. The 'good path' is the northern way of the gods, contrasted with the 'crooked' path of repeated return. Being able to offer only salutation — 'we are spent; namas is all we have' — Śaṅkara reads as the exhaustion of self-effort into grace. The śānti-pāṭha 'pūrṇam adaḥ pūrṇam idam' traditionally frames the whole text.<span class="comm-src">Source: Śaṅkara-bhāṣya on Īśa 18; Ṛgveda 1.189.1 parallel</span></p>
+        </div>
+      </div>
+      <div class="upd-sources">
+        <b>Sources &amp; authentication.</b> Mantra texts are the received public-domain Sanskrit.
+        Translations on this page are original renderings prepared against the cited commentaries:
+        Śaṅkarācārya's bhāṣyas as translated by Swami Gambhirananda (<i>Eight Upaniṣads with the Commentary
+        of Śaṅkarācārya</i>, 2 vols., Advaita Ashrama) and, for the Bṛhadāraṇyaka and Chāndogya, Swami
+        Mādhavānanda and Gambhirananda respectively; the Śvetāśvatara with its traditionally attributed
+        bhāṣya; the Maitrī with Rāmatīrtha's dīpikā (no Śaṅkara bhāṣya exists for it). Commentary notes are
+        summaries of these bhāṣyas, not verbatim extracts; per-mantra citations are given above for
+        verification against the printed editions.
+      </div>
+        <div class="upd-nav-links">
+          <a class="btn btn-outline" href="../../research/upanishads/maitri.html">&larr; Maitrī Upanishad</a>
+          <a class="btn btn-outline" href="../../research/upanishad.html">All Upaniṣads</a>
+          <a class="btn btn-outline" href="../../research/upanishads/kena.html">Kena Upanishad &rarr;</a>
+        </div>
+    </div>
+  </main>
+  <!-- ── Footer ───────────────────────────────────────── -->
+<footer class="footer" id="contact" aria-label="Site footer">
+  <div class="container">
+
+    <!-- Contact Form -->
+    <div class="footer-form-section fade-up">
+      <h3>Get in Touch</h3>
+      <p>
+        Interested in classes, speaking engagements,
+        or just want to connect? Would love to hear from you.
+      </p>
+
+      <form
+        class="contact-form"
+        id="footerContactForm"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+        method="POST"
+        target="hidden_iframe_footer"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="footerName">Name</label>
+          <input type="text" id="footerName" name="entry.1359782157" class="form-input" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMobile">Mobile</label>
+          <input type="tel" id="footerMobile" name="entry.868180908" class="form-input" placeholder="+91 00000 00000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerEmail">Email</label>
+          <input type="email" id="footerEmail" name="entry.1850310232" class="form-input" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMessage">Message</label>
+          <textarea id="footerMessage" name="entry.1412291420" class="form-input" placeholder="Write your message" rows="2" style="resize:vertical;padding-top:12px;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="sr-only" for="footerSubmit">Submit</label>
+          <button type="submit" id="footerSubmit" class="btn btn-accent" style="height:44px;border-radius:8px;white-space:nowrap;">Send Message</button>
+        </div>
+      </form>
+
+      <iframe name="hidden_iframe_footer" style="display:none;"></iframe>
+
+      <div id="footerSuccessMessage" style="display:none;margin-top:16px;">
+        <div style="background:#ecfdf3;color:#027a48;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;">
+          &#10003; Thank you! Your message has been submitted successfully.
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Grid -->
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../../index.html" class="logo" aria-label="Vedanta Study">
+          <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+        </a>
+        <p>
+          Bringing the timeless wisdom of Vedanta to modern life. Explore ancient philosophy
+          through writings, lectures, and interactive online classes.
+        </p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="mailto:info.vedanta.study@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="../../index.html">Home</a></li>
+          <li><a href="../../blog.html">Blogs</a></li>
+          <li><a href="../../research.html">Research</a></li>
+          <li><a href="../../activity.html">Activity</a></li>
+          <li><a href="../../about.html">About Sekharendu</a></li>
+          <li><a href="../../index.html#classes" onclick="openModal(); return false;">Online Classes</a></li>
+          <li><a href="#" onclick="openLoginModal(); return false;">Login</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
+          <li><a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer">Instagram Reels</a></li>
+          <li><a href="https://vedantaworld.org" target="_blank" rel="noopener noreferrer">Vedanta World</a></li>
+          <li><a href="mailto:info.vedanta.study@gmail.com">info.vedanta.study@gmail.com</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div style="display:flex;gap:20px;">
+        <a href="../../privacy.html">Privacy Policy</a>
+          <a href="../../cookies.html">Cookie Policy</a>
+        <a href="../../terms.html">Terms of Use</a><a href="../../sitemap.html">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Modal: Online Class Enquiry ──────────────── -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div class="modal-badge">Online Classes</div>
+    <h3 id="modalTitle">Know More About Classes</h3>
+    <p>Fill in your details and we&rsquo;ll reach out with class schedule, fees, and more.</p>
+
+    <form
+      class="modal-form"
+      id="enquiryForm"
+      action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+      method="POST"
+      target="hidden_iframe"
+    >
+      <input type="text" name="entry.1359782157" placeholder="Your Full Name *" required autocomplete="name">
+      <input type="email" name="entry.1850310232" placeholder="Email Address *" required autocomplete="email">
+      <input type="tel" name="entry.868180908" placeholder="Phone Number *" required autocomplete="tel">
+      <select name="entry.318502905" required aria-label="How did you come to know about us?">
+        <option value="" disabled selected>How did you come to know about us?</option>
+        <option value="Google Ads / Search">Google Ads / Search</option>
+        <option value="Social Media">Social Media</option>
+        <option value="Word-of-mouth">Word-of-mouth</option>
+      </select>
+      <button type="submit" class="btn btn-accent">Submit Enquiry</button>
+    </form>
+
+    <iframe name="hidden_iframe" style="display:none;"></iframe>
+
+    <div class="modal-success" id="successMessage" style="display:none;">
+      <div class="modal-success-icon">&#10003;</div>
+      <h4>Thank you!</h4>
+      <p>We&rsquo;ve received your enquiry and will get back to you within 24 hours.</p>
+    </div>
+  </div>
+</div>
+<script src="../../common/js/cookieconsent.umd.js"></script>
+<script src="../../common/js/cookieconsent-init.js"></script>
+<script src="../../common/js/main.js"></script>
+<script src="../../common/js/upanishad.js"></script>
+<script src="../../common/js/formguard.js" defer></script>
+</body>
+</html>

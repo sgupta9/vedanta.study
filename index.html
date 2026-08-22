@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function (w, d, s, l, i) {
+      w[l] = w[l] || []; w[l].push({
+        'gtm.start':
+          new Date().getTime(), event: 'gtm.js'
+      }); var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-KHBZDJGS');</script>
+  <!-- End Google Tag Manager -->
+
+  <!--FavIcon-->
+  <link rel="icon" type="image/png" href="common/favicon/favicon-96x96.png" sizes="96x96" />
+  <link rel="shortcut icon" href="common/favicon/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="common/favicon/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Vedanta Study" />
+  <link rel="manifest" href="common/favicon/site.webmanifest" />
+
+  <!--Meta Tags for seo and whatsapp-->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Vedanta Study — Ancient wisdom for modern life. Explore Vedantic philosophy through articles, videos, and online classes with Sekharendu Gupta.">
+  <meta property="og:title" content="Vedanta Study — Ancient Wisdom for Modern Life">
+  <meta property="og:description"
+    content="Explore Vedantic philosophy through writings, videos, and live online classes.">
+
+  <meta name="keywords"
+    content="Vedanta, Vedanta Study, Sunandaji, Sunanda, A.Parthasarathy, parthasarathy, Vedanta Academy, Vedanta Studies, Bhagavad Gita, Gita, Gita ji">
+  <meta property="og:url" content="https://vedanta.study/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="common/favicon/og.png ">
+  <meta name="twitter:card" content="common/favicon/og.png">
+  <meta property="twitter:domain" content="">
+  <meta property="twitter:url" content="">
+  <meta name="twitter:title" content="Vedanta Study">
+  <meta name="twitter:description" content="Learn, Live and Share the ancient wisdom">
+  <meta name="twitter:image" content="common/favicon/og.png">
+
+  <!--Structured Data for Event Listing - Activity Search on Google-->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Event",
+      "name": "Self-Management — Online Vedanta Class",
+      "startDate": "2026-09-19T19:00+05:30",
+      "endDate": "2026-09-22T23:00+05:30",
+      "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "location": {
+        "@type": "VirtualLocation",
+        "url": "https://vedanta.study/"
+      },
+      "image": [
+        "https://vedanta.study/common/images/og_image2.jpg"
+      ],
+      "description": "Online Discussion — Vedanta Study",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://vedanta.study/",
+        "price": "0",
+        "priceCurrency": "INR",
+        "availability": "https://schema.org/InStock",
+        "validFrom": "2026-06-19T12:00+05:30"
+      },
+      "performer": {
+        "@type": "Person",
+        "name": "Sekharendu Gupta"
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Vedanta Study",
+        "url": "https://vedanta.study"
+      }
+    }
+    </script>
+
+
+  <title>Vedanta Study — Ancient Wisdom for Modern Life</title>
+  <link rel="stylesheet" href="common/css/styles.css">
+  <link rel="stylesheet" href="common/css/cookieconsent.css">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script>
+    /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+    (function () {
+      var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+      var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (isDark) document.documentElement.classList.add('dark-mode');
+      else document.documentElement.classList.remove('dark-mode');
+    })();
+  </script>
+</head>
+
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KHBZDJGS" height="0" width="0"
+      style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <!-- ── Announcement Bar ─────────────────────────────── -->
+  <!-- ── Header ──────────────────────────────────────── --><!-- ── Announcement Bar ─────────────────────────────── -->
+  <div class="announcement-bar" id="announcementBar">
+    <span>&#x1F514; Online Vedanta Classes Now Enrolling &mdash;
+      <a href="#" onclick="openModal(); return false;">Know More &rarr;</a>
+    </span>
+    <button class="announcement-close" onclick="closeAnnouncement()" aria-label="Close announcement">&#x2715;</button>
+  </div>
+
+  <!-- ── Header ──────────────────────────────────────── -->
+  <header class="header" id="header">
+    <div class="container">
+      <a href="index.html" class="logo" aria-label="Vedanta Study Home">
+        <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+      </a>
+      <nav class="nav" id="mainNav" aria-label="Main navigation">
+        <a href="index.html" class="nav-link active" data-nav="home">Home</a>
+        <a href="blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+        <a href="research.html" class="nav-link" data-nav="research">Research</a>
+        <a href="activity.html" class="nav-link" data-nav="activity">Activity</a>
+        <a href="about.html" class="nav-link" data-nav="about">About</a>
+        <a href="index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+        <a href="app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user"
+            aria-hidden="true"></i> App Login</a>
+        <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span
+            class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i
+              class="fas fa-moon" aria-hidden="true"></i></span></button>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Breathing room below the sticky header before page content begins -->
+  <div class="header-spacer" aria-hidden="true"></div>
+
+  <main>
+    <!-- ── Hero Section ─────────────────────────────── -->
+    <section class="hero" id="home" aria-label="Featured article">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <div class="hero-label">Featured Writing</div>
+          <h1 class="hero-title">The Science of Self-Management</h1>
+          <p class="hero-meta">
+            <time datetime="2025-05-12">May 12, 2025</time>
+            <span aria-hidden="true">&bull;</span>
+            8 min read
+          </p>
+          <p class="hero-excerpt">
+            Ancient Vedantic principles reveal timeless truths about the human mind and offer
+            practical tools for navigating modern life with clarity, purpose, and inner peace.
+          </p>
+          <a href="blogs/self-management.html" class="btn btn-primary">Read Article &rarr;</a>
+        </div>
+
+        <div class="hero-image">
+          <img src="common/images/hero.jpg"
+            alt="Serene Himalayan landscape representing the peace found through Vedanta" loading="eager">
+        </div>
+      </div>
+
+      <!-- Online Class Banner inside Hero -->
+      <div class="class-banner" id="classes">
+        <div class="container class-banner-inner">
+          <div class="class-banner-content">
+            <div class="class-badge">Now Enrolling</div>
+            <h3>Online Vedanta Classes with Sekharendu Gupta</h3>
+            <p>
+              Live interactive sessions exploring life&rsquo;s deepest questions through the lens of
+              Vedantic philosophy &mdash; combining ancient wisdom with modern practicality.
+            </p>
+          </div>
+          <button class="btn btn-accent" onclick="openModal()">Know More</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Latest Writings ──────────────────────────── -->
+    <section class="section blogs-section" id="blogs" aria-label="Latest writings">
+      <div class="container">
+        <div class="section-header fade-up">
+          <div>
+            <div class="section-label">Insights &amp; Wisdom</div>
+            <h2 class="section-title">Latest Writings</h2>
+            <p>Explore insights on Vedanta philosophy, self-development, and spiritual growth</p>
+          </div>
+          <a href="blog.html" class="section-link" aria-label="View all writings">View all writings &rarr;</a>
+        </div>
+
+        <div class="blogs-grid">
+          <!-- Blog Card 1 -->
+          <article class="blog-card fade-up stagger-1" data-title="the science of self-management"
+            data-excerpt="mind intellect ego vedanta tools for life" data-category="philosophy">
+            <a href="blogs/self-management.html" tabindex="-1" aria-hidden="true">
+              <div class="blog-card-img">
+                <img src="common/images/blog-1.jpg" alt="Abstract mandala representing human consciousness"
+                  loading="lazy">
+              </div>
+            </a>
+            <div class="blog-card-body">
+              <div class="blog-card-meta">
+                <span class="blog-card-category">Philosophy</span>
+                <time datetime="2025-05-12">May 12, 2025</time>
+                <span>&bull; 8 min</span>
+              </div>
+              <h3><a href="blogs/self-management.html">The Science of Self-Management</a></h3>
+              <p>Vedantic philosophy offers a systematic understanding of the human personality and actionable tools for
+                mastering your inner world.</p>
+              <a href="blogs/self-management.html" class="blog-card-link">Read More</a>
+            </div>
+          </article>
+
+          <!-- Blog Card 2 -->
+          <article class="blog-card fade-up stagger-2" data-title="the law of karma action consequence choice"
+            data-excerpt="karma action consequence choice cause effect gita" data-category="spirituality">
+            <a href="blogs/karma.html" tabindex="-1" aria-hidden="true">
+              <div class="blog-card-img">
+                <img src="common/images/14.png" alt="Ancient Sanskrit manuscript" loading="lazy">
+              </div>
+            </a>
+            <div class="blog-card-body">
+              <div class="blog-card-meta">
+                <span class="blog-card-category">Spirituality</span>
+                <span>&bull; Study</span>
+              </div>
+              <h3><a href="blogs/karma.html">The Law of Karma</a></h3>
+              <p>A study in action, consequence, and the human capacity to choose &mdash; the rational basis of karma in
+                Vedāntic thought.</p>
+              <a href="blogs/karma.html" class="blog-card-link">Read More</a>
+            </div>
+          </article>
+
+          <!-- Blog Card 3 -->
+          <article class="blog-card fade-up stagger-3" data-title="how to handle stress and anxiety vedanta"
+            data-excerpt="stress anxiety peace mind vedantic inquiry suffering" data-category="practice">
+            <a href="blogs/stress.html" tabindex="-1" aria-hidden="true">
+              <div class="blog-card-img">
+                <img src="common/images/7.png" alt="Serene lotus pond at dawn" loading="lazy">
+              </div>
+            </a>
+            <div class="blog-card-body">
+              <div class="blog-card-meta">
+                <span class="blog-card-category">Practice</span>
+                <span>&bull; Study</span>
+              </div>
+              <h3><a href="blogs/stress.html">How to Handle Stress and Anxiety</a></h3>
+              <p>A Vedantic inquiry into the real source of suffering &mdash; and the path back to peace.</p>
+              <a href="blogs/stress.html" class="blog-card-link">Read More</a>
+            </div>
+          </article>
+
+          <!-- Blog Card 4 -->
+          <article class="blog-card fade-up stagger-4" data-title="maya the veil and the doorway"
+            data-excerpt="maya veil doorway scriptural sources sadhana physics" data-category="spirituality">
+            <a href="blogs/maya.html" tabindex="-1" aria-hidden="true">
+              <div class="blog-card-img">
+                <img src="common/images/blog-3.jpg" alt="Silhouette of meditating figure at sunrise" loading="lazy">
+              </div>
+            </a>
+            <div class="blog-card-body">
+              <div class="blog-card-meta">
+                <span class="blog-card-category">Spirituality</span>
+                <span>&bull; Study</span>
+              </div>
+              <h3><a href="blogs/maya.html">Māyā &mdash; The Veil and the Doorway</a></h3>
+              <p>A study companion on Māyā in Advaita Vedānta, with scriptural sources and the teaching of the masters.
+              </p>
+              <a href="blogs/maya.html" class="blog-card-link">Read More</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Research ─────────────────────────────────── -->
+    <section class="section" id="research" aria-label="Research">
+      <div class="container">
+        <div class="section-header fade-up">
+          <div>
+            <div class="section-label">Study &amp; Research</div>
+            <h2 class="section-title">Research</h2>
+            <p>Structured studies of the Vedas, the Bhagavad Gītā, the Upaniṣads, and the Vedāntic masters</p>
+          </div>
+          <a href="research.html" class="section-link" aria-label="View all research">View all research &rarr;</a>
+        </div>
+
+        <div class="blogs-grid">
+          <article class="blog-card fade-up stagger-1" data-title="bhagavad gita chapter verse study"
+            data-excerpt="gita chapters verses krishna arjuna sankhya yoga" data-category="research">
+            <a href="research/gita/index.html" tabindex="-1" aria-hidden="true">
+              <div class="blog-card-img"><img src="common/images/gita-sml.png" alt="Bhagavad Gita" loading="lazy"></div>
+            </a>
+            <div class="blog-card-body">
+              <div class="blog-card-meta"><span class="blog-card-category">Gītā</span></div>
+              <h3><a href="research/gita/index.html">Bhagavad Gita</a></h3>
+              <p>An 18-chapter interactive companion to the Gītā, with verse-by-verse navigation.</p>
+              <a href="research/gita/index.html" class="blog-card-link">Explore &rarr;</a>
+            </div>
+          </article>
+
+          <article class="blog-card fade-up stagger-2" data-title="twelve principal upanishads study"
+            data-excerpt="isa kena katha prasna mundaka mandukya upanishads" data-category="research">
+            <a href="research/upanishad.html" tabindex="-1" aria-hidden="true">
+              <div class="blog-card-img"><img src="common/images/blog6.jpg" alt="The Upaniṣads" loading="lazy"></div>
+            </a>
+            <div class="blog-card-body">
+              <div class="blog-card-meta"><span class="blog-card-category">Upaniṣads</span></div>
+              <h3><a href="research/upanishad.html">The Twelve Principal Upaniṣads</a></h3>
+              <p>Study companions to the twelve principal Upaniṣads, with Devanāgarī, translation, and commentary.</p>
+              <a href="research/upanishad.html" class="blog-card-link">Explore &rarr;</a>
+            </div>
+          </article>
+
+          <article class="blog-card fade-up stagger-3" data-title="concepts of vedanta core ideas"
+            data-excerpt="maya brahman atman avidya jiva concepts glossary" data-category="research">
+            <a href="research/concept.html" tabindex="-1" aria-hidden="true">
+              <div class="blog-card-img"><img src="common/images/wordcloud-bg-2.jpg" alt="Vedanta concepts"
+                  loading="lazy"></div>
+            </a>
+            <div class="blog-card-body">
+              <div class="blog-card-meta"><span class="blog-card-category">Concepts</span></div>
+              <h3><a href="research/concept.html">Vedanta Concepts</a></h3>
+              <p>A working reference to the core technical vocabulary of Advaita Vedānta &mdash; searchable and
+                cross-linked.</p>
+              <a href="research/concept.html" class="blog-card-link">Explore &rarr;</a>
+            </div>
+          </article>
+
+          <article class="blog-card fade-up stagger-4" data-title="swami rama tirtha volumes"
+            data-excerpt="swami rama tirtha life teachings volumes" data-category="research">
+            <a href="research/SRT/index.html" tabindex="-1" aria-hidden="true">
+              <div class="blog-card-img"><img src="common/images/SRT-sml.png" alt="Swami Rama Tirtha" loading="lazy">
+              </div>
+            </a>
+            <div class="blog-card-body">
+              <div class="blog-card-meta"><span class="blog-card-category">Masters</span></div>
+              <h3><a href="research/SRT/index.html">Swami Rama Tirtha</a></h3>
+              <p>The collected volumes of Swami Rama Tirtha&rsquo;s life and teaching, organised for study.</p>
+              <a href="research/SRT/index.html" class="blog-card-link">Explore &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Activity ─────────────────────────────────── -->
+    <section class="section bg-surface" id="activity" aria-label="Activity">
+      <div class="container">
+        <div class="section-header fade-up">
+          <div>
+            <div class="section-label">Practice &amp; Reflect</div>
+            <h2 class="section-title">Activity</h2>
+            <p>Interactive tools and games for daily Vedāntic practice and self-study</p>
+          </div>
+          <a href="activity.html" class="section-link" aria-label="View all activity">View all activity &rarr;</a>
+        </div>
+
+        <div class="blogs-grid">
+          <article class="blog-card fade-up stagger-1" data-title="sadhana journal daily spiritual ledger"
+            data-excerpt="sadhana journal daily discipline tracker" data-category="activity">
+            <a href="activity/sadhana-journal.html" tabindex="-1" aria-hidden="true">
+              <div class="blog-card-img"><img src="common/images/25.png" alt="Sādhanā Journal" loading="lazy"></div>
+            </a>
+            <div class="blog-card-body">
+              <div class="blog-card-meta"><span class="blog-card-category">Journal</span></div>
+              <h3><a href="activity/sadhana-journal.html">Sādhanā Journal</a></h3>
+              <p>A daily spiritual ledger for tracking disciplines, guṇas, and karma yoga practice.</p>
+              <a href="activity/sadhana-journal.html" class="blog-card-link">Explore &rarr;</a>
+            </div>
+          </article>
+
+          <article class="blog-card fade-up stagger-2" data-title="guna personality chart"
+            data-excerpt="guna personality chart sattva rajas tamas" data-category="activity">
+            <a href="activity/gunas.html" tabindex="-1" aria-hidden="true">
+              <div class="blog-card-img"><img src="common/images/26.png" alt="Guna Personality Chart" loading="lazy">
+              </div>
+            </a>
+            <div class="blog-card-body">
+              <div class="blog-card-meta"><span class="blog-card-category">Chart</span></div>
+              <h3><a href="activity/gunas.html">Guna Personality Chart</a></h3>
+              <p>An interactive self-assessment of your Sattva, Rajas, and Tamas proportions.</p>
+              <a href="activity/gunas.html" class="blog-card-link">Explore &rarr;</a>
+            </div>
+          </article>
+
+          <article class="blog-card fade-up stagger-3" data-title="ascent of the seeker vedanta game"
+            data-excerpt="ascent seeker game vedanta journey" data-category="activity">
+            <a href="activity/ascent-of-the-seeker.html" tabindex="-1" aria-hidden="true">
+              <div class="blog-card-img"><img src="common/images/video2.jpg" alt="The Ascent of the Seeker"
+                  loading="lazy"></div>
+            </a>
+            <div class="blog-card-body">
+              <div class="blog-card-meta"><span class="blog-card-category">Game</span></div>
+              <h3><a href="activity/ascent-of-the-seeker.html">The Ascent of the Seeker</a></h3>
+              <p>A Vedanta game charting the seeker&rsquo;s journey from ignorance to Self-realisation.</p>
+              <a href="activity/ascent-of-the-seeker.html" class="blog-card-link">Explore &rarr;</a>
+            </div>
+          </article>
+
+          <article class="blog-card fade-up stagger-4" data-title="the ascent game vedanta journey"
+            data-excerpt="ascent game vedanta journey board" data-category="activity">
+            <a href="activity/ascent-game.html" tabindex="-1" aria-hidden="true">
+              <div class="blog-card-img"><img src="common/images/insta4.jpg" alt="The Ascent — A Vedanta Journey"
+                  loading="lazy"></div>
+            </a>
+            <div class="blog-card-body">
+              <div class="blog-card-meta"><span class="blog-card-category">Game</span></div>
+              <h3><a href="activity/ascent-game.html">The Ascent</a></h3>
+              <p>A playable board-style journey through the stages of Vedāntic self-development.</p>
+              <a href="activity/ascent-game.html" class="blog-card-link">Explore &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── YouTube Videos ───────────────────────────── -->
+    <section class="section youtube-section" id="youtube" aria-label="YouTube videos">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-label">You Tube</div>
+            <h2 class="section-title">Video Lectures</h2>
+          </div>
+          <div><a href="https://www.youtube.com/@vedanta-study/playlists" class="section-link"
+              aria-label="View all writings">Visit channel · Subscribe &rarr;</a></div>
+        </div>
+
+        <div class="yt-grid">
+          <a href="https://www.youtube.com/playlist?list=PLcz_jdpC2J4l8ut4leTe8GnKOFo-59U7y" target="_blank"
+            rel="noopener" class="video-card">
+            <img src="common/images/laws.png" alt="" />
+
+            <div class="yt-card-overlay">The Laws of Life - 5 Sessions</div>
+          </a>
+          <a href="https://www.youtube.com/playlist?list=PLcz_jdpC2J4ndeyYmZxr1MLVwnwOR6huk" target="_blank"
+            rel="noopener" class="video-card">
+            <img src="common/images/vt.png" alt="" />
+
+            <div class="yt-card-overlay">Vedanta Satsang - Weekly Online Class</div>
+          </a>
+          <!--<a href="https://www.youtube.com/playlist?list=PLcz_jdpC2J4ndeyYmZxr1MLVwnwOR6huk" target="_blank" rel="noopener" class="video-card">
+        
+        <img src="common/images/vt.png" alt="" />
+        <div class="play-icon">▶</div>
+        <div class="yt-card-overlay">Gita Chapter 2 — Sankhya Yoga</div>
+      </a>
+      <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener" class="video-card">
+        <img src="common/images/video4.jpg" alt="" />
+        <div class="play-icon">▶</div>
+        <div class="yt-card-overlay">Evening Aarti by the Ghats</div>
+      </a>-->
+
+        </div>
+
+
+      </div>
+    </section>
+
+
+    <!-- INSTAGRAM -->
+    <section class="section instagram-section" id="instagram" aria-label="Instagram reels">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-label">Instagram</div>
+            <h2>Reels &amp; reflections</h2>
+          </div>
+          <div><a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener"
+              class="section-link">Follow @vedanta.studies →</a>
+          </div>
+        </div>
+        <div class="insta-grid">
+          <a href="https://www.instagram.com/stories/highlights/17973153563975508/" target="_blank" rel="noopener"
+            class="insta-card">
+            <img src="common/images/Introresolution.png" alt="" />
+            <div class="insta-overlay">#Vedanta Resolutions</div>
+          </a>
+          <a href="https://www.instagram.com/stories/highlights/18549132355037858/" target="_blank" rel="noopener"
+            class="insta-card">
+            <img src="common/images/Doha.png" alt="" />
+            <div class="insta-overlay">#Quotations</div>
+          </a>
+          <a href="https://www.instagram.com/stories/highlights/18005541755681908/" target="_blank" rel="noopener"
+            class="insta-card">
+            <img src="common/images/vtinsta.png" alt="" />
+            <div class="insta-overlay">#vedanta-treatise</div>
+          </a>
+          <a href="https://www.instagram.com/stories/highlights/18005420713594580/" target="_blank" rel="noopener"
+            class="insta-card">
+            <img src="common/images/swamijiinsta.png" alt="" />
+            <div class="insta-overlay">#swamiparthasarathy</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Books to Read ────────────────────────────── -->
+    <section class="section books-section" id="books" aria-label="Recommended books">
+      <div class="container">
+        <div class="section-header fade-up">
+          <div>
+            <div class="section-label">Essential Reading</div>
+            <h2 class="section-title">Books to Read</h2>
+          </div>
+          <a href="https://vedantaworld.org/books" target="_blank" rel="noopener noreferrer" class="section-link">All
+            books &rarr;</a>
+        </div>
+
+        <!-- Sub-section 1: First Four Books -->
+        <div class="books-subsection">
+          <h3 class="books-subhead">First Four Books</h3>
+          <div class="books-grid">
+            <!-- Book 1 -->
+            <div class="book-card fade-up stagger-1">
+              <a href="https://vedantaworld.org/fhi" target="_blank" rel="noopener noreferrer" class="book-cover-wrap">
+                <img src="common/images/fhi.jpg" alt="Book cover: The Fall of the Human Intellect by A. Parthasarathy"
+                  loading="lazy">
+              </a>
+              <div class="book-author">A. Parthasarathy</div>
+              <h3>The Fall of the Human Intellect</h3>
+              <p>
+                The recommended &ldquo;first read&rdquo; introduction to Vedanta. Explores how the intellect &mdash;
+                humanity&rsquo;s most powerful faculty &mdash; has been undermined, and how to reclaim it.
+              </p>
+              <div class="book-links">
+                <a href="https://www.amazon.in/Fall-Human-Intellect-Parthasarathy/dp/8196252226/" target="_blank"
+                  rel="noopener noreferrer" class="book-link">Buy Online</a>
+                <a href="http://www.amazon.com/dp/B009J8WPYS" target="_blank" rel="noopener noreferrer"
+                  class="book-link">Amazon Kindle</a>
+                <a href="https://itunes.apple.com/us/book/fall-human-intellect/id561387613?mt=11" target="_blank"
+                  rel="noopener noreferrer" class="book-link">Apple</a>
+                <a href="https://play.google.com/store/books/details?id=_SdRvmaHcGMC" target="_blank"
+                  rel="noopener noreferrer" class="book-link">Google</a>
+              </div>
+            </div>
+
+            <!-- Book 2 -->
+            <div class="book-card fade-up stagger-2">
+              <a href="https://vedantaworld.org/gbr" target="_blank" rel="noopener noreferrer" class="book-cover-wrap">
+                <img src="common/images/gbr.jpg"
+                  alt="Book cover: Governing Business and Relationships by A. Parthasarathy" loading="lazy">
+              </a>
+              <div class="book-author">A. Parthasarathy</div>
+              <h3>Governing Business and Relationships</h3>
+              <p>
+                Business persons mechanically follow routine practices from self-styled business schools.
+                This text reveals the Vedantic principles that govern true leadership and lasting relationships.
+              </p>
+              <div class="book-links">
+                <a href="https://www.amazon.in/dp/9381094330?ref=myi_title_dp" target="_blank" rel="noopener noreferrer"
+                  class="book-link">Buy Online</a>
+                <a href="http://www.amazon.com/dp/B00I8DKKK6" target="_blank" rel="noopener noreferrer"
+                  class="book-link">Amazon Kindle</a>
+                <a href="https://itunes.apple.com/us/book/governing-business-relationships/id563269441?mt=11"
+                  target="_blank" rel="noopener noreferrer" class="book-link">Apple</a>
+                <a href="https://play.google.com/store/books/details?id=g6UiEfdZLy0C" target="_blank"
+                  rel="noopener noreferrer" class="book-link">Google</a>
+              </div>
+            </div>
+
+            <!-- Book 3 -->
+            <div class="book-card fade-up stagger-3">
+              <a href="https://vedantaworld.org/hoa" target="_blank" rel="noopener noreferrer" class="book-cover-wrap">
+                <img src="common/images/hoa.jpg" alt="Book cover: Holocaust of Attachment by A. Parthasarathy"
+                  loading="lazy">
+              </a>
+              <div class="book-author">A. Parthasarathy</div>
+              <h3>The Holocaust of Attachment</h3>
+              <p>
+                The virus of attachment has reached epidemic proportions. This profound work examines
+                the devastating impact of desire and possessiveness on human life and wellbeing.
+              </p>
+              <div class="book-links">
+                <a href="https://www.amazon.in/dp/9381094195?ref=myi_title_dp" target="_blank" rel="noopener noreferrer"
+                  class="book-link">Buy Online</a>
+                <a href="http://www.amazon.com/Holocaust-Attachment-Parthasarathy-ebook/dp/B00L6VF2RS/ref=sr_1_1?s=digital-text&ie=UTF8&qid=1404037770&sr=1-1&keywords=a.parthasarathy&tag=donations09-20"
+                  target="_blank" rel="noopener noreferrer" class="book-link">Amazon Kindle</a>
+                <a href="https://itunes.apple.com/us/book/the-holocaust-of-attachment/id894324506?ls=1&mt=111"
+                  target="_blank" rel="noopener noreferrer" class="book-link">Apple</a>
+                <a href="https://play.google.com/store/books/details/A_Parthasarathy_The_Holocaust_of_Attachment?id=0XTeAwAAQBAJ"
+                  target="_blank" rel="noopener noreferrer" class="book-link">Google</a>
+              </div>
+            </div>
+
+            <!-- Book 4 -->
+            <div class="book-card fade-up stagger-4">
+              <a href="https://vedantaworld.org/vt" target="_blank" rel="noopener noreferrer" class="book-cover-wrap">
+                <img src="common/images/vt.jpg" alt="Book cover: Vedanta Treatise: The Eternities by A. Parthasarathy"
+                  loading="lazy">
+              </a>
+              <div class="book-author">A. Parthasarathy</div>
+              <h3>Vedanta Treatise: The Eternities</h3>
+              <p>
+                The seminal work &mdash; the result of over 60 years of research and study. For those seeking
+                answers on the purpose and ultimate goal of human life, this is an intensive answer.
+              </p>
+              <div class="book-links">
+                <a href="https://www.amazon.in/dp/9381094160?ref=myi_title_dp" target="_blank" rel="noopener noreferrer"
+                  class="book-link">Buy Online</a>
+                <a href="http://www.amazon.com/dp/B00I8D4ZFM" target="_blank" rel="noopener noreferrer"
+                  class="book-link">Amazon Kindle</a>
+                <a href="https://itunes.apple.com/us/book/vedanta-treatise/id563272971?mt=11" target="_blank"
+                  rel="noopener noreferrer" class="book-link">Apple</a>
+                <a href="https://play.google.com/store/books/details?id=_MXIAgAAQBAJ" target="_blank"
+                  rel="noopener noreferrer" class="book-link">Google</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-section 2: Scriptural Study (placeholder — duplicated for now, to be replaced) -->
+        <div class="books-subsection">
+          <h3 class="books-subhead">Subtler Study</h3>
+          <div class="books-grid">
+            <!-- Book 5 -->
+            <div class="book-card fade-up stagger-1">
+              <a href="https://vedantaworld.org/bgov" target="_blank" rel="noopener noreferrer" class="book-cover-wrap">
+                <img src="common/images/bhaja-govindam-&-atmabodha.webp"
+                  alt="Book cover: The Fall of the Human Intellect by A. Parthasarathy" loading="lazy">
+              </a>
+              <div class="book-author">A. Parthasarathy</div>
+              <h3>Bhaja Govindam & Atmabodha</h3>
+              <p>
+                The Bhaja Govindam highlights the two human motivations – acquisition and enjoyment. Its thirty-one
+                verses point out the
+                delusion in external pursuit and urges one to seek the supreme Self.
+              </p>
+              <div class="book-links">
+                <a href="https://www.amazon.in/dp/9381094047?ref=myi_title_dp" target="_blank" rel="noopener noreferrer"
+                  class="book-link">Buy Online</a>
+                <!--
+                <a href="http://www.amazon.com/dp/B009J8WPYS" target="_blank" rel="noopener noreferrer" class="book-link">Amazon Kindle</a>
+                <a href="https://itunes.apple.com/us/book/fall-human-intellect/id561387613?mt=11" target="_blank" rel="noopener noreferrer" class="book-link">Apple</a>
+                <a href="http://www.amazon.com/dp/B009J8WPYS" target="_blank" rel="noopener noreferrer" class="book-link">Google</a>-->
+              </div>
+            </div>
+
+            <!-- Book 6 -->
+            <div class="book-card fade-up stagger-2">
+              <a href="https://vedantaworld.org/bgita" target="_blank" rel="noopener noreferrer"
+                class="book-cover-wrap">
+                <img src="common/images/bhagwad-gita.webp"
+                  alt="Book cover: Governing Business and Relationships by A. Parthasarathy" loading="lazy">
+              </a>
+              <div class="book-author">A. Parthasarathy</div>
+              <h3>Bhagavad Gita</h3>
+              <p>
+                The Gita brings to light the positive and negative tendencies that lie within. They represent your
+                higher aspiration and
+                lower desire.
+              </p>
+              <div class="book-links">
+                <a href="https://www.amazon.in/dp/9381094039?ref=myi_title_dp" target="_blank" rel="noopener noreferrer"
+                  class="book-link">Buy Online</a>
+                <a href="http://www.amazon.com/dp/B00I8D54IY" target="_blank" rel="noopener noreferrer"
+                  class="book-link">Amazon Kindle</a>
+                <a href="https://itunes.apple.com/us/book/bhagavad-gita/id731279317?ls=1&mt=11" target="_blank"
+                  rel="noopener noreferrer" class="book-link">Apple</a>
+                <a href="https://play.google.com/store/books/details/A_Parthasarathy_Bhagavad_Gita?id=ZVC5AwAAQBAJ"
+                  target="_blank" rel="noopener noreferrer" class="book-link">Google</a>
+              </div>
+            </div>
+
+            <!-- Book 7 -->
+            <div class="book-card fade-up stagger-3">
+              <a href="https://vedantaworld.org/cu" target="_blank" rel="noopener noreferrer" class="book-cover-wrap">
+                <img src="common/images/choice-upanishads.webp"
+                  alt="Book cover: Holocaust of Attachment by A. Parthasarathy" loading="lazy">
+              </a>
+              <div class="book-author">A. Parthasarathy</div>
+              <h3>Choice Upanishads</h3>
+              <p>
+                This book provides commentary on Kena, Isávásya, Kaivalya and Mundaka Upanishads.
+              </p>
+              <div class="book-links">
+                <a href="https://www.amazon.in/dp/9381094187?ref=myi_title_dp" target="_blank" rel="noopener noreferrer"
+                  class="book-link">Buy Online</a>
+                <a href="http://www.amazon.com/dp/B00I8NKPOC" target="_blank" rel="noopener noreferrer"
+                  class="book-link">Amazon Kindle</a>
+                <a href="https://itunes.apple.com/us/book/choice-upanishads/id731286768?ls=1&mt=11" target="_blank"
+                  rel="noopener noreferrer" class="book-link">Apple</a>
+                <a href="https://play.google.com/store/books/details?id=Bi28AwAAQBAJ" target="_blank"
+                  rel="noopener noreferrer" class="book-link">Google</a>
+              </div>
+            </div>
+
+            <!-- Book 8 -->
+            <div class="book-card fade-up stagger-4">
+              <a href="https://vedantaworld.org/tog" target="_blank" rel="noopener noreferrer" class="book-cover-wrap">
+                <img src="common/images/thesis-on-god.webp"
+                  alt="Book cover: Vedanta Treatise: The Eternities by A. Parthasarathy" loading="lazy">
+              </a>
+              <div class="book-author">A. Parthasarathy</div>
+              <h3>Thesis on God</h3>
+              <p>
+                An exhaustive thesis on the nature of God for your study and reflection.
+              </p>
+              <div class="book-links">
+                <a href="https://www.amazon.in/dp/9381094241?ref=myi_title_dp" target="_blank" rel="noopener noreferrer"
+                  class="book-link">Buy Online</a>
+                <a href="http://www.amazon.com/Thesis-God-Parthasarathy-ebook/dp/B01CM7KEOK" target="_blank"
+                  rel="noopener noreferrer" class="book-link">Amazon Kindle</a>
+                <a href="http://itunes.apple.com/us/book/id1090864067" target="_blank" rel="noopener noreferrer"
+                  class="book-link">Apple</a>
+                <a href="https://play.google.com/store/books/details/A_Parthasarathy_Thesis_on_God?id=yLivCwAAQBAJ"
+                  target="_blank" rel="noopener noreferrer" class="book-link">Google</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── Footer ───────────────────────────────────────── -->
+  <footer class="footer" id="contact" aria-label="Site footer">
+    <div class="container">
+
+      <!-- Contact Form -->
+      <div class="footer-form-section fade-up">
+        <h3>Get in Touch</h3>
+        <p>
+          Interested in classes, speaking engagements,
+          or just want to connect? Would love to hear from you.
+        </p>
+
+        <form class="contact-form" id="footerContactForm"
+          action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+          method="POST" target="hidden_iframe_footer" novalidate>
+          <div class="form-group">
+            <label for="footerName">Name</label>
+            <input type="text" id="footerName" name="entry.1359782157" class="form-input" placeholder="Your name"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="footerMobile">Mobile</label>
+            <input type="tel" id="footerMobile" name="entry.868180908" class="form-input" placeholder="+91 00000 00000"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="footerEmail">Email</label>
+            <input type="email" id="footerEmail" name="entry.1850310232" class="form-input" placeholder="your@email.com"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="footerMessage">Message</label>
+            <textarea id="footerMessage" name="entry.1412291420" class="form-input" placeholder="Write your message"
+              rows="2" style="resize:vertical;padding-top:12px;"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="sr-only" for="footerSubmit">Submit</label>
+            <button type="submit" id="footerSubmit" class="btn btn-accent"
+              style="height:44px;border-radius:8px;white-space:nowrap;">Send Message</button>
+          </div>
+        </form>
+
+        <iframe name="hidden_iframe_footer" style="display:none;"></iframe>
+
+        <div id="footerSuccessMessage" style="display:none;margin-top:16px;">
+          <div
+            style="background:#ecfdf3;color:#027a48;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;">
+            &#10003; Thank you! Your message has been submitted successfully.
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Grid -->
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" aria-label="Vedanta Study">
+            <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+          </a>
+          <p>
+            Bringing the timeless wisdom of Vedanta to modern life. Explore ancient philosophy
+            through writings, lectures, and interactive online classes.
+          </p>
+          <div class="footer-social" aria-label="Social media links">
+            <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer"
+              aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+            <a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer"
+              aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            <a href="mailto:info.vedanta.study@gmail.com" aria-label="Email"><i class="fas fa-envelope"
+                aria-hidden="true"></i></a>
+          </div>
+        </div>
+
+        <nav class="footer-col" aria-label="Quick links">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="blog.html">Blogs</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="activity.html">Activity</a></li>
+
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Resources">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer">YouTube
+                Channel</a>
+            </li>
+            <li><a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer">Instagram
+                Reels</a></li>
+            <li><a href="index.html#classes" onclick="openModal(); return false;">Online Classes</a></li>
+            <li><a href="about.html">About Sekharendu</a></li>
+            <!--
+          <li><a href="#" onclick="openLoginModal(); return false;">Login</a></li>
+          <li><a href="mailto:info.vedanta.study@gmail.com">info.vedanta.study@gmail.com</a></li>-->
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <div style="display:flex;gap:20px;">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="cookies.html">Cookie Policy</a>
+          <a href="terms.html">Terms of Use</a>
+          <!--<a href="sitemap.html">Sitemap</a>-->
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── Modal: Online Class Enquiry ──────────────── -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+      <div class="modal-badge">Online Classes</div>
+      <h3 id="modalTitle">Know More About Classes</h3>
+      <p>Fill in your details and we&rsquo;ll reach out with class schedule, fees, and more.</p>
+
+      <form class="modal-form" id="enquiryForm"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+        method="POST" target="hidden_iframe">
+        <input type="text" name="entry.1359782157" placeholder="Your Full Name *" required autocomplete="name">
+        <input type="email" name="entry.1850310232" placeholder="Email Address *" required autocomplete="email">
+        <input type="tel" name="entry.868180908" placeholder="Phone Number *" required autocomplete="tel">
+        <select name="entry.318502905" required aria-label="How did you come to know about us?">
+          <option value="" disabled selected>How did you come to know about us?</option>
+          <option value="Google Ads / Search">Google Ads / Search</option>
+          <option value="Social Media">Social Media</option>
+          <option value="Word-of-mouth">Word-of-mouth</option>
+        </select>
+        <button type="submit" class="btn btn-accent">Submit Enquiry</button>
+      </form>
+
+      <iframe name="hidden_iframe" style="display:none;"></iframe>
+
+      <div class="modal-success" id="successMessage" style="display:none;">
+        <div class="modal-success-icon">&#10003;</div>
+        <h4>Thank you!</h4>
+        <p>We&rsquo;ve received your enquiry and will get back to you within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+  <script src="common/js/cookieconsent.umd.js"></script>
+  <script src="common/js/cookieconsent-init.js"></script>
+  <script src="common/js/main.js"></script>
+  <script src="common/js/formguard.js" defer></script>
+</body>
+
+</html>

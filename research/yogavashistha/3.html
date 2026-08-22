@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../../common/css/styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Utpatti Prakaraṇa — On Creation | Yogavāsiṣṭha Study Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Tokens ported from the supplied styles.css (vedanta.study)
+============================================================ */
+:root {
+  --bg:           #FAF8F5;
+  --bg-surface:   #F0EDE7;
+  --bg-card:      #FFFFFF;
+  --border:       #E0D9D0;
+  --border-light: #EDE8E2;
+  --text:         #1C1C1C;
+  --text-muted:   #6B6560;
+  --text-light:   #9B9590;
+  --accent:       #B5621D;
+  --accent-dark:  #8F4A10;
+  --accent-light: #FDF0E3;
+  --accent-mid:   #E8923A;
+  --white:        #FFFFFF;
+
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+  --font-mono:    'Inter', system-ui, sans-serif;
+
+  --radius-sm: 4px;
+  --radius:    8px;
+  --radius-lg: 16px;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow:    0 4px 16px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+
+  --transition: 0.25s ease;
+  --container: 800px;
+}
+*, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+html { scroll-behavior: smooth; font-size:16px; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration:none; }
+.container { width:100%; max-width: var(--container); margin:0 auto; padding:0 24px; }
+h1,h2,h3,h4 { font-family: var(--font-heading); font-weight:500; line-height:1.25; }
+
+/* ---------- HERO ---------- */
+.hero {
+  text-align:center;
+  padding: 88px 24px 56px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--accent-light) 0%, var(--bg) 78%);
+}
+.hero-label {
+  display:inline-block;
+  font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.14em;
+  color:var(--accent); background:var(--white); border:1px solid var(--border);
+  padding:5px 14px; border-radius:100px; margin-bottom:22px;
+}
+.hero h1 { font-size:clamp(2.1rem, 5.5vw, 3.4rem); color:var(--text); margin-bottom:8px; }
+.hero .sanskrit { font-family:var(--font-heading); font-style:italic; color:var(--accent-dark); font-size:clamp(1.1rem,2.6vw,1.4rem); margin-bottom:20px; }
+.hero p.lede { max-width:540px; margin:0 auto; color:var(--text-muted); font-size:1rem; }
+
+/* ---------- NAV (topics jump-list) ---------- */
+nav.toc {
+  position:sticky; top:0; z-index:30;
+  background:rgba(250,248,245,0.95);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);
+}
+nav.toc .container { display:flex; gap:6px; overflow-x:auto; padding-top:10px; padding-bottom:10px; }
+nav.toc a {
+  flex-shrink:0;
+  font-size:0.78rem; font-weight:500; color:var(--text-muted);
+  padding:7px 13px; border-radius:100px; white-space:nowrap; transition:var(--transition);
+  border:1px solid transparent;
+}
+nav.toc a:hover { background:var(--bg-surface); color:var(--text); }
+nav.toc a.active { background:var(--text); color:var(--white); }
+
+/* ---------- SECTION FRAME ---------- */
+.section { padding:56px 0; }
+.section-label {
+  font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.14em;
+  color:var(--accent); display:block; margin-bottom:8px;
+}
+.section-title { font-size:clamp(1.4rem,3vw,1.9rem); margin-bottom:12px; }
+.section-desc { color:var(--text-muted); max-width:600px; font-size:0.98rem; }
+
+/* ---------- ACCORDION ---------- */
+.accordion { margin-top:32px; display:flex; flex-direction:column; gap:12px; }
+.acc-item {
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  overflow:hidden;
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+.acc-item.open { box-shadow:var(--shadow); border-color:var(--accent-mid); }
+.acc-header {
+  width:100%;
+  display:flex; align-items:center; gap:14px;
+  padding:20px 22px;
+  cursor:pointer;
+  background:none; border:none; text-align:left;
+  font-family:var(--font-body);
+}
+.acc-ref {
+  font-size:0.72rem; font-weight:600; letter-spacing:0.04em;
+  color:var(--accent-dark); background:var(--accent-light);
+  padding:4px 10px; border-radius:100px; flex-shrink:0; white-space:nowrap;
+}
+.acc-title-wrap { flex:1; min-width:0; }
+.acc-title { font-family:var(--font-heading); font-size:1.15rem; color:var(--text); font-weight:600; }
+.acc-title .san { font-style:italic; font-weight:400; color:var(--text-light); font-size:0.85em; }
+.acc-sub { font-size:0.82rem; color:var(--text-muted); margin-top:2px; }
+.acc-chevron {
+  flex-shrink:0; width:20px; height:20px; color:var(--text-light);
+  transition:transform var(--transition);
+}
+.acc-item.open .acc-chevron { transform:rotate(180deg); color:var(--accent); }
+
+.acc-panel {
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.4s ease;
+}
+.acc-item.open .acc-panel { max-height:6000px; }
+.acc-body { padding:0 22px 26px; border-top:1px solid var(--border-light); }
+.acc-body-inner { padding-top:18px; }
+.acc-body p { color:var(--text-muted); margin-bottom:14px; font-size:0.98rem; }
+.acc-body p strong { color:var(--text); font-weight:600; }
+.acc-body p em { color:var(--accent-dark); font-style:italic; }
+
+.acc-body h4 {
+  font-family:var(--font-body); font-size:0.72rem; font-weight:700; text-transform:uppercase;
+  letter-spacing:0.1em; color:var(--accent); margin:20px 0 8px;
+}
+.acc-body h4:first-child { margin-top:0; }
+
+blockquote {
+  margin:16px 0; padding:14px 18px;
+  background:var(--accent-light);
+  border-left:3px solid var(--accent);
+  border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+}
+blockquote p { font-family:var(--font-heading); font-style:italic; font-size:1.02rem; color:var(--text); margin-bottom:6px !important; }
+blockquote cite { font-size:0.75rem; font-style:normal; color:var(--accent-dark); font-weight:600; }
+
+.gloss-row { display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; }
+.gloss { font-size:0.72rem; color:var(--text-muted); border:1px solid var(--border); background:var(--bg-surface); padding:4px 11px; border-radius:100px; }
+
+/* ---------- DATA BOX ---------- */
+.databox { margin:18px 0; padding:20px 22px; background:var(--bg-surface); border:1px solid var(--border); border-radius:var(--radius); }
+.databox p { color: var(--text-muted); font-size:0.92rem; margin-bottom:0 !important; }
+
+/* ---------- INDEX TABLE ---------- */
+table.concept-index { width:100%; border-collapse:collapse; margin-top:22px; font-size:0.92rem; }
+table.concept-index th {
+  text-align:left; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.08em;
+  color:var(--accent); border-bottom:2px solid var(--border); padding:8px 10px 10px;
+}
+table.concept-index td { padding:13px 10px; border-bottom:1px solid var(--border-light); color:var(--text-muted); vertical-align:top; }
+table.concept-index td.term { color:var(--text); font-weight:600; font-family:var(--font-heading); }
+table.concept-index td.ref { font-size:0.78rem; color:var(--accent-dark); white-space:nowrap; font-weight:600; }
+table.concept-index tr:hover td { background:var(--bg-surface); }
+
+/* ---------- FOOTER ---------- */
+footer { border-top:1px solid var(--border); padding:48px 0 90px; }
+footer h3 { font-size:1.1rem; margin-bottom:14px; color:var(--text); }
+.roadmap { list-style:none; padding:0; margin:0 0 22px; display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+.roadmap li { font-size:0.82rem; padding:9px 12px; border:1px solid var(--border); border-radius:var(--radius-sm); color:var(--text-light); background:var(--bg-card); }
+.roadmap li.done { border-color:var(--accent-mid); color:var(--accent-dark); font-weight:500; }
+.roadmap li.done::before { content:"✓ "; color:var(--accent); }
+footer .note { font-size:0.85rem; color:var(--text-muted); max-width:620px; line-height:1.65; }
+
+@media (max-width:600px){
+  .hero{padding:64px 20px 42px;}
+  .roadmap{grid-template-columns:1fr;}
+  .acc-header{padding:16px 16px;}
+  .acc-body{padding:0 16px 20px;}
+}
+</style>
+  <link rel="stylesheet" href="../../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+<body><!-- ── Announcement Bar ─────────────────────────────── -->
+<div class="announcement-bar" id="announcementBar">
+  <span>&#x1F514; Online Vedanta Classes Now Enrolling &mdash;
+    <a href="#" onclick="openModal(); return false;">Know More &rarr;</a>
+  </span>
+  <button class="announcement-close" onclick="closeAnnouncement()" aria-label="Close announcement">&#x2715;</button>
+</div>
+
+<!-- ── Header ──────────────────────────────────────── -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="../../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="../../research.html" class="nav-link active" data-nav="research">Research</a>
+      <a href="../../activity.html" class="nav-link" data-nav="activity">Activity</a>
+      <a href="../../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Breathing room below the sticky header before page content begins -->
+<div class="header-spacer" aria-hidden="true"></div>
+
+<div class="page-subnav">
+  <div class="container page-subnav-inner">
+    <span class="page-subnav-crumb"><a href="../../research.html">Research</a> / <a href="1.html">Yogavāsiṣṭha</a> / <span>Part III · Utpatti</span></span>
+  </div>
+</div>
+<div class="page-subnav" aria-label="Yogavāsiṣṭha parts">
+  <div class="container">
+    <span class="subnav-label">Yogavāsiṣṭha Study Companion</span>
+    <a href="1.html" class="nav-link">Part I &middot; Vairāgya</a>
+    <a href="2.html" class="nav-link">Part II &middot; Mumukṣu</a>
+    <a href="3.html" class="nav-link active">Part III &middot; Utpatti</a>
+    <a href="4.html" class="nav-link">Part IV &middot; Sthiti</a>
+    <a href="5.html" class="nav-link">Part V &middot; Upaśama</a>
+    <a href="6.1.html" class="nav-link">Part VI.1 &middot; Nirvāṇa I</a>
+    <a href="6.2.html" class="nav-link">Part VI.2 &middot; Nirvāṇa II</a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="container">
+    <span class="hero-label">Yogavāsiṣṭha Study Companion · Part 3 of 6</span>
+    <h1>On Creation</h1>
+    <div class="sanskrit">Utpatti Prakaraṇa</div>
+    <p class="lede">Chapters III:1 – III:122, the largest of the six sections (7,000 of the scripture's 32,000 couplets). Vasiṣṭha answers "how does the universe that was never truly created appear to be?" — almost entirely through story: Līlā, Karkaṭī, the ten sons of Indu, the Great Forest, the three non-existent princes, and King Lavaṇa.</p>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="container" id="navlinks">
+    <a href="#t1" data-target="t1">Prologue: the three spaces</a>
+    <a href="#t2" data-target="t2">Ākāśaja</a>
+    <a href="#t3" data-target="t3">How the world appears</a>
+    <a href="#t4" data-target="t4">Līlā</a>
+    <a href="#t5" data-target="t5">Karkaṭī</a>
+    <a href="#t6" data-target="t6">Sons of Indu</a>
+    <a href="#t7" data-target="t7">Queen &amp; Indra</a>
+    <a href="#t8" data-target="t8">The Great Forest</a>
+    <a href="#t9" data-target="t9">Three non-existent princes</a>
+    <a href="#t10" data-target="t10">King Lavaṇa</a>
+    <a href="#t11" data-target="t11">Closing teaching</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  <div class="section" style="padding-bottom:0;">
+    <span class="section-label">Reading this Part</span>
+    <h2 class="section-title">Eleven Topics, One Argument</h2>
+    <p class="section-desc">Click a topic to open it — opening one closes the others, and the jump-links above do the same, so you always have one story in focus. Utpatti's method is cumulative: each story attacks the reality of "the created" from a different angle (space, time, mind, the body), so the topics are best read in order the first time through.</p>
+  </div>
+
+  <div class="accordion" id="accordion">
+
+    <!-- ============ TOPIC 1 ============ -->
+    <div class="acc-item" id="t1" data-id="t1">
+      <button class="acc-header">
+        <span class="acc-ref">III:1</span>
+        <span class="acc-title-wrap">
+          <div class="acc-title">The Three Spaces <span class="san">— Chidākāśa, Cittākāśa, Bhūtākāśa</span></div>
+          <div class="acc-sub">Prologue · Speaker: Vasiṣṭha</div>
+        </span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-body"><div class="acc-body-inner">
+        <h4>The vocabulary of space</h4>
+        <p>Vasiṣṭha opens Utpatti by fixing terminology he will use throughout: the same infinite consciousness is called <strong>chidākāśa</strong> (consciousness-space) from the spiritual view, <strong>cittākāśa</strong> (mind-space) from the conceptual view, and <strong>bhūtākāśa</strong> (elemental space) from the physical view — three "dimensions" of one thing, not three things.</p>
+        <h4>Creation cannot be argued out of existence</h4>
+        <p>He then states the chapter's method: bondage lasts exactly as long as the perceived object is invested with reality, and ends the moment that investment ends — but this cannot be achieved by verbal denial of the world, which is itself just another distraction. If creation were truly real, no practice could end it, since the real never ceases and the unreal never truly was. Mind itself is described as arising the way a wave arises when a calm ocean is disturbed — not separate from its source, "as a bracelet of gold is but gold."</p>
+        <blockquote><p>"This creation appears to be entirely real... yet, as long as one clings to the notion of the reality of 'you' and 'I,' there is no liberation."</p><cite>III:1</cite></blockquote>
+        <div class="gloss-row"><span class="gloss">chidākāśa / cittākāśa / bhūtākāśa</span><span class="gloss">mind as a wave on consciousness</span></div>
+      </div></div></div>
+    </div>
+
+    <!-- ============ TOPIC 2 ============ -->
+    <div class="acc-item" id="t2" data-id="t2">
+      <button class="acc-header">
+        <span class="acc-ref">III:2 – 9</span>
+        <span class="acc-title-wrap">
+          <div class="acc-title">Ākāśaja <span class="san">— "Born of Space"</span></div>
+          <div class="acc-sub">Speaker: Vasiṣṭha, narrating a dialogue between Death and Yama</div>
+        </span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-body"><div class="acc-body-inner">
+        <h4>Why death cannot touch him</h4>
+        <p>A holy man named Ākāśaja lives in constant meditation; when Death comes for him, a protective fire keeps Death from even approaching. Bewildered, Death goes to Yama, lord of the departed, to ask why. Yama's answer supplies the chapter's real teaching: death is not caused by an outside power at all but by one's own karma, and Death should simply locate this man's karma and act on it. Death searches the entire world and cannot find any.</p>
+        <h4>The verdict: no ego-notion, no karma</h4>
+        <p>Yama explains: Ākāśaja was "born of space" and has literally no karma, because he holds no notion of "I am this body." Karma requires the false assumption of a separate, embodied self; without that assumption there is nothing for karma — or death — to attach to. Consciousness merely reflects itself, and the reflection wrongly assumes independence; Ākāśaja alone has seen through this.</p>
+        <blockquote><p>"Death is really caused by one's own karma... discover this man's fatal karma."</p><cite>III:2</cite></blockquote>
+        <h4>Widening into non-dualism</h4>
+        <p>The following chapters (III:4–9) generalize the point: the world is unreal exactly as the sky's blueness is unreal — an optical fact with no corresponding object. Dualism, Vasiṣṭha notes, presupposes an underlying unity, and even the language of "non-dualism" secretly implies the duality it denies; only when creation is known to be simply non-existent is "the Lord" (Brahman) realized without qualification.</p>
+        <div class="gloss-row"><span class="gloss">karma requires ego-notion</span><span class="gloss">world-appearance = sky's blueness</span></div>
+      </div></div></div>
+    </div>
+
+    <!-- ============ TOPIC 3 ============ -->
+    <div class="acc-item" id="t3" data-id="t3">
+      <button class="acc-header">
+        <span class="acc-ref">III:10 – 14</span>
+        <span class="acc-title-wrap">
+          <div class="acc-title">How the World Appears <span class="san">— from Consciousness to the Five Elements</span></div>
+          <div class="acc-sub">Speaker: Vasiṣṭha</div>
+        </span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-body"><div class="acc-body-inner">
+        <h4>The sequence of apparent manifestation</h4>
+        <p>Without any real "first cause," Vasiṣṭha lays out the order in which the world seems to unfold from consciousness: first the faculty of discrimination (intellect), then mind, then the root elements — which recombine endlessly to form world after world, "even as cities come and go in a dream," needing no actual material substrate at all. The whole sequence is described as of the essential nature of consciousness alone, so that even "the five elements" are only its seeming self-articulation.</p>
+        <h4>Hiraṇyagarbha is only a name</h4>
+        <p>Asked whether the cosmic being (Hiraṇyagarbha) is one, many, or a composite of many, Vasiṣṭha's answer dissolves the question itself: neither one, many, nor a conglomerate — it is only a name. What exists is Brahman alone; multiplicity is an appearance produced by ignorance which is, itself, never actually experienced as such by the one positing it.</p>
+        <blockquote><p>"There is neither one, nor many, nor a conglomerate. It is only a name! What exists is only Brahman."</p><cite>III:13</cite></blockquote>
+        <div class="gloss-row"><span class="gloss">intellect → mind → five elements</span><span class="gloss">Hiraṇyagarbha as name only</span></div>
+      </div></div></div>
+    </div>
+
+    <!-- ============ TOPIC 4 — LILA ============ -->
+    <div class="acc-item" id="t4" data-id="t4">
+      <button class="acc-header">
+        <span class="acc-ref">III:15 – 67</span>
+        <span class="acc-title-wrap">
+          <div class="acc-title">The Story of Līlā <span class="san">— Utpatti's centerpiece narrative</span></div>
+          <div class="acc-sub">Speaker: Vasiṣṭha narrates, ~50 chapters, four movements</div>
+        </span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-body"><div class="acc-body-inner">
+        <p>By far the longest single narrative in Part Three — roughly a sixth of the whole section — told to prove one claim: that "world" and "cosmic consciousness" are strict synonyms, and that time and space have no fixed span outside the mind experiencing them.</p>
+
+        <h4>i. The Setup, and the Prayer to the Goddess (III:15 – ~25)</h4>
+        <p>King Padma of exemplary virtue is married to Queen Līlā, described in the text's characteristic chain of similes — her touch compared to the bliss of a sacred river, her presence to the goddess Śrī incarnate. When Padma dies, Līlā — through meditation and the grace of the goddess Sarasvatī — refuses ordinary mourning and instead asks a technical question: can he be reborn instantly, elsewhere, without losing continuity? Sarasvatī's answer reframes the question itself: by meditating on the infinite space of consciousness, the finest of the three spaces, one can be present to a person even without physically seeing them, because that space has no fixed span to begin with.</p>
+
+        <h4>ii. Two Bodies, Two Kingdoms (III:26 – ~44)</h4>
+        <p>Līlā, in a subtle body of "materialized thought," travels with Sarasvatī and discovers that Padma has already been reborn as a king in a different country, with a wife, a kingdom, and no memory whatsoever of his former life — and that a mere eight days have passed in Līlā's world, though a full royal lifetime has passed in his. Sarasvatī's resolution: space has no fixed span and neither does time; the discrepancy is only a discrepancy from within one frame of reference. In their journey the two also witness a vast Purāṇic cosmography — a lotus-world encircled by rings of continents and oceans of salt, sugarcane juice, wine, ghee, curd, and sweet water — presented not as literal geography but as an image of nested, self-contained worlds: <em>"in every atom there are worlds within worlds."</em></p>
+
+        <h4>iii. The Search Beyond the Universe (III:45 – ~60)</h4>
+        <p>Līlā's search continues past this universe entirely, crossing the elemental envelopes (water, fire, air, space) into infinite consciousness itself, where countless universes exist "which do not know of one another's existence." Within one of these she finds her own husband's original body — Padma's corpse, still lying under a heap of flowers exactly where he died — simultaneous with his fully-lived second life as a king elsewhere. The text uses this to make its most concrete point yet: two apparently incompatible realities (a corpse here, a living king there) are equally "real" in exactly the same qualified sense, because reality was never the issue — Brahman, the substratum of both, is the only unqualified real.</p>
+
+        <h4>iv. Reunion, and What Death Actually Is (III:61 – 67)</h4>
+        <p>The narrative closes by drawing the yogic conclusion directly: an enlightened person's body is, in truth, already ethereal, and what an ignorant onlooker calls "death" is only their own perceptual error — <em>"where is the body, what exists and what dies? That which is — is: only delusion vanishes."</em> Vasiṣṭha uses Līlā and Padma's reunion (Padma-as-king is eventually brought to recognize his former identity) to restate the section's core claim explicitly: the universe, the mind, Brahman, and the individual self are ultimately synonymous terms for one undivided consciousness — differentiated only "as a figure of speech."</p>
+
+        <blockquote><p>"Just as space does not have a fixed span, time does not have a fixed span either."</p><cite>III:30</cite></blockquote>
+        <div class="gloss-row"><span class="gloss">time/space as mind-relative</span><span class="gloss">simultaneous, mutually unknown universes</span><span class="gloss">death as perceptual error, not event</span></div>
+      </div></div></div>
+    </div>
+
+    <!-- ============ TOPIC 5 — KARKATI ============ -->
+    <div class="acc-item" id="t5" data-id="t5">
+      <button class="acc-header">
+        <span class="acc-ref">III:68 – 84</span>
+        <span class="acc-title-wrap">
+          <div class="acc-title">The Story of Karkaṭī <span class="san">— the demoness who became a disease</span></div>
+          <div class="acc-sub">Speaker: Vasiṣṭha</div>
+        </span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-body"><div class="acc-body-inner">
+        <h4>The penance and the boon</h4>
+        <p>A huge, perpetually hungry demoness haunting the Himalayan foothills resolves not to prey on the pious local population and instead performs a thousand years of penance on one leg. When the Creator grants her a boon, she asks to become "a living steel pin" — an embodiment of disease itself — so she can enter every being's heart at once and satisfy her hunger that way. Venkatesananda's own footnote reads the demoness as a personification of epidemic disease — explicitly suggesting cholera.</p>
+        <h4>Where she takes hold</h4>
+        <p>Granted the boon, Karkaṭī specifies with unsettling precision exactly where she — as subtle affliction — takes root: in unclean bodies, stagnant and polluted water, deforested land, filthy dwellings, decaying leaves, open sewers, and places crowded with animals — a catalogue that reads as a working theory of contagion embedded inside a myth.</p>
+        <h4>From affliction to teacher</h4>
+        <p>Roaming freely as an invisible, wind-like presence, she nonetheless grows attached to some beings over others through her own residual impure tendencies, binding herself to particular hosts. The story's final turn is unexpected: she eventually attaches herself to a king, and — rather than merely afflicting him — becomes his instructor, teaching him curative mantras against rheumatic heart disease, leukemia, and other ailments, becoming, in the text's own words, his "guru and friend."</p>
+        <blockquote><p>"Let me engage myself in penance, for through penance is attained that which would otherwise be extremely difficult to attain."</p><cite>III:69</cite></blockquote>
+        <div class="gloss-row"><span class="gloss">disease as a mind-born, subtle entity</span><span class="gloss">affliction and cure from a single source</span></div>
+      </div></div></div>
+    </div>
+
+    <!-- ============ TOPIC 6 — SONS OF INDU ============ -->
+    <div class="acc-item" id="t6" data-id="t6">
+      <button class="acc-header">
+        <span class="acc-ref">III:85 – 88</span>
+        <span class="acc-title-wrap">
+          <div class="acc-title">The Ten Sons of Indu <span class="san">— within Brahmā's own account of creation</span></div>
+          <div class="acc-sub">Frame: Brahmā narrates to Vasiṣṭha, who narrates to Rāma</div>
+        </span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-body"><div class="acc-body-inner">
+        <h4>A frame within a frame</h4>
+        <p>Vasiṣṭha now discloses that he once asked Brahmā directly how the universe was first created — and this whole section is Brahmā's personal answer, quoted at length. Brahmā recalls that on first waking at the start of this cosmic epoch, he found himself already perceiving an entire creation with his mind alone, before he had used any physical eyes — and, puzzled by this, summoned one of the Suns to explain it to him.</p>
+        <h4>The ten meditating brothers</h4>
+        <p>The Sun answers with a story: ten sons of a holy man named Indu, having lost their parents, reason their way past every worldly ambition — even the position of Indra, since "Indra rules heaven just for an hour and a half of the Creator's life-span" — and settle on the single non-decaying goal: to become creators themselves. All ten meditate in unison, each holding the identical thought, <em>"I am Brahmā, seated on a full-blown lotus,"</em> until their bodies wither away entirely and, at the dawn of a genuinely new cosmic epoch, each independently becomes an actual creator of his own universe.</p>
+        <h4>The Sun's conclusion for Brahmā</h4>
+        <p>The Sun's point to Brahmā is pointed: since these ten universes are each fully real to their own creators and harm no one, Brahmā has no more grounds to interfere with them than to interfere with a reflection in a crystal — and, since mind alone is what creates worlds in the first place, Brahmā is equally free to create his own, "as many worlds as you like."</p>
+        <blockquote><p>"By determined thinking, the sons of the holy man became creators of the universe."</p><cite>III:89</cite></blockquote>
+        <div class="gloss-row"><span class="gloss">many simultaneous Brahmās</span><span class="gloss">sustained thought as creative power</span></div>
+      </div></div></div>
+    </div>
+
+    <!-- ============ TOPIC 7 — QUEEN & INDRA ============ -->
+    <div class="acc-item" id="t7" data-id="t7">
+      <button class="acc-header">
+        <span class="acc-ref">III:89 – 97</span>
+        <span class="acc-title-wrap">
+          <div class="acc-title">The Queen of Indradyumna <span class="san">— mind creates the body, not the reverse</span></div>
+          <div class="acc-sub">Still within the Sun's narration to Brahmā</div>
+        </span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-body"><div class="acc-body-inner">
+        <h4>An obsessive love, and its punishment</h4>
+        <p>To reinforce the same point, the Sun tells Brahmā a second story: the queen of King Indradyumna hears a tale of the god Indra's seductions and falls into an obsessive love for a commoner who happens to share Indra's name. Discovered, the couple is subjected to escalating physical punishment — immersion in ice water, boiling oil, binding beneath an elephant's feet — and finally a sage's curse, which does succeed in destroying their bodies.</p>
+        <h4>What the curse could not touch</h4>
+        <p>Before the curse lands, the young man states the story's thesis directly to the king: "I am only mind; and mind alone is the individual... you can punish the body, but you cannot punish the mind." The bodies die, but the pair are reborn together across a chain of forms — animals, birds, and finally a human couple — remaining devoted to each other in every lifetime purely because the mind's fixed intention, not the body's fate, is what actually persists and reproduces itself.</p>
+        <blockquote><p>"The body does not create the mind, but the mind creates the body."</p><cite>III:90</cite></blockquote>
+        <h4>Brahmā's own creation, launched</h4>
+        <p>Having heard both stories, Brahmā states that he then began creating worlds himself as a natural expression of his own being, taking the Sun as his first collaborator — the same Sun who had played a role in the ten brothers' universes now serving in Brahmā's, "efficiently" fulfilling a dual role. The frame closes by folding back to where it opened: what appears in consciousness comes into being, is established, and bears fruit, purely by the power of sustained thought.</p>
+        <div class="gloss-row"><span class="gloss">mind survives what the body cannot</span><span class="gloss">devotion as trans-lifetime continuity</span></div>
+      </div></div></div>
+    </div>
+
+    <!-- ============ TOPIC 8 — GREAT FOREST ============ -->
+    <div class="acc-item" id="t8" data-id="t8">
+      <button class="acc-header">
+        <span class="acc-ref">III:98 – 100</span>
+        <span class="acc-title-wrap">
+          <div class="acc-title">The Story of the Great Forest <span class="san">— saṃsāra as self-inflicted</span></div>
+          <div class="acc-sub">Speaker: Vasiṣṭha, recounting something Brahmā showed him</div>
+        </span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-body"><div class="acc-body-inner">
+        <h4>The man who beats himself</h4>
+        <p>Inside a forest so vast that "millions of square miles were like the space within an atom," Brahmā sees a thousand-armed, perpetually restless figure who beats himself with his own mace, then flees in panic from the pain he has just inflicted — falling into a well, running into a grove, and repeating the cycle indefinitely, weeping and laughing by turns though nothing outside himself threatens him at all.</p>
+        <h4>Many such figures, different outcomes</h4>
+        <p>When Brahmā briefly restrains the figure and asks who he is, the man calls him an enemy and eventually begins dismembering his own body limb by limb. Brahmā then finds many more such figures throughout the forest — some who, on being questioned, listen and become enlightened on the spot; others who curse him and continue exactly as before. The forest itself functions as the chapter's single image for saṃsāra: not a hostile external system but a self-perpetuating, self-inflicted cycle, in which the only variable is whether a given figure is willing to stop and ask who is doing the beating.</p>
+        <blockquote><p>"He was forever restless. He had a mace in his hand with which he beat himself."</p><cite>III:98</cite></blockquote>
+        <div class="gloss-row"><span class="gloss">saṃsāra as self-inflicted, not imposed</span></div>
+      </div></div></div>
+    </div>
+
+    <!-- ============ TOPIC 9 — THREE PRINCES ============ -->
+    <div class="acc-item" id="t9" data-id="t9">
+      <button class="acc-header">
+        <span class="acc-ref">III:101 – 102</span>
+        <span class="acc-title-wrap">
+          <div class="acc-title">The Three Non-Existent Princes <span class="san">— a nurse's tale, told to a child</span></div>
+          <div class="acc-sub">Speaker: Vasiṣṭha</div>
+        </span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-body"><div class="acc-body-inner">
+        <h4>A story built entirely of absent things</h4>
+        <p>The scripture's most deliberately playful passage: a nanny tells a boy about three princes in a city that did not exist — two of them unborn, the third not even conceived — who take shelter under three trees, two nonexistent and the third never planted; bathe in three rivers, two dry and the third waterless; enter a city about to be built and palaces two of which were never constructed and the third without walls; and serve a meal on a plate that had been pulverized, cooked from a negative quantity of rice, to three holy guests, two bodiless and the third mouthless.</p>
+        <h4>The point of the nonsense</h4>
+        <p>Vasiṣṭha offers no lengthy gloss because the story is its own argument: ordinary language and narrative coherence can be extended indefinitely over objects that are stipulated, at every step, not to exist — exactly, the implication runs, as the entire apparent world is built from words and continuity applied over a substratum that was never actually created. The tale is deployed as comic relief that is also rigorous: it shows how easily consistent-sounding description can be manufactured with zero ontological cargo behind it.</p>
+        <blockquote><p>"Of them two were unborn and the third was not conceived."</p><cite>III:101</cite></blockquote>
+        <div class="gloss-row"><span class="gloss">language can narrate the nonexistent coherently</span></div>
+      </div></div></div>
+    </div>
+
+    <!-- ============ TOPIC 10 — LAVANA ============ -->
+    <div class="acc-item" id="t10" data-id="t10">
+      <button class="acc-header">
+        <span class="acc-ref">III:103 – 121</span>
+        <span class="acc-title-wrap">
+          <div class="acc-title">The Story of King Lavaṇa <span class="san">— a lifetime inside a moment</span></div>
+          <div class="acc-sub">Speaker: Vasiṣṭha</div>
+        </span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-body"><div class="acc-body-inner">
+        <h4>The magician's horse</h4>
+        <p>King Lavaṇa, a thoroughly virtuous ruler, is visited in open court by a juggler who conjures a magnificent horse as a gift and invites the king to ride it around the world. The moment Lavaṇa closes his eyes to accept, he is transported — from his own point of view — into an entire second life: lost in a wilderness, reduced to an outcaste, married, raising children, and eventually caught in a famine so severe that the text's own editorial aside calls the surrounding chapters "full of apt and graphic similes" — a crematorium-forest, starvation, death on every side.</p>
+        <h4>Waking up seconds later</h4>
+        <p>The entire ordeal — decades of a second life by his own lived experience — turns out to have occupied only the instant the court witnessed him sitting motionless with closed eyes. Nothing external happened at all; the whole lifetime was staged entirely within Lavaṇa's own mind, at a "speed" only the mind is capable of.</p>
+        <h4>The teaching drawn from it</h4>
+        <p>The chapters that follow generalize directly from Lavaṇa's experience into the section's most explicit statement yet on mind versus body: senses are born of mind, not the reverse, and a wandering mind means one doesn't taste food or see what is directly in front of oneself — mind and body are "non-different, being mind alone." The discourse pushes further into the nature of mind itself: restlessness is mind's defining nature, so much so that a mind fully deprived of restlessness is no longer functionally "mind" at all — this cessation is named directly as penance (tapas), scriptural verification, and liberation, all at once.</p>
+        <blockquote><p>"If 'the mind is elsewhere' one does not see what is right in front of oneself."</p><cite>III:114</cite></blockquote>
+        <div class="gloss-row"><span class="gloss">an entire lifetime inside a single instant</span><span class="gloss">restlessness as mind's defining nature</span><span class="gloss">stilled mind = tapas = liberation</span></div>
+      </div></div></div>
+    </div>
+
+    <!-- ============ TOPIC 11 — CLOSING ============ -->
+    <div class="acc-item" id="t11" data-id="t11">
+      <button class="acc-header">
+        <span class="acc-ref">III:122</span>
+        <span class="acc-title-wrap">
+          <div class="acc-title">Closing Teaching <span class="san">— ignorance, desire, and the end of creation</span></div>
+          <div class="acc-sub">Speaker: Vasiṣṭha, closing address to Rāma</div>
+        </span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-body"><div class="acc-body-inner">
+        <h4>Desire named as ignorance itself</h4>
+        <p>Vasiṣṭha closes the entire section by collapsing several of its recurring terms into one: ignorance (mental conditioning) simply <em>is</em> desire, and the ending of desire simply <em>is</em> liberation — occurring precisely when there is no further movement of thought in the mind. Asked directly what "the self" is, he answers that from Brahmā down to a blade of grass, nothing is anything but the self; there is no genuine second category called "mind" — only a self-generated "veil," an idea within infinite consciousness, that produces the appearance of a subject facing an object.</p>
+        <h4>The final address to Rāma</h4>
+        <p>Bondage, Vasiṣṭha states, is nothing but the firm conviction "I am not Brahman"; liberation is nothing but the equally firm conviction "everything is Brahman" — both are, in the end, only thoughts, so both can end the way any thought ends. Part Three closes with Vasiṣṭha telling Rāma directly that his mind's conditioning has already been weakened by this exposition, and that the false notion of a real creation has, through this teaching, been dispelled — setting up Part Four's turn to the nature of the world's substratum (Sthiti, "On Existence").</p>
+        <blockquote><p>"When the pot is broken, the space within it is not broken."</p><cite>III:122</cite></blockquote>
+        <div class="gloss-row"><span class="gloss">ignorance = desire</span><span class="gloss">bondage/liberation as rival convictions, both thought-forms</span></div>
+      </div></div></div>
+    </div>
+
+  </div>
+
+  <!-- ============ CONCEPT INDEX ============ -->
+  <div class="section" id="index">
+    <span class="section-label">Reference</span>
+    <h2 class="section-title">Concepts Introduced in Part Three</h2>
+    <p class="section-desc">Continuing the index from Parts One and Two.</p>
+    <table class="concept-index">
+      <thead><tr><th>Term</th><th>First occurrence</th><th>Core idea in this Part</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Chidākāśa / Cittākāśa / Bhūtākāśa</td><td class="ref">III:1</td><td>Consciousness-space, mind-space, and elemental-space — one infinite space, three vantage points.</td></tr>
+        <tr><td class="term">Karma as ego-dependent</td><td class="ref">III:2</td><td>No notion of a separate self means, literally, no karma to be found — illustrated by Ākāśaja, whom Death cannot touch.</td></tr>
+        <tr><td class="term">Hiraṇyagarbha</td><td class="ref">III:13</td><td>The "cosmic being" declared to be neither one, many, nor a composite — a name, not an entity.</td></tr>
+        <tr><td class="term">Time/space as mind-relative</td><td class="ref">III:30</td><td>Established at length through Līlā — eight days in one frame equal a lifetime in another.</td></tr>
+        <tr><td class="term">Multiple, mutually unknown universes</td><td class="ref">III:55; III:89</td><td>Recurs twice — once found by Līlā beyond this universe, once created independently by the ten sons of Indu.</td></tr>
+        <tr><td class="term">Mind precedes and creates body</td><td class="ref">III:90</td><td>Central claim of the Queen-and-Indra story: the body dies under a curse, the mind's intention does not.</td></tr>
+        <tr><td class="term">Saṃsāra as self-inflicted</td><td class="ref">III:98</td><td>The Great Forest's central image — a figure beating and then fleeing himself.</td></tr>
+        <tr><td class="term">Tapas = stilled mind = liberation</td><td class="ref">III:114</td><td>Drawn from King Lavaṇa's episode: restlessness is mind's nature, so its cessation is simultaneously penance, verification, and freedom.</td></tr>
+        <tr><td class="term">Bondage / liberation as rival convictions</td><td class="ref">III:122</td><td>Both defined as thought-forms ("I am not Brahman" vs. "all is Brahman") — hence both are endable.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer id="roadmap">
+    <div class="section" style="padding-top:0;">
+      <h3>Part Three of Six</h3>
+      <ul class="roadmap">
+        <li class="done">Part I — On Dispassion (Vairāgya)</li>
+        <li class="done">Part II — On the Seeker's Conduct (Mumukṣu)</li>
+        <li class="done">Part III — On Creation (Utpatti)</li>
+        <li>Part IV — On Existence (Sthiti)</li>
+        <li>Part V — On Dissolution (Upaśama)</li>
+        <li>Part VI — On Liberation (Nirvāṇa)</li>
+      </ul>
+      <p class="note">Formatting for this Part follows the design tokens and typography (Playfair Display + Inter, warm-cream / saffron palette) from your supplied stylesheet, rebuilt as a single-file accordion so all eleven topics can be browsed without a long scroll. Method note carried over from Parts One–Two: italicized proper nouns and Sanskrit terms in this source PDF are embedded as unreadable tiny raster stamps rather than text; names and terms here were reconstructed from narrative context (speaker/addressee, and the story beats themselves, many of which are well-attested tellings of this scripture) and cross-checked against Venkatesananda's own English glosses. Direct quotations are kept short throughout, since the 1993 SUNY Press translation is copyrighted; longer passages are paraphrased, with chapter references given for verification against the original.</p>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  const items = Array.from(document.querySelectorAll('.acc-item'));
+  const navLinks = Array.from(document.querySelectorAll('nav.toc a'));
+
+  function closeAll(except){
+    items.forEach(it => { if(it !== except) it.classList.remove('open'); });
+  }
+  function setActiveNav(id){
+    navLinks.forEach(l => l.classList.toggle('active', l.dataset.target === id));
+  }
+  function openItem(item, scroll){
+    closeAll(item);
+    item.classList.add('open');
+    setActiveNav(item.dataset.id);
+    if(scroll){
+      const y = item.getBoundingClientRect().top + window.pageYOffset - 76;
+      window.scrollTo({top:y, behavior:'smooth'});
+    }
+  }
+
+  items.forEach(item => {
+    const header = item.querySelector('.acc-header');
+    header.addEventListener('click', () => {
+      if(item.classList.contains('open')){
+        item.classList.remove('open');
+        setActiveNav(null);
+      } else {
+        openItem(item, false);
+      }
+    });
+  });
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.getElementById(link.dataset.target);
+      if(target) openItem(target, true);
+    });
+  });
+
+  // Open the first topic by default
+  if(items.length){ openItem(items[0], false); }
+})();
+</script><!-- ── Footer ───────────────────────────────────────── -->
+<footer class="footer" id="contact" aria-label="Site footer">
+  <div class="container">
+
+    <!-- Contact Form -->
+    <div class="footer-form-section fade-up">
+      <h3>Get in Touch</h3>
+      <p>
+        Interested in classes, speaking engagements,
+        or just want to connect? Would love to hear from you.
+      </p>
+
+      <form
+        class="contact-form"
+        id="footerContactForm"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+        method="POST"
+        target="hidden_iframe_footer"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="footerName">Name</label>
+          <input type="text" id="footerName" name="entry.1359782157" class="form-input" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMobile">Mobile</label>
+          <input type="tel" id="footerMobile" name="entry.868180908" class="form-input" placeholder="+91 00000 00000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerEmail">Email</label>
+          <input type="email" id="footerEmail" name="entry.1850310232" class="form-input" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMessage">Message</label>
+          <textarea id="footerMessage" name="entry.1412291420" class="form-input" placeholder="Write your message" rows="2" style="resize:vertical;padding-top:12px;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="sr-only" for="footerSubmit">Submit</label>
+          <button type="submit" id="footerSubmit" class="btn btn-accent" style="height:44px;border-radius:8px;white-space:nowrap;">Send Message</button>
+        </div>
+      </form>
+
+      <iframe name="hidden_iframe_footer" style="display:none;"></iframe>
+
+      <div id="footerSuccessMessage" style="display:none;margin-top:16px;">
+        <div style="background:#ecfdf3;color:#027a48;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;">
+          &#10003; Thank you! Your message has been submitted successfully.
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Grid -->
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../../index.html" class="logo" aria-label="Vedanta Study">
+          <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+        </a>
+        <p>
+          Bringing the timeless wisdom of Vedanta to modern life. Explore ancient philosophy
+          through writings, lectures, and interactive online classes.
+        </p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="mailto:info.vedanta.study@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="../../index.html">Home</a></li>
+          <li><a href="../../blog.html">Blogs</a></li>
+          <li><a href="../../research.html">Research</a></li>
+          <li><a href="../../activity.html">Activity</a></li>
+          <li><a href="../../about.html">About Sekharendu</a></li>
+          <li><a href="../../index.html#classes" onclick="openModal(); return false;">Online Classes</a></li>
+          <li><a href="#" onclick="openLoginModal(); return false;">Login</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
+          <li><a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer">Instagram Reels</a></li>
+          <li><a href="https://vedantaworld.org" target="_blank" rel="noopener noreferrer">Vedanta World</a></li>
+          <li><a href="mailto:info.vedanta.study@gmail.com">info.vedanta.study@gmail.com</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div style="display:flex;gap:20px;">
+        <a href="../../privacy.html">Privacy Policy</a>
+          <a href="../../cookies.html">Cookie Policy</a>
+        <a href="../../terms.html">Terms of Use</a><a href="../../sitemap.html">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Modal: Online Class Enquiry ──────────────── -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div class="modal-badge">Online Classes</div>
+    <h3 id="modalTitle">Know More About Classes</h3>
+    <p>Fill in your details and we&rsquo;ll reach out with class schedule, fees, and more.</p>
+
+    <form
+      class="modal-form"
+      id="enquiryForm"
+      action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+      method="POST"
+      target="hidden_iframe"
+    >
+      <input type="text" name="entry.1359782157" placeholder="Your Full Name *" required autocomplete="name">
+      <input type="email" name="entry.1850310232" placeholder="Email Address *" required autocomplete="email">
+      <input type="tel" name="entry.868180908" placeholder="Phone Number *" required autocomplete="tel">
+      <select name="entry.318502905" required aria-label="How did you come to know about us?">
+        <option value="" disabled selected>How did you come to know about us?</option>
+        <option value="Google Ads / Search">Google Ads / Search</option>
+        <option value="Social Media">Social Media</option>
+        <option value="Word-of-mouth">Word-of-mouth</option>
+      </select>
+      <button type="submit" class="btn btn-accent">Submit Enquiry</button>
+    </form>
+
+    <iframe name="hidden_iframe" style="display:none;"></iframe>
+
+    <div class="modal-success" id="successMessage" style="display:none;">
+      <div class="modal-success-icon">&#10003;</div>
+      <h4>Thank you!</h4>
+      <p>We&rsquo;ve received your enquiry and will get back to you within 24 hours.</p>
+    </div>
+  </div>
+</div>
+<script src="../../common/js/cookieconsent.umd.js"></script>
+<script src="../../common/js/cookieconsent-init.js"></script>
+<script src="../../common/js/main.js"></script>
+<script src="../../common/js/formguard.js" defer></script>
+</body>
+</html>

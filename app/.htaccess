@@ -1,0 +1,13 @@
+# ============================================================
+#  vedanta.study — /app/ directory index
+#  Ensures a bare request to /app/ always resolves through
+#  index.php (which redirects anonymous visitors to the
+#  index.html login/register landing, and shows the dashboard
+#  to signed-in users) instead of depending on server defaults.
+# ============================================================
+DirectoryIndex index.php index.html
+Options -Indexes -MultiViews
+
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow"
+</IfModule>

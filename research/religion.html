@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A comparative study of the world's major religions and philosophies — origins, teachers, scriptures, rituals and key verses — each read alongside Vedānta. Searchable and fully collapsible.">
+  <meta name="keywords" content="World Religions, Comparative Religion, Vedanta, Buddhism, Christianity, Islam, Judaism, Sikhism, Jainism, Taoism, Confucianism, Stoicism, Tibetan Buddhism, Comparative Philosophy">
+  <meta property="og:title" content="World Religions — A Comparative Study Through the Lens of Vedānta">
+  <meta property="og:description" content="Major traditions, sub-schools, masters, scriptures, rituals and key verses — with a Vedāntic comparative analysis and full citations.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://vedanta.study/research/world-religions.html">
+  <meta property="og:image" content="/common/images/og_image2.jpg">
+
+  <title>World Religions — A Comparative Study Through the Lens of Vedānta | Vedanta Study</title>
+
+  <link rel="stylesheet" href="../common/css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ── World Religions page styles (self-contained) ── */
+html { scroll-behavior: smooth; scroll-padding-top: 168px; }
+details.wr-rel, section.wr-block { scroll-margin-top: 168px; }
+.hl-date { color: #2E6B7A; font-weight: 600; }
+.wr-tl .age .hl-date, .wr-rel-meta .hl-date, .v-ref .hl-date, .q-ref .hl-date { color: inherit; font-weight: inherit; }
+p.wr-note b, p.wr-note strong { background: var(--accent-light); color: var(--accent-dark); padding: 0 4px; border-radius: 3px; }
+.wr-q .q-txt { font-style: italic; color: var(--accent-dark); }
+.wr-verse .v-txt { color: var(--text); }
+.wr-verse .v-txt i { color: var(--accent-dark); font-style: italic; }
+.wr-hero-glyphs { font-size: 1.7rem; letter-spacing: .35em; color: var(--accent); margin-bottom: 10px; opacity: .9; }
+.wr-hero-source { font-size: .85rem; color: var(--text-light); margin-top: 12px; }
+.wr-stats { display: flex; gap: 34px; justify-content: center; margin-top: 26px; flex-wrap: wrap; }
+.wr-stats .num { font-family: var(--font-heading); font-size: 1.9rem; color: var(--accent-dark); }
+.wr-stats .lbl { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--text-light); }
+
+.wr-quicknav { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 10px 0; }
+.wr-quicknav-row { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 3px 0; }
+.wr-quicknav-row::-webkit-scrollbar { display: none; }
+.wr-quicknav-row a { flex: 0 0 auto; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-surface); color: var(--text); font-size: .82rem; font-family: var(--font-body); text-decoration: none; white-space: nowrap; transition: background .15s, color .15s; }
+.wr-quicknav-row a:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+.wr-quicknav-glyphs { margin-top: 6px; }
+.wr-quicknav-glyphs a { font-size: 1rem; padding: 4px 11px; }
+.wr-toolbar { position: sticky; top: 64px; z-index: 40; background: var(--bg-surface); border-bottom: 1px solid var(--border); padding: 12px 0; }
+.wr-toolbar-inner { display: flex; flex-direction: column; gap: 10px; }
+.wr-search-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.wr-search { position: relative; flex: 1 1 320px; }
+.wr-search i { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-light); font-size: .85rem; }
+.wr-search input { width: 100%; padding: 10px 14px 10px 36px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-card); font-family: var(--font-body); font-size: .92rem; color: var(--text); }
+.wr-search input:focus { outline: none; border-color: var(--accent-mid); box-shadow: 0 0 0 3px var(--accent-light); }
+.wr-filter-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: .85rem; }
+.wr-filter-lbl { color: var(--text-light); text-transform: uppercase; letter-spacing: .06em; font-size: .72rem; }
+.wr-filter-row select { padding: 7px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-card); font-family: var(--font-body); color: var(--text); font-size: .85rem; }
+#wrActiveFilter { display: none; align-items: center; gap: 6px; background: var(--accent-light); color: var(--accent-dark); padding: 4px 10px; border-radius: 999px; font-size: .78rem; }
+#wrActiveFilter button { color: var(--accent-dark); font-size: .8rem; }
+#wrResultCount { color: var(--text-light); font-size: .8rem; margin-left: auto; }
+mark { background: #FBE4A8; color: inherit; padding: 0 1px; border-radius: 2px; }
+
+.wr-block { padding: 56px 0 8px; }
+.wr-note { font-size: .95rem; color: var(--text-muted); max-width: 860px; margin-bottom: 8px; }
+
+/* Timeline */
+.wr-timeline { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin-top: 22px; }
+.wr-tl { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow-sm); }
+.wr-tl .g { font-size: 1.3rem; }
+.wr-gsvg svg { width: 1.15em; height: 1.15em; fill: var(--accent-dark); vertical-align: -3px; }
+.wr-tl b { display: block; font-family: var(--font-heading); font-size: 1.02rem; margin: 4px 0 2px; }
+.wr-tl .age { color: var(--accent-dark); font-size: .85rem; font-weight: 600; }
+.wr-tl p { font-size: .8rem; color: var(--text-muted); margin-top: 4px; line-height: 1.5; }
+
+/* Religion cards */
+details.wr-rel { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); margin-bottom: 22px; box-shadow: var(--shadow-sm); overflow: hidden; }
+details.wr-rel > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 18px; padding: 22px 26px; }
+details.wr-rel > summary::-webkit-details-marker { display: none; }
+details.wr-rel > summary:hover { background: var(--bg-surface); }
+.wr-glyph { flex: 0 0 58px; height: 58px; border-radius: 50%; background: var(--accent-light); color: var(--accent-dark); display: flex; align-items: center; justify-content: center; font-size: 1.75rem; line-height: 1; }
+.wr-glyph svg { width: 32px; height: 32px; fill: currentColor; }
+.wr-rel-head h3 { font-family: var(--font-heading); font-size: 1.45rem; margin-bottom: 2px; }
+.wr-rel-head p { font-size: .88rem; color: var(--text-muted); }
+.wr-rel-meta { margin-left: auto; text-align: right; font-size: .78rem; color: var(--text-light); white-space: nowrap; }
+.wr-rel-meta .fam { display: inline-block; background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: 999px; padding: 2px 10px; margin-bottom: 4px; }
+.wr-rel-body { padding: 0 26px 24px; border-top: 1px solid var(--border-light); }
+
+details.wr-sub { border: 1px solid var(--border-light); border-radius: var(--radius); margin-top: 14px; background: var(--bg); }
+details.wr-sub > summary { list-style: none; cursor: pointer; padding: 12px 16px; font-weight: 600; font-size: .92rem; color: var(--accent-dark); display: flex; align-items: center; gap: 8px; }
+details.wr-sub > summary::-webkit-details-marker { display: none; }
+details.wr-sub > summary::before { content: "▸"; font-size: .8rem; transition: transform .2s; }
+details.wr-sub[open] > summary::before { transform: rotate(90deg); }
+.wr-sub-body { padding: 4px 18px 16px; font-size: .93rem; }
+.wr-sub-body p { margin-bottom: 10px; color: var(--text); line-height: 1.65; }
+.wr-sub-body ul { list-style: disc; padding-left: 20px; margin-bottom: 10px; }
+.wr-sub-body li { margin-bottom: 6px; line-height: 1.6; }
+
+.wr-verse { border-left: 3px solid var(--accent-mid); background: var(--accent-light); border-radius: 0 var(--radius) var(--radius) 0; padding: 12px 16px; margin: 12px 0; }
+.wr-verse .v-orig { font-family: var(--font-heading); font-style: italic; color: var(--accent-dark); margin-bottom: 4px; }
+.wr-verse .v-txt { margin-bottom: 4px; }
+.wr-verse .v-ref { font-size: .78rem; color: var(--text-muted); }
+
+.wr-branch { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius); padding: 14px 16px; margin: 10px 0; }
+.wr-branch b { font-family: var(--font-heading); font-size: 1rem; }
+.wr-branch .b-lead { font-size: .8rem; color: var(--accent-dark); margin: 2px 0 6px; }
+.wr-branch p { font-size: .88rem; color: var(--text-muted); line-height: 1.6; }
+
+.wr-ved { background: linear-gradient(135deg, var(--accent-light), var(--bg-surface)); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; margin-top: 14px; }
+.wr-ved h5 { font-family: var(--font-heading); color: var(--accent-dark); font-size: 1rem; margin-bottom: 8px; }
+.wr-ved p, .wr-ved li { font-size: .9rem; line-height: 1.65; }
+.wr-ved ul { list-style: disc; padding-left: 20px; }
+.wr-ved li { margin-bottom: 6px; }
+
+/* Comparative tables & quote grids */
+.wr-table-wrap { overflow-x: auto; margin-top: 18px; }
+table.wr-table { width: 100%; border-collapse: collapse; font-size: .88rem; background: var(--bg-card); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
+table.wr-table th { background: var(--bg-surface); text-align: left; padding: 12px 14px; font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); border-bottom: 1px solid var(--border); }
+table.wr-table td { padding: 12px 14px; border-bottom: 1px solid var(--border-light); vertical-align: top; line-height: 1.55; }
+table.wr-table td:first-child { white-space: nowrap; font-weight: 600; }
+table.wr-table .cite { display: block; font-size: .76rem; color: var(--text-light); margin-top: 3px; font-weight: 400; }
+
+.wr-quotes { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; margin-top: 20px; }
+.wr-q { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow-sm); }
+.wr-q .q-trad { font-size: .74rem; text-transform: uppercase; letter-spacing: .08em; color: var(--accent-dark); margin-bottom: 6px; }
+.wr-q .q-txt { font-size: .9rem; line-height: 1.6; margin-bottom: 6px; }
+.wr-q .q-ref { font-size: .77rem; color: var(--text-light); }
+
+.wr-caveat { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px 26px; margin-top: 22px; }
+.wr-caveat h4 { font-family: var(--font-heading); margin-bottom: 10px; }
+.wr-caveat p, .wr-caveat li { font-size: .92rem; color: var(--text); line-height: 1.65; }
+.wr-caveat ul { list-style: disc; padding-left: 20px; margin-top: 8px; }
+.wr-caveat li { margin-bottom: 8px; }
+
+.wr-sources { columns: 2; column-gap: 34px; font-size: .84rem; color: var(--text-muted); margin-top: 18px; }
+.wr-sources li { break-inside: avoid; margin-bottom: 8px; line-height: 1.55; list-style: none; padding-left: 16px; position: relative; }
+.wr-sources li::before { content: "◦"; position: absolute; left: 0; color: var(--accent); }
+@media (max-width: 720px) { .wr-sources { columns: 1; } .wr-rel-meta { display: none; } .wr-grid-2col { grid-template-columns: 1fr !important; } }
+
+.wr-top { position: fixed; right: 22px; bottom: 22px; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow); z-index: 60; }
+.wr-top:hover { background: var(--accent-dark); }
+.hidden { display: none !important; }
+</style>
+  <link rel="stylesheet" href="../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+<body>
+
+<!-- ── Header ──────────────────────────────────────── -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="../research.html" class="nav-link active" data-nav="research">Research</a>
+      <a href="../activity.html" class="nav-link" data-nav="activity">Activity</a>
+      <a href="../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="header-spacer" aria-hidden="true"></div>
+
+<div class="page-subnav">
+  <div class="container page-subnav-inner">
+    <span class="page-subnav-crumb"><a href="../research.html">Research</a> / <span>World Religions</span></span>
+    <div class="page-subnav-links"></div>
+  </div>
+</div>
+
+<!-- ── Page hero ───────────────────────────────────── -->
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero-inner">
+      <span class="section-label">Research &middot; Comparative Study</span>
+      <div class="wr-hero-glyphs" aria-hidden="true">ॐ ☸ ☬ ✡ ✝ ☪ ☯</div>
+      <h1>World Religions &mdash; Through the Lens of Ved&#257;nta</h1>
+      <p>The major traditions of humanity &mdash; their origins, teachers, scriptures, sub-schools, rituals and defining verses &mdash; studied side by side. Each tradition closes with a Ved&#257;ntic comparison; the page ends with a cross-tradition analysis of desire, the mind, and Reality.</p>
+      <p class="wr-hero-source">Scriptural citations follow standard critical editions and widely used translations, listed in <a href="#sources" style="text-decoration:underline">Sources</a>. Comparative remarks note where analogies hold and where they break down.</p>
+      <div class="wr-stats">
+        <div><div class="num">12</div><div class="lbl">Traditions</div></div>
+        <div><div class="num">30+</div><div class="lbl">Sub-schools</div></div>
+        <div><div class="num">~3,500</div><div class="lbl">Years Spanned</div></div>
+        <div><div class="num">60+</div><div class="lbl">Cited Verses</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Toolbar ─────────────────────────────────────── -->
+<div class="wr-toolbar">
+  <div class="container wr-toolbar-inner">
+    <div class="wr-search-row">
+      <div class="wr-search">
+        <i class="fas fa-search" aria-hidden="true"></i>
+        <input id="wrSearch" type="search" placeholder="Search a scripture, master, concept or keyword — e.g. Śaṅkara, taṇhā, Mūl Mantar, Logos" aria-label="Search traditions">
+      </div>
+      <button class="btn btn-outline" id="wrExpandAll">Expand all</button>
+      <button class="btn btn-outline" id="wrCollapseAll">Collapse all</button>
+    </div>
+    <div class="wr-filter-row">
+      <span class="wr-filter-lbl">Filter by family</span>
+      <select id="wrFamily" aria-label="Filter by family">
+        <option value="">All families&hellip;</option>
+        <option value="dharmic">Dharmic (Indian)</option>
+        <option value="abrahamic">Abrahamic</option>
+        <option value="eastasian">East Asian</option>
+        <option value="iranian">Iranian</option>
+        <option value="western">Western Philosophy</option>
+      </select>
+      <span id="wrActiveFilter"><span id="wrActiveFilterName"></span><button id="wrClearFilter" aria-label="Clear filter">&#10005;</button></span>
+      <span id="wrResultCount" aria-live="polite"></span>
+    </div>
+  </div>
+</div>
+
+<!-- ── Quick navigation ─────────────────────────────── -->
+<nav class="wr-quicknav" aria-label="Page navigation">
+  <div class="container">
+    <div class="wr-quicknav-row">
+      <a href="#vedanta-hinduism">Vedas &amp; Hinduism</a>
+      <a href="#ritual-philosophy">Ritual &amp; Philosophy</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#traditions">The Traditions</a>
+      <a href="#comparative">Comparative Analysis</a>
+      <a href="#brahman-definitions">Definitions of Brahman</a>
+      <a href="#sources">Sources</a>
+    </div>
+    <div class="wr-quicknav-row wr-quicknav-glyphs">
+      <a href="#rel-hinduism" title="Sanātana Dharma &amp; Vedānta">ॐ</a>
+      <a href="#rel-buddhism" title="Buddhism">☸</a>
+      <a href="#rel-jainism" title="Jainism">✋</a>
+      <a href="#rel-sikhism" title="Sikhism">☬</a>
+      <a href="#rel-judaism" title="Judaism">✡</a>
+      <a href="#rel-christianity" title="Christianity">✝</a>
+      <a href="#rel-islam" title="Islam">☪</a>
+      <a href="#rel-zoroastrianism" title="Zoroastrianism">🔥</a>
+      <a href="#rel-taoism" title="Taoism">☯</a>
+      <a href="#rel-confucianism" title="Confucianism">儒</a>
+      <a href="#rel-tibetan" title="Tibetan Tradition">ༀ</a>
+      <a href="#rel-grecoroman" title="Greco-Roman Philosophy">Φ</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+
+    <!-- ── Vedas, Vedānta & Hinduism ── -->
+    <section class="wr-block" id="vedanta-hinduism">
+      <span class="section-label">Orientation</span>
+      <h2 class="section-title">The Vedas, Vedānta, and "Hinduism" — Three Different Things</h2>
+      <p class="wr-note">This page treats Vedānta as the philosophical measuring-rod against which every tradition is compared, so it is worth being precise about what Vedānta is — and is not. It is <em>not</em> a synonym for "Hinduism." The two words name things of different age, different scope, and different kind.</p>
+
+      <h3 style="font-family:var(--font-heading); margin-top:28px; font-size:1.2rem;">How a river gave outsiders a name for a people</h3>
+      <p class="wr-note">The word "Hindu" is geographic, not scriptural. It descends from <b>Sindhu</b>, the Sanskrit name of the Indus river. Old Persian speakers, whose language regularly shifts an initial Sanskrit <i>s</i> to <i>h</i> (Sanskrit <i>soma</i> → Avestan <i>haoma</i>; <i>Sindhu</i> → <i>Hindu</i>), used "Hindu" for the land and people beyond that river in Achaemenid inscriptions of Darius I (<span class="hl-date">c. 518 BCE</span>). Greeks took this over as <i>Indos</i> — hence "India," "Indus," "Hindu Kush." For well over two thousand years the word stayed a geographic and ethnic label used mainly by <em>outsiders</em> — Persians, Greeks, and later Arabs and Turks — for whoever lived beyond the Indus, regardless of what they believed or practised. It does not occur in the Vedas, the <i>Upaniṣads</i>, the Gītā, or the Brahma Sūtras at all; those texts speak of <i>dharma</i>, not of "Hinduism."</p>
+      <p class="wr-note">The word only came to denote a <em>religious</em> identity gradually, picked up first by Persian and Arab writers describing the people of India (as opposed to Muslim rulers/settlers), then increasingly by the people themselves from roughly the 2nd millennium CE onward, and finally standardised as a single census category — "Hinduism" — by British colonial administration and 19th-century comparative religion, which needed a bounded "religion" comparable to Christianity or Islam to put in a table. Scholars such as Wilfred Cantwell Smith and Brian Pennington have argued that "Hinduism" as a unified, bounded religion is in this sense a comparatively modern construction, imposed on a much older and more variegated family of Indian traditions — Vedic ritualism, Upaniṣadic philosophy, temple devotionalism (<i>bhakti</i>) to Śiva, Viṣṇu, and Śakti, Tantra, regional folk cults, and the six orthodox <i>darśanas</i> — that never had one founder, one creed, or one institutional centre.</p>
+
+      <h3 style="font-family:var(--font-heading); margin-top:28px; font-size:1.2rem;">Vedānta is older than "Hinduism," and narrower</h3>
+      <p class="wr-note">Vedānta literally means <i>veda-anta</i>, "the end/culmination of the Veda" — referring first to the <i>Upaniṣads</i> that conclude each of the four Vedas, and then to the systematic philosophy built on them: Bādarāyaṇa's Brahma Sūtras (compiled <span class="hl-date">c. 200 BCE</span> – <span class="hl-date">200 CE</span>, synthesising the Upaniṣadic teaching), the Bhagavad Gītā (<span class="hl-date">c. 200 BCE</span> – <span class="hl-date">200 CE</span>), and the great commentarial schools — Śaṅkara's Advaita (8th cent. CE), Rāmānuja's Viśiṣṭādvaita (11th–12th cent. CE), Madhva's Dvaita (13th cent. CE), down to modern exponents such as Swami A. Parthasarathy. The Ṛgveda itself is dated by mainstream scholarship to <span class="hl-date">c. 1500–1200 BCE</span>. So the source-texts of Vedānta had already been composed, and the Upaniṣadic teaching had reached mature philosophical form, roughly <b>2,000 to 2,700 years</b> before "Hinduism" existed as a named, bounded category at all.</p>
+      <p class="wr-note">The relationship, then, is one of a smaller circle inside a much larger one: <b>Vedānta is one of six orthodox <i>darśanas</i> (schools of philosophy) that arose from the Vedas</b>, alongside Sāṅkhya, Yoga, Nyāya, Vaiśeṣika, and Mīmāṁsā. "Hinduism," as the term is used today, is the broad umbrella that later came to cover all of these philosophical schools <em>plus</em> Vedic ritualism, Purāṇic mythology, temple worship, <i>bhakti</i> movements, Tantra, and countless regional and folk traditions that have little direct contact with Vedāntic philosophy at all. Put simply: <b>every Vedāntin (in the classical sense) draws on the Vedas, but not everything gathered under "Hinduism" is Vedānta</b> — and the word "Hinduism" itself is a name given from outside, centuries after the <i>Upaniṣads</i> were already teaching that <i>Ātman</i> is <i>Brahman</i>.</p>
+
+      <div class="wr-table-wrap">
+        <table class="wr-table">
+          <thead><tr><th>Layer</th><th>What it is</th><th>Earliest anchor</th></tr></thead>
+          <tbody>
+            <tr><td>The Vedas</td><td>Four collections of hymn, ritual, and speculative text (Ṛg, Yajur, Sāma, Atharva) — the scriptural bedrock.</td><td><span class="hl-date">c. 1500–1200 BCE</span></td></tr>
+            <tr><td>The <i>Upaniṣads</i> / Vedānta</td><td>The philosophical closing portion of the Vedas; source of the six orthodox <i>darśanas</i>' metaphysics.</td><td><span class="hl-date">c. 800–300 BCE</span></td></tr>
+            <tr><td>Classical Vedānta as a system</td><td>Brahma Sūtras, Gītā, and the great commentaries (Śaṅkara, Rāmānuja, Madhva).</td><td><span class="hl-date">c. 200 BCE</span> – 13th cent. CE</td></tr>
+            <tr><td>"Hindu" as a word for a people</td><td>Geographic/ethnic label used by Persians and Greeks for those beyond the Indus.</td><td>from <span class="hl-date">c. 518 BCE</span> (Old Persian inscriptions)</td></tr>
+            <tr><td>"Hinduism" as a named, bounded religion</td><td>A modern umbrella term consolidating Vedic, Purāṇic, devotional, Tantric, and folk traditions into one census/comparative-religion category.</td><td>18th–19th cent. CE</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="wr-note" style="margin-top:10px;"><b>In short:</b> the river gave outsiders a name for a region and its people; centuries later, that name hardened into a religious label; and only within that later, broader "Hinduism" does the far older, narrower, and more precisely defined philosophy of Vedānta sit as one — the most rigorously non-dual — of several schools.</p>
+    </section>
+
+    <!-- ── Ritual & Philosophy ── -->
+    <section class="wr-block" id="ritual-philosophy">
+      <span class="section-label">Framework</span>
+      <h2 class="section-title">Ritual and Philosophy — The Two Wings of Every Tradition</h2>
+      <p class="wr-note">Look closely at any tradition on this page and it separates into two layers. </br>
+        <b>Ritual</b> is the outer, communal, practice-based layer — the calendar of worship, sacrament, prayer, and rite that the majority of adherents actually live. </br>
+        <b>Philosophy</b> is the inner, contemplative layer — the teaching, usually the province of a smaller circle of monks, mystics, or scholars, that asks what is ultimately real and how the individual relates to it. </br>
+        Rituals differ enormously from tradition to tradition, shaped by geography, language, and history. It is at the level of <em>philosophy</em> — not ritual — that the traditions converge: on the primacy of mastering desire, on turning the mind inward, and on an Ultimate that exceeds every name given to it. This is the evidentiary basis for treating philosophy, not ritual, as the common factor uniting the traditions compared on this page.</p>
+      <div class="wr-table-wrap">
+        <table class="wr-table">
+          <thead><tr><th>Tradition</th><th>Ritual (outer/exoteric)</th><th>Philosophy (inner/esoteric)</th></tr></thead>
+          <tbody>
+            <tr><td>Vedānta</td><td>Sandhyāvandanam, <i>yajña</i>, temple <i>pūjā</i>, <i>japa</i></td><td><i>Ātman</i> is <i>Brahman</i>; <i>jñāna</i>, <i>karma</i>, <i>bhakti</i>, and rāja <i>yoga</i> as paths to that realisation</td></tr>
+            <tr><td>Buddhism</td><td>Pūjā, chanting, stūpa veneration, monastic <i>vinaya</i>, meditation retreats</td><td>Four Noble Truths, dependent origination, <i>anattā</i>, the unconditioned</td></tr>
+            <tr><td>Jainism</td><td>Darśan of <i>Tīrthaṅkara</i> images, fasting (esp. Paryuṣaṇa), <i>sallekhanā</i></td><td>Ahiṁsā, <i>anekāntavāda</i>, liberation of the <i>jīva</i> from karmic matter</td></tr>
+            <tr><td>Sikhism</td><td>Nām japnā, <i>kīrtan</i>, <i>langar</i>, the Five Ks, Akhaṇḍ Pāṭh</td><td>One formless God, conquest of <i>haumai</i> (ego), union through the Guru's word</td></tr>
+            <tr><td>Judaism</td><td>Shabbat, kashrut, festivals, synagogue liturgy, bar/bat mitzvah</td><td>Ethical monotheism; in Kabbalah, Ein Sof and the soul's ascent</td></tr>
+            <tr><td>Christianity</td><td>Eucharist/Mass, baptism, liturgical calendar, prayer offices</td><td>Incarnation, grace, theosis/union with God, the Logos indwelling</td></tr>
+            <tr><td>Islam</td><td>Five daily prayers, fasting in Ramaḍān, Ḥajj, <i>zakāt</i></td><td>Tawḥīd, submission of the self, Sufi <i>fanāʾ</i> (annihilation of the ego)</td></tr>
+            <tr><td>Zoroastrianism</td><td>Fire veneration, Yasna liturgy, Navjote initiation</td><td>Aša (cosmic truth/order) vs. <i>druj</i>; the moral choice between the two</td></tr>
+            <tr><td>Taoism</td><td>Talismans, temple rites, alchemy, Celestial Masters' liturgy</td><td>Wu-wei, returning to the uncarved block, the nameless Tao</td></tr>
+            <tr><td>Confucianism</td><td>Ancestor veneration, rites (lǐ) of family and state, Confucius temple offerings</td><td>Rén (humaneness), the Mean, self-cultivation toward the <i>junzi</i> ideal</td></tr>
+            <tr><td>Greco-Roman</td><td>Civic sacrifice, oracle consultation, mystery initiations (Eleusis)</td><td>Stoic logos, Platonic Form of the Good, Plotinus's return to the One</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── How old is each tradition? ── -->
+    <section class="wr-block" id="timeline">
+      <span class="section-label">Orientation</span>
+      <h2 class="section-title">How Old Is Each Tradition?</h2>
+      <p class="wr-note">Dating religions is inexact: oral traditions long precede written texts, and most traditions claim (or point toward) a timeless truth rather than a founding date. The dates below follow mainstream academic scholarship and mark the earliest identifiable textual or historical anchor. Vedānta, as the concluding portion (anta) of the Veda, rests on the oldest continuously transmitted scripture in the list — the Ṛgveda — while the Upaniṣadic teaching itself declares its subject, <i>Brahman</i>, to be beginningless (anādi).</p>
+      <div class="wr-timeline">
+        <div class="wr-tl"><span class="g">ॐ</span><b>Vedic / Sanātana Dharma</b><span class="age"><span class="hl-date">c. 1500–1200 BCE</span> (Ṛgveda) — <span class="hl-date">~3,500 years ago</span></span><p>Principal <i>Upaniṣads</i> <span class="hl-date">c. 800–300 BCE</span>; Bhagavad Gītā <span class="hl-date">c. 200 BCE</span>–<span class="hl-date">200 CE</span>; Śaṅkara systematises Advaita c. 8th cent. CE.</p></div>
+        <div class="wr-tl"><span class="g wr-gsvg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.9 2.8-.4 4.3-1.7 5.8C8.9 9.4 7.4 11 7.4 14a4.9 4.9 0 0 0 2.5 4.4c-.3-.7-.4-1.5-.2-2.3.3-1.4 1.3-2.4 2.3-3.4.7-.8 1.5-1.6 1.9-2.6 1.2 1.4 2.7 3.3 2.7 5.6 0 1-.3 1.9-.8 2.7A5 5 0 0 0 18.6 14c0-3.2-1.6-5.2-3.2-7C13.9 5.3 12.5 3.9 12 2z"/><path d="M12.1 21.8c-1.6 0-2.9-1.2-2.9-2.9 0-1.4 1-2.4 1.9-3.3.6-.6 1.2-1.2 1.5-1.9.9 1.1 2.3 2.7 2.3 4.4 0 2-1.2 3.7-2.8 3.7z" opacity=".55"/></svg></span><b>Zoroastrianism</b><span class="age"><span class="hl-date">c. 1200–1000 BCE</span> — <span class="hl-date">~3,200 years ago</span></span><p>Zarathustra's Gāthās; among the oldest prophetic religions, influential on later Abrahamic eschatology.</p></div>
+        <div class="wr-tl"><span class="g">✡</span><b>Judaism</b><span class="age"><span class="hl-date">c. 1200–600 BCE</span> — <span class="hl-date">~3,200 years ago</span></span><p>Patriarchal narratives set earlier; Torah reaches settled form during/after the Babylonian exile (6th–5th cent. BCE).</p></div>
+        <div class="wr-tl"><span class="g wr-gsvg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 2.8c.6 0 1 .5 1 1.1v7.3h.8V3.9c0-.6.5-1.1 1.1-1.1s1 .5 1 1.1v7.3h.8V5.2c0-.6.5-1.1 1.1-1.1s1 .5 1 1.1v9.2c0 3.9-2.6 6.8-6.3 6.8-2.8 0-4.6-1.3-6.2-3.9L3.6 13c-.3-.5-.2-1.2.3-1.5.5-.3 1.1-.2 1.5.3l1.7 2.3V5.9c0-.6.5-1.1 1.1-1.1s1 .5 1 1.1v5.3h.8V3.9c0-.6.5-1.1 1-1.1z"/><circle cx="12.2" cy="15.6" r="1.7" fill="var(--bg-card)"/></svg></span><b>Jainism</b><span class="age">c. 9th–6th cent. BCE — <span class="hl-date">~2,900 years ago</span></span><p>Pārśvanātha (c. 8th cent. BCE) historical; Mahāvīra (<span class="hl-date">599–527 BCE</span>, trad.) is the 24th <i>Tīrthaṅkara</i>, not the founder.</p></div>
+        <div class="wr-tl"><span class="g">☸</span><b>Buddhism</b><span class="age">c. 5th cent. BCE — <span class="hl-date">~2,500 years ago</span></span><p>Siddhārtha Gautama, <span class="hl-date">c. 563–483 BCE</span> (or <span class="hl-date">c. 480–400 BCE</span> per recent scholarship).</p></div>
+        <div class="wr-tl"><span class="g">儒</span><b>Confucianism</b><span class="age"><span class="hl-date">551–479 BCE</span> — <span class="hl-date">~2,550 years ago</span></span><p>Kǒng Fūzǐ (Confucius); Analects compiled by disciples over the following century.</p></div>
+        <div class="wr-tl"><span class="g">☯</span><b>Taoism</b><span class="age">c. 6th–4th cent. BCE — <span class="hl-date">~2,500 years ago</span></span><p>Laozi semi-legendary; Tao Te Ching reaches present form c. 4th cent. BCE; Zhuangzi c. 3rd cent. BCE.</p></div>
+        <div class="wr-tl"><span class="g">Φ</span><b>Greco-Roman Philosophy</b><span class="age"><span class="hl-date">c. 585 BCE</span> onward — <span class="hl-date">~2,600 years ago</span></span><p>Thales to Plotinus (d. <span class="hl-date">270 CE</span>); Stoicism founded <span class="hl-date">c. 300 BCE</span> by Zeno of Citium.</p></div>
+        <div class="wr-tl"><span class="g">✝</span><b>Christianity</b><span class="age">1st cent. CE — <span class="hl-date">~2,000 years ago</span></span><p>Jesus of Nazareth, <span class="hl-date">c. 4 BCE</span>–30/<span class="hl-date">33 CE</span>; Pauline letters <span class="hl-date">c. 50–60 CE</span>; Gospels <span class="hl-date">c. 66–110 CE</span>.</p></div>
+        <div class="wr-tl"><span class="g">☪</span><b>Islam</b><span class="age"><span class="hl-date">610 CE</span> — <span class="hl-date">~1,400 years ago</span></span><p>First revelation to Prophet Muḥammad; the Qur'an compiled under Caliph ʿUthmān <span class="hl-date">c. 650 CE</span>.</p></div>
+        <div class="wr-tl"><span class="g">ༀ</span><b>Tibetan Buddhism</b><span class="age">7th–8th cent. CE — <span class="hl-date">~1,300 years ago</span></span><p>Buddhism enters Tibet under Songtsen Gampo; Padmasambhava and Śāntarakṣita establish Samye <span class="hl-date">c. 779 CE</span>.</p></div>
+        <div class="wr-tl"><span class="g">☬</span><b>Sikhism</b><span class="age"><span class="hl-date">1469 CE</span> — <span class="hl-date">~557 years ago</span></span><p>Guru Nanak's birth; Guru Granth Sahib installed as eternal Guru by Guru Gobind Singh, <span class="hl-date">1708 CE</span>.</p></div>
+      </div>
+    </section>
+
+    <!-- ── The Traditions ── -->
+    <section class="wr-block" id="traditions">
+      <span class="section-label">The Study</span>
+      <h2 class="section-title">The Traditions</h2>
+      <p class="wr-note">Each card opens into introduction, key messages, teachers, scriptures, defining verses, principal rituals, sub-schools (with their own philosophy and leaders), and a Vedāntic comparison. Use the search box above to find any master, text, or concept across all of them.</p>
+      <p class="wr-note" style="margin-top:10px; padding:14px 16px; background:var(--bg-surface); border-radius:var(--radius); border:1px solid var(--border-light);"><b>A note on the five family labels</b> used to group and filter the cards below: 
+      </br><b>Dharmic</b> — traditions arising on the Indian subcontinent around <i>dharma</i> (duty/natural law), <i>karma</i>, and mostly a cyclical view of rebirth: Sanātana Dharma/Vedānta, Buddhism, Jainism, Sikhism. </br>
+        <b>Abrahamic</b> — traditions tracing their lineage to the patriarch Abraham, sharing ethical monotheism, prophecy, and a linear history moving to judgment: Judaism, Christianity, Islam. </br>
+        <b>Iranian</b> — the Zoroastrian and related Persian tradition, historically distinct from but influential upon the Abrahamic faiths, centred on the moral choice between truth (<i>aša</i>) and the Lie (<i>druj</i>). 
+      </br><b>East Asian</b> — the Chinese traditions of Taoism and Confucianism, oriented less around a Creator-God than around cosmic/social harmony and the Way (Tao) or the rites (lǐ). </br><b>Western Philosophy</b> — the Greco-Roman schools (Stoicism, Platonism/Neoplatonism, Epicureanism), reasoned rather than revealed, yet reaching strikingly similar conclusions about the mastery of desire and the mind.</p>
+
+<!-- ═══════════ HINDUISM / SANĀTANA DHARMA ═══════════ -->
+<details class="wr-rel" data-family="dharmic" id="rel-hinduism" open>
+  <summary>
+    <div class="wr-glyph">ॐ</div>
+    <div class="wr-rel-head"><h3>Sanātana Dharma (Hinduism) &amp; Vedānta</h3><p>The eternal way — from the Veda to the Upaniṣadic vision of one non-dual Reality</p></div>
+    <div class="wr-rel-meta"><span class="fam">Dharmic</span><br><span class="hl-date">c. 1500 BCE</span> →</div>
+  </summary>
+  <div class="wr-rel-body">
+
+    <details class="wr-sub" open><summary>Introduction &amp; Key Messages</summary><div class="wr-sub-body">
+      <p>Hinduism is less a single religion than a family of paths (mārgas) united by the authority of the Veda, the law of <i>karma</i>, the cycle of rebirth (<i>saṁsāra</i>), and liberation (<i>mokṣa</i>) as the supreme goal. Its concluding wisdom-portion, <b>Vedānta</b> (veda + anta, "the end of the Veda"), teaches in the <i>Upaniṣads</i> that the innermost Self (<i>Ātman</i>) is not different from the limitless Reality (<i>Brahman</i>).</p>
+      <ul>
+        <li><b>One Reality, many names:</b> "Ekaṁ sat viprā bahudhā vadanti" — Truth is one; the wise call it by many names (Ṛgveda 1.164.46).</li>
+        <li><b>The Self is <i>Brahman</i>:</b> the four <i>mahāvākyas</i> — Tat tvam asi, Aham brahmāsmi, Prajñānam brahma, Ayam ātmā brahma.</li>
+        <li><b>Four paths for four temperaments:</b> <i>karma</i>-<i>yoga</i> (action), <i>bhakti</i>-<i>yoga</i> (devotion), rāja-<i>yoga</i> (meditation), <i>jñāna</i>-<i>yoga</i> (knowledge).</li>
+        <li><b>Life as a curriculum:</b> the four <i>puruṣārthas</i> (<i>dharma</i>, artha, kāma, <i>mokṣa</i>) and four <i>āśramas</i> stage-manage desire toward its transcendence.</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Key Teachers &amp; Leaders</summary><div class="wr-sub-body">
+      <ul>
+        <li><b>The Vedic ṛṣis</b> — seers (mantra-draṣṭāraḥ) of the hymns; Vyāsa, traditional compiler of the Vedas and the Brahma Sūtras.</li>
+        <li><b>Yājñavalkya &amp; Uddālaka Āruṇi</b> — Upaniṣadic masters of "<i>neti neti</i>" and "Tat tvam asi" respectively.</li>
+        <li><b>Ādi Śaṅkarācārya</b> (<span class="hl-date">c. 788–820 CE</span>) — consolidated Advaita Vedānta; commentaries on the prasthāna-traya.</li>
+        <li><b>Rāmānuja</b> (1017–1137) and <b>Madhva</b> (1238–1317) — qualified non-dualism and dualism.</li>
+        <li><b>Modern voices</b> — Sri Ramakrishna, Swami Vivekananda, Ramana Maharshi, Swami Chinmayananda, and Swami A. Parthasarathy, whose works present Vedānta as a practical technique of living.</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Scriptures</summary><div class="wr-sub-body">
+      <ul>
+        <li><b>Śruti</b> ("heard"): the four Vedas — Ṛg, Yajur, Sāma, Atharva — each ending in <i>Upaniṣads</i> (108 canonical; 10–13 principal).</li>
+        <li><b>Smṛti</b> ("remembered"): Bhagavad Gītā, Rāmāyaṇa, Mahābhārata, Purāṇas, Dharmaśāstras.</li>
+        <li><b>Prasthāna-traya</b> (triple canon of Vedānta): <i>Upaniṣads</i>, Bhagavad Gītā, Brahma Sūtras.</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Defining Verses &amp; Mantras</summary><div class="wr-sub-body">
+      <div class="wr-verse"><div class="v-orig"><i>tat tvam asi</i></div><div class="v-txt">"That thou art" — the teacher Uddālaka's ninefold refrain to Śvetaketu: the essence of all existence is your own Self.</div><div class="v-ref">Chāndogya <i>Upaniṣad</i> 6.8.7</div></div>
+      <div class="wr-verse"><div class="v-orig">satyaṁ jñānam anantaṁ brahma</div><div class="v-txt">"<i>Brahman</i> is Existence, Knowledge, Infinity" — the classic svarūpa-lakṣaṇa (essential definition) of Reality.</div><div class="v-ref">Taittirīya <i>Upaniṣad</i> 2.1.1</div></div>
+      <div class="wr-verse"><div class="v-orig">oṁ bhūr bhuvaḥ svaḥ tat savitur vareṇyaṁ...</div><div class="v-txt">The Gāyatrī mantra — a prayer that the supreme light illumine the intellect (dhiyo yo naḥ pracodayāt).</div><div class="v-ref">Ṛgveda 3.62.10</div></div>
+      <div class="wr-verse"><div class="v-orig">dhyāyato viṣayān puṁsaḥ saṅgas teṣūpajāyate...</div><div class="v-txt">"Brooding on objects breeds attachment; attachment breeds desire; desire, anger... from loss of discrimination, one perishes" — the Gītā's famous 'ladder of fall'.</div><div class="v-ref">Bhagavad Gītā 2.62–63</div></div>
+    </div></details>
+
+    <details class="wr-sub"><summary>Principal Rituals</summary><div class="wr-sub-body">
+      <ul>
+        <li><b>Pūjā</b> — daily worship at home or temple; <b>sandhyā-vandana</b> at the junctures of the day.</li>
+        <li><b>Yajña / homa</b> — the Vedic fire offering, interiorised by the <i>Upaniṣads</i> as the offering of the ego into knowledge (BG 4.24–33).</li>
+        <li><b>Saṁskāras</b> — sixteen life-cycle rites from naming to cremation; <b>tīrtha-yātrā</b> (pilgrimage) and festivals (Dīpāvalī, Śivarātri, Navarātri).</li>
+        <li><b>Japa and <i>dhyāna</i></b> — mantra repetition and meditation, the ritual dissolving into contemplation.</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Sub-Schools &amp; Their Philosophy</summary><div class="wr-sub-body">
+      <div class="wr-branch"><b>Advaita Vedānta</b><div class="b-lead">Gauḍapāda, Ādi Śaṅkara, Sureśvara, Vidyāraṇya</div><p>Non-dualism: <i>Brahman</i> alone is real; the world is a dependent appearance (<i>mithyā</i>); the <i>jīva</i> is <i>Brahman</i> itself. "Brahma satyaṁ jagan <i>mithyā</i> jīvo brahmaiva nāparaḥ" (attrib. Śaṅkara). Liberation is by knowledge (<i>jñāna</i>) alone.</p></div>
+      <div class="wr-branch"><b>Viśiṣṭādvaita</b><div class="b-lead">Rāmānuja, Piḷḷai Lokācārya, Vedānta Deśika</div><p>Qualified non-dualism: souls and world are real modes (prakāra) of <i>Brahman</i> conceived as Nārāyaṇa; liberation through devotion and surrender (prapatti).</p></div>
+      <div class="wr-branch"><b>Dvaita</b><div class="b-lead">Madhvācārya, Jayatīrtha, Vyāsatīrtha</div><p>Dualism: God, souls, and matter are eternally distinct; fivefold difference (pañca-bheda); liberation is by God's grace through devotion.</p></div>
+      <div class="wr-branch"><b>Sāṅkhya &amp; Yoga</b><div class="b-lead">Kapila; Patañjali</div><p>Dualism of consciousness (Puruṣa) and nature (Prakṛti); Yoga adds the eight-limbed discipline (aṣṭāṅga) culminating in kaivalya — see this site's <a href="yoga-sutra.html" style="text-decoration:underline">Yoga Sūtras study</a>.</p></div>
+      <div class="wr-branch"><b>Śaiva, Śākta &amp; Vaiṣṇava streams</b><div class="b-lead">Abhinavagupta (Kashmir Śaivism); the Āḻvārs and Nāyanmārs; Caitanya (Gauḍīya Vaiṣṇavism)</div><p>Devotional and tantric currents reading the one Reality as Śiva, Devī, or Viṣṇu-Kṛṣṇa; Kashmir Śaivism's "recognition" (pratyabhijñā) closely parallels Advaita.</p></div>
+    
+      <p class="wr-note" style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border);"><b>Why Vedānta itself split:</b> Advaita, Viśiṣṭādvaita, and Dvaita diverge over one question — is the individual self identical with, qualified-non-different from, or eternally distinct from <i>Brahman</i>? The split is doctrinal, argued across commentaries on the same Brahma Sūtras, from Śaṅkara (8th cent. CE, <span class="hl-date">~1,300 years ago</span>) through Rāmānuja (11th–12th cent. CE, <span class="hl-date">~900 years ago</span>) to Madhva (13th cent. CE, <span class="hl-date">~750 years ago</span>).</p>
+    </div></details>
+
+    <div class="wr-ved">
+      <h5>Vedāntic Comparison</h5>
+      <p>Here Vedānta is not being compared to Hinduism — it is Hinduism's philosophical summit, the reference frame this whole page uses. Three features distinguish it among the world's theologies: (1) the divine is not only worshipped but <em>claimed as one's own Self</em>; (2) scripture is treated as a means of knowledge (pramāṇa) to be verified in one's own experience, not merely believed; (3) the diversity of forms of worship is affirmed as a graded curriculum, not a rival set of errors — a built-in theology of religious pluralism (Ṛgveda 1.164.46; BG 4.11).</p>
+    </div>
+  </div>
+</details>
+
+<!-- ═══════════ BUDDHISM ═══════════ -->
+<details class="wr-rel" data-family="dharmic" id="rel-buddhism">
+  <summary>
+    <div class="wr-glyph">☸</div>
+    <div class="wr-rel-head"><h3>Buddhism</h3><p>The middle way — the end of suffering through the extinction of craving</p></div>
+    <div class="wr-rel-meta"><span class="fam">Dharmic</span><br>c. 5th cent. BCE →</div>
+  </summary>
+  <div class="wr-rel-body">
+
+    <details class="wr-sub" open><summary>Introduction &amp; Key Messages</summary><div class="wr-sub-body">
+      <p>Founded on the awakening (<i>bodhi</i>) of Siddhārtha Gautama, Buddhism diagnoses existence with clinical precision: life as ordinarily lived is unsatisfactory (duḥkha); its cause is craving (<i>taṇhā</i> / tṛṣṇā); its cessation (<i>nirvāṇa</i>) is possible; and the Noble Eightfold Path is the way. It declines metaphysical speculation about God, teaching instead impermanence (<i>anicca</i>), non-self (<i>anattā</i>), and dependent origination.</p>
+      <ul>
+        <li><b>The Four Noble Truths</b> — suffering, its origin in craving, its cessation, and the path (Dhammacakkappavattana Sutta, SN 56.11).</li>
+        <li><b>The Eightfold Path</b> — right view, intention, speech, action, livelihood, effort, mindfulness, concentration.</li>
+        <li><b>Mind is the forerunner:</b> all experience is mind-made; purify the mind and happiness follows (Dhammapada 1–2).</li>
+        <li><b>Be a lamp unto yourself</b> — "atta-dīpā viharatha": rely on your own effort and the Dhamma (Mahāparinibbāna Sutta, DN 16).</li>
+      <li><b>Key principles:</b> dependent origination (pratītyasamutpāda) — nothing arises independently; the three marks of existence — impermanence (<i>anicca</i>), suffering (<i>dukkha</i>), non-self (<i>anattā</i>); the Middle Way between indulgence and asceticism; the Eightfold Path (right view, intention, speech, action, livelihood, effort, mindfulness, concentration) as the practical philosophy underlying all ritual.</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Key Teachers &amp; Leaders</summary><div class="wr-sub-body">
+      <ul>
+        <li><b>Gautama Buddha</b> (<span class="hl-date">c. 563–483 BCE</span> trad.) — the awakened teacher; <b>Sāriputta, Moggallāna, Ānanda, Mahākassapa</b> — chief disciples.</li>
+        <li><b>Nāgārjuna</b> (<span class="hl-date">c. 150–250 CE</span>) — Madhyamaka founder, philosopher of emptiness (<i>śūnyatā</i>).</li>
+        <li><b>Asaṅga &amp; Vasubandhu</b> (4th cent.) — Yogācāra ("mind-only") school.</li>
+        <li><b>Buddhaghosa</b> (5th cent.) — Theravāda's great systematiser (Visuddhimagga).</li>
+        <li><b>Bodhidharma</b> (5th–6th cent.) — brings <i>dhyāna</i> (Chan/Zen) to China; <b>Dōgen</b> (1200–1253) — Sōtō Zen in Japan.</li>
+        <li><b>Modern era</b> — the Dalai Lamas, Thich Nhat Hanh, Ajahn Chah, and the vipassanā revival of Ledi Sayadaw and S. N. Goenka.</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Scriptures</summary><div class="wr-sub-body">
+      <ul>
+        <li><b>Pāli Canon (Tipiṭaka)</b> — Vinaya, Sutta, Abhidhamma "baskets"; includes the Dhammapada.</li>
+        <li><b>Mahāyāna <i>sūtras</i></b> — Prajñāpāramitā (Heart &amp; Diamond Sūtras), Lotus Sūtra, Laṅkāvatāra.</li>
+        <li><b>Tibetan canon</b> — Kangyur (Buddha's word) and Tengyur (treatises); the Bardo Thödol ("Tibetan Book of the Dead").</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Defining Verses &amp; Mantras</summary><div class="wr-sub-body">
+      <div class="wr-verse"><div class="v-orig">manopubbaṅgamā dhammā manoseṭṭhā manomayā manasā ce paduṭṭhena bhāsati vā karoti vā tato naṁ dukkham anveti cakkaṁva vahato padaṁ</div><div class="v-txt">Word-for-word: <i>mano</i> (mind) + <i>pubbaṅgamā</i> (goes before) <i>dhammā</i> (mental states/experiences); <i>manoseṭṭhā</i> (mind-chief), <i>manomayā</i> (mind-made). Full translation: "Mind precedes all mental states; mind is their chief, they are mind-made. If one speaks or acts with a corrupted mind, suffering follows, as the wheel follows the ox that draws the cart."</div><div class="v-ref">Dhammapada 1 (verse 2 gives the mirror image with a "pure" mind and happiness "like a never-departing shadow")</div><p style="margin:6px 0 0; font-size:.85rem;"><b>Main message:</b> every experience is preceded and shaped by the state of the mind — the same insight the Gītā gives at 2.62–63 and this page's "Conquering the Mind" section develops across traditions.</p></div>
+      <div class="wr-verse"><div class="v-orig">taṇhāya jāyatī soko taṇhāya jāyatī bhayaṁ taṇhāya vippamuttassa natthi soko kuto bhayaṁ</div><div class="v-txt">Word-for-word: <i><i>taṇhā</i></i> (craving/thirst) + <i>jāyatī</i> (is born) <i>soko</i> (grief); <i>vippamuttassa</i> (for one who is freed). Full translation: "From craving springs grief, from craving springs fear; for one wholly freed from craving there is no grief — whence fear?"</div><div class="v-ref">Dhammapada 216</div><p style="margin:6px 0 0; font-size:.85rem;"><b>Main message:</b> <i>taṇhā</i> (craving), not the world itself, is named as the direct cause of grief and fear — the Second Noble Truth stated as verse.</p></div>
+      <div class="wr-verse"><div class="v-orig">atthi, bhikkhave, ajātaṁ abhūtaṁ akataṁ asaṅkhataṁ. No cetaṁ, bhikkhave, abhavissa ajātaṁ abhūtaṁ akataṁ asaṅkhataṁ, nayidha jātassa bhūtassa katassa saṅkhatassa nissaraṇaṁ paññāyetha.</div><div class="v-txt">Word-for-word: <i>atthi</i> (there is) <i>ajātaṁ</i> (unborn) <i>abhūtaṁ</i> (unbecome) <i>akataṁ</i> (unmade) <i>asaṅkhataṁ</i> (unconditioned). Full translation: "There is, monks, an unborn, unbecome, unmade, unconditioned. Were there not, no escape from the born, become, made, conditioned would be discerned."</div><div class="v-ref">Udāna 8.3 (the "Nibbāna Sutta")</div><p style="margin:6px 0 0; font-size:.85rem;"><b>Main message:</b> the closest the Pāli Canon comes to naming an Absolute — an unconditioned reality distinct from all compounded, changing phenomena, without ever calling it a Self.</p></div>
+      <div class="wr-verse"><div class="v-orig">oṁ maṇi padme hūṁ</div><div class="v-txt">Word-for-word (approximate, non-literal mantra syllables): <i>oṁ</i> (sacred sound) — <i>maṇi</i> (jewel) — <i>padme</i> (in the lotus) — <i>hūṁ</i> (seed syllable of union/indivisibility). Popularly rendered "the jewel in the lotus." The six syllables are traditionally linked to purifying the six realms of rebirth through Avalokiteśvara's compassion.</div><div class="v-ref">Kāraṇḍavyūha Sūtra (c. 4th–5th cent. CE, <span class="hl-date">~1,600 years ago</span>) — the most recited mantra of Tibetan Buddhism</div><p style="margin:6px 0 0; font-size:.85rem;"><b>Main message:</b> compassion (karuṇā) as method, invoked syllable by syllable rather than argued philosophically.</p></div>
+      <p class="wr-note" style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border);"><b>Key terms:</b> <i>dukkha</i> — suffering/unsatisfactoriness; <i>taṇhā</i> — craving/thirst; <i>anattā</i> — non-self; <i>anicca</i> — impermanence; <i>nirvāṇa</i> (Pāli <i>nibbāna</i>) — the "blowing out" of craving, liberation; <i>bodhi</i> — awakening; <i>saṅgha</i> — the monastic/practitioner community.</p>
+    </div></details>
+
+    <details class="wr-sub"><summary>Principal Rituals</summary><div class="wr-sub-body">
+      <ul>
+        <li><b>Taking refuge</b> in the Buddha, Dhamma, and Saṅgha; observing the five precepts (pañcasīla).</li>
+        <li><b>Meditation</b> — samatha (calm) and vipassanā (insight); zazen in Zen; deity-<i>yoga</i> and mantra in Vajrayāna.</li>
+        <li><b>Dāna</b> — alms-giving to monastics; <b>Vesak</b> — celebration of the Buddha's birth, awakening, and parinirvāṇa.</li>
+        <li><b>Uposatha</b> observance days; circumambulation of stūpas; prostrations and prayer-wheels in Tibet.</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Sub-Schools &amp; Their Philosophy</summary><div class="wr-sub-body">
+      <div class="wr-branch"><b>Theravāda</b><div class="b-lead">Buddhaghosa; Mahasi Sayadaw, Ajahn Chah (modern)</div><p>"Doctrine of the elders," dominant in Sri Lanka and Southeast Asia. Conservative adherence to the Pāli Canon; the ideal is the arahant who ends rebirth through insight into the three marks of existence.</p></div>
+      <div class="wr-branch"><b>Mahāyāna</b><div class="b-lead">Nāgārjuna, Asaṅga, Vasubandhu, Zhiyi</div><p>The "great vehicle": the <i>bodhisattva</i> postpones final <i>nirvāṇa</i> to liberate all beings. Philosophically anchored in <i>śūnyatā</i> (emptiness of intrinsic existence) and the identity of <i>saṁsāra</i> and <i>nirvāṇa</i> (Nāgārjuna, MMK 25.19–20).</p></div>
+      <div class="wr-branch"><b>Vajrayāna / Tibetan Buddhism</b><div class="b-lead">Padmasambhava, Atiśa, Marpa &amp; Milarepa, Tsongkhapa; the Dalai Lamas</div><p>Tantric "diamond vehicle" in four main orders — Nyingma, Kagyu, Sakya, Gelug. Uses mantra, maṇḍala, and deity-<i>yoga</i> to transmute the passions; Dzogchen and Mahāmudrā point directly to the mind's innate luminosity ("clear light," ösel) — the strand most often compared to Advaita.</p></div>
+      <div class="wr-branch"><b>Chan / Zen</b><div class="b-lead">Bodhidharma, Huineng, Linji (Rinzai), Dōgen (Sōtō)</div><p>"A special transmission outside the scriptures, directly pointing to the mind" — awakening through sitting (zazen) and the koan; enlightenment as seeing one's original nature (kenshō).</p></div>
+      <div class="wr-branch"><b>Pure Land</b><div class="b-lead">Huiyuan, Shinran, Hōnen</div><p>Salvation through entrusting faith in Amitābha Buddha and recitation of his name (nembutsu) — the devotional face of Buddhism, structurally akin to <i>bhakti</i> and prapatti.</p></div>
+    
+      <p class="wr-note" style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border);"><b>Why Buddhism split:</b> Theravāda separated first (councils of the 3rd cent. BCE, <span class="hl-date">~2,300 years ago</span>) over Vinaya (monastic discipline) discipline and the scope of the arhat ideal; Mahāyāna emerged by the 1st cent. CE (<span class="hl-date">~2,000 years ago</span>) around new <i>sūtras</i> and the <i>bodhisattva</i> vow open to all; Vajrayāna added tantric method from the 7th cent. CE (<span class="hl-date">~1,300 years ago</span>). Each split was doctrinal and textual, not a single schism event.</p>
+    </div></details>
+
+    <div class="wr-ved">
+      <h5>Vedāntic Comparison</h5>
+      <ul>
+        <li><b>Shared:</b> the diagnosis that craving-driven identification causes suffering; liberation through knowledge and meditative discipline; <i>karma</i> and rebirth; renunciation as a value; the "unborn, unconditioned" of Udāna 8.3 reads almost like an Upaniṣadic description of <i>Brahman</i>.</li>
+        <li><b>The deep divergence:</b> Buddhism's <i>anattā</i> denies precisely the permanent <i>Ātman</i> that Vedānta affirms. Śaṅkara argued a knower must underlie even the knowledge of momentariness (Brahma Sūtra Bhāṣya 2.2.18–32); Buddhists reply that positing a Self is the subtlest clinging. Whether Dzogchen's "clear light" or Yogācāra's ālaya finally differs from the sākṣī of Vedānta remains a live scholarly debate — the analogy is close, but the traditions themselves insist it is not identity.</li>
+      </ul>
+    </div>
+  </div>
+</details>
+
+<!-- ═══════════ JAINISM ═══════════ -->
+<details class="wr-rel" data-family="dharmic" id="rel-jainism">
+  <summary>
+    <div class="wr-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 2.8c.6 0 1 .5 1 1.1v7.3h.8V3.9c0-.6.5-1.1 1.1-1.1s1 .5 1 1.1v7.3h.8V5.2c0-.6.5-1.1 1.1-1.1s1 .5 1 1.1v9.2c0 3.9-2.6 6.8-6.3 6.8-2.8 0-4.6-1.3-6.2-3.9L3.6 13c-.3-.5-.2-1.2.3-1.5.5-.3 1.1-.2 1.5.3l1.7 2.3V5.9c0-.6.5-1.1 1.1-1.1s1 .5 1 1.1v5.3h.8V3.9c0-.6.5-1.1 1-1.1z"/><circle cx="12.2" cy="15.6" r="1.7" fill="var(--bg-card)"/></svg></div>
+    <div class="wr-rel-head"><h3>Jainism</h3><p>Conquest of the self — ahiṁsā as the supreme dharma</p></div>
+    <div class="wr-rel-meta"><span class="fam">Dharmic</span><br>c. 9th–6th cent. BCE →</div>
+  </summary>
+  <div class="wr-rel-body">
+
+    <details class="wr-sub" open><summary>Introduction &amp; Key Messages</summary><div class="wr-sub-body">
+      <p>Jainism follows the 24 Tīrthaṅkaras ("ford-makers"), culminating in Mahāvīra, a senior contemporary of the Buddha. Every soul (<i>jīva</i>) is intrinsically omniscient and blissful but bound by karmic matter attracted through passion and violence. The path is the "three jewels": right vision, right knowledge, right conduct (Tattvārtha Sūtra 1.1). The very word "Jina" means conqueror — of oneself.</p>
+      <ul>
+        <li><b>Ahiṁsā paramo dharmaḥ</b> — non-violence toward all beings, in thought, word, and deed, is the supreme duty.</li>
+        <li><b>Anekāntavāda</b> — reality is many-sided; every judgment is conditional (<i>syādvāda</i>) — an ancient epistemology of intellectual humility.</li>
+        <li><b>Aparigraha</b> — non-possessiveness; attachment itself is subtle violence to the soul.</li>
+        <li><b>Self-conquest over world-conquest</b> — "one may conquer thousands in battle, but he who conquers himself is the greatest victor" (Uttarādhyayana 9.34).</li>
+      <li><b>Key principles:</b> <i>ahiṁsā</i> (non-violence) as the supreme ethical principle, extended to thought and speech, not only action; <i>anekāntavāda</i> (many-sidedness) — reality has infinite aspects, no single viewpoint is complete; <i>syādvāda</i>, the "maybe" logic of seven conditional predications; <i>karma</i> understood literally as subtle matter that adheres to the soul and must be shed through austerity.</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Key Teachers &amp; Leaders</summary><div class="wr-sub-body">
+      <ul>
+        <li><b>Pārśvanātha</b> (c. 8th cent. BCE) — 23rd <i>Tīrthaṅkara</i>, accepted as historical.</li>
+        <li><b>Mahāvīra</b> (trad. <span class="hl-date">599–527 BCE</span>) — 24th <i>Tīrthaṅkara</i>; organised the fourfold community of monks, nuns, laymen, laywomen.</li>
+        <li><b>Umāsvāti</b> (c. 2nd–5th cent. CE) — Tattvārtha Sūtra, accepted by all Jain sects.</li>
+        <li><b>Kundakunda</b> (c. 2nd–3rd cent. CE) — Digambara mystic of the pure soul (Samayasāra).</li>
+        <li><b>Hemacandra</b> (1088–1173) and, in the modern era, <b>Śrīmad Rājacandra</b> — Gandhi's spiritual mentor, through whom Jain <i>ahiṁsā</i> shaped world history.</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Scriptures</summary><div class="wr-sub-body">
+      <ul>
+        <li><b>Āgamas</b> — canonical teachings of Mahāvīra (Ācārāṅga, Sūtrakṛtāṅga, Uttarādhyayana, Kalpa Sūtra) preserved by Śvetāmbaras.</li>
+        <li><b>Tattvārtha Sūtra</b> of Umāsvāti — the shared doctrinal summary of both sects.</li>
+        <li><b>Digambara classics</b> — Kundakunda's Samayasāra and Pravacanasāra; Ṣaṭkhaṇḍāgama.</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Defining Verses &amp; Mantras</summary><div class="wr-sub-body">
+      <div class="wr-verse"><div class="v-orig">ṇamo arihantāṇaṁ, ṇamo siddhāṇaṁ...</div><div class="v-txt">The Ṇamokāra mantra — homage to the conquerors, the perfected, the teachers, the preceptors, and all ascetics; Jainism's most sacred prayer venerates qualities, not persons.</div><div class="v-ref">Ṇamokāra / Navkār Mantra (Pañca-<i>namaskāra</i>)</div></div>
+      <div class="wr-verse"><div class="v-orig">savve pāṇā... na hantavvā</div><div class="v-txt">"All beings desire to live, none desires to die; therefore the nirgranthas forbid the destruction of any living being."</div><div class="v-ref">Ācārāṅga Sūtra 1.4.1; cf. Daśavaikālika 6.11</div></div>
+      <div class="wr-verse"><div class="v-orig">appā kattā vikattā ya duhāṇa ya suhāṇa ya</div><div class="v-txt">"The soul is the maker and unmaker of its own suffering and happiness; the soul is its own friend when restrained, its own enemy when unrestrained."</div><div class="v-ref">Uttarādhyayana Sūtra 20.37</div></div>
+    </div></details>
+
+    <details class="wr-sub"><summary>Principal Rituals</summary><div class="wr-sub-body">
+      <ul>
+        <li><b>Sāmāyika</b> — 48-minute practice of equanimity; <b>pratikramaṇa</b> — ritual repentance.</li>
+        <li><b>Paryuṣaṇa / Daśalakṣaṇa</b> — annual festival of fasting and forgiveness, ending with "micchāmi dukkaḍaṁ" (may my faults be forgiven).</li>
+        <li><b>Strict vegetarianism and fasting</b>; the heroic final fast (<i>sallekhanā</i>) undertaken by some ascetics.</li>
+        <li><b>Temple <i>pūjā</i></b> (Śvetāmbara, image-worshipping) or veneration without images (Sthānakavāsī).</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Sub-Schools &amp; Their Philosophy</summary><div class="wr-sub-body">
+      <div class="wr-branch"><b>Digambara</b><div class="b-lead">Kundakunda, Samantabhadra, Ācārya Vidyāsāgar (modern)</div><p>"Sky-clad": full monastic renunciation includes clothing; holds the original canon lost, relies on Kundakunda's mystical texts centred on the pure soul (śuddha-<i>jīva</i>).</p></div>
+      <div class="wr-branch"><b>Śvetāmbara</b><div class="b-lead">Hemacandra; Ātmārāmjī (modern Mūrtipūjaka)</div><p>"White-clad": preserves the Āgama canon; sub-orders include image-worshipping Mūrtipūjakas and aniconic Sthānakavāsī and Terāpanth (founded by Ācārya Bhikṣu, 1760).</p></div>
+    
+      <p class="wr-note" style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border);"><b>Why Jainism split:</b> Digambara and Śvetāmbara separated (formalised by the 5th cent. CE, <span class="hl-date">~1,500 years ago</span>, with roots to the 1st cent. CE, <span class="hl-date">~2,000 years ago</span>) over practice and discipline — whether nudity is required as the standard of non-attachment, and whether a woman can attain liberation in a female body.</p>
+    </div></details>
+
+    <div class="wr-ved">
+      <h5>Vedāntic Comparison</h5>
+      <ul>
+        <li><b>Shared:</b> the soul's intrinsic purity veiled by ignorance and passion; liberation as the soul resting in its own nature; <i>ahiṁsā</i>, aparigraha, and austerity (all five Jain vows reappear as Patañjali's yamas); Kundakunda's "the self knows the self by the self" is startlingly close to Upaniṣadic language.</li>
+        <li><b>Divergence:</b> Jainism is a pluralism of infinitely many eternally distinct souls and a beginningless material universe with no creator or universal <i>Brahman</i> — closer to Sāṅkhya than to Advaita. Karma is literal subtle matter, not merely a moral law. And <i>anekāntavāda</i> formally rejects the unconditional "One only, without a second" (Chāndogya 6.2.1) that Advaita asserts.</li>
+      </ul>
+    </div>
+  </div>
+</details>
+
+<!-- ═══════════ SIKHISM ═══════════ -->
+<details class="wr-rel" data-family="dharmic" id="rel-sikhism">
+  <summary>
+    <div class="wr-glyph">☬</div>
+    <div class="wr-rel-head"><h3>Sikhism</h3><p>One formless God, remembered in the heart, served in the world</p></div>
+    <div class="wr-rel-meta"><span class="fam">Dharmic</span><br><span class="hl-date">1469 CE</span> →</div>
+  </summary>
+  <div class="wr-rel-body">
+
+    <details class="wr-sub" open><summary>Introduction &amp; Key Messages</summary><div class="wr-sub-body">
+      <p>Founded by Guru Nanak in the Punjab, Sikhism teaches devotion to the one formless God (Ik Onkar, Waheguru) beyond all sectarian names, combined with honest work and service. Ten living Gurus shaped the community; since 1708 the scripture itself, the Guru Granth Sahib, is the eternal Guru.</p>
+      <ul>
+        <li><b>Naam Japna, Kirat Karni, Vand Chakna</b> — remember the Name, earn honestly, share with others: the threefold rule of life.</li>
+        <li><b>Against the five thieves</b> — kām (lust), krodh (anger), lobh (greed), moh (attachment), ahaṅkār (ego) — with ego (<i>haumai</i>) as the root disease.</li>
+        <li><b>Equality</b> — of castes and of women; the <i>langar</i> (free kitchen) enacts it daily.</li>
+        <li><b>Sant-sipāhī</b> — the saint-soldier ideal: inward devotion joined to courage in defence of justice.</li>
+      <li><b>Key principles:</b> Ik Onkār — radical monotheism, one formless God; <i>sevā</i> (selfless service) and equality embodied in <i>langar</i>, the shared community kitchen; rejection of caste, ritualism, and asceticism in favour of a householder's path; <i>haumai</i> (ego/self-centredness) as the root obstacle, dissolved through nām simraṇ (remembrance of the Name).</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Key Teachers &amp; Leaders</summary><div class="wr-sub-body">
+      <ul>
+        <li><b>Guru Nanak</b> (1469–1539) — founder; his hymns open the Guru Granth Sahib.</li>
+        <li><b>Guru Arjan</b> (1563–1606) — compiled the Ādi Granth, built Harmandir Sahib (Golden Temple); first martyr-Guru.</li>
+        <li><b>Guru Tegh Bahadur</b> (1621–1675) — martyred defending the religious freedom of others.</li>
+        <li><b>Guru Gobind Singh</b> (1666–1708) — founded the Khalsa (1699); vested Guruship in the Granth.</li>
+        <li><b>Bhagats in the Granth</b> — Kabir, Ravidas, Namdev, Sheikh Farid: Hindu and Muslim saints canonised together.</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Scriptures</summary><div class="wr-sub-body">
+      <ul>
+        <li><b>Guru Granth Sahib</b> — 1430 aṅgs (pages) of hymns arranged by rāga; the living Guru.</li>
+        <li><b>Dasam Granth</b> — compositions attributed to Guru Gobind Singh, including the Jaap Sahib.</li>
+        <li><b>Vārs of Bhai Gurdas</b> — the "key" to the Granth's interpretation.</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Defining Verses &amp; Mantras</summary><div class="wr-sub-body">
+      <div class="wr-verse"><div class="v-orig">ik onkār satnām kartā purakh nirbhau nirvair akāl mūrat ajūnī saibhaṅ gur prasād</div><div class="v-txt">The Mūl Mantar: "One Reality Is; Truth by Name; Creative Being; without fear, without enmity; timeless form; unborn; self-existent; known by the Guru's grace."</div><div class="v-ref">Guru Granth Sahib, p. 1 (Japji Sahib, opening)</div></div>
+      <div class="wr-verse"><div class="v-orig">man jītai jag jīt</div><div class="v-txt">"Conquer the mind, and you conquer the world."</div><div class="v-ref">Guru Granth Sahib, p. 6 (Japji Sahib, pauṛī 28)</div></div>
+      <div class="wr-verse"><div class="v-orig"><i>haumai</i> dīragh rog hai, dārū bhī is māhi</div><div class="v-txt">"Ego is the chronic disease — yet its cure also lies within it": when Grace turns the same self-sense toward the Name, the disease becomes the door.</div><div class="v-ref">Guru Granth Sahib, p. 466 (Āsā dī Vār)</div></div>
+    </div></details>
+
+    <details class="wr-sub"><summary>Principal Rituals</summary><div class="wr-sub-body">
+      <ul>
+        <li><b>Nitnem</b> — daily recitation of Japji Sahib and other prescribed banis; <b>simran</b> — remembrance of Waheguru.</li>
+        <li><b>Langar</b> — the free community kitchen open to all; <b><i>sevā</i></b> — selfless service.</li>
+        <li><b>Amrit Sanchar</b> — Khalsa initiation; the five Ks (kesh, kangha, kara, kachera, kirpan).</li>
+        <li><b>Kirtan</b> — congregational singing of the Granth's hymns in the gurdwara.</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Sub-Traditions &amp; Their Philosophy</summary><div class="wr-sub-body">
+      <div class="wr-branch"><b>Khalsa mainstream</b><div class="b-lead">Guru Gobind Singh; SGPC institutions</div><p>The initiated order with its discipline (rahit); the normative Sikh identity since 1699.</p></div>
+      <div class="wr-branch"><b>Udāsī &amp; Nirmalā orders</b><div class="b-lead">Sri Chand (Nanak's son); Nirmalā scholars</div><p>Ascetic and scholarly lineages historically bridging Sikh scripture and Vedāntic learning — Nirmalās studied Sanskrit śāstra and wrote Vedāntic commentaries on Gurbāṇī.</p></div>
+      <div class="wr-branch"><b>Namdhari &amp; Nirankari movements</b><div class="b-lead">Baba Ram Singh; Baba Dyal</div><p>19th-century reform currents emphasising a living guru (Namdhari) or the formless One (Nirankari); regarded as heterodox by the mainstream.</p></div>
+    
+      <p class="wr-note" style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border);"><b>Why Sikhism split:</b> The <span class="hl-date">1699 CE</span> (<span class="hl-date">~327 years ago</span>) founding of the Khalsa by Guru Gobind Singh, with its distinct code and the Five Ks, set a line against older ascetic and syncretic lineages (Udāsī, Nirmalā); 19th–20th-century reform and revival movements (Nāmdhārī, Nirankārī) split further over succession and interpretation of the Guru's teaching.</p>
+    </div></details>
+
+    <div class="wr-ved">
+      <h5>Vedāntic Comparison</h5>
+      <ul>
+        <li><b>Shared:</b> the Mūl Mantar's string of negations and affirmations (timeless, unborn, self-existent) reads like a nirguṇa description of <i>Brahman</i>; <i>haumai</i> maps closely to ahaṅkāra; "man jītai jag jīt" is the Gītā's teaching on the conquered mind (BG 6.5–6) in Punjabi dress; nām-simran functions like <i>japa</i> and upāsanā.</li>
+        <li><b>Divergence:</b> Sikh theology remains devotional monotheism — the soul merges in God's will (hukam) by grace, but the Gurus do not assert "I am <i>Brahman</i>"; the <i>mahāvākya</i>-style identity claim is absent. World-engagement is mandatory: the householder-saint, not the renunciate, is the ideal, and ritualism, austerity, and image-worship are pointedly rejected.</li>
+      </ul>
+    </div>
+  </div>
+</details>
+
+<!-- ═══════════ JUDAISM ═══════════ -->
+<details class="wr-rel" data-family="abrahamic" id="rel-judaism">
+  <summary>
+    <div class="wr-glyph">✡</div>
+    <div class="wr-rel-head"><h3>Judaism</h3><p>The covenant people of the One God — "Hear, O Israel"</p></div>
+    <div class="wr-rel-meta"><span class="fam">Abrahamic</span><br><span class="hl-date">c. 1200 BCE</span> →</div>
+  </summary>
+  <div class="wr-rel-body">
+
+    <details class="wr-sub" open><summary>Introduction &amp; Key Messages</summary><div class="wr-sub-body">
+      <p>Judaism is the covenantal religion of the people Israel with the one God (YHWH), revealed through Torah and lived through commandment (mitzvah). It is the root of the Abrahamic family: history is meaningful, God acts within it, and holiness is enacted in daily conduct as much as contemplated.</p>
+      <ul>
+        <li><b>Radical monotheism:</b> "Hear, O Israel: the LORD our God, the LORD is One" (Deuteronomy 6:4).</li>
+        <li><b>Covenant and law:</b> 613 mitzvot ordering the whole of life toward holiness — "You shall be holy, for I the LORD your God am holy" (Leviticus 19:2).</li>
+        <li><b>Ethical summary:</b> "What is hateful to you, do not do to your fellow — that is the whole Torah; the rest is commentary. Go and learn" (Hillel, Talmud, Shabbat 31a).</li>
+        <li><b>Study as worship:</b> Torah study is itself a supreme religious act.</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Key Teachers &amp; Leaders</summary><div class="wr-sub-body">
+      <ul>
+        <li><b>Abraham, Moses, the Prophets</b> — founding figures of covenant, law, and conscience.</li>
+        <li><b>Hillel &amp; Shammai</b> (1st cent. BCE) — paradigmatic sages; <b>Rabbi Akiva</b> (d. <span class="hl-date">135 CE</span>) — martyr and master of the Oral Torah.</li>
+        <li><b>Maimonides (Rambam)</b> (1138–1204) — philosopher of negative theology (Guide for the Perplexed) and codifier (Mishneh Torah).</li>
+        <li><b>Isaac Luria</b> (1534–1572) — Kabbalistic system of tzimtzum and tikkun; <b>the Baal Shem Tov</b> (1698–1760) — founder of Hasidism.</li>
+        <li><b>Modern thinkers</b> — Moses Mendelssohn, Abraham Joshua Heschel, Joseph Soloveitchik.</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Scriptures</summary><div class="wr-sub-body">
+      <ul>
+        <li><b>Tanakh</b> — Torah (five books of Moses), Nevi'im (Prophets), Ketuvim (Writings).</li>
+        <li><b>Talmud</b> — Mishnah (<span class="hl-date">c. 200 CE</span>) plus Gemara (Babylonian Talmud, <span class="hl-date">c. 500 CE</span>): the Oral Torah.</li>
+        <li><b>Midrash, Zohar</b> (13th cent., Kabbalah's central text), and the codes (Shulchan Aruch).</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Defining Verses</summary><div class="wr-sub-body">
+      <div class="wr-verse"><div class="v-orig">shema yisrael, YHWH eloheinu, YHWH echad</div><div class="v-txt">"Hear, O Israel: the LORD our God, the LORD is One" — recited morning and evening; Judaism's central confession of divine unity.</div><div class="v-ref">Deuteronomy 6:4</div></div>
+      <div class="wr-verse"><div class="v-orig">ehyeh asher ehyeh</div><div class="v-txt">"I AM THAT I AM" — God's self-designation to Moses at the burning bush: pure, unconditioned Being as the divine Name.</div><div class="v-ref">Exodus 3:14</div></div>
+      <div class="wr-verse"><div class="v-txt">"He who is slow to anger is better than the mighty, and he who rules his spirit than he who takes a city."</div><div class="v-ref">Proverbs 16:32</div></div>
+      <div class="wr-verse"><div class="v-txt">"All things are full of weariness... the eye is not satisfied with seeing, nor the ear filled with hearing."</div><div class="v-ref">Ecclesiastes 1:8</div></div>
+    </div></details>
+
+    <details class="wr-sub"><summary>Principal Rituals</summary><div class="wr-sub-body">
+      <ul>
+        <li><b>Shabbat</b> — the weekly day of rest, "a sanctuary in time" (Heschel); candle-lighting, kiddush, family meal.</li>
+        <li><b>Daily prayer</b> — shacharit, minchah, ma'ariv; tefillin and tallit; the Shema and Amidah.</li>
+        <li><b>Kashrut</b> — dietary law; <b>brit milah</b>, bar/bat mitzvah, marriage under the chuppah.</li>
+        <li><b>Festival cycle</b> — Rosh Hashanah, Yom Kippur (the Day of Atonement's full fast), Pesach seder, Sukkot, Shavuot.</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Sub-Traditions &amp; Their Philosophy</summary><div class="wr-sub-body">
+      <div class="wr-branch"><b>Orthodox (incl. Hasidic &amp; Modern Orthodox)</b><div class="b-lead">The Baal Shem Tov; the Vilna Gaon; R. Samson Raphael Hirsch; R. Soloveitchik</div><p>Torah and halakha as divinely revealed and binding. Hasidism adds mystical fervour: God's presence fills all worlds; joy and devekut (cleaving to God) sanctify the ordinary.</p></div>
+      <div class="wr-branch"><b>Conservative / Masorti</b><div class="b-lead">Zecharias Frankel; Solomon Schechter</div><p>Halakha as binding but historically evolving — tradition and critical scholarship held together.</p></div>
+      <div class="wr-branch"><b>Reform &amp; Reconstructionist</b><div class="b-lead">Abraham Geiger; Mordecai Kaplan</div><p>Judaism as an evolving religious civilisation; the prophetic-ethical core is central, ritual law adaptive.</p></div>
+      <div class="wr-branch"><b>Kabbalah (mystical stream across movements)</b><div class="b-lead">Moses de León (Zohar), Isaac Luria, Chabad thinkers</div><p>The Infinite (Ein Sof — "without end") beyond all attributes emanates through ten sefirot; creation occurs by divine self-contraction (tzimtzum); the soul's task is tikkun, repairing the world by uplifting hidden sparks.</p></div>
+    
+      <p class="wr-note" style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border);"><b>Why Judaism split:</b> Orthodox, Conservative, and Reform emerged in the 18th–19th centuries CE (<span class="hl-date">~200 years ago</span>) as different responses to modernity — how binding <i>halakhah</i> (Jewish law) remains in a post-Enlightenment, post-Emancipation world. Kabbalah is older and mystical rather than a modernity-driven split, tracing to medieval Provence and Spain (12th–13th cent. CE, <span class="hl-date">~800 years ago</span>).</p>
+    </div></details>
+
+    <div class="wr-ved">
+      <h5>Vedāntic Comparison</h5>
+      <ul>
+        <li><b>Shared:</b> "Ehyeh asher Ehyeh" — Being as the divine name — resonates deeply with sat, pure Existence, as <i>Brahman</i>'s first definition (Taittirīya 2.1.1). Kabbalah's Ein Sof, strictly beyond attribute and description, parallels nirguṇa <i>Brahman</i>; Maimonides' insistence that God can only be described by negation mirrors "<i>neti neti</i>" (Bṛhadāraṇyaka 2.3.6). Proverbs' ruler-of-spirit echoes the Gītā's conquered mind.</li>
+        <li><b>Divergence:</b> the Creator–creature distinction is never collapsed: no Jewish teacher says the soul is God. Revelation is historical and communal (Sinai), not the timeless śruti heard by ṛṣis; and the goal is sanctified life within creation more than <i>mokṣa</i> from <i>saṁsāra</i> — rebirth (gilgul) appears only in Kabbalah, never as the central problem.</li>
+      </ul>
+    </div>
+  </div>
+</details>
+
+<!-- ═══════════ CHRISTIANITY ═══════════ -->
+<details class="wr-rel" data-family="abrahamic" id="rel-christianity">
+  <summary>
+    <div class="wr-glyph">✝</div>
+    <div class="wr-rel-head"><h3>Christianity</h3><p>God is love — the Kingdom of God is within you</p></div>
+    <div class="wr-rel-meta"><span class="fam">Abrahamic</span><br>1st cent. CE →</div>
+  </summary>
+  <div class="wr-rel-body">
+
+    <details class="wr-sub" open><summary>Introduction &amp; Key Messages</summary><div class="wr-sub-body">
+      <p>Christianity proclaims that in Jesus of Nazareth — the Christ, the eternal Word (Logos) made flesh — God has reconciled humanity to Himself. Salvation is by grace through faith, expressed in love; the human destiny is union with God ("that they may be one, as we are one," John 17:22).</p>
+      <ul>
+        <li><b>The double commandment:</b> love God with all your heart, soul, mind, and strength, and your neighbour as yourself (Mark 12:29–31).</li>
+        <li><b>Interiority:</b> "The Kingdom of God is within you" (Luke 17:21); "Blessed are the pure in heart, for they shall see God" (Matthew 5:8).</li>
+        <li><b>Kenosis:</b> self-emptying — "whoever loses his life for my sake will find it" (Matthew 16:25).</li>
+        <li><b>God is love</b> (1 John 4:8) — and light, "in whom is no darkness at all" (1 John 1:5).</li>
+      <li><b>Key principles:</b> the Incarnation — God taking human form in Christ; grace as unearned divine favour, received not achieved; agápē, self-giving love, as the ethical centre; the Trinity — one God in three Persons; in the mystical stream, theosis/divinisation — the human becoming god-like by grace, distinct from Vedānta's identity by nature.</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Key Teachers &amp; Leaders</summary><div class="wr-sub-body">
+      <ul>
+        <li><b>Jesus Christ</b>; the apostles <b>Peter, Paul, John</b> — Paul's letters are the earliest Christian writings.</li>
+        <li><b>Church Fathers</b> — Augustine (354–430), the Cappadocians, and the desert monastics (Anthony the Great).</li>
+        <li><b>Thomas Aquinas</b> (1225–1274) — synthesis of faith and reason (Summa Theologiae).</li>
+        <li><b>Mystics</b> — Dionysius the Areopagite, Meister Eckhart (c. 1260–1328), Teresa of Ávila, John of the Cross; the anonymous Cloud of Unknowing.</li>
+        <li><b>Reformers</b> — Martin Luther (1483–1546), John Calvin; modern witnesses from Thérèse of Lisieux to Dietrich Bonhoeffer.</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Scriptures</summary><div class="wr-sub-body">
+      <ul>
+        <li><b>The Bible</b> — Old Testament (the Hebrew Tanakh, variously ordered) and New Testament: four Gospels, Acts, 21 epistles, Revelation.</li>
+        <li><b>Creeds</b> — Nicene (325/381) and Apostles' Creeds as doctrinal summaries.</li>
+        <li><b>Devotional classics</b> — Imitation of Christ (Thomas à Kempis), the Philokalia (Orthodox).</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Defining Verses</summary><div class="wr-sub-body">
+      <div class="wr-verse"><div class="v-orig">en archē ēn ho Logos</div><div class="v-txt">"In the beginning was the Word, and the Word was with God, and the Word was God... In him was life, and the life was the light of men."</div><div class="v-ref">John 1:1–4</div></div>
+      <div class="wr-verse"><div class="v-txt">"Before Abraham was, I AM" — Jesus assuming the divine name of Exodus 3:14; for Christian mystics, the eternal 'I AM' at the ground of the soul.</div><div class="v-ref">John 8:58</div></div>
+      <div class="wr-verse"><div class="v-txt">"Each person is tempted when he is lured and enticed by his own desire. Then desire, when it has conceived, gives birth to sin; and sin, when fully grown, brings forth death."</div><div class="v-ref">James 1:14–15</div></div>
+      <div class="wr-verse"><div class="v-txt">"The world is passing away along with its desires; but whoever does the will of God abides forever."</div><div class="v-ref">1 John 2:17</div></div>
+      <div class="wr-verse"><div class="v-orig">Kyrie Iēsou Christe, eleēson me</div><div class="v-txt">The Jesus Prayer — "Lord Jesus Christ, have mercy on me" — repeated ceaselessly in Orthodox hesychasm until prayer "descends from the mind into the heart."</div><div class="v-ref">1 Thess. 5:17; The Way of a Pilgrim; Philokalia</div></div>
+    </div></details>
+
+    <details class="wr-sub"><summary>Principal Rituals</summary><div class="wr-sub-body">
+      <ul>
+        <li><b>Baptism</b> — initiation by water in the name of the Trinity; <b>Eucharist / Holy Communion</b> — the central rite of bread and wine, "do this in remembrance of me" (Luke 22:19).</li>
+        <li><b>The liturgical year</b> — Advent, Christmas, Lent (40-day fast), Holy Week, Easter, Pentecost.</li>
+        <li><b>Daily prayer</b> — the Lord's Prayer; the divine office/liturgy of the hours; the rosary (Catholic); the Jesus Prayer (Orthodox).</li>
+        <li><b>Confession, marriage, ordination, anointing</b> — sacraments marking life's passages.</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Sub-Traditions &amp; Their Philosophy</summary><div class="wr-sub-body">
+      <div class="wr-branch"><b>Roman Catholicism</b><div class="b-lead">The Popes; Augustine, Aquinas; Francis of Assisi, Ignatius of Loyola</div><p>Grace mediated through seven sacraments and apostolic succession; faith and reason as two wings (Fides et Ratio); the largest single religious body on earth.</p></div>
+      <div class="wr-branch"><b>Eastern Orthodoxy</b><div class="b-lead">Athanasius, the Cappadocians, Gregory Palamas; the Ecumenical Patriarchs</div><p>Salvation as theosis — deification: "God became man so that man might become god" (Athanasius, On the Incarnation 54). Hesychast prayer of the heart; the distinction of God's unknowable essence and knowable energies.</p></div>
+      <div class="wr-branch"><b>Protestantism</b><div class="b-lead">Luther, Calvin, Wesley; Barth (modern)</div><p>Sola scriptura, sola fide, sola gratia: scripture alone, justification by faith alone, grace alone; the priesthood of all believers. Branches from Lutheran and Reformed to Anglican, Methodist, Baptist, Pentecostal.</p></div>
+      <div class="wr-branch"><b>The mystical stream</b><div class="b-lead">Dionysius, Eckhart, John of the Cross, the Cloud of Unknowing</div><p>Apophatic theology: God beyond every concept, approached by unknowing and the dark night; Eckhart's "ground of the soul" where "God's ground and my ground are one ground" (Sermon 5b) — the strand most cited in Vedāntic comparison, and the one that drew ecclesiastical censure.</p></div>
+    
+      <p class="wr-note" style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border);"><b>Why Christianity split:</b> The Great Schism of <span class="hl-date">1054 CE</span> (<span class="hl-date">~970 years ago</span>) divided Catholic and Orthodox Christianity primarily over papal authority and the filioque clause; the Protestant Reformation of <span class="hl-date">1517 CE</span> (<span class="hl-date">~510 years ago</span>), begun by Martin Luther, split over doctrine (justification by faith) and authority (scripture vs. church tradition).</p>
+    </div></details>
+
+    <div class="wr-ved">
+      <h5>Vedāntic Comparison</h5>
+      <ul>
+        <li><b>Shared:</b> the Logos of John 1 — the divine Word through whom all is made — invites comparison with śabda-brahman and <i>Īśvara</i>; "the Kingdom of God is within you" with the indwelling <i>Ātman</i>; theosis and Eckhart's one ground with <i>jīva</i>-brahma-aikya; James 1:14–15's desire→sin→death sequence is nearly verse-for-verse the Gītā's 2.62–63; the Jesus Prayer functions as <i>japa</i>.</li>
+        <li><b>The Trinity read through kṣara–akṣara–uttama <i>puruṣa</i>:</b> the Gītā names three orders of being — kṣara <i>puruṣa</i>, the perishable, "all beings" (15.16); akṣara <i>puruṣa</i>, the imperishable, changeless witness (15.16); and beyond both, the uttama <i>puruṣa</i>, the Supreme Person who "pervades and sustains the three worlds" as their imperishable Lord (15.17–18). As a devotional analogy — not a claimed doctrinal equivalence, since the Trinity is one God in three co-equal, co-eternal Persons while the Gītā's triad is a graded ontology — the Son incarnate in history maps to the kṣara register (God entering the perishable, embodied world); the Holy Spirit, immanent and indwelling every heart ("the Kingdom of God is within you," Luke 17:21), maps to the akṣara register (the changeless presence within the changing); and the Father, the unseen source "beyond" from whom the Son and Spirit proceed, maps to the uttama <i>puruṣa</i>, the Supreme beyond even the imperishable witness. This is offered as an illuminating parallel in structure, not as a claim that either tradition intends the other's metaphysics.</li>
+        <li><b>The paradox of losing to find:</b> "Whoever finds his life will lose it, and whoever loses his life for my sake will find it" (Matthew 10:39; cf. 16:25, Mark 8:35, Luke 17:33, John 12:25) states, in Christian idiom, the same reversal the Gītā gives as niṣkāma <i>karma</i> — surrendering the small, ego-identified self (<i>jīva</i>) is exactly how the larger Self is found. Vedānta would read "life" here as ahaṅkāra (ego-identification with the body-mind), not biological life; "finding" it is Self-realisation.</li>
+        <li><b>Divergence:</b> mainstream doctrine keeps the Creator–creature line intact even in union: theosis is participation in God's energies, never identity of essence. Salvation is by grace through Christ's historical incarnation and atonement — a unique, unrepeatable event, not a timeless truth each soul verifies; sin, not ignorance, is the root problem; and one earthly life, not <i>saṁsāra</i>, frames the drama.</li>
+      </ul>
+    </div>
+  </div>
+</details>
+
+<!-- ═══════════ ISLAM ═══════════ -->
+<details class="wr-rel" data-family="abrahamic" id="rel-islam">
+  <summary>
+    <div class="wr-glyph">☪</div>
+    <div class="wr-rel-head"><h3>Islam</h3><p>Surrender to the One — "there is no god but God"</p></div>
+    <div class="wr-rel-meta"><span class="fam">Abrahamic</span><br><span class="hl-date">610 CE</span> →</div>
+  </summary>
+  <div class="wr-rel-body">
+
+    <details class="wr-sub" open><summary>Introduction &amp; Key Messages</summary><div class="wr-sub-body">
+      <p>Islam ("surrender") teaches submission to the one God (Allah — simply "the God"), whose final revelation came through the Prophet Muḥammad in the Qur'an. Its axis is <i>tawḥīd</i>, the absolute unity of God; its programme, a life of remembrance, prayer, charity, and moral accountability before the Day of Judgment.</p>
+      <ul>
+        <li><b>Tawḥīd:</b> "Say: He is Allah, the One; Allah, the Eternal Refuge; He neither begets nor is born, nor is there to Him any equivalent" (Qur'an 112).</li>
+        <li><b>The five pillars:</b> <i>shahāda</i> (testimony), <i>ṣalāt</i> (prayer), <i>zakāt</i> (alms), <i>ṣawm</i> (Ramadan fast), <i>ḥajj</i> (pilgrimage).</li>
+        <li><b>Nearness of God:</b> "We are nearer to him than his jugular vein" (Qur'an 50:16).</li>
+        <li><b>Remembrance:</b> "Verily, in the remembrance of Allah do hearts find rest" (Qur'an 13:28).</li>
+      <li><b>Key principles:</b> <i>tawḥīd</i> — the absolute oneness and incomparability of God; islām, submission of the self to God's will, as the root meaning of the religion's name; the Five Pillars as the ritual skeleton of practice; in Sufism, <i>fanāʾ</i> (annihilation of the ego-self) followed by <i>baqāʾ</i> (subsistence in God) as the contemplative goal.</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Key Teachers &amp; Leaders</summary><div class="wr-sub-body">
+      <ul>
+        <li><b>Prophet Muḥammad</b> (<span class="hl-date">570–632 CE</span>) — the "Seal of the Prophets"; the four Rightly-Guided Caliphs; <b>ʿAlī ibn Abī Ṭālib</b> — first Shia Imam.</li>
+        <li><b>Jurist-founders</b> — Abū Ḥanīfa, Mālik, al-Shāfiʿī, Ibn Ḥanbal (the four Sunni law schools).</li>
+        <li><b>Al-Ghazālī</b> (1058–1111) — reconciled law, theology, and Sufism (Iḥyāʾ ʿUlūm al-Dīn).</li>
+        <li><b>Ibn ʿArabī</b> (1165–1240) — "the Greatest Master" of Sufi metaphysics; <b>Rūmī</b> (1207–1273) — the Mathnawī, "the Qur'an in Persian."</li>
+        <li><b>Philosophers</b> — al-Fārābī, Ibn Sīnā (Avicenna), Ibn Rushd (Averroes), Mullā Ṣadrā.</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Scriptures</summary><div class="wr-sub-body">
+      <ul>
+        <li><b>The Qur'an</b> — 114 sūras revealed over 23 years; recited, memorised, and calligraphed as the direct speech of God.</li>
+        <li><b>Hadith</b> — reports of the Prophet's words and deeds (Ṣaḥīḥ al-Bukhārī, Muslim, and other collections); basis of the Sunnah.</li>
+        <li><b>Sufi classics</b> — Rūmī's Mathnawī, Ibn ʿArabī's Fuṣūṣ al-Ḥikam, ʿAṭṭār's Conference of the Birds.</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Defining Verses</summary><div class="wr-sub-body">
+      <div class="wr-verse"><div class="v-orig">lā ilāha illa-llāh, muḥammadun rasūlu-llāh</div><div class="v-txt">The <i>shahāda</i>: "There is no god but God; Muḥammad is the messenger of God" — Sufis read its first half as the negation of all that is other than the Real (al-Ḥaqq).</div><div class="v-ref">Cf. Qur'an 3:18; 47:19</div></div>
+      <div class="wr-verse"><div class="v-orig">Allāhu nūru s-samāwāti wa-l-arḍ</div><div class="v-txt">"God is the Light of the heavens and the earth... Light upon Light; God guides to His Light whom He wills."</div><div class="v-ref">Qur'an 24:35 (Āyat an-Nūr)</div></div>
+      <div class="wr-verse"><div class="v-orig">huwa-l-awwalu wa-l-ākhiru wa-ẓ-ẓāhiru wa-l-bāṭin</div><div class="v-txt">"He is the First and the Last, the Manifest and the Hidden; and He has knowledge of all things."</div><div class="v-ref">Qur'an 57:3</div></div>
+      <div class="wr-verse"><div class="v-txt">"But as for he who feared the standing before his Lord and restrained the soul from desire — indeed, Paradise will be his refuge."</div><div class="v-ref">Qur'an 79:40–41</div></div>
+    </div></details>
+
+    <details class="wr-sub"><summary>Principal Rituals</summary><div class="wr-sub-body">
+      <ul>
+        <li><b>Ṣalāt</b> — five daily prayers facing Mecca, preceded by ablution (wuḍūʾ); Friday congregational prayer (jumuʿah).</li>
+        <li><b>Ṣawm</b> — the dawn-to-dusk fast of Ramadan, ending in ʿĪd al-Fiṭr; <b><i>ḥajj</i></b> — pilgrimage to Mecca, with ʿĪd al-Aḍḥā.</li>
+        <li><b>Zakāt</b> — obligatory alms (2.5% of savings); <b>dhikr</b> — remembrance of God's names, elaborated in Sufi orders into communal litanies and (in the Mevlevi order) the whirling samāʿ.</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Sub-Traditions &amp; Their Philosophy</summary><div class="wr-sub-body">
+      <div class="wr-branch"><b>Sunni Islam (~85–90%)</b><div class="b-lead">The four law schools; al-Ashʿarī &amp; al-Māturīdī (theology)</div><p>Authority rests in Qur'an, Sunnah, and the consensus of the community; the caliphate as historical, not divinely appointed, leadership.</p></div>
+      <div class="wr-branch"><b>Shia Islam</b><div class="b-lead">ʿAlī and the Imams; Jaʿfar al-Ṣādiq; Mullā Ṣadrā (philosophy)</div><p>Leadership belongs to the Prophet's household through divinely guided Imams; Twelver, Ismaili, and Zaydi branches; a rich philosophical tradition of existence and gradation of being.</p></div>
+      <div class="wr-branch"><b>Sufism (taṣawwuf — the mystical dimension across both)</b><div class="b-lead">Rābiʿa, al-Junayd, al-Ḥallāj, al-Ghazālī, Ibn ʿArabī, Rūmī; orders: Qādirī, Chishtī, Naqshbandī, Mevlevī</div><p>The path (ṭarīqa) of purifying the nafs (ego-soul) through dhikr and love until only the Real remains — <i>fanāʾ</i> (extinction of self) and <i>baqāʾ</i> (subsistence in God). Ibn ʿArabī's waḥdat al-wujūd ("unity of existence") holds that nothing truly exists but God — the Islamic doctrine closest to Advaita, and controversial within Islam for that very reason.</p></div>
+    
+      <p class="wr-note" style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border);"><b>Why Islam split:</b> Sunni and Shia divided immediately upon the Prophet Muḥammad's death in <span class="hl-date">632 CE</span> (<span class="hl-date">~1,394 years ago</span>) over succession — whether the caliphate should pass by community consensus (Sunni) or through the Prophet's bloodline via ʿAlī (Shia). Sufism arose later as a devotional/mystical current within both, not a competing sect.</p>
+    </div></details>
+
+    <div class="wr-ved">
+      <h5>Vedāntic Comparison</h5>
+      <ul>
+        <li><b>Shared:</b> "He is the First and the Last, the Manifest and the Hidden" (57:3) is structurally the Upaniṣadic "All this is <i>Brahman</i>" (Chāndogya 3.14.1) spoken in a theistic key; the Light Verse parallels jyotiṣāṁ jyotiḥ, "Light of lights" (BG 13.17; Muṇḍaka 2.2.9); <i>fanāʾ</i> resembles the dissolution of ahaṅkāra; dhikr functions as <i>japa</i>; the nafs to be restrained (79:40) is the unmastered manas.</li>
+        <li><b>Divergence:</b> <i>tawḥīd</i> is God's uniqueness, not the soul's identity with God — al-Ḥallāj's "anā al-Ḥaqq" ("I am the Real") cost him his life (<span class="hl-date">922 CE</span>), and mainstream theology reads waḥdat al-wujūd cautiously. Revelation closes with a final prophet; law (sharīʿa) structures the path; and creation ex nihilo replaces beginningless <i>saṁsāra</i>. Vedānta's claim is verified identity; Islam's, perfected servanthood (ʿubūdiyya).</li>
+      </ul>
+    </div>
+  </div>
+</details>
+
+<!-- ═══════════ ZOROASTRIANISM ═══════════ -->
+<details class="wr-rel" data-family="iranian" id="rel-zoroastrianism">
+  <summary>
+    <div class="wr-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.9 2.8-.4 4.3-1.7 5.8C8.9 9.4 7.4 11 7.4 14a4.9 4.9 0 0 0 2.5 4.4c-.3-.7-.4-1.5-.2-2.3.3-1.4 1.3-2.4 2.3-3.4.7-.8 1.5-1.6 1.9-2.6 1.2 1.4 2.7 3.3 2.7 5.6 0 1-.3 1.9-.8 2.7A5 5 0 0 0 18.6 14c0-3.2-1.6-5.2-3.2-7C13.9 5.3 12.5 3.9 12 2z"/><path d="M12.1 21.8c-1.6 0-2.9-1.2-2.9-2.9 0-1.4 1-2.4 1.9-3.3.6-.6 1.2-1.2 1.5-1.9.9 1.1 2.3 2.7 2.3 4.4 0 2-1.2 3.7-2.8 3.7z" opacity=".55"/></svg></div>
+    <div class="wr-rel-head"><h3>Zoroastrianism</h3><p>Good thoughts, good words, good deeds — the religion of the wise Lord</p></div>
+    <div class="wr-rel-meta"><span class="fam">Iranian</span><br><span class="hl-date">c. 1200 BCE</span> →</div>
+  </summary>
+  <div class="wr-rel-body">
+
+    <details class="wr-sub" open><summary>Introduction &amp; Key Messages</summary><div class="wr-sub-body">
+      <p>Among the oldest prophetic religions, founded by Zarathustra (Zoroaster) in ancient Iran. Ahura Mazdā, the Wise Lord, is the wholly good creator; existence is a moral battlefield between truth (<i>aša</i>) and the lie (<i>druj</i>), and every person's free choice tips the cosmic balance. Its eschatology — judgment, resurrection, a final renovation of the world — profoundly influenced Second-Temple Judaism and, through it, Christianity and Islam.</p>
+      <ul>
+        <li><b>The triple ethic:</b> humata, hūxta, huvaršta — good thoughts, good words, good deeds.</li>
+        <li><b>Radical free choice:</b> "Reflect with a clear mind — man by man for himself — upon the two choices of decision" (Yasna 30.2).</li>
+        <li><b>Fire as icon of truth</b> — not worshipped, but venerated as the purest symbol of Ahura Mazdā's light.</li>
+      <li><b>Key principles:</b> a stark ethical dualism between <i>aša</i> (truth, cosmic order) and <i>druj</i> (the Lie); humanity's free moral choice between the two as the central drama of existence; good thoughts, good words, good deeds (humata, hūxta, huvaršta) as the practical ethic; a linear cosmic history moving toward frašō-kereti, the final "making wonderful" of the world.</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Key Teachers, Scriptures &amp; Rituals</summary><div class="wr-sub-body">
+      <ul>
+        <li><b>Zarathustra</b> — author of the Gāthās, seventeen hymns at the core of the <b>Avesta</b> (Yasna, Visperad, Vendidad, Yashts); later Pahlavi literature (Bundahishn, Dēnkard).</li>
+        <li><b>High priests (dasturs)</b> of the Sasanian era such as <b>Tansar and Kartir</b> shaped the state church; modern Parsi dasturs preserve the tradition in India.</li>
+        <li><b>Rituals:</b> the <b>navjote</b> initiation (investiture with sacred shirt and cord — sudreh and kusti, retied with prayers five times daily); the Yasna liturgy before the sacred fire; <b>Nowruz</b>, the new-year festival; exposure of the dead in towers of silence (dakhma) to avoid polluting the elements.</li>
+      </ul>
+      <div class="wr-verse"><div class="v-txt">"I profess myself a worshipper of Mazdā, a follower of Zarathustra, rejecting the daēvas, accepting the Ahuric doctrine... I praise good thoughts, good words, good deeds."</div><div class="v-ref">Fravarānē (creed), Yasna 12.1, 8–9</div></div>
+    </div></details>
+
+    <details class="wr-sub"><summary>Sub-Traditions</summary><div class="wr-sub-body">
+      <div class="wr-branch"><b>Parsis &amp; Iranis (India)</b><div class="b-lead">Dastur communities of Mumbai and Gujarat since c. 8th–10th cent. CE</div><p>The diaspora that preserved the faith after the Arab conquest; calendar differences (Shahenshahi, Kadmi, Fasli) mark the main internal divisions.</p></div>
+      <div class="wr-branch"><b>Zurvanism (historical)</b><div class="b-lead">Sasanian-era theologians</div><p>A speculative branch deriving both good and evil spirits from Zurvān, infinite Time — an ancient meditation on what stands beyond duality.</p></div>
+    
+      <p class="wr-note" style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border);"><b>Why it split:</b> Zurvanism arose within Sasanian-era Zoroastrianism (c. 4th–6th cent. CE, <span class="hl-date">~1,600 years ago</span>) over doctrine — whether Time (Zurvān) is a prior, neutral principle from which both Ahura Mazdā and Angra Mainyu emerge, softening the religion's strict ethical dualism.</p>
+    </div></details>
+
+    <div class="wr-ved">
+      <h5>Vedāntic Comparison</h5>
+      <ul>
+        <li><b>Shared:</b> the Avesta and the Ṛgveda are sister literatures — Avestan and Vedic Sanskrit are nearly mutually intelligible, ahura/asura, yasna/<i>yajña</i>, <i>aša</i>/<i>ṛta</i> correspond directly. Aša as cosmic-moral order is the Vedic <i>ṛta</i>; fire veneration parallels Agni; the kusti prayers parallel sandhyā-vandana with the sacred thread.</li>
+        <li><b>Divergence:</b> Zoroastrian thought is resolutely ethical-dualist and world-affirming: evil is a real cosmic adversary to be fought, not ignorance to be dispelled; history moves once toward a final renovation, with no <i>saṁsāra</i> and no doctrine of the soul's identity with the Godhead.</li>
+      </ul>
+    </div>
+  </div>
+</details>
+
+<!-- ═══════════ TAOISM ═══════════ -->
+<details class="wr-rel" data-family="eastasian" id="rel-taoism">
+  <summary>
+    <div class="wr-glyph">☯</div>
+    <div class="wr-rel-head"><h3>Taoism (Daoism)</h3><p>The Way that can be spoken is not the eternal Way</p></div>
+    <div class="wr-rel-meta"><span class="fam">East Asian</span><br>c. 6th–4th cent. BCE →</div>
+  </summary>
+  <div class="wr-rel-body">
+
+    <details class="wr-sub" open><summary>Introduction &amp; Key Messages</summary><div class="wr-sub-body">
+      <p>Taoism centres on the Tao (Dào, "the Way") — the nameless, inexhaustible source and pattern of all things — and on living in effortless accord with it. Where Confucianism orders society, Taoism returns to nature, spontaneity, and the uncarved block.</p>
+      <ul>
+        <li><b>Wu-wei</b> — non-forcing, actionless action: "The Tao does nothing, yet nothing is left undone" (Tao Te Ching 37).</li>
+        <li><b>Softness overcomes hardness</b> — water, the weakest thing, wears down the strongest (TTC 43, 78).</li>
+        <li><b>Return</b> — all things flourish and return to the root; returning to the root is stillness (TTC 16).</li>
+        <li><b>Simplicity and contentment</b> — "He who knows he has enough is rich" (TTC 33).</li>
+      <li><b>Key principles:</b> the Tao as the nameless, formless source of all things, prior to and beyond language; <i>wu-wei</i> — effortless action aligned with the natural order rather than forced against it; the complementary polarity of yin and yang; returning to pu, the "uncarved block" of original simplicity, as the aim of self-cultivation.</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Key Teachers, Scriptures &amp; Rituals</summary><div class="wr-sub-body">
+      <ul>
+        <li><b>Laozi</b> (trad. 6th cent. BCE) — attributed author of the <b>Tao Te Ching</b> (Dàodéjīng); <b>Zhuangzi</b> (<span class="hl-date">c. 369–286 BCE</span>) — the philosopher of transformation and the butterfly dream; <b>Liezi</b>.</li>
+        <li><b>Religious Taoism</b> — Zhang Daoling (2nd cent. CE, Celestial Masters); Ge Hong (alchemy); the <b>Daozang</b> canon (~1,400 texts).</li>
+        <li><b>Rituals &amp; practices:</b> temple offerings and jiao festivals of cosmic renewal; internal alchemy (neidan); qigong and taijiquan as moving meditation; feng shui; veneration of immortals (xian).</li>
+      </ul>
+      <div class="wr-verse"><div class="v-orig">dào kě dào, fēi cháng dào</div><div class="v-txt">"The Tao that can be told is not the eternal Tao; the name that can be named is not the eternal name. The nameless is the origin of heaven and earth."</div><div class="v-ref">Tao Te Ching, ch. 1</div></div>
+      <div class="wr-verse"><div class="v-txt">"There is no greater disaster than not knowing contentment; no greater calamity than the desire to acquire."</div><div class="v-ref">Tao Te Ching, ch. 46</div></div>
+      <div class="wr-verse"><div class="v-txt">"He who conquers others is strong; he who conquers himself is mighty."</div><div class="v-ref">Tao Te Ching, ch. 33</div></div>
+    </div></details>
+
+    <details class="wr-sub"><summary>Sub-Traditions</summary><div class="wr-sub-body">
+      <div class="wr-branch"><b>Philosophical Taoism (Daojia)</b><div class="b-lead">Laozi, Zhuangzi</div><p>The contemplative reading: alignment with the Tao through simplicity, stillness, and <i>wu-wei</i>; hugely influential on Chan/Zen Buddhism.</p></div>
+      <div class="wr-branch"><b>Religious Taoism (Daojiao)</b><div class="b-lead">Zhang Daoling (Celestial Masters); Wang Chongyang (Quanzhen, 12th cent.)</div><p>Liturgical and alchemical traditions seeking longevity and immortality; Quanzhen ("Complete Perfection") monasticism blends Taoist meditation with Buddhist and Confucian elements.</p></div>
+    
+      <p class="wr-note" style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border);"><b>Why it split:</b> Philosophical Taoism (Daojia) and organised religious Taoism (Daojiao — the Celestial Masters from the 2nd cent. CE, <span class="hl-date">~1,850 years ago</span>; Quanzhen from the 12th cent. CE, <span class="hl-date">~850 years ago</span>) diverged as the contemplative teaching of Laozi and Zhuangzi was institutionalised into liturgy, alchemy, and a priesthood.</p>
+    </div></details>
+
+    <div class="wr-ved">
+      <h5>Vedāntic Comparison</h5>
+      <ul>
+        <li><b>Shared:</b> "The Tao that can be told is not the eternal Tao" is the apophatic move of "yato vāco nivartante" — "whence words turn back, with the mind, not reaching it" (Taittirīya 2.9.1). The nameless source of heaven and earth parallels nirguṇa <i>Brahman</i> as against <i>Īśvara</i>, the named. Wu-wei resonates with naiṣkarmya — actionless action (BG 4.18); TTC 33's self-conquest with BG 6.5–6; contentment (TTC 46) with saṁtoṣa.</li>
+        <li><b>Divergence:</b> the Tao is a way to be harmonised with, not a Self to be known as one's own "I"; there is no ātman-doctrine, no <i>karma</i>-rebirth framework in the classical texts, and the goal is sagely life (or, in religious Taoism, longevity and immortality) rather than <i>mokṣa</i> from <i>saṁsāra</i>.</li>
+      </ul>
+    </div>
+  </div>
+</details>
+
+<!-- ═══════════ CONFUCIANISM ═══════════ -->
+<details class="wr-rel" data-family="eastasian" id="rel-confucianism">
+  <summary>
+    <div class="wr-glyph">儒</div>
+    <div class="wr-rel-head"><h3>Confucianism</h3><p>The cultivation of humaneness — self, family, state, cosmos in harmony</p></div>
+    <div class="wr-rel-meta"><span class="fam">East Asian</span><br><span class="hl-date">551–479 BCE</span> →</div>
+  </summary>
+  <div class="wr-rel-body">
+
+    <details class="wr-sub" open><summary>Introduction &amp; Key Messages</summary><div class="wr-sub-body">
+      <p>Confucius (Kǒng Fūzǐ) taught a way of ethical self-cultivation radiating outward: rectify yourself, and family, state, and world fall into order (Great Learning). Heaven (Tiān) confers a moral nature; the noble person (jūnzǐ) perfects it through learning, ritual propriety, and humaneness.</p>
+      <ul>
+        <li><b>Rén</b> — humaneness, benevolence: "Do not impose on others what you yourself do not desire" (Analects 15.24) — the negative Golden Rule.</li>
+        <li><b>Lǐ</b> — ritual propriety: "To subdue oneself and return to propriety is rén" (Analects 12.1).</li>
+        <li><b>Filial piety (xiào)</b> and the five relationships as the school of virtue.</li>
+        <li><b>Learning without thought is labour lost;</b> thought without learning is perilous (Analects 2.15).</li>
+      <li><b>Key principles:</b> rén (humaneness/benevolence) as the cardinal virtue; lǐ (ritual propriety) as the trained expression of inner virtue in social form; the Five Relationships (ruler-subject, father-son, husband-wife, elder-younger sibling, friend-friend) as the structure of a harmonious society; <i>junzi</i>, the "noble person," as the ethical ideal achieved through lifelong self-cultivation rather than metaphysical liberation.</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Key Teachers, Scriptures &amp; Rituals</summary><div class="wr-sub-body">
+      <ul>
+        <li><b>Confucius</b> (<span class="hl-date">551–479 BCE</span>); <b>Mencius</b> (<span class="hl-date">372–289 BCE</span>) — human nature is originally good; <b>Xunzi</b> (<span class="hl-date">c. 310–235 BCE</span>) — goodness is achieved by cultivation.</li>
+        <li><b>Neo-Confucians</b> — Zhu Xi (1130–1200), synthesiser of the Four Books curriculum; Wang Yangming (1472–1529), unity of knowledge and action, innate knowing (liángzhī).</li>
+        <li><b>Scriptures:</b> the <b>Four Books</b> (Analects, Mencius, Great Learning, Doctrine of the Mean) and <b>Five Classics</b> (Odes, Documents, Rites, Changes/I Ching, Spring &amp; Autumn Annals).</li>
+        <li><b>Rituals:</b> ancestral veneration at family altars; rites of capping, marriage, mourning (three years for parents); temple ceremonies honouring Confucius; the lǐ pervading everyday etiquette as spiritual discipline.</li>
+      </ul>
+      <div class="wr-verse"><div class="v-txt">"What Heaven confers is called the nature; following the nature is called the Way; cultivating the Way is called instruction."</div><div class="v-ref">Doctrine of the Mean (Zhōngyōng), ch. 1</div></div>
+      <div class="wr-verse"><div class="v-txt">"At fifteen I set my heart on learning... at seventy I could follow my heart's desire without overstepping the line."</div><div class="v-ref">Analects 2.4</div></div>
+    </div></details>
+
+    <details class="wr-sub"><summary>Sub-Schools</summary><div class="wr-sub-body">
+      <div class="wr-branch"><b>Classical school</b><div class="b-lead">Mencius vs. Xunzi</div><p>The founding debate on human nature — innately good and needing nurture, or wayward and needing form — frames all later Chinese moral psychology.</p></div>
+      <div class="wr-branch"><b>Neo-Confucianism (Lǐxué / Xīnxué)</b><div class="b-lead">Zhu Xi (School of Principle); Wang Yangming (School of Mind)</div><p>A metaphysical renewal answering Buddhism: all things share one principle (lǐ) manifest through vital force (qì); for Wang, the mind itself is principle, and sagehood is recovering the innate luminous knowing — the Confucian strand closest to Vedāntic idiom.</p></div>
+    
+      <p class="wr-note" style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border);"><b>Why it split:</b> Mencius and Xunzi (4th–3rd cent. BCE, <span class="hl-date">~2,300 years ago</span>) diverged over whether human nature is originally good or needs correction; Neo-Confucianism split again between Zhu Xi's principle (li, 12th cent. CE, <span class="hl-date">~850 years ago</span>) and Wang Yangming's innate moral knowing (liángzhī, 15th–16th cent. CE, <span class="hl-date">~500 years ago</span>).</p>
+    </div></details>
+
+    <div class="wr-ved">
+      <h5>Vedāntic Comparison</h5>
+      <ul>
+        <li><b>Shared:</b> the Doctrine of the Mean's arc — Heaven-conferred nature → the Way → cultivation — parallels svarūpa, <i>dharma</i>, and sādhana; "subduing oneself" (Analects 12.1) is ego-discipline; Wang Yangming's innate knowing resembles the ever-present witness-intelligence; ritual as transformative discipline mirrors <i>karma</i>-<i>yoga</i>'s sanctification of action.</li>
+        <li><b>Divergence:</b> Confucianism is deliberately this-worldly — "While you do not know life, how can you know about death?" (Analects 11.12). There is no liberation-doctrine, no analysis of consciousness as such, and the perfected state is the sage within society, not the jīvanmukta beyond it.</li>
+      </ul>
+    </div>
+  </div>
+</details>
+
+<!-- ═══════════ TIBETAN BUDDHISM & BÖN ═══════════ -->
+<details class="wr-rel" data-family="dharmic" id="rel-tibetan">
+  <summary>
+    <div class="wr-glyph">ༀ</div>
+    <div class="wr-rel-head"><h3>Tibetan Tradition (Vajrayāna &amp; Bön)</h3><p>The clear-light nature of mind — tantra, compassion, and the art of dying</p></div>
+    <div class="wr-rel-meta"><span class="fam">Dharmic</span><br>7th–8th cent. CE →</div>
+  </summary>
+  <div class="wr-rel-body">
+
+    <details class="wr-sub" open><summary>Introduction &amp; Key Messages</summary><div class="wr-sub-body">
+      <p>Tibet received late Indian Buddhism whole — Madhyamaka philosophy, monastic discipline, and tantra — and fused it with the indigenous Bön tradition into a complete civilisation of the inner life. Its distinctive claims: the passions can be transmuted rather than merely renounced; the mind's ultimate nature is primordially pure luminosity; and death itself, mapped in the bardo teachings, is a supreme opportunity for liberation.</p>
+      <ul>
+        <li><b>Bodhicitta</b> — the resolve to attain awakening for the sake of all beings governs every practice.</li>
+        <li><b>Emptiness and appearance are inseparable</b> — form is emptiness, emptiness is form (Heart Sūtra).</li>
+        <li><b>The nature of mind is clear light</b> (ösel), obscured only adventitiously — recognise it, and buddhahood is not produced but uncovered.</li>
+        <li><b>Guru-<i>yoga</i></b> — the teacher embodies the awakened state; devotion transmits recognition.</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Key Teachers, Scriptures &amp; Rituals</summary><div class="wr-sub-body">
+      <ul>
+        <li><b>Padmasambhava</b> ("Guru Rinpoche," 8th cent.) and <b>Śāntarakṣita</b> — established Buddhism at Samye; <b>Atiśa</b> (982–1054) — the graded path (lamrim) tradition.</li>
+        <li><b>Marpa and Milarepa</b> (11th cent.) — Kagyu founders; Milarepa's songs are Tibet's beloved poetry of realisation.</li>
+        <li><b>Tsongkhapa</b> (1357–1419) — Gelug founder; <b>Longchenpa</b> (1308–1364) — supreme systematiser of Dzogchen; the <b>Dalai Lamas</b> — emanations of Avalokiteśvara.</li>
+        <li><b>Scriptures:</b> Kangyur &amp; Tengyur; Bardo Thödol; Longchenpa's Seven Treasuries; Śāntideva's Bodhicaryāvatāra (memorised across all schools).</li>
+        <li><b>Rituals:</b> preliminary practices (ngöndro — 100,000 prostrations, mantras, maṇḍala offerings); deity-<i>yoga</i> with visualisation and mantra; sand-maṇḍala construction and dissolution; prayer flags and wheels; phowa (consciousness-transference at death); Monlam and Losar festivals.</li>
+      </ul>
+      <div class="wr-verse"><div class="v-orig">oṁ maṇi padme hūṁ</div><div class="v-txt">"The jewel in the lotus" — compassion (the jewel, method) inseparable from wisdom (the lotus, emptiness); the mantra carved on stones across the Himalayas.</div><div class="v-ref">Kāraṇḍavyūha Sūtra; universal Tibetan usage</div></div>
+      <div class="wr-verse"><div class="v-txt">"O nobly-born, listen. Now you are experiencing the radiance of the clear light of pure reality. Recognise it... Your own mind, luminous, empty, inseparable from the great body of radiance, is itself the very reality."</div><div class="v-ref">Bardo Thödol (Tibetan Book of the Dead), first bardo instruction (Evans-Wentz tr., adapted)</div></div>
+    </div></details>
+
+    <details class="wr-sub"><summary>Schools &amp; Their Philosophy</summary><div class="wr-sub-body">
+      <div class="wr-branch"><b>Nyingma</b><div class="b-lead">Padmasambhava, Longchenpa, Jigme Lingpa; Dilgo Khyentse (modern)</div><p>"The Ancients": nine-vehicle system crowned by Dzogchen, the Great Perfection — direct introduction to rigpa, pristine awareness, beyond effort and fabrication.</p></div>
+      <div class="wr-branch"><b>Kagyu</b><div class="b-lead">Marpa, Milarepa, Gampopa; the Karmapas</div><p>The practice lineage of Mahāmudrā — resting in the mind's nature — and the six yogas of Nāropa (inner heat, dream, clear light, bardo...).</p></div>
+      <div class="wr-branch"><b>Sakya</b><div class="b-lead">Sakya Pandita; the Khön lineage</div><p>Scholarly lineage of "path and fruit" (lamdre), holding view and result inseparable.</p></div>
+      <div class="wr-branch"><b>Gelug</b><div class="b-lead">Tsongkhapa; the Dalai and Panchen Lamas</div><p>"The virtuous way": rigorous Madhyamaka dialectics, monastic discipline, and the graded path; politically dominant since the 17th century.</p></div>
+      <div class="wr-branch"><b>Bön</b><div class="b-lead">Tonpa Shenrab (legendary founder); Yungdrung Bön monasteries</div><p>Tibet's pre-Buddhist religion, later systematised in dialogue with Buddhism; preserves its own Dzogchen transmission (Zhang Zhung Nyen Gyud).</p></div>
+    
+      <p class="wr-note" style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border);"><b>Why it split:</b> The Tibetan schools separate mainly by transmission lineage and translation period rather than doctrinal rupture — Nyingma ("old") traces to the first diffusion of Buddhism into Tibet (8th cent. CE, <span class="hl-date">~1,250 years ago</span>), while Kagyu, Sakya, and Gelug arose from the later diffusion (11th–15th cent. CE, ~950–550 years ago), each following different teacher lineages and monastic reforms (Gelug founded by Tsongkhapa, <span class="hl-date">c. 1409 CE</span>, <span class="hl-date">~617 years ago</span>).</p>
+    </div></details>
+
+    <div class="wr-ved">
+      <h5>Vedāntic Comparison</h5>
+      <ul>
+        <li><b>Shared:</b> Dzogchen's rigpa — self-luminous, unfabricated awareness that need only be recognised — is the closest structural parallel to the sākṣī and to Ramana's teaching in any tradition: liberation as recognition of what already is, not attainment of something new (compare "the blissful Self is already attained" in this site's Yoga Sūtras study). The bardo doctrine elaborates what the <i>Upaniṣads</i> sketch of the soul's journey (Bṛhadāraṇyaka 4.4.1–7); guru-<i>yoga</i> parallels the Vedāntic guru-paramparā.</li>
+        <li><b>Divergence:</b> Tibetan masters insist rigpa is empty of self-nature — luminosity and emptiness inseparable — and explicitly refute the ātman as a subtle reification (Madhyamaka critiques of Vedānta appear in the Tengyur). The 8th-century Samye debate settled Tibet's path as gradual and analytic as much as sudden; and compassion-method (bodhicitta) has a doctrinal centrality that <i>jñāna</i>-centric Advaita assigns differently.</li>
+      </ul>
+    </div>
+  </div>
+</details>
+
+<!-- ═══════════ GRECO-ROMAN PHILOSOPHY ═══════════ -->
+<details class="wr-rel" data-family="western" id="rel-grecoroman">
+  <summary>
+    <div class="wr-glyph">Φ</div>
+    <div class="wr-rel-head"><h3>Greco-Roman Philosophy</h3><p>Know thyself — from the Stoic citadel to Plotinus' One</p></div>
+    <div class="wr-rel-meta"><span class="fam">Western</span><br><span class="hl-date">c. 585 BCE</span> – 3rd cent. CE</div>
+  </summary>
+  <div class="wr-rel-body">
+
+    <details class="wr-sub" open><summary>Introduction &amp; Key Messages</summary><div class="wr-sub-body">
+      <p>Greek and Roman philosophy was not academic exercise but a way of life (as Pierre Hadot showed): schools were spiritual communities with daily disciplines aimed at <i>eudaimonia</i> — flourishing through wisdom. Two currents matter most for this study: Stoicism, the Roman empire's practical <i>yoga</i> of the mind, and Platonism, culminating in Plotinus' mystical ascent to the One.</p>
+      <ul>
+        <li><b>Gnōthi seauton</b> — "Know thyself" (Delphic maxim): the founding imperative of the whole tradition.</li>
+        <li><b>The dichotomy of control</b> — some things are up to us (judgment, desire, aversion), others are not (body, property, reputation); freedom lies in the first (Epictetus, Enchiridion 1).</li>
+        <li><b>Live according to nature</b> — the Stoic logos pervading the cosmos is the same reason in us.</li>
+        <li><b>The ascent of the soul</b> — from beautiful things to Beauty itself (Plato, Symposium 210–211); from soul to Intellect to the One (Plotinus).</li>
+      <li><b>Key principles:</b> the Stoic logos — a rational cosmic order to which the sage aligns the will, distinguishing what is "up to us" from what is not; the Platonic Form of the Good, of which the visible world is a shadow (the Cave); Plotinus's doctrine of emanation from the One and the soul's return to it by progressive "cutting away" of multiplicity; <i>eudaimonia</i> (flourishing) as the shared goal, pursued by reason (Stoics/Platonists) or by measured pleasure (Epicureans).</li>
+      </ul>
+    </div></details>
+
+    <details class="wr-sub"><summary>Key Teachers &amp; Writings</summary><div class="wr-sub-body">
+      <ul>
+        <li><b>Socrates</b> (<span class="hl-date">469–399 BCE</span>) — the examined life; <b>Plato</b> (<span class="hl-date">428–348 BCE</span>) — the Forms, the Good beyond being (Republic 509b); <b>Aristotle</b> — virtue as excellence of the rational soul, contemplation (theōria) as the highest life (Nicomachean Ethics X).</li>
+        <li><b>Stoics</b> — Zeno of Citium (founder, <span class="hl-date">c. 300 BCE</span>); <b>Epictetus</b> (Discourses, Enchiridion); <b>Seneca</b> (Letters); <b>Marcus Aurelius</b> (Meditations — a Roman emperor's private sādhana journal).</li>
+        <li><b>Epicurus</b> (<span class="hl-date">341–270 BCE</span>) — happiness through simple pleasures, freedom from fear (ataraxia).</li>
+        <li><b>Plotinus</b> (<span class="hl-date">204–270 CE</span>) — the Enneads: all reality emanates from the ineffable One; the soul returns by turning inward.</li>
+      </ul>
+      <div class="wr-verse"><div class="v-txt">"Men are disturbed not by things, but by the opinions they form about things."</div><div class="v-ref">Epictetus, Enchiridion 5</div></div>
+      <div class="wr-verse"><div class="v-txt">"The happiness of your life depends upon the quality of your thoughts... The soul becomes dyed with the colour of its thoughts."</div><div class="v-ref">Marcus Aurelius, Meditations 5.16</div></div>
+      <div class="wr-verse"><div class="v-txt">"Cut away everything" (aphele panta) — Plotinus' instruction for knowing the One: strip off all form, all otherness, until the seer and the seen are no longer two.</div><div class="v-ref">Plotinus, Enneads V.3.17; cf. VI.9.11</div></div>
+    </div></details>
+
+    <details class="wr-sub"><summary>Schools ("Sub-Traditions") &amp; Practices</summary><div class="wr-sub-body">
+      <div class="wr-branch"><b>Stoicism</b><div class="b-lead">Zeno, Chrysippus, Epictetus, Seneca, Marcus Aurelius</div><p>Virtue is the only good; passions are errors of judgment to be examined and dissolved. Daily disciplines: morning rehearsal (premeditatio), evening self-examination (Seneca, On Anger 3.36), negative visualisation, the view from above.</p></div>
+      <div class="wr-branch"><b>Platonism &amp; Neoplatonism</b><div class="b-lead">Plato; Plotinus, Porphyry, Proclus</div><p>The sensible world images an intelligible order; the soul's homeland is above. Plotinus: the One beyond being and thought, known by unitive contemplation — "the flight of the alone to the Alone" (Enneads VI.9.11).</p></div>
+      <div class="wr-branch"><b>Epicureanism &amp; Skepticism</b><div class="b-lead">Epicurus, Lucretius; Pyrrho, Sextus Empiricus</div><p>Two more therapies of desire and opinion: limiting desires to the natural and necessary; suspending dogmatic judgment to attain tranquillity. (Pyrrho travelled to India with Alexander — ancient sources say he met the gymnosophists, the "naked philosophers.")</p></div>
+    
+      <p class="wr-note" style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border);"><b>Why it split:</b> Plato's Academy, the Stoic Painted Porch, Epicurus's Garden, and the Skeptic schools were rival, competing schools from their 4th–3rd cent. BCE (<span class="hl-date">~2,300 years ago</span>) founding, each proposing a different answer to what is real and how to reach <i>eudaimonia</i> — a split of doctrine and method rather than succession or authority.</p>
+    </div></details>
+
+    <div class="wr-ved">
+      <h5>Vedāntic Comparison</h5>
+      <ul>
+        <li><b>Shared:</b> Plotinus' One — beyond being, beyond thought, known by stripping away all determination — is the closest Western analogue to nirguṇa <i>Brahman</i>, and "cut away everything" is a Greek "<i>neti neti</i>"; the emanation hierarchy (One → Intellect → Soul → matter) parallels the kośa and tattva schemes. Stoicism's dichotomy of control is practical vairāgya; Marcus' soul "dyed by its thoughts" restates vṛtti-sārūpya (Yoga Sūtra 1.4); Epictetus' "opinions, not things" is the Vedāntic analysis that suffering lies in superimposition, not in the object.</li>
+        <li><b>Divergence:</b> the Stoic self is rational will within one cosmic life — no witness-consciousness distinct from the mind, no rebirth doctrine, and the cosmos itself is God (pantheism rather than the world's mithyātva). Even Plotinus keeps the soul's union with the One as rare ecstasy rather than a permanently claimable identity, and the Greek tradition never developed śruti — a means-of-knowledge role for revelation.</li>
+      </ul>
+    </div>
+  </div>
+</details>
+
+    </section>
+
+    <!-- ── Comparative Analysis ── -->
+    <section class="wr-block" id="comparative">
+      <span class="section-label">Synthesis</span>
+      <h2 class="section-title">Comparative Analysis Through Vedānta</h2>
+      <p class="wr-note">"Ekaṁ sat viprā bahudhā vadanti" — Truth is one; the wise call it by many names (Ṛgveda 1.164.46). The tables and quotations below gather the traditions' own words on three themes central to Vedānta: the unknowable One behind the many names, desire as the barrier, and conquest of the mind as the path. The section closes with a candid note on where the parallels end.</p>
+
+      <h3 style="font-family:var(--font-heading); margin-top:34px; font-size:1.25rem;">Contact and Influence — What the Evidence Actually Supports</h3>
+      <p class="wr-note">Two different claims get made about Vedic influence on other traditions, and they rest on very different levels of evidence.</p>
+      <p class="wr-note"><b>Buddhism's engagement with the Vedas is direct and textual, not speculative.</b> The Buddha was raised in a Brahmanical milieu and the Pāli Canon repeatedly names and argues with Vedic teachings. The Tevijja Sutta (Dīgha Nikāya 13) has the Buddha cross-examine Brahmin students on the "three Vedas" and conclude their teachers cannot show the path to union with Brahmā because none of them has seen Brahmā face to face. The Bṛhad-Āraṇyaka-styled cosmological speculation of the <i>Upaniṣads</i> and the Buddha's redefinition of key terms — <i>karma</i>, <i>dharma</i>, brāhmaṇa (in the Dhammapada's closing chapter, "one is a brāhmaṇa by conduct, not by birth") — show a live, critical conversation with the Vedic-Upaniṣadic world he grew up in, not a distant echo.</p>
+      <p class="wr-note"><b>Claims of Vedic influence on Greek and Roman philosophy are historically contested.</b> Real contact existed: Persia's Achaemenid empire (6th–4th cent. BCE) bordered both the Greek world and India and administered Indian satrapies; Alexander's campaign (<span class="hl-date">327–325 BCE</span>) brought Greeks into direct contact with Indian ascetics ("gymnosophists"), an encounter Onesicritus records; and Megasthenes served as Greek ambassador to the Mauryan court (<span class="hl-date">c. 300 BCE</span>), writing the <i>Indica</i>. Some scholars and ancient sources (Diogenes Laërtius) also relay traditions that Pythagoras travelled and studied abroad, and later Neoplatonists (Plotinus among them) are recorded as having wanted to study Persian and Indian thought firsthand, per Porphyry's <i>Life of Plotinus</i>. But a documented meeting of ascetics or a recorded desire to study Eastern thought is not the same as demonstrated doctrinal borrowing — mainstream classical scholarship treats specific claims that Pythagorean metempsychosis, Platonic Forms, or Stoic logos were <em>derived from</em> the Vedas as unproven and largely speculative, since each has a traceable Greek philosophical genealogy of its own (Orphic and Egyptian sources for Pythagoras; the dialectical tradition running through the pre-Socratics for Plato). What is fair to say, and what this page treats as the honest claim, is <b>parallel discovery under possible indirect contact</b> — not a demonstrated transmission.</p>
+
+      <h3 style="font-family:var(--font-heading); margin-top:34px; font-size:1.25rem;">"Self Is God" — Five Voices Across the Traditions</h3>
+      <p class="wr-note">Five statements, from five scriptures, converge on the same intuition — that the innermost self and the divine are not, at the deepest level, two things:</p>
+      <div class="wr-quotes">
+        <div class="wr-q"><div class="q-trad"><i>Upaniṣads</i></div><div class="q-txt">"Ayam ātmā brahma" — This Self is <i>Brahman</i>. "Tat tvam asi" — That thou art.</div><div class="q-ref">Māṇḍūkya <i>Upaniṣad</i> 1.2; Chāndogya <i>Upaniṣad</i> 6.8.7</div></div>
+        <div class="wr-q"><div class="q-trad">Bhagavad Gītā</div><div class="q-txt">"I am seated in the hearts of all beings"; the sage sees "the Self in all beings, and all beings in the Self."</div><div class="q-ref">Bhagavad Gītā 10.20; 6.29</div></div>
+        <div class="wr-q"><div class="q-trad">Old Testament</div><div class="q-txt">"I AM THAT I AM" — the divine Name disclosed as pure, self-existent Being.</div><div class="q-ref">Exodus 3:14</div></div>
+        <div class="wr-q"><div class="q-trad">New Testament</div><div class="q-txt">"The kingdom of God is within you" — not an external place, but an inward reality already present.</div><div class="q-ref">Luke 17:21</div></div>
+        <div class="wr-q"><div class="q-trad">Islam / Sufism</div><div class="q-txt">"The greatest jihād is the jihād against your own self (nafs)" — conquest of the self as the highest striving.</div><div class="q-ref">A hadith widely cited in Sufi literature and popular usage; its isnād (chain of transmission) is judged weak or unverified by classical hadith critics, so scholars treat it as a teaching maxim rather than a text of equal authority to the Qur'an. Cf. the Qur'anic basis for inner struggle at 29:69 and 91:9–10.</div></div>
+      </div>
+      <p class="wr-note" style="margin-top:8px;">Read together, these are exactly the convergence this page is built around: whatever the theological frame — non-dual identity (<i>Upaniṣads</i>, Gītā), self-existent Being (Exodus), an indwelling kingdom (Luke), or the self as the final adversary to be mastered (the jihād tradition) — the deepest move in each is inward, toward the same unnamed ground the "Where the Analogies Break Down" section below discusses with the necessary caveats.</p>
+
+      <h3 style="font-family:var(--font-heading); margin-top:34px; font-size:1.25rem;">One Unknown Reality, Many Names</h3>
+      <p class="wr-note" style="margin-top:8px;">Every tradition, at its contemplative depth, confesses that the Ultimate exceeds name, form, and thought — Father in heaven, Allah, Waheguru, Bhagavān, the Tao: each name gestures at what none captures.</p>
+      <div class="wr-table-wrap">
+        <table class="wr-table">
+          <thead><tr><th>Tradition</th><th>The Name</th><th>The confession of transcendence</th></tr></thead>
+          <tbody>
+            <tr><td>Vedānta</td><td><i>Brahman</i> / <i>Ātman</i></td><td>"Neti neti" — not this, not this; "whence words turn back, with the mind, not reaching it."<span class="cite">Bṛhadāraṇyaka Up. 2.3.6; Taittirīya Up. 2.9.1</span></td></tr>
+            <tr><td>Judaism</td><td>YHWH — "I AM"</td><td>The Name too holy to pronounce; Maimonides: God is known only through negations.<span class="cite">Exodus 3:14; Guide for the Perplexed I.58</span></td></tr>
+            <tr><td>Christianity</td><td>Father / Logos</td><td>"No one has ever seen God"; the mystics' "divine darkness" and cloud of unknowing.<span class="cite">John 1:18; Dionysius, Mystical Theology I</span></td></tr>
+            <tr><td>Islam</td><td>Allah, al-Ḥaqq</td><td>"Vision comprehends Him not"; 99 names circle the un-namable Essence (dhāt).<span class="cite">Qur'an 6:103; 42:11 ("nothing is like unto Him")</span></td></tr>
+            <tr><td>Sikhism</td><td>Waheguru, Ik Onkar</td><td>Timeless, unborn, self-existent, beyond form — known only by the Guru's grace.<span class="cite">Mūl Mantar, Guru Granth Sahib p. 1</span></td></tr>
+            <tr><td>Buddhism</td><td>The Unconditioned</td><td>"There is an unborn, unbecome, unmade" — declared, but never described.<span class="cite">Udāna 8.3</span></td></tr>
+            <tr><td>Taoism</td><td>The Tao</td><td>"The Tao that can be told is not the eternal Tao."<span class="cite">Tao Te Ching 1</span></td></tr>
+            <tr><td>Neoplatonism</td><td>The One (to Hen)</td><td>Beyond being and thought; known only by "cutting away everything."<span class="cite">Plotinus, Enneads V.3.17</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="font-family:var(--font-heading); margin-top:44px; font-size:1.25rem;">Desire Is the Barrier</h3>
+      <div class="wr-quotes">
+        <div class="wr-q"><div class="q-trad">Vedānta / Gītā</div><div class="q-txt">"Desire, born of rajas, all-devouring, greatly sinful — know this to be the enemy here... covering knowledge as smoke covers fire."</div><div class="q-ref">Bhagavad Gītā 3.37–39; cf. Kaṭha Up. 2.1.2 on the wide-open senses</div></div>
+        <div class="wr-q"><div class="q-trad">Buddhism</div><div class="q-txt">"The origin of suffering is this craving (<i>taṇhā</i>) which produces renewal of being, bound up with delight and lust."</div><div class="q-ref">SN 56.11 (Second Noble Truth); Dhammapada 216</div></div>
+        <div class="wr-q"><div class="q-trad">Jainism</div><div class="q-txt">"Desire is boundless like the sky; even a shower of gold coins would not satisfy a single covetous man."</div><div class="q-ref">Uttarādhyayana Sūtra 9.48–49; 8.16–17</div></div>
+        <div class="wr-q"><div class="q-trad">Sikhism</div><div class="q-txt">Kām, krodh, lobh, moh, ahaṅkār — the five thieves that plunder the house of the body; "so many are drowned in desire."</div><div class="q-ref">Guru Granth Sahib pp. 600, 1021 (theme throughout)</div></div>
+        <div class="wr-q"><div class="q-trad">Judaism</div><div class="q-txt">"You shall not covet" — the one commandment addressed to inner desire itself; "the eye is not satisfied with seeing."</div><div class="q-ref">Exodus 20:17; Ecclesiastes 1:8</div></div>
+        <div class="wr-q"><div class="q-trad">Christianity</div><div class="q-txt">"Desire, when it has conceived, gives birth to sin; and sin... brings forth death"; "the world is passing away along with its desires."</div><div class="q-ref">James 1:14–15; 1 John 2:16–17</div></div>
+        <div class="wr-q"><div class="q-trad">Islam</div><div class="q-txt">"Whoever feared the standing before his Lord and restrained the soul from desire (hawā) — Paradise is his refuge."</div><div class="q-ref">Qur'an 79:40–41; cf. 3:14; 45:23 (taking desire as one's god)</div></div>
+        <div class="wr-q"><div class="q-trad">Taoism</div><div class="q-txt">"No greater calamity than the desire to acquire"; "manifest plainness, embrace simplicity, reduce selfishness, have few desires."</div><div class="q-ref">Tao Te Ching 46; 19</div></div>
+        <div class="wr-q"><div class="q-trad">Stoicism</div><div class="q-txt">"Freedom is secured not by the fulfilling of desires, but by the removal of desire."</div><div class="q-ref">Epictetus, Discourses 4.1.175</div></div>
+      </div>
+
+      <h3 style="font-family:var(--font-heading); margin-top:44px; font-size:1.25rem;">Conquering the Mind Is the Path</h3>
+      <div class="wr-quotes">
+        <div class="wr-q"><div class="q-trad">Vedānta / Gītā</div><div class="q-txt">"Let a man raise himself by his own self... the self alone is the friend of the self, and the self alone its enemy. For one who has conquered the mind, the mind is the best of friends."</div><div class="q-ref">Bhagavad Gītā 6.5–6; Yoga Sūtra 1.2</div></div>
+        <div class="wr-q"><div class="q-trad">Buddhism</div><div class="q-txt">"Though one should conquer a thousand times a thousand men in battle, he who conquers himself is the greatest of conquerors."</div><div class="q-ref">Dhammapada 103; cf. 33–37 (the flickering mind)</div></div>
+        <div class="wr-q"><div class="q-trad">Jainism</div><div class="q-txt">"Fight with yourself! Why fight external foes? He who conquers himself through himself obtains happiness."</div><div class="q-ref">Uttarādhyayana Sūtra 9.34–35</div></div>
+        <div class="wr-q"><div class="q-trad">Sikhism</div><div class="q-txt">"Man jītai jag jīt — conquer the mind, and you conquer the world."</div><div class="q-ref">Guru Granth Sahib p. 6 (Japji 28)</div></div>
+        <div class="wr-q"><div class="q-trad">Judaism</div><div class="q-txt">"He who rules his spirit is better than he who takes a city"; "Who is mighty? He who subdues his inclination (<i>yetzer</i>)."</div><div class="q-ref">Proverbs 16:32; Mishnah, Pirkei Avot 4:1</div></div>
+        <div class="wr-q"><div class="q-trad">Christianity</div><div class="q-txt">"Blessed are the pure in heart, for they shall see God"; "be transformed by the renewal of your mind."</div><div class="q-ref">Matthew 5:8; Romans 12:2</div></div>
+        <div class="wr-q"><div class="q-trad">Islam</div><div class="q-txt">"Successful is he who purifies the soul, and ruined is he who corrupts it" — the Sufis call this struggle with the nafs the greater jihād.</div><div class="q-ref">Qur'an 91:9–10 (the "greater jihād" hadith is widely quoted in Sufi sources, though its chain is considered weak by hadith scholars)</div></div>
+        <div class="wr-q"><div class="q-trad">Taoism</div><div class="q-txt">"He who conquers others is strong; he who conquers himself is mighty."</div><div class="q-ref">Tao Te Ching 33</div></div>
+        <div class="wr-q"><div class="q-trad">Stoicism</div><div class="q-txt">"You have power over your mind — not outside events. Realise this, and you will find strength."</div><div class="q-ref">Marcus Aurelius, Meditations (theme of 5.16, 8.48 — the mind as inner citadel)</div></div>
+      </div>
+
+      <h3 style="font-family:var(--font-heading); margin-top:44px; font-size:1.25rem;">Indicative Definitions of Reality</h3>
+      <div class="wr-table-wrap">
+        <table class="wr-table">
+          <thead><tr><th>Tradition</th><th>Definition / indication</th><th>Character</th></tr></thead>
+          <tbody>
+            <tr><td>Vedānta</td><td>"Satyaṁ jñānam anantaṁ brahma" — Existence, Consciousness, Infinity; "sarvaṁ khalvidaṁ brahma" — all this, verily, is <i>Brahman</i>.<span class="cite">Taittirīya Up. 2.1.1; Chāndogya Up. 3.14.1</span></td><td>Non-dual; the Real is one's own Self</td></tr>
+            <tr><td>Buddhism</td><td>The unborn, unmade, unconditioned — <i>nirvāṇa</i>; in Mahāyāna, emptiness-luminosity, "form is emptiness, emptiness is form."<span class="cite">Udāna 8.3; Heart Sūtra</span></td><td>Beyond concepts; no substantial Self posited</td></tr>
+            <tr><td>Judaism</td><td>"I AM THAT I AM" — self-existent Being; Kabbalah's Ein Sof, the Infinite without end.<span class="cite">Exodus 3:14; Zohar</span></td><td>Personal Creator; mystically, the limitless</td></tr>
+            <tr><td>Christianity</td><td>"God is spirit"; "God is light"; "God is love"; the Logos in whom all things hold together.<span class="cite">John 4:24; 1 John 1:5, 4:8; Colossians 1:17</span></td><td>Triune personal God; being itself (Aquinas)</td></tr>
+            <tr><td>Islam</td><td>"The First and the Last, the Manifest and the Hidden"; the Light of the heavens and the earth; al-Ḥaqq, the Real.<span class="cite">Qur'an 57:3; 24:35</span></td><td>Absolute unity (<i>tawḥīd</i>); utterly incomparable</td></tr>
+            <tr><td>Sikhism</td><td>One Being, Truth by name, creative, fearless, timeless, unborn, self-existent.<span class="cite">Mūl Mantar, GGS p. 1</span></td><td>Formless personal God, immanent and transcendent</td></tr>
+            <tr><td>Taoism</td><td>"There is a thing, formless yet complete, before heaven and earth... I do not know its name; I call it Tao."<span class="cite">Tao Te Ching 25</span></td><td>Impersonal source-pattern of all</td></tr>
+            <tr><td>Neoplatonism</td><td>The Good/One "beyond being in dignity and power."<span class="cite">Plato, Republic 509b; Plotinus, Enneads VI.9</span></td><td>Super-essential One; source of all by emanation</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="wr-caveat" id="caveat">
+        <h4>Where the Analogies Break Down — A Note of Method</h4>
+        <p>This page has freely displayed convergences, and they are real: every mature tradition locates the human problem in unmastered desire, prescribes discipline of the mind, and confesses that the Ultimate outruns every name. From a Vedāntic standpoint this is exactly what Ṛgveda 1.164.46 and Gītā 4.11 predict — one Truth refracted through many temperaments.</p>
+        <p>But scholarly honesty requires the other half of the picture. The traditions differ not only in names but in claims:</p>
+        <ul>
+          <li><b>Identity vs. relationship.</b> Only Advaita (and its nearest neighbours) asserts the soul <em>is</em> the Absolute. The Abrahamic faiths teach communion with a God who remains ontologically other; al-Ḥallāj and Eckhart mark the boundary where saying more became dangerous.</li>
+          <li><b>Self vs. no-self.</b> Buddhism's <i>anattā</i> is a direct denial of the ātman-doctrine, argued explicitly on both sides for two millennia — not a verbal misunderstanding.</li>
+          <li><b>Ignorance vs. sin vs. disharmony.</b> The root diagnosis differs: <i>avidyā</i> (Vedānta), <i>taṇhā</i> (Buddhism), sin against a holy God (Abrahamic), disalignment with the Tao or with Heaven (Chinese). The prescribed cures differ accordingly — knowledge, cessation, grace, harmony.</li>
+          <li><b>Time's shape.</b> Cyclical <i>saṁsāra</i> with liberation from it (Dharmic) versus a single created history moving to judgment and consummation (Abrahamic, Zoroastrian).</li>
+        </ul>
+        <p>The perennialist reading ("all religions say the same thing") and the particularist reading ("each says something irreducibly its own") are both live positions in comparative religion. A Vedāntin can hold the first at the level of the goal while respecting the second at the level of the path — which is precisely how the tradition itself, from the <i>Upaniṣads</i> to Swami A. Parthasarathy, has treated the diversity of worship: as a graded curriculum of the one Self seeking itself.</p>
+      </div>
+    </section>
+
+    <!-- ── Indicative Definitions of Brahman ── -->
+    <section class="wr-block" id="brahman-definitions">
+      <span class="section-label">Vedānta</span>
+      <h2 class="section-title">Indicative Definitions of Brahman</h2>
+      <p class="wr-note"><i>Brahman</i> cannot be conceived, defined, or described — it is the Eternities themselves. Yet great souls who realised <i>Brahman</i> have left indicative pointers to Its infinite nature, the way two known points and two measured arcs fix an otherwise unknown point x in geometry: not a description of x, but a method of locating it. The fifteen indications below, drawn from Vedāntic teaching as expounded by Swami A. Parthasarathy, function the same way — each a compass-arc toward the inconceivable.</p>
+      <div class="wr-grid-2col" style="display:grid; grid-template-columns:1fr 1fr; gap:20px 32px; margin-top:24px;">
+        <div><h4 style="font-family:var(--font-heading); color:var(--accent); margin-bottom:4px;">Ekam — One</h4><p class="wr-note"><i>Brahman</i> is said to be one because nothing exists but <i>Brahman</i>; the pluralistic world is a superimposition upon that One, as dream-objects arise from — yet never multiply — the one dreaming mind.</p></div>
+        <div><h4 style="font-family:var(--font-heading); color:var(--accent); margin-bottom:4px;">Advayam — Non-dual</h4><p class="wr-note">Calling Reality "one" still implies a boundary, something beyond it. Since nothing exists other than <i>Brahman</i>, it is more precisely non-dual than merely one.</p></div>
+        <div><h4 style="font-family:var(--font-heading); color:var(--accent); margin-bottom:4px;">Nirākāra — Formless</h4><p class="wr-note">A form requires something other than the object beyond its boundary to define it. Since <i>Brahman</i> alone exists, nothing remains to give It a boundary — hence formless.</p></div>
+        <div><h4 style="font-family:var(--font-heading); color:var(--accent); margin-bottom:4px;">Sarvagatam — All-pervading</h4><p class="wr-note">If <i>Brahman</i> did not pervade everywhere, some place would lie beyond It, limiting the limitless. Being infinite, It must be all-pervading.</p></div>
+        <div><h4 style="font-family:var(--font-heading); color:var(--accent); margin-bottom:4px;">Nirguṇa — Attributeless</h4><p class="wr-note">Attributes belong to substances, and substances perish. To attribute qualities to <i>Brahman</i> would reduce It to a perishable substance — so It is held to be attributeless.</p></div>
+        <div><h4 style="font-family:var(--font-heading); color:var(--accent); margin-bottom:4px;">Akṣaram — Imperishable</h4><p class="wr-note">Every object and being has a beginning and an end. <i>Brahman</i>, being transcendental and not subject to birth and death, is imperishable.</p></div>
+        <div><h4 style="font-family:var(--font-heading); color:var(--accent); margin-bottom:4px;">Aja — Unborn</h4><p class="wr-note"><i>Brahman</i>/<i>Ātman</i> is not born when beings are born nor does It die when beings die; It always was, is, and will be — hence unborn.</p></div>
+        <div><h4 style="font-family:var(--font-heading); color:var(--accent); margin-bottom:4px;">Nitya — Eternal</h4><p class="wr-note">Time is the interval between two experiences, as distance requires two points; there is no time at the very first experience. <i>Brahman</i>, the source of all experience, precedes time itself — trans-time, timeless, eternal.</p></div>
+        <div><h4 style="font-family:var(--font-heading); color:var(--accent); margin-bottom:4px;">Nirvikāra — Changeless</h4><p class="wr-note">Body, mind, and intellect change continuously; those changes are perceptible only against a changeless substratum — the <i>Ātman</i> that supports and enlivens them all.</p></div>
+        <div><h4 style="font-family:var(--font-heading); color:var(--accent); margin-bottom:4px;">Nirmala — Stainless</h4><p class="wr-note">A substance is pure only when nothing else is mixed into it, as gold is pure only when it is nothing but gold. Since nothing exists other than <i>Brahman</i>, no contamination is possible — hence stainless.</p></div>
+        <div><h4 style="font-family:var(--font-heading); color:var(--accent); margin-bottom:4px;">Anantam — Infinite</h4><p class="wr-note">All finite things arise out of, exist in, and merge back into <i>Brahman</i>, the substratum on which worlds appear and disappear — Itself beginningless and endless.</p></div>
+        <div><h4 style="font-family:var(--font-heading); color:var(--accent); margin-bottom:4px;">Jñānam — Knowledge</h4><p class="wr-note"><i>Brahman</i> is absolute, unconditioned Knowledge itself — the Knowing-Principle by which everything else becomes known, unrelated to and undefined by any particular perception, emotion, or thought.</p></div>
+        <div><h4 style="font-family:var(--font-heading); color:var(--accent); margin-bottom:4px;">Ānandam — Bliss</h4><p class="wr-note">Pleasures derived from objects are fleeting; the bliss of Self-realisation is absolute and eternal — the uninterrupted, supreme bliss the enlightened enjoy as the very goal of human evolution.</p></div>
+        <div><h4 style="font-family:var(--font-heading); color:var(--accent); margin-bottom:4px;">Turīyam — The Fourth</h4><p class="wr-note">The state of Self-realisation: pure Consciousness beyond waking, dream, and deep sleep, reached when one detaches from the gross, subtle, and causal bodies that condition those three states.</p></div>
+        <div><h4 style="font-family:var(--font-heading); color:var(--accent); margin-bottom:4px;">Achintyam — Inconceivable</h4><p class="wr-note"><i>Brahman</i> is the subject, never the object, of experience — as a viewer sees everything through a telescope except himself. The Self conceives the whole world through the intellect but cannot thereby conceive Itself; hence, inconceivable.</p></div>
+      </div>
+      <p class="wr-note" style="margin-top:18px; font-style:italic;">Source: Swami A. Parthasarathy's exposition of the indicative definitions of <i>Brahman</i>, adapted for this page.</p>
+    </section>
+
+    <!-- ── Sources ── -->
+    <section class="wr-block" id="sources" style="padding-bottom:64px;">
+      <span class="section-label">References</span>
+      <h2 class="section-title">Sources &amp; Citations</h2>
+      <p class="wr-note">Primary texts are cited inline by standard versification. Translations consulted (quotations are given in widely used public renderings, lightly adapted for consistency):</p>
+      <ul class="wr-sources">
+        <li><i>Upaniṣads</i>: S. Radhakrishnan, <em>The Principal <i>Upaniṣads</i></em> (1953); Patrick Olivelle, <em><i>Upaniṣads</i></em> (OUP 1996).</li>
+        <li>Bhagavad Gītā: Swami A. Parthasarathy, <em>Srimad Bhagavad Gita</em> (Vedanta Life Institute); Winthrop Sargeant (SUNY 1984).</li>
+        <li>Ṛgveda: Jamison &amp; Brereton, <em>The Rigveda</em> (OUP 2014).</li>
+        <li>Pāli Canon: Bhikkhu Bodhi, <em>The Connected Discourses</em> (SN) and <em>In the Buddha's Words</em>; Dhammapada tr. Buddharakkhita (BPS); Udāna tr. Ireland (BPS).</li>
+        <li>Mahāyāna: <em>Heart Sūtra</em> tr. Red Pine; Nāgārjuna, <em>Mūlamadhyamakakārikā</em> tr. Garfield (OUP 1995).</li>
+        <li>Tibetan: <em>Bardo Thödol</em>, Evans-Wentz (OUP 1927) and Gyurme Dorje (Penguin 2005); Śāntideva, <em>Bodhicaryāvatāra</em> tr. Crosby &amp; Skilton (OUP).</li>
+        <li>Jain Āgamas: Hermann Jacobi, <em>Jaina Sūtras</em> I–II (Sacred Books of the East 22 &amp; 45, 1884/1895); Umāsvāti, <em>Tattvārtha Sūtra</em> tr. Tatia (1994).</li>
+        <li>Guru Granth Sahib: standard 1430-page pagination; tr. consulted: Sant Singh Khalsa; G.S. Talib (Punjabi University).</li>
+        <li>Hebrew Bible &amp; New Testament: ESV / JPS Tanakh (1985); Mishnah <em>Pirkei Avot</em>; Babylonian Talmud, Shabbat 31a (Soncino).</li>
+        <li>Qur'an: Saheeh International; A.J. Arberry, <em>The Koran Interpreted</em>; M.A.S. Abdel Haleem (OUP 2004).</li>
+        <li>Avesta: the Gāthās tr. Insler (1975); Yasna 12 tr. Boyce, <em>Textual Sources for the Study of Zoroastrianism</em> (1984).</li>
+        <li>Tao Te Ching: D.C. Lau (Penguin 1963); Analects: D.C. Lau (Penguin 1979); <em>Doctrine of the Mean</em> tr. Legge.</li>
+        <li>Stoics &amp; Neoplatonists: Epictetus tr. W.A. Oldfather (Loeb); Marcus Aurelius tr. Gregory Hays (2002); Plotinus, <em>Enneads</em> tr. Armstrong (Loeb).</li>
+        <li>Comparative &amp; historical framing: Huston Smith, <em>The World's Religions</em>; Mircea Eliade, <em>A History of Religious Ideas</em>; Pierre Hadot, <em>Philosophy as a Way of Life</em>; Karen Armstrong, <em>The Great Transformation</em>.</li>
+        <li>Vedāntic lens: Swami A. Parthasarathy, <em>Vedanta Treatise: The Eternities</em> and <em>The Fall of the Human Intellect</em> (Vedanta Life Institute).</li>
+      </ul>
+      <p class="wr-note" style="margin-top:14px; font-size:.84rem;">Dates follow mainstream academic consensus and are approximate; traditional datings, where they differ, are marked "trad." Quotations are kept brief and are the author's adaptations of the public renderings above; readers are encouraged to consult the full texts.</p>
+    </section>
+
+  </div>
+</main>
+
+<a class="wr-top" href="#" id="wrBackToTop" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+
+<!-- ── Footer ──────────────────────────────────────── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+      <div class="footer-legal" style="display:flex;gap:20px;flex-wrap:wrap;"><a href="../privacy.html">Privacy Policy</a>
+          <a href="../cookies.html">Cookie Policy</a><a href="../terms.html">Terms of Use</a><a href="../sitemap.html">Sitemap</a></div>
+      <p>&copy; 2026 vedanta.study &mdash; Learn, Live and Share the ancient wisdom</p>
+      <p><a href="../research.html">&larr; Back to Research</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const box = document.getElementById('wrSearch');
+const famSel = document.getElementById('wrFamily');
+const count = document.getElementById('wrResultCount');
+const activeF = document.getElementById('wrActiveFilter');
+const activeFName = document.getElementById('wrActiveFilterName');
+const famNames = {dharmic:'Dharmic', abrahamic:'Abrahamic', eastasian:'East Asian', iranian:'Iranian', western:'Western Philosophy'};
+let activeFam = '';
+
+function clearMarks(root){
+  root.querySelectorAll('mark').forEach(m=>m.replaceWith(document.createTextNode(m.textContent)));
+  root.normalize();
+}
+function markIn(el,q){
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const nodes = []; while(walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(n=>{
+    const t = n.textContent, i = norm(t).indexOf(q);
+    if(i < 0) return;
+    const mk = document.createElement('mark');
+    mk.textContent = t.slice(i, i+q.length);
+    const after = document.createTextNode(t.slice(i+q.length));
+    n.textContent = t.slice(0,i);
+    n.parentNode.insertBefore(mk, n.nextSibling);
+    n.parentNode.insertBefore(after, mk.nextSibling);
+  });
+}
+
+function apply(){
+  const q = norm(box.value.trim());
+  let shown = 0;
+  document.querySelectorAll('details.wr-rel').forEach(card=>{
+    clearMarks(card);
+    const famOk = !activeFam || card.dataset.family === activeFam;
+    let textOk = true;
+    if(q) textOk = norm(card.textContent).includes(q);
+    const ok = famOk && textOk;
+    card.classList.toggle('hidden', !ok);
+    if(ok){
+      shown++;
+      if(q){
+        markIn(card, q);
+        card.open = true;
+        card.querySelectorAll('details.wr-sub').forEach(s=>{ if(s.querySelector('mark')) s.open = true; });
+      }
+    }
+  });
+  count.textContent = (q || activeFam) ? shown + ' tradition' + (shown===1?'':'s') + ' shown' : '';
+  activeF.style.display = activeFam ? 'inline-flex' : 'none';
+  if(activeFam) activeFName.textContent = famNames[activeFam] || activeFam;
+}
+
+box.addEventListener('input', apply);
+famSel.addEventListener('change', ()=>{ activeFam = famSel.value; apply(); });
+document.getElementById('wrClearFilter').addEventListener('click', ()=>{ activeFam=''; famSel.value=''; apply(); });
+
+document.getElementById('wrExpandAll').addEventListener('click', ()=>document.querySelectorAll('details').forEach(d=>d.open=true));
+
+// Back to top — explicit smooth scroll (avoids anchor-jump issues under sticky bars)
+document.getElementById('wrBackToTop').addEventListener('click', (e)=>{
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Ensure any linked tradition card / nested detail auto-opens when jumped to via anchor
+function wrOpenTargetDetails(){
+  const hash = decodeURIComponent(location.hash || '').slice(1);
+  if(!hash) return;
+  const el = document.getElementById(hash);
+  if(!el) return;
+  if(el.tagName === 'DETAILS') el.open = true;
+  let p = el.closest('details');
+  while(p){ p.open = true; p = p.parentElement ? p.parentElement.closest('details') : null; }
+}
+window.addEventListener('hashchange', wrOpenTargetDetails);
+document.querySelectorAll('.wr-quicknav a, a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', ()=>{ setTimeout(wrOpenTargetDetails, 0); });
+});
+wrOpenTargetDetails();
+document.getElementById('wrCollapseAll').addEventListener('click', ()=>document.querySelectorAll('details').forEach(d=>d.open=false));
+
+/* Site header behaviours */
+const header = document.getElementById('header');
+window.addEventListener('scroll', ()=>header.classList.toggle('scrolled', window.scrollY > 10));
+const mt = document.getElementById('menuToggle'), nav = document.getElementById('mainNav');
+if(mt) mt.addEventListener('click', ()=>{
+  const open = nav.classList.toggle('open');
+  mt.setAttribute('aria-expanded', open);
+});
+})();
+</script>
+<script src="../common/js/cookieconsent.umd.js"></script>
+<script src="../common/js/cookieconsent-init.js"></script>
+<script src="../common/js/main.js"></script>
+</body>
+</html>

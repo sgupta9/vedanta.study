@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><meta http-equiv="refresh" content="0;url=../blog.html"><title>Redirecting…</title>  <link rel="stylesheet" href="../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head><body><p>Nothing to see here. <a href="../blog.html">Continue to the site</a>.</p><script src="../common/js/cookieconsent.umd.js"></script>
+<script src="../common/js/cookieconsent-init.js"></script>
+<script src="../common/js/main.js"></script>
+</body></html>

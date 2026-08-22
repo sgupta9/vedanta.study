@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Study companion to the 12 principal Upaniṣads: Sanskrit, word-to-word, translation and Śaṅkara-bhāṣya-based commentary.">
+  <meta property="og:title" content="The Twelve Principal Upaniṣads — Vedanta Study">
+  <meta property="og:description" content="Study companion to the 12 principal Upaniṣads: Sanskrit, word-to-word, translation and Śaṅkara-bhāṣya-based commentary.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="../common/images/og_image2.jpg">
+  <title>The Twelve Principal Upaniṣads — Vedanta Study</title>
+  <link rel="stylesheet" href="../common/css/styles.css">
+  <link rel="stylesheet" href="../common/css/upanishad.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+<body>
+<!-- ── Announcement Bar ─────────────────────────────── -->
+<div class="announcement-bar" id="announcementBar">
+  <span>&#x1F514; Online Vedanta Classes Now Enrolling &mdash;
+    <a href="#" onclick="openModal(); return false;">Know More &rarr;</a>
+  </span>
+  <button class="announcement-close" onclick="closeAnnouncement()" aria-label="Close announcement">&#x2715;</button>
+</div>
+
+<!-- ── Header ──────────────────────────────────────── -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="../research.html" class="nav-link active" data-nav="research">Research</a>
+      <a href="../activity.html" class="nav-link" data-nav="activity">Activity</a>
+      <a href="../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Breathing room below the sticky header before page content begins -->
+<div class="header-spacer" aria-hidden="true"></div>
+
+<div class="page-subnav">
+  <div class="container page-subnav-inner">
+    <span class="page-subnav-crumb"><a href="../research.html">Research</a> / <span>The Upaniṣads</span></span>
+  </div>
+</div>
+<div class="header-spacer" aria-hidden="true"></div>
+  <main>
+    <section class="up-hero">
+      <span class="up-om-mark" aria-hidden="true">&#x0950;</span>
+      <div class="container">
+        <div class="section-label">Research &middot; Study Companion</div>
+        <h1>The Twelve Principal Upaniṣads</h1>
+        <p class="up-sub">A verse-level study companion to the principal Upaniṣads — Sanskrit in Devanāgarī
+        and IAST, word-to-word analysis, translation, and commentary grounded in Śaṅkara's bhāṣya —
+        built as a ready reference for deep, personal engagement with the texts.</p>
+        <div class="up-search-wrap">
+          <input type="search" id="upSearch" class="up-search"
+                 placeholder="Search concepts, stories, mantras… (e.g. tat tvam asi, two birds, neti neti, chariot)"
+                 aria-label="Search across the twelve Upaniṣads">
+          <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+        </div>
+        <p class="up-search-hint">Searches titles, topics, key messages, famous mantras, analogies and philosophical concepts across all twelve.</p>
+        <p class="up-search-count" id="upSearchCount"></p>
+      </div>
+    </section>
+
+    <section class="mahavakya-strip" aria-label="The four mahāvākyas">
+      <div class="container">
+        <div class="section-label" style="text-align:center;margin-bottom:14px;">The Four Mahāvākyas — one from each Veda</div>
+        <div class="mahavakya-grid">
+      <a class="mahavakya-card" href="upanishads/aitareya.html">
+        <div class="mv-dev">प्रज्ञानं ब्रह्म</div>
+        <div class="mv-iast">prajñānaṁ brahma</div>
+        <div class="mv-meaning">Consciousness is Brahman</div>
+        <span class="mv-src">Aitareya 3.1.3 · Ṛgveda</span>
+      </a>
+      <a class="mahavakya-card" href="upanishads/brihadaranyaka.html">
+        <div class="mv-dev">अहं ब्रह्मास्मि</div>
+        <div class="mv-iast">ahaṁ brahmāsmi</div>
+        <div class="mv-meaning">I am Brahman</div>
+        <span class="mv-src">Bṛhadāraṇyaka 1.4.10 · Yajurveda</span>
+      </a>
+      <a class="mahavakya-card" href="upanishads/chandogya.html">
+        <div class="mv-dev">तत्त्वमसि</div>
+        <div class="mv-iast">tat tvam asi</div>
+        <div class="mv-meaning">That thou art</div>
+        <span class="mv-src">Chāndogya 6.8.7 · Sāmaveda</span>
+      </a>
+      <a class="mahavakya-card" href="upanishads/mandukya.html">
+        <div class="mv-dev">अयमात्मा ब्रह्म</div>
+        <div class="mv-iast">ayam ātmā brahma</div>
+        <div class="mv-meaning">This Self is Brahman</div>
+        <span class="mv-src">Māṇḍūkya 2 · Atharvaveda</span>
+      </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:44px;">
+      <div class="container">
+        <div class="up-grid">
+      <article class="up-card" data-search="isavasya isha ishavasya tena tyaktena bhunjitha vidya avidya sambhuti golden lid hiranmayena patrena so&#x27;ham renunciation in action karma yoga jnana">
+        <div class="up-card-top">
+          <span class="up-card-num">1</span>
+          <h3><a href="upanishads/isa.html">Īśa Upanishad</a></h3>
+          <span class="up-card-icon"><svg viewBox="0 0 48 48" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="5" fill="currentColor" stroke="none" opacity="0.85"/><path d="M24 4v5M24 39v5M4 24h5M39 24h5M9.9 9.9l3.5 3.5M34.6 34.6l3.5 3.5M38.1 9.9l-3.5 3.5M13.4 34.6l-3.5 3.5"/></svg></span>
+        </div>
+        <p class="up-card-summary">Opens with the vision of the Lord pervading everything and resolves the tension between action and knowledge — enjoy through renunciation, act without clinging.</p>
+        <div class="up-card-facts">
+          <div class="fact"><b>Veda</b><span>Śukla Yajurveda</span></div>
+          <div class="fact"><b>Structure</b><span>1 chapter</span></div>
+          <div class="fact"><b>Mantras</b><span>18</span></div>
+          <div class="fact"><b>Key topics</b><span>Īśvara, renunciation, karma, knowledge</span></div>
+        </div>
+        <div class="up-card-message"><i class="fas fa-om" aria-hidden="true"></i> See all as pervaded by God; live in the world without attachment.</div>
+        <span class="up-card-open">Open study companion &rarr;</span>
+      </article>
+      <article class="up-card" data-search="keneshitam ear of the ear shrotrasya shrotram yaksha uma haimavati pratibodha-viditam other than the known indra agni vayu humility">
+        <div class="up-card-top">
+          <span class="up-card-num">2</span>
+          <h3><a href="upanishads/kena.html">Kena Upanishad</a></h3>
+          <span class="up-card-icon"><svg viewBox="0 0 48 48" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 27c5-8 13-12 18-12s13 4 18 12c-5 8-13 12-18 12S11 35 6 27z"/><circle cx="24" cy="27" r="5"/><path d="M24 4v6M18 7l2.5 4M30 7l-2.5 4"/></svg></span>
+        </div>
+        <p class="up-card-summary">Asks by whose power the mind thinks and the eye sees; teaches Brahman as the ear of the ear, known neither by those who claim to know nor missed by true knowers. Ends with the parable of the yakṣa and Umā.</p>
+        <div class="up-card-facts">
+          <div class="fact"><b>Veda</b><span>Sāmaveda</span></div>
+          <div class="fact"><b>Structure</b><span>4 sections</span></div>
+          <div class="fact"><b>Mantras</b><span>~35</span></div>
+          <div class="fact"><b>Key topics</b><span>Brahman, mind, senses, consciousness</span></div>
+        </div>
+        <div class="up-card-message"><i class="fas fa-om" aria-hidden="true"></i> Brahman is the power behind mind, speech, sight and hearing.</div>
+        <span class="up-card-open">Open study companion &rarr;</span>
+      </article>
+      <article class="up-card" data-search="nachiketa yama shreyas preyas chariot ratha kalpana atmanam rathinam viddhi uttishthata jagrata arise awake razor&#x27;s edge angusthamatra purusha death boon fire sacrifice">
+        <div class="up-card-top">
+          <span class="up-card-num">3</span>
+          <h3><a href="upanishads/katha.html">Kaṭha Upanishad</a></h3>
+          <span class="up-card-icon"><svg viewBox="0 0 48 48" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 44V26"/><path d="M24 26C24 16 16 12 10 6"/><path d="M24 26c0-10 8-14 14-20"/><path d="M24 26c0-6-3-9-3-13 0-3 3-5 3-8 0 3 3 5 3 8 0 4-3 7-3 13z" fill="currentColor" stroke="none" opacity="0.55"/></svg></span>
+        </div>
+        <p class="up-card-summary">The boy Nachiketa questions Death himself about what lies beyond dying. Yama teaches the deathless Ātman, the chariot analogy of body and mind, and the razor-edged path of yoga.</p>
+        <div class="up-card-facts">
+          <div class="fact"><b>Veda</b><span>Kṛṣṇa Yajurveda</span></div>
+          <div class="fact"><b>Structure</b><span>2 chapters, 6 vallīs</span></div>
+          <div class="fact"><b>Mantras</b><span>~119</span></div>
+          <div class="fact"><b>Key topics</b><span>Nachiketa, Yama, death, Ātman, yoga</span></div>
+        </div>
+        <div class="up-card-message"><i class="fas fa-om" aria-hidden="true"></i> Choose śreyas, the truly good, over preyas, the merely pleasant.</div>
+        <span class="up-card-open">Open study companion &rarr;</span>
+      </article>
+      <article class="up-card" data-search="pippalada six questions rayi prana sixteen kalas shodasha-kala purusha om meditation sukesha bharadvaja sleep dream deep sleep tapas brahmacharya shraddha">
+        <div class="up-card-top">
+          <span class="up-card-num">4</span>
+          <h3><a href="upanishads/prasna.html">Praśna Upanishad</a></h3>
+          <span class="up-card-icon"><svg viewBox="0 0 48 48" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 34a10 10 0 1 1 10-10c0 6-5 8-10 8"/><circle cx="24" cy="42" r="1.6" fill="currentColor" stroke="none"/><circle cx="8" cy="10" r="1.8" fill="currentColor" stroke="none"/><circle cx="40" cy="10" r="1.8" fill="currentColor" stroke="none"/><circle cx="5" cy="26" r="1.8" fill="currentColor" stroke="none"/><circle cx="43" cy="26" r="1.8" fill="currentColor" stroke="none"/><circle cx="12" cy="41" r="1.8" fill="currentColor" stroke="none"/><circle cx="36" cy="41" r="1.8" fill="currentColor" stroke="none"/></svg></span>
+        </div>
+        <p class="up-card-summary">Six seekers approach the sage Pippalāda with six graded questions — on creation, prāṇa, its distribution in the body, sleep and dream, meditation on Om, and the Person of sixteen parts.</p>
+        <div class="up-card-facts">
+          <div class="fact"><b>Veda</b><span>Atharvaveda</span></div>
+          <div class="fact"><b>Structure</b><span>6 questions</span></div>
+          <div class="fact"><b>Mantras</b><span>67</span></div>
+          <div class="fact"><b>Key topics</b><span>creation, prāṇa, Om, sleep, rebirth</span></div>
+        </div>
+        <div class="up-card-message"><i class="fas fa-om" aria-hidden="true"></i> Truth is gained through discipline, faith and inquiry.</div>
+        <span class="up-card-open">Open study companion &rarr;</span>
+      </article>
+      <article class="up-card" data-search="para vidya apara vidya two birds dva suparna spider sparks satyameva jayate truth alone triumphs bhidyate hridayagranthi knots of the heart brahmavid brahmaiva bhavati rivers ocean tapas shraddha">
+        <div class="up-card-top">
+          <span class="up-card-num">5</span>
+          <h3><a href="upanishads/mundaka.html">Muṇḍaka Upanishad</a></h3>
+          <span class="up-card-icon"><svg viewBox="0 0 48 48" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 44V20M24 30c-6-2-10-6-12-12M24 26c5-2 9-5 11-10"/><path d="M8 12c2-2 5-2 6 0 1-2 4-2 5 1-3 2-8 2-11-1z" fill="currentColor" stroke="none" opacity="0.6"/><path d="M31 8c2-2 5-2 6 0 1-2 4-2 5 1-3 2-8 2-11-1z" fill="currentColor" stroke="none" opacity="0.9"/></svg></span>
+        </div>
+        <p class="up-card-summary">Distinguishes parā and aparā vidyā — higher and lower knowledge — and gives the immortal images of the spider and its thread, sparks from fire, and the two birds on the selfsame tree.</p>
+        <div class="up-card-facts">
+          <div class="fact"><b>Veda</b><span>Atharvaveda</span></div>
+          <div class="fact"><b>Structure</b><span>3 muṇḍakas, 6 sections</span></div>
+          <div class="fact"><b>Mantras</b><span>64</span></div>
+          <div class="fact"><b>Key topics</b><span>higher knowledge, lower knowledge, Brahman, renunciation</span></div>
+        </div>
+        <div class="up-card-message"><i class="fas fa-om" aria-hidden="true"></i> The highest knowledge is that by which the imperishable Brahman is known.</div>
+        <span class="up-card-open">Open study companion &rarr;</span>
+      </article>
+      <article class="up-card" data-search="aum omkara four states avastha traya vaishvanara taijasa prajna turiya fourth amatra gaudapada karika ayam atma brahma waking dream deep sleep silence">
+        <div class="up-card-top">
+          <span class="up-card-num">6</span>
+          <h3><a href="upanishads/mandukya.html">Māṇḍūkya Upanishad</a></h3>
+          <span class="up-card-icon"><svg viewBox="0 0 48 48" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 42a18 18 0 0 1-18-18"/><path d="M6 24A18 18 0 0 1 24 6"/><path d="M24 6a18 18 0 0 1 18 18"/><circle cx="24" cy="24" r="3.2" fill="currentColor" stroke="none"/><path d="M40 33c2 2 2 5 0 7" opacity="0.8"/></svg></span>
+        </div>
+        <p class="up-card-summary">In twelve dense mantras, maps the Self through its four quarters — waking, dream, deep sleep and turīya — onto the three measures of Om and the silence beyond them. Basis of Gauḍapāda's Kārikā.</p>
+        <div class="up-card-facts">
+          <div class="fact"><b>Veda</b><span>Atharvaveda</span></div>
+          <div class="fact"><b>Structure</b><span>1 chapter</span></div>
+          <div class="fact"><b>Mantras</b><span>12</span></div>
+          <div class="fact"><b>Key topics</b><span>Om, waking, dream, deep sleep, turīya</span></div>
+        </div>
+        <div class="up-card-message"><i class="fas fa-om" aria-hidden="true"></i> The Self is Brahman; Om contains the whole of reality.</div>
+        <span class="up-card-open">Open study companion &rarr;</span>
+      </article>
+      <article class="up-card" data-search="satyam jnanam anantam brahma pancha kosha five sheaths annamaya pranamaya manomaya vijnanamaya anandamaya satyam vada dharmam chara matru devo bhava bhrigu varuni ananda mimamsa bliss calculus raso vai sah">
+        <div class="up-card-top">
+          <span class="up-card-num">7</span>
+          <h3><a href="upanishads/taittiriya.html">Taittirīya Upanishad</a></h3>
+          <span class="up-card-icon"><svg viewBox="0 0 48 48" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="19" opacity="0.35"/><circle cx="24" cy="24" r="15" opacity="0.5"/><circle cx="24" cy="24" r="11" opacity="0.65"/><circle cx="24" cy="24" r="7" opacity="0.8"/><circle cx="24" cy="24" r="3" fill="currentColor" stroke="none"/></svg></span>
+        </div>
+        <p class="up-card-summary">From the convocation ethics of Śikṣāvallī (satyaṁ vada, dharmaṁ cara) through the five sheaths of Brahmānandavallī to Bhṛgu's inquiry — peeling anna, prāṇa, manas, vijñāna and ānanda to reach Brahman as bliss.</p>
+        <div class="up-card-facts">
+          <div class="fact"><b>Veda</b><span>Kṛṣṇa Yajurveda</span></div>
+          <div class="fact"><b>Structure</b><span>3 vallīs</span></div>
+          <div class="fact"><b>Mantras</b><span>~31 anuvākas</span></div>
+          <div class="fact"><b>Key topics</b><span>five kośas, Brahman, bliss, ethics</span></div>
+        </div>
+        <div class="up-card-message"><i class="fas fa-om" aria-hidden="true"></i> Brahman is truth, knowledge and infinity; the Self is beyond the sheaths.</div>
+        <span class="up-card-open">Open study companion &rarr;</span>
+      </article>
+      <article class="up-card" data-search="prajnanam brahma atma va idam eka creation kosha vidriti brahmarandhra three births consciousness rigveda mahavakya">
+        <div class="up-card-top">
+          <span class="up-card-num">8</span>
+          <h3><a href="upanishads/aitareya.html">Aitareya Upanishad</a></h3>
+          <span class="up-card-icon"><svg viewBox="0 0 48 48" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="6"/><circle cx="24" cy="24" r="1.6" fill="currentColor" stroke="none"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11 11l4.2 4.2M32.8 32.8L37 37M37 11l-4.2 4.2M15.2 32.8L11 37" opacity="0.8"/></svg></span>
+        </div>
+        <p class="up-card-summary">Narrates the Self alone before creation, projecting the worlds and entering its own creation 'through the crown of the head' — culminating in the mahāvākya prajñānaṁ brahma.</p>
+        <div class="up-card-facts">
+          <div class="fact"><b>Veda</b><span>Ṛgveda</span></div>
+          <div class="fact"><b>Structure</b><span>3 chapters</span></div>
+          <div class="fact"><b>Mantras</b><span>~33</span></div>
+          <div class="fact"><b>Key topics</b><span>creation, consciousness, Ātman</span></div>
+        </div>
+        <div class="up-card-message"><i class="fas fa-om" aria-hidden="true"></i> Consciousness is Brahman.</div>
+        <span class="up-card-open">Open study companion &rarr;</span>
+      </article>
+      <article class="up-card" data-search="tat tvam asi shvetaketu uddalaka salt water banyan seed nyagrodha sat ekam evadvitiyam shandilya vidya satyakama jabala udgitha dahara vidya bhuma narada sanatkumara sarvam khalvidam brahma">
+        <div class="up-card-top">
+          <span class="up-card-num">9</span>
+          <h3><a href="upanishads/chandogya.html">Chāndogya Upanishad</a></h3>
+          <span class="up-card-icon"><svg viewBox="0 0 48 48" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 44V22"/><path d="M24 30c-7-1-12-6-14-13M24 30c7-1 12-6 14-13M24 24c-4-2-6-6-6-11M24 24c4-2 6-6 6-11"/><path d="M10 17c0 2-1 4-2 5M38 17c0 2 1 4 2 5" opacity="0.6"/><circle cx="24" cy="44" r="2" fill="currentColor" stroke="none"/></svg></span>
+        </div>
+        <p class="up-card-summary">A vast teaching manual of the Sāmaveda: udgītha meditations, Śāṇḍilya-vidyā, Satyakāma's story, and the crown jewel — Uddālaka teaching Śvetaketu 'tat tvam asi' through nine analogies of clay, salt and the banyan seed.</p>
+        <div class="up-card-facts">
+          <div class="fact"><b>Veda</b><span>Sāmaveda</span></div>
+          <div class="fact"><b>Structure</b><span>8 chapters</span></div>
+          <div class="fact"><b>Mantras</b><span>~620+</span></div>
+          <div class="fact"><b>Key topics</b><span>Om, meditation, Sat, Tat Tvam Asi</span></div>
+        </div>
+        <div class="up-card-message"><i class="fas fa-om" aria-hidden="true"></i> The essence of all existence is the same Self within you.</div>
+        <span class="up-card-open">Open study companion &rarr;</span>
+      </article>
+      <article class="up-card" data-search="yajnavalkya maitreyi janaka gargi neti neti aham brahmasmi atmanastu kamaya asato ma sadgamaya lead me from unreal to real light of man antaryami honey madhu vidya karma doctrine ushasta kahola">
+        <div class="up-card-top">
+          <span class="up-card-num">10</span>
+          <h3><a href="upanishads/brihadaranyaka.html">Bṛhadāraṇyaka Upanishad</a></h3>
+          <span class="up-card-icon"><svg viewBox="0 0 48 48" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 44V30M10 30l-5 6M10 30l5 6M10 30V22l-4 5M10 22l4 5" opacity="0.6"/><path d="M38 44V30M38 30l-5 6M38 30l5 6M38 30V22l-4 5M38 22l4 5" opacity="0.6"/><path d="M24 44V24M24 24l-7 8M24 24l7 8M24 24V12l-6 7M24 12l6 7M24 12V5"/></svg></span>
+        </div>
+        <p class="up-card-summary">The 'great forest' text: Yājñavalkya's debates in Janaka's court, his farewell teaching to Maitreyī ('all is dear for the sake of the Self'), neti neti, and ahaṁ brahmāsmi — the deepest sustained inquiry in the Upaniṣads.</p>
+        <div class="up-card-facts">
+          <div class="fact"><b>Veda</b><span>Śukla Yajurveda</span></div>
+          <div class="fact"><b>Structure</b><span>6 chapters</span></div>
+          <div class="fact"><b>Mantras</b><span>varies by edition</span></div>
+          <div class="fact"><b>Key topics</b><span>Ātman, neti-neti, karma, mokṣa</span></div>
+        </div>
+        <div class="up-card-message"><i class="fas fa-om" aria-hidden="true"></i> Realize the Self by going beyond all limited identities.</div>
+        <span class="up-card-open">Open study companion &rarr;</span>
+      </article>
+      <article class="up-card" data-search="maya mayinam tu maheshvaram rudra shiva eko devah sarvabhuteshu gudhah bhakti yasya deve para bhaktih yoga posture meditation deva-prasada ekatvam wheel of brahman brahmachakra">
+        <div class="up-card-top">
+          <span class="up-card-num">11</span>
+          <h3><a href="upanishads/svetasvatara.html">Śvetāśvatara Upanishad</a></h3>
+          <span class="up-card-icon"><svg viewBox="0 0 48 48" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="26" r="17"/><path d="M24 26V9M24 26l12-12M24 26l-12-12M24 26h17M24 26H7M24 26l12 12M24 26l-12 12M24 26v17" opacity="0.4"/><path d="M24 33c-3-2-5-4-5-8 0-4 4-6 5-10 1 4 5 6 5 10 0 4-2 6-5 8z" fill="currentColor" stroke="none" opacity="0.85"/></svg></span>
+        </div>
+        <p class="up-card-summary">Bridges pure non-dualism and theism: māyā as the Lord's power, Rudra-Śiva as the one God, early yoga instruction, and the first appearance of bhakti in the Upaniṣadic corpus.</p>
+        <div class="up-card-facts">
+          <div class="fact"><b>Veda</b><span>Kṛṣṇa Yajurveda</span></div>
+          <div class="fact"><b>Structure</b><span>6 chapters</span></div>
+          <div class="fact"><b>Mantras</b><span>~113</span></div>
+          <div class="fact"><b>Key topics</b><span>Īśvara, Rudra, māyā, yoga, devotion</span></div>
+        </div>
+        <div class="up-card-message"><i class="fas fa-om" aria-hidden="true"></i> The Supreme is both the cosmic reality and the personal Lord.</div>
+        <span class="up-card-open">Open study companion &rarr;</span>
+      </article>
+      <article class="up-card" data-search="mana eva manushyanam karanam bandha mokshayoh brihadratha shakayanya bhutatman elemental self shadanga yoga six limbed yoga gunas sattva rajas tamas samsara chitta">
+        <div class="up-card-top">
+          <span class="up-card-num">12</span>
+          <h3><a href="upanishads/maitri.html">Maitrī Upanishad</a></h3>
+          <span class="up-card-icon"><svg viewBox="0 0 48 48" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 34h36" opacity="0.5"/><path d="M14 34c0-8 4-12 9-12 3 0 4 2 4 4 0-6 3-10 8-10 2 0 4 1 5 3-2 0-4 1-4 4v11"/><circle cx="39" cy="17" r="0.8" fill="currentColor" stroke="none"/><path d="M10 40c3 2 8 3 14 3s11-1 14-3" opacity="0.5"/></svg></span>
+        </div>
+        <p class="up-card-summary">A later, synthesizing Upaniṣad: King Bṛhadratha's disillusioned inquiry, the two selves (bhūtātman and the immutable Ātman), the guṇas, and the six-limbed yoga by which the restless mind is stilled.</p>
+        <div class="up-card-facts">
+          <div class="fact"><b>Veda</b><span>Kṛṣṇa Yajurveda</span></div>
+          <div class="fact"><b>Structure</b><span>7 prapāṭhakas</span></div>
+          <div class="fact"><b>Mantras</b><span>varies by recension</span></div>
+          <div class="fact"><b>Key topics</b><span>mind, yoga, guṇas, liberation</span></div>
+        </div>
+        <div class="up-card-message"><i class="fas fa-om" aria-hidden="true"></i> The mind causes both bondage and liberation.</div>
+        <span class="up-card-open">Open study companion &rarr;</span>
+      </article>
+        </div>
+        <p class="upd-sources">Landing-page facts (Veda, structure, mantra counts, key topics and key messages)
+        follow the summary chart used as this page's source brief. Mantra counts marked "~" vary across recensions
+        and editions. Detail pages: Īśa and Māṇḍūkya carry complete verse-by-verse treatment; the remaining ten
+        currently present structure, key mantras and commentary, to be expanded in phases.</p>
+      </div>
+    </section>
+  </main>
+  <!-- ── Footer ───────────────────────────────────────── -->
+<footer class="footer" id="contact" aria-label="Site footer">
+  <div class="container">
+
+    <!-- Contact Form -->
+    <div class="footer-form-section fade-up">
+      <h3>Get in Touch</h3>
+      <p>
+        Interested in classes, speaking engagements,
+        or just want to connect? Would love to hear from you.
+      </p>
+
+      <form
+        class="contact-form"
+        id="footerContactForm"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+        method="POST"
+        target="hidden_iframe_footer"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="footerName">Name</label>
+          <input type="text" id="footerName" name="entry.1359782157" class="form-input" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMobile">Mobile</label>
+          <input type="tel" id="footerMobile" name="entry.868180908" class="form-input" placeholder="+91 00000 00000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerEmail">Email</label>
+          <input type="email" id="footerEmail" name="entry.1850310232" class="form-input" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMessage">Message</label>
+          <textarea id="footerMessage" name="entry.1412291420" class="form-input" placeholder="Write your message" rows="2" style="resize:vertical;padding-top:12px;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="sr-only" for="footerSubmit">Submit</label>
+          <button type="submit" id="footerSubmit" class="btn btn-accent" style="height:44px;border-radius:8px;white-space:nowrap;">Send Message</button>
+        </div>
+      </form>
+
+      <iframe name="hidden_iframe_footer" style="display:none;"></iframe>
+
+      <div id="footerSuccessMessage" style="display:none;margin-top:16px;">
+        <div style="background:#ecfdf3;color:#027a48;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;">
+          &#10003; Thank you! Your message has been submitted successfully.
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Grid -->
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" aria-label="Vedanta Study">
+          <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+        </a>
+        <p>
+          Bringing the timeless wisdom of Vedanta to modern life. Explore ancient philosophy
+          through writings, lectures, and interactive online classes.
+        </p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="mailto:info.vedanta.study@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../blog.html">Blogs</a></li>
+          <li><a href="../research.html">Research</a></li>
+          <li><a href="../activity.html">Activity</a></li>
+          <li><a href="../about.html">About Sekharendu</a></li>
+          <li><a href="../index.html#classes" onclick="openModal(); return false;">Online Classes</a></li>
+          <li><a href="#" onclick="openLoginModal(); return false;">Login</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
+          <li><a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer">Instagram Reels</a></li>
+          <li><a href="https://vedantaworld.org" target="_blank" rel="noopener noreferrer">Vedanta World</a></li>
+          <li><a href="mailto:info.vedanta.study@gmail.com">info.vedanta.study@gmail.com</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div style="display:flex;gap:20px;">
+        <a href="../privacy.html">Privacy Policy</a>
+          <a href="../cookies.html">Cookie Policy</a>
+        <a href="../terms.html">Terms of Use</a><a href="../sitemap.html">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Modal: Online Class Enquiry ──────────────── -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div class="modal-badge">Online Classes</div>
+    <h3 id="modalTitle">Know More About Classes</h3>
+    <p>Fill in your details and we&rsquo;ll reach out with class schedule, fees, and more.</p>
+
+    <form
+      class="modal-form"
+      id="enquiryForm"
+      action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+      method="POST"
+      target="hidden_iframe"
+    >
+      <input type="text" name="entry.1359782157" placeholder="Your Full Name *" required autocomplete="name">
+      <input type="email" name="entry.1850310232" placeholder="Email Address *" required autocomplete="email">
+      <input type="tel" name="entry.868180908" placeholder="Phone Number *" required autocomplete="tel">
+      <select name="entry.318502905" required aria-label="How did you come to know about us?">
+        <option value="" disabled selected>How did you come to know about us?</option>
+        <option value="Google Ads / Search">Google Ads / Search</option>
+        <option value="Social Media">Social Media</option>
+        <option value="Word-of-mouth">Word-of-mouth</option>
+      </select>
+      <button type="submit" class="btn btn-accent">Submit Enquiry</button>
+    </form>
+
+    <iframe name="hidden_iframe" style="display:none;"></iframe>
+
+    <div class="modal-success" id="successMessage" style="display:none;">
+      <div class="modal-success-icon">&#10003;</div>
+      <h4>Thank you!</h4>
+      <p>We&rsquo;ve received your enquiry and will get back to you within 24 hours.</p>
+    </div>
+  </div>
+</div>
+<script src="../common/js/cookieconsent.umd.js"></script>
+<script src="../common/js/cookieconsent-init.js"></script>
+<script src="../common/js/main.js"></script>
+<script src="../common/js/upanishad.js"></script>
+<script src="../common/js/formguard.js" defer></script>
+</body>
+</html>

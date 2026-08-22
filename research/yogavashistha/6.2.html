@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../../common/css/styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nirvāṇa Prakaraṇa II — On Liberation (Part 6.2) | Yogavāsiṣṭha Study Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:           #FAF8F5;
+  --bg-surface:   #F0EDE7;
+  --bg-card:      #FFFFFF;
+  --border:       #E0D9D0;
+  --border-light: #EDE8E2;
+  --text:         #1C1C1C;
+  --text-muted:   #6B6560;
+  --text-light:   #9B9590;
+  --accent:       #B5621D;
+  --accent-dark:  #8F4A10;
+  --accent-light: #FDF0E3;
+  --accent-mid:   #E8923A;
+  --white:        #FFFFFF;
+
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+
+  --radius-sm: 4px;
+  --radius:    8px;
+  --radius-lg: 16px;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow:    0 4px 16px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+
+  --transition: 0.25s ease;
+  --container: 800px;
+}
+*, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+html { scroll-behavior: smooth; font-size:16px; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration:none; }
+.container { width:100%; max-width: var(--container); margin:0 auto; padding:0 24px; }
+h1,h2,h3,h4 { font-family: var(--font-heading); font-weight:500; line-height:1.25; }
+
+.hero {
+  text-align:center;
+  padding: 88px 24px 56px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--accent-light) 0%, var(--bg) 78%);
+}
+.hero-label {
+  display:inline-block;
+  font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.14em;
+  color:var(--accent); background:var(--white); border:1px solid var(--border);
+  padding:5px 14px; border-radius:100px; margin-bottom:22px;
+}
+.hero h1 { font-size:clamp(2.1rem, 5.5vw, 3.4rem); color:var(--text); margin-bottom:8px; }
+.hero .sanskrit { font-family:var(--font-heading); font-style:italic; color:var(--accent-dark); font-size:clamp(1.1rem,2.6vw,1.4rem); margin-bottom:20px; }
+.hero p.lede { max-width:540px; margin:0 auto; color:var(--text-muted); font-size:1rem; }
+
+nav.toc {
+  position:sticky; top:0; z-index:30;
+  background:rgba(250,248,245,0.95);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);
+}
+nav.toc .container { display:flex; gap:6px; overflow-x:auto; padding-top:10px; padding-bottom:10px; }
+nav.toc a {
+  flex-shrink:0;
+  font-size:0.78rem; font-weight:500; color:var(--text-muted);
+  padding:7px 13px; border-radius:100px; white-space:nowrap; transition:var(--transition);
+  border:1px solid transparent;
+}
+nav.toc a:hover { background:var(--bg-surface); color:var(--text); }
+nav.toc a.active { background:var(--text); color:var(--white); }
+
+.section { padding:56px 0; }
+.section-label {
+  font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.14em;
+  color:var(--accent); display:block; margin-bottom:8px;
+}
+.section-title { font-size:clamp(1.4rem,3vw,1.9rem); margin-bottom:12px; }
+.section-desc { color:var(--text-muted); max-width:600px; font-size:0.98rem; }
+
+.accordion { margin-top:32px; display:flex; flex-direction:column; gap:12px; }
+.acc-item {
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  overflow:hidden;
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+.acc-item.open { box-shadow:var(--shadow); border-color:var(--accent-mid); }
+.acc-header {
+  width:100%;
+  display:flex; align-items:center; gap:14px;
+  padding:20px 22px;
+  cursor:pointer;
+  background:none; border:none; text-align:left;
+  font-family:var(--font-body);
+}
+.acc-ref {
+  font-size:0.72rem; font-weight:600; letter-spacing:0.04em;
+  color:var(--accent-dark); background:var(--accent-light);
+  padding:4px 10px; border-radius:100px; flex-shrink:0; white-space:nowrap;
+}
+.acc-title-wrap { flex:1; min-width:0; }
+.acc-title { font-family:var(--font-heading); font-size:1.15rem; color:var(--text); font-weight:600; }
+.acc-title .san { font-style:italic; font-weight:400; color:var(--text-light); font-size:0.85em; }
+.acc-sub { font-size:0.82rem; color:var(--text-muted); margin-top:2px; }
+.acc-chevron {
+  flex-shrink:0; width:20px; height:20px; color:var(--text-light);
+  transition:transform var(--transition);
+}
+.acc-item.open .acc-chevron { transform:rotate(180deg); color:var(--accent); }
+
+.acc-panel { max-height:0; overflow:hidden; transition:max-height 0.4s ease; }
+.acc-item.open .acc-panel { max-height:7000px; }
+.acc-body { padding:0 22px 26px; border-top:1px solid var(--border-light); }
+.acc-body-inner { padding-top:18px; }
+.acc-body p { color:var(--text-muted); margin-bottom:14px; font-size:0.98rem; }
+.acc-body p strong { color:var(--text); font-weight:600; }
+.acc-body p em { color:var(--accent-dark); font-style:italic; }
+
+.acc-body h4 {
+  font-family:var(--font-body); font-size:0.72rem; font-weight:700; text-transform:uppercase;
+  letter-spacing:0.1em; color:var(--accent); margin:20px 0 8px;
+}
+.acc-body h4:first-child { margin-top:0; }
+
+blockquote {
+  margin:16px 0; padding:14px 18px;
+  background:var(--accent-light);
+  border-left:3px solid var(--accent);
+  border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+}
+blockquote p { font-family:var(--font-heading); font-style:italic; font-size:1.02rem; color:var(--text); margin-bottom:6px !important; }
+blockquote cite { font-size:0.75rem; font-style:normal; color:var(--accent-dark); font-weight:600; }
+
+.gloss-row { display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; }
+.gloss { font-size:0.72rem; color:var(--text-muted); border:1px solid var(--border); background:var(--bg-surface); padding:4px 11px; border-radius:100px; }
+
+table.concept-index { width:100%; border-collapse:collapse; margin-top:22px; font-size:0.92rem; }
+table.concept-index th {
+  text-align:left; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.08em;
+  color:var(--accent); border-bottom:2px solid var(--border); padding:8px 10px 10px;
+}
+table.concept-index td { padding:13px 10px; border-bottom:1px solid var(--border-light); color:var(--text-muted); vertical-align:top; }
+table.concept-index td.term { color:var(--text); font-weight:600; font-family:var(--font-heading); }
+table.concept-index td.ref { font-size:0.78rem; color:var(--accent-dark); white-space:nowrap; font-weight:600; }
+table.concept-index tr:hover td { background:var(--bg-surface); }
+
+footer { border-top:1px solid var(--border); padding:48px 0 90px; }
+footer h3 { font-size:1.1rem; margin-bottom:14px; color:var(--text); }
+.roadmap { list-style:none; padding:0; margin:0 0 22px; display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+.roadmap li { font-size:0.82rem; padding:9px 12px; border:1px solid var(--border); border-radius:var(--radius-sm); color:var(--text-light); background:var(--bg-card); }
+.roadmap li.done { border-color:var(--accent-mid); color:var(--accent-dark); font-weight:500; }
+.roadmap li.done::before { content:"✓ "; color:var(--accent); }
+footer .note { font-size:0.85rem; color:var(--text-muted); max-width:620px; line-height:1.65; }
+
+.finale {
+  margin-top:18px; padding:24px 26px;
+  background:linear-gradient(135deg, var(--accent-light), var(--bg-card));
+  border:1px solid var(--accent-mid);
+  border-radius:var(--radius);
+}
+.finale h4 { color:var(--accent-dark); }
+
+@media (max-width:600px){
+  .hero{padding:64px 20px 42px;}
+  .roadmap{grid-template-columns:1fr;}
+  .acc-header{padding:16px 16px;}
+  .acc-body{padding:0 16px 20px;}
+}
+</style>
+  <link rel="stylesheet" href="../../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+<body><!-- ── Announcement Bar ─────────────────────────────── -->
+<div class="announcement-bar" id="announcementBar">
+  <span>&#x1F514; Online Vedanta Classes Now Enrolling &mdash;
+    <a href="#" onclick="openModal(); return false;">Know More &rarr;</a>
+  </span>
+  <button class="announcement-close" onclick="closeAnnouncement()" aria-label="Close announcement">&#x2715;</button>
+</div>
+
+<!-- ── Header ──────────────────────────────────────── -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="../../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="../../research.html" class="nav-link active" data-nav="research">Research</a>
+      <a href="../../activity.html" class="nav-link" data-nav="activity">Activity</a>
+      <a href="../../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Breathing room below the sticky header before page content begins -->
+<div class="header-spacer" aria-hidden="true"></div>
+
+<div class="page-subnav">
+  <div class="container page-subnav-inner">
+    <span class="page-subnav-crumb"><a href="../../research.html">Research</a> / <a href="1.html">Yogavāsiṣṭha</a> / <span>Part VI.2 · Nirvāṇa II</span></span>
+  </div>
+</div>
+<div class="page-subnav" aria-label="Yogavāsiṣṭha parts">
+  <div class="container">
+    <span class="subnav-label">Yogavāsiṣṭha Study Companion</span>
+    <a href="1.html" class="nav-link">Part I &middot; Vairāgya</a>
+    <a href="2.html" class="nav-link">Part II &middot; Mumukṣu</a>
+    <a href="3.html" class="nav-link">Part III &middot; Utpatti</a>
+    <a href="4.html" class="nav-link">Part IV &middot; Sthiti</a>
+    <a href="5.html" class="nav-link">Part V &middot; Upaśama</a>
+    <a href="6.1.html" class="nav-link">Part VI.1 &middot; Nirvāṇa I</a>
+    <a href="6.2.html" class="nav-link active">Part VI.2 &middot; Nirvāṇa II</a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="container">
+    <span class="hero-label">Yogavāsiṣṭha Study Companion · Part 6.2 of 6 (second half — final)</span>
+    <h1>On Liberation — II</h1>
+    <div class="sanskrit">Nirvāṇa Prakaraṇa, Uttarārdha</div>
+    <p class="lede">Chapters VI.2:1 – VI.2:~215, closing the entire scripture. This second half of Nirvāṇa contains some of the Yogavāsiṣṭha's most cosmologically extravagant visions — the World Within the Rock, the Sage from Outer Space — before the narrative frame closes on itself entirely with Kundadanta, and the whole six-part teaching ends with Rāma's own declaration of realization.</p>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="container" id="navlinks">
+    <a href="#t1" data-target="t1">Opening: experience &amp; ego-sense</a>
+    <a href="#t2" data-target="t2">Wisdom as a boat</a>
+    <a href="#t3" data-target="t3">World Within the Rock</a>
+    <a href="#t4" data-target="t4">Sage from Outer Space</a>
+    <a href="#t5" data-target="t5">The king of Tatam</a>
+    <a href="#t6" data-target="t6">Cosmic corpse &amp; the hunter</a>
+    <a href="#t7" data-target="t7">Kundadanta</a>
+    <a href="#t8" data-target="t8">The scripture's own end</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  <div class="section" style="padding-bottom:0;">
+    <span class="section-label">Reading this Part</span>
+    <h2 class="section-title">Eight Topics — and the Scripture's Own Ending</h2>
+    <p class="section-desc">Click a topic to open it — opening one closes the others, and the jump-links do the same. Uttarārdha's episodes push the "consciousness projects entire worlds" claim to its most extreme and vivid form, then — remarkably — has one of its characters get instructed to go listen to the very dialogue you have been reading this entire time, before Rāma's own final words close the book.</p>
+  </div>
+
+  <div class="accordion" id="accordion">
+
+    <!-- ============ TOPIC 1 ============ -->
+    <div class="acc-item" id="t1" data-id="t1">
+      <button class="acc-header">
+        <span class="acc-ref">VI.2:1 – 24</span>
+        <span class="acc-title-wrap">
+          <div class="acc-title">Experience, Non-Experience, and the Ego-Sense's Unreality</div>
+          <div class="acc-sub">Speaker: Vasiṣṭha</div>
+        </span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-body"><div class="acc-body-inner">
+        <h4>A logical puzzle to open the second half</h4>
+        <p>Uttarārdha opens with Rāma pressing a fine point: if what truly exists cannot cease and what doesn't exist was never there to begin with, how can "experience" ever be converted into "non-experience"? Vasiṣṭha's answer relocates the entire question: both terms are born of a prior notion, so the puzzle dissolves once that notion — not experience itself — is examined directly.</p>
+        <h4>Bondage as a symmetrical pair</h4>
+        <p>Vasiṣṭha plays with a deliberately paradoxical formulation: mokṣa (emancipation) <em>is</em> its own opposite in a sense, "associated with space, and also not so associated" — once the unreality of the ego-sense is genuinely seen, even enduring weapons or illness in battle presents no real difficulty, because there is no substantial "I" left for the attack to land on.</p>
+        <h4>Ego-sense: never real, even at the start</h4>
+        <p>The section's sharpest claim: ego-sense did not exist as a reality even "in the very beginning of this world-appearance" — meaning it isn't something that was once valid and later corrupted, it was never valid at all, at any point in the sequence the text has been narrating since Part Three.</p>
+        <blockquote><p>"By this fire of knowledge is the ego-sense burnt."</p><cite>VI.2:7</cite></blockquote>
+        <div class="gloss-row"><span class="gloss">experience/non-experience as a false pair</span><span class="gloss">ego-sense: unreal from the very start, not merely now</span></div>
+      </div></div></div>
+    </div>
+
+    <!-- ============ TOPIC 2 ============ -->
+    <div class="acc-item" id="t2" data-id="t2">
+      <button class="acc-header">
+        <span class="acc-ref">VI.2:25 – 59</span>
+        <span class="acc-title-wrap">
+          <div class="acc-title">Wisdom as a Boat <span class="san">— the two diseases, and enlightened travel between creations</span></div>
+          <div class="acc-sub">Speaker: Vasiṣṭha</div>
+        </span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-body"><div class="acc-body-inner">
+        <h4>Two kinds of illness</h4>
+        <p>Vasiṣṭha distinguishes worldly ailments, for which the ignorant at least attempt remedies before life ends, from the deeper "illness" of continued world-appearance itself, for which ordinary people seek no remedy at all — not because it is incurable, but because they don't recognize it as a disease in the first place.</p>
+        <h4>"An imaginary city is imagination, not a city"</h4>
+        <p>The chapter compresses its central claim into one of its cleanest formulations yet: the world-appearance is exactly what its name says — an appearance — and confusing the appearance for "the world" is the entire error, root and branch. Discrimination (viveka) alone, Vasiṣṭha states, is the boat across this specific ocean.</p>
+        <h4>Yogis who travel between creations</h4>
+        <p>The section closes by widening scope dramatically: fully enlightened yogis are described as moving freely between separate creations, since for them the boundary between "this universe" and any other was always only apparent — direct preparation for the cosmic travelogue that follows in the World Within the Rock.</p>
+        <blockquote><p>"An imaginary city is imagination, not a city. This world-appearance is appearance, not the world."</p><cite>VI.2:42</cite></blockquote>
+        <div class="gloss-row"><span class="gloss">viveka as the boat across appearance</span><span class="gloss">enlightened movement between separate creations</span></div>
+      </div></div></div>
+    </div>
+
+    <!-- ============ TOPIC 3 — WORLD WITHIN THE ROCK ============ -->
+    <div class="acc-item" id="t3" data-id="t3">
+      <button class="acc-header">
+        <span class="acc-ref">VI.2:60 – 92</span>
+        <span class="acc-title-wrap">
+          <div class="acc-title">The World Within the Rock</div>
+          <div class="acc-sub">Speaker: Vasiṣṭha, narrating his own experience</div>
+        </span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-body"><div class="acc-body-inner">
+        <h4>A hundred years in outer space</h4>
+        <p>Vasiṣṭha recounts, again in the first person, remaining absorbed in samādhi for a hundred years, then hearing an unexplained sigh in the emptiness of outer space. Investigating, he re-enters deep meditation and beholds — in one of the text's most striking passages — countless simultaneous universes, mutually unaware of one another, some with as many as thirty-six atmospheric layers, some containing "creatures you would not believe possible to exist," some with no light and therefore no sense of time at all.</p>
+        <h4>A celestial with a "space-body"</h4>
+        <p>The sigh belongs to a celestial woman, also traveling in pure "space-body" form, who tells Vasiṣṭha she and her husband are bound by destiny to dwell inside a solid rock on a mountain's north-eastern slope — he an ancient, lazy, lifelong-celibate ascetic who never leaves his seat, she miserable yet unable to leave him, both kept from liberation by the very intensity of their attachment to each other.</p>
+        <h4>Following her home — and finding nothing</h4>
+        <p>Vasiṣṭha travels with her to the rock she has described in vivid, specific detail — its gods, demons, mountains, and oceans — and they find only bare stone. Confronted with this, she reaches the conclusion herself: what she had been experiencing for countless aeons was nothing but her own repeated projection, sustained purely by the habit of experiencing it, and dissolving the instant that habit is actually examined.</p>
+        <blockquote><p>"Truly, O sage, I now see that what I previously saw in the rock is only in me."</p><cite>VI.2:76</cite></blockquote>
+        <div class="gloss-row"><span class="gloss">countless mutually-unaware universes, witnessed directly</span><span class="gloss">an elaborate, internally consistent world with zero external referent</span></div>
+      </div></div></div>
+    </div>
+
+    <!-- ============ TOPIC 4 ============ -->
+    <div class="acc-item" id="t4" data-id="t4">
+      <button class="acc-header">
+        <span class="acc-ref">VI.2:93 – 106</span>
+        <span class="acc-title-wrap">
+          <div class="acc-title">The Story of the Sage from Outer Space</div>
+          <div class="acc-sub">Speaker: Vasiṣṭha, continuing his own narration</div>
+        </span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-body"><div class="acc-body-inner">
+        <h4>Returning to a hermitage that isn't quite his own</h4>
+        <p>Still traveling in his subtle, spatial form, Vasiṣṭha returns to his own meditation-hermitage in outer space and cannot find his own body — instead discovering an unfamiliar aged sage seated there in deep, radiant samādhi, hands resting at his navel, apparently long undisturbed.</p>
+        <h4>A speculation, then a dissolution</h4>
+        <p>Rather than investigating further, Vasiṣṭha reasons his way to an explanation: perhaps this other sage, seeking his own seclusion, found the hermitage abandoned and simply occupied it. Having reasoned this out, his desire to reclaim the space quietly evaporates — and the instant it does, the entire hermitage vanishes, and the sage vanishes with it.</p>
+        <blockquote><p>"When one's thoughts cease, that which those thoughts brought into being ceases with them."</p><cite>VI.2:95</cite></blockquote>
+        <h4>The same lesson, from the inside this time</h4>
+        <p>Where the World Within the Rock showed this mechanism happening to someone else, observed from outside, this shorter companion episode shows it happening to Vasiṣṭha himself, from the inside — his own hermitage, his own missing body, his own dissolving projection — reinforcing that no one, however advanced, is exempt from the same mechanism by mere virtue of being the one doing the observing.</p>
+        <div class="gloss-row"><span class="gloss">the observer is not exempt from the mechanism observed</span></div>
+      </div></div></div>
+    </div>
+
+    <!-- ============ TOPIC 5 ============ -->
+    <div class="acc-item" id="t5" data-id="t5">
+      <button class="acc-header">
+        <span class="acc-ref">VI.2:107 – 134</span>
+        <span class="acc-title-wrap">
+          <div class="acc-title">The King of Tatam <span class="san">— four messengers, four fates</span></div>
+          <div class="acc-sub">Speaker: Vasiṣṭha</div>
+        </span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-body"><div class="acc-body-inner">
+        <h4>A wise king, framed by a child's-play argument</h4>
+        <p>Introducing the story, Vasiṣṭha restates its premise with characteristic bluntness: the world-appearance arises for no reason at all, "even as in the play of a young child there is no reason or motivation" — so investigating matter and mind for some hidden justification is time wasted, "if one seeks gold one does not clean the sky." The tale that follows concerns an illustrious, virtuous king (his very name meaning "learned") ruling the city of Tatam.</p>
+        <h4>Four messengers, four separate enchantments</h4>
+        <p>The king's four emissaries, dispatched in different directions, each fall to a distinct fate: one is charmed by celestials and sleeps seven years on a mountain after drinking enchanted water; one is captivated by a nymph for a month; one lives incognito as a lion for ten days under a celestial's spell; one is overpowered by a goblin. Each account functions as a separate, self-contained demonstration of how thoroughly consciousness can convince itself of an alternate identity.</p>
+        <h4>A magic deer, and the limits of investigation</h4>
+        <p>The episode closes with a wondrous deer materialized before the assembled sages, provoking amazement and the explicit observation that <em>māyā</em> — illusion — is "limitless and infinite." Vasiṣṭha adds a methodological note here that colors the whole cluster of cosmic-travel stories: his account of the universe's structure is offered as the fruit of direct experience, not speculative inference, and there are still more universes he has deliberately chosen not to describe, since cataloguing dream-content for its own sake wastes a wise person's time.</p>
+        <blockquote><p>"Truly, māyā is limitless and infinite."</p><cite>VI.2:129</cite></blockquote>
+        <div class="gloss-row"><span class="gloss">multiple, independent enchantments as parallel case studies</span><span class="gloss">direct experience, not inference, as the claimed basis</span></div>
+      </div></div></div>
+    </div>
+
+    <!-- ============ TOPIC 6 ============ -->
+    <div class="acc-item" id="t6" data-id="t6">
+      <button class="acc-header">
+        <span class="acc-ref">VI.2:135 – 179</span>
+        <span class="acc-title-wrap">
+          <div class="acc-title">The Earth from a Cosmic Corpse, and the Hunter's Question</div>
+          <div class="acc-sub">Speaker: Vasiṣṭha</div>
+        </span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-body"><div class="acc-body-inner">
+        <h4>A myth of origins, retold as pure mechanism</h4>
+        <p>In a striking cosmogonic aside, the gods are described consuming a primordial corpse — goblins eating its flesh, drinking its blood, its bones becoming mountains, its remaining blood filling the oceans as liquor for their continuing celebration — with the earth itself (<em>medinī</em>) named directly for the flesh (<em>medas</em>) it was built from. Asked who this being was, a fire-god answers with the now-familiar account: a cosmic person arising from infinite space, experiencing his own light as a dreamer experiences a dream-object, from which the senses and their organs unfold.</p>
+        <h4>A hunter questions a visionary sage</h4>
+        <p>The episode's center is a dialogue between a hunter and a sage he encounters, in which the hunter — direct and unschooled — asks the plain question the whole cluster of cosmic-vision stories has been dancing around: do hallucinations of this kind arise even for great sages, and doesn't meditation put a stop to them? The sage's answer holds the line established since Bhūśuṇḍa and the Rock: visionary content of any kind, however vast or convincing, is simply dream-material — cause-less, subject-less, and object-less — and its recurrence is not evidence against realization, only evidence that consciousness keeps generating content the way it always has.</p>
+        <blockquote><p>"Do such hallucinations arise even in such great ones like you, O sage? Does not the practice of meditation put an end to them?"</p><cite>VI.2:140</cite></blockquote>
+        <div class="gloss-row"><span class="gloss">visionary content ≠ evidence against realization</span><span class="gloss">a hunter's plain question, given a full answer</span></div>
+      </div></div></div>
+    </div>
+
+    <!-- ============ TOPIC 7 — KUNDADANTA ============ -->
+    <div class="acc-item" id="t7" data-id="t7">
+      <button class="acc-header">
+        <span class="acc-ref">VI.2:180 – ~200</span>
+        <span class="acc-title-wrap">
+          <div class="acc-title">The Story of Kundadanta <span class="san">— the narrative frame closes on itself</span></div>
+          <div class="acc-sub">Narrator within the story: a traveler recounting his search to his fellow students</div>
+        </span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-body"><div class="acc-body-inner">
+        <h4>An upside-down ascetic</h4>
+        <p>A traveler named Kundadanta, from Videha, describes years spent seeking genuine teachers, including one striking encounter: an ascetic he finds dangling from a tree branch, feet bound above him, whom Kundadanta serves patiently until he wins enough trust to ask what such an unusual practice is meant to achieve.</p>
+        <h4>A hermitage that vanishes, and a teacher found under a Kadamba tree</h4>
+        <p>In an episode that echoes the Sage from Outer Space directly, Kundadanta and a companion return to visit a remembered hermitage and find only barren, washed-out ground — no tree, no dwelling, no sage — until they locate a single tree with an aged ascetic seated beneath it in unbroken samādhi, who eventually answers a searching question about how one person can seem to be "seven simultaneous rulers of the earth" with the same logic used throughout Nirvāṇa: none of it needs to be literally true to be fully experienced as true.</p>
+        <h4>The instruction that closes the loop</h4>
+        <p>After months of waiting, the teacher beneath the Kadamba tree finally opens his eyes and gives Kundadanta a direct, almost startling piece of advice: go to Ayodhyā, where a king named Daśaratha has a son named Rāma, and where the sage Vasiṣṭha is presently teaching him the means to liberation — <em>that</em> teaching, he says, is what will bring supreme peace. The scripture's frame narrative folds back on itself here: a character inside the story is sent to go and listen to the very dialogue the reader has been reading for six Parts.</p>
+        <blockquote><p>"There is a king there known as Daśaratha. His son is Rāma. His guru Vasiṣṭha is discoursing upon the means to liberation."</p><cite>VI.2:~198</cite></blockquote>
+        <div class="gloss-row"><span class="gloss">the frame narrative references itself directly</span><span class="gloss">a Kadamba tree recurs from Part Four's episode</span></div>
+      </div></div></div>
+    </div>
+
+    <!-- ============ TOPIC 8 — THE END ============ -->
+    <div class="acc-item" id="t8" data-id="t8">
+      <button class="acc-header">
+        <span class="acc-ref">VI.2:~200 – 215</span>
+        <span class="acc-title-wrap">
+          <div class="acc-title">The Scripture's Own End <span class="san">— Rāma's final declaration</span></div>
+          <div class="acc-sub">Speaker: the closing exchange between disciple and preceptor, then Rāma himself</div>
+        </span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-body"><div class="acc-body-inner">
+        <h4>A last technical clarification</h4>
+        <p>The very end of the dialogue proper returns to a precise point: creation and dissolution are simply aspects of Brahman, the way dreaming and dreamless sleep are aspects of one sleep, or the way a reflection in water is temporary while the form it reflects is not. The disciple's final question — is there someone other than the perceiver of the world-illusion, the way there is a dreamer distinct from the dream? — receives a final "yes," closing the epistemology exactly where Part Two's teaching on direct experience first opened it.</p>
+        <div class="finale">
+          <h4>Rāma's own words, closing the entire six-part teaching</h4>
+          <p>What follows is not narration but Rāma speaking for himself, declaring the state Part One's opening discourse of dispassion was always aimed at: <em>"my delusion has gone and I have attained the supreme state. I am now fully accomplished... I rest in my own natural state as Brahman... I have no friend or enemy."</em> The assembly's response is collective and immediate — one participant says it is "as if we had bathed in a thousand sacred rivers" — before the final line of the entire scripture salutes the guru directly: <em>"Salutations to the divine preceptor Vasiṣṭha."</em></p>
+        </div>
+        <blockquote><p>"I rest in my own natural state as Brahman or in the knowledge of nirvāṇa... I have no friend or enemy."</p><cite>VI.2:~213</cite></blockquote>
+        <div class="gloss-row"><span class="gloss">the exact question Rāma opened with, in Part One, now answered</span><span class="gloss">the scripture's actual final line</span></div>
+      </div></div></div>
+    </div>
+
+  </div>
+
+  <!-- ============ CONCEPT INDEX ============ -->
+  <div class="section" id="index">
+    <span class="section-label">Reference</span>
+    <h2 class="section-title">Concepts Introduced in Part 6.2</h2>
+    <p class="section-desc">Completing the index begun in Part One.</p>
+    <table class="concept-index">
+      <thead><tr><th>Term</th><th>First occurrence</th><th>Core idea in this Part</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Ego-sense unreal from the very start</td><td class="ref">VI.2:7</td><td>Not corrupted over time — never valid at any point, including "the beginning" of world-appearance itself.</td></tr>
+        <tr><td class="term">"An imaginary city is imagination, not a city"</td><td class="ref">VI.2:42</td><td>The cleanest formulation yet of appearance vs. the thing it appears to be.</td></tr>
+        <tr><td class="term">Mutually unaware simultaneous universes</td><td class="ref">VI.2:60</td><td>Witnessed directly by Vasiṣṭha during a hundred-year samādhi — echoes the ten sons of Indu (Part Three) at even larger scale.</td></tr>
+        <tr><td class="term">An elaborate world with zero external referent</td><td class="ref">VI.2:76</td><td>The rock-dweller's entire cosmos, dissolved the moment its projected nature is examined.</td></tr>
+        <tr><td class="term">Visionary content ≠ evidence against realization</td><td class="ref">VI.2:140</td><td>The hunter's direct question, answered: even sages continue to experience dream-like content; this doesn't undermine their realization.</td></tr>
+        <tr><td class="term">The frame narrative referencing itself</td><td class="ref">VI.2:~198</td><td>Kundadanta is sent to go hear the very Vasiṣṭha–Rāma dialogue that constitutes this entire scripture.</td></tr>
+        <tr><td class="term">Rāma's final declaration</td><td class="ref">VI.2:~213</td><td>The scripture's actual closing words — the dispassion of Part One answered in full by the end of Part Six.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer id="roadmap">
+    <div class="section" style="padding-top:0;">
+      <h3>All Six Parts Complete</h3>
+      <ul class="roadmap">
+        <li class="done">Part I — On Dispassion (Vairāgya)</li>
+        <li class="done">Part II — On the Seeker's Conduct (Mumukṣu)</li>
+        <li class="done">Part III — On Creation (Utpatti)</li>
+        <li class="done">Part IV — On Existence (Sthiti)</li>
+        <li class="done">Part V — On Dissolution (Upaśama)</li>
+        <li class="done">Part VI.1 — On Liberation, Pūrvārdha</li>
+        <li class="done">Part VI.2 — On Liberation, Uttarārdha (this file)</li>
+      </ul>
+      <p class="note">Same method and formatting as Parts Three through 6.1. This closes the full six-part guide (seven files total, given the 6.1/6.2 split). As with 6.1, a few names in this densest stretch of the text (the king of Tatam, specific figures within the cosmic-corpse episode) are described rather than asserted where the source PDF's tiny embedded name-glyphs could not be fully confirmed — the surrounding teaching content itself is solidly sourced and cross-checked against Venkatesananda's English glosses throughout. Quotations remain short given the copyrighted 1993 SUNY Press translation; chapter references are given for direct verification against the original. A consolidated master index across all seven files, cross-referencing every recurring concept from Part One through this closing chapter, can follow as a final deliverable if useful.</p>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  const items = Array.from(document.querySelectorAll('.acc-item'));
+  const navLinks = Array.from(document.querySelectorAll('nav.toc a'));
+
+  function closeAll(except){
+    items.forEach(it => { if(it !== except) it.classList.remove('open'); });
+  }
+  function setActiveNav(id){
+    navLinks.forEach(l => l.classList.toggle('active', l.dataset.target === id));
+  }
+  function openItem(item, scroll){
+    closeAll(item);
+    item.classList.add('open');
+    setActiveNav(item.dataset.id);
+    if(scroll){
+      const y = item.getBoundingClientRect().top + window.pageYOffset - 76;
+      window.scrollTo({top:y, behavior:'smooth'});
+    }
+  }
+
+  items.forEach(item => {
+    const header = item.querySelector('.acc-header');
+    header.addEventListener('click', () => {
+      if(item.classList.contains('open')){
+        item.classList.remove('open');
+        setActiveNav(null);
+      } else {
+        openItem(item, false);
+      }
+    });
+  });
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.getElementById(link.dataset.target);
+      if(target) openItem(target, true);
+    });
+  });
+
+  if(items.length){ openItem(items[0], false); }
+})();
+</script><!-- ── Footer ───────────────────────────────────────── -->
+<footer class="footer" id="contact" aria-label="Site footer">
+  <div class="container">
+
+    <!-- Contact Form -->
+    <div class="footer-form-section fade-up">
+      <h3>Get in Touch</h3>
+      <p>
+        Interested in classes, speaking engagements,
+        or just want to connect? Would love to hear from you.
+      </p>
+
+      <form
+        class="contact-form"
+        id="footerContactForm"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+        method="POST"
+        target="hidden_iframe_footer"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="footerName">Name</label>
+          <input type="text" id="footerName" name="entry.1359782157" class="form-input" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMobile">Mobile</label>
+          <input type="tel" id="footerMobile" name="entry.868180908" class="form-input" placeholder="+91 00000 00000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerEmail">Email</label>
+          <input type="email" id="footerEmail" name="entry.1850310232" class="form-input" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMessage">Message</label>
+          <textarea id="footerMessage" name="entry.1412291420" class="form-input" placeholder="Write your message" rows="2" style="resize:vertical;padding-top:12px;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="sr-only" for="footerSubmit">Submit</label>
+          <button type="submit" id="footerSubmit" class="btn btn-accent" style="height:44px;border-radius:8px;white-space:nowrap;">Send Message</button>
+        </div>
+      </form>
+
+      <iframe name="hidden_iframe_footer" style="display:none;"></iframe>
+
+      <div id="footerSuccessMessage" style="display:none;margin-top:16px;">
+        <div style="background:#ecfdf3;color:#027a48;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;">
+          &#10003; Thank you! Your message has been submitted successfully.
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Grid -->
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../../index.html" class="logo" aria-label="Vedanta Study">
+          <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+        </a>
+        <p>
+          Bringing the timeless wisdom of Vedanta to modern life. Explore ancient philosophy
+          through writings, lectures, and interactive online classes.
+        </p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="mailto:info.vedanta.study@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="../../index.html">Home</a></li>
+          <li><a href="../../blog.html">Blogs</a></li>
+          <li><a href="../../research.html">Research</a></li>
+          <li><a href="../../activity.html">Activity</a></li>
+          <li><a href="../../about.html">About Sekharendu</a></li>
+          <li><a href="../../index.html#classes" onclick="openModal(); return false;">Online Classes</a></li>
+          <li><a href="#" onclick="openLoginModal(); return false;">Login</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
+          <li><a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer">Instagram Reels</a></li>
+          <li><a href="https://vedantaworld.org" target="_blank" rel="noopener noreferrer">Vedanta World</a></li>
+          <li><a href="mailto:info.vedanta.study@gmail.com">info.vedanta.study@gmail.com</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div style="display:flex;gap:20px;">
+        <a href="../../privacy.html">Privacy Policy</a>
+          <a href="../../cookies.html">Cookie Policy</a>
+        <a href="../../terms.html">Terms of Use</a><a href="../../sitemap.html">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Modal: Online Class Enquiry ──────────────── -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div class="modal-badge">Online Classes</div>
+    <h3 id="modalTitle">Know More About Classes</h3>
+    <p>Fill in your details and we&rsquo;ll reach out with class schedule, fees, and more.</p>
+
+    <form
+      class="modal-form"
+      id="enquiryForm"
+      action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+      method="POST"
+      target="hidden_iframe"
+    >
+      <input type="text" name="entry.1359782157" placeholder="Your Full Name *" required autocomplete="name">
+      <input type="email" name="entry.1850310232" placeholder="Email Address *" required autocomplete="email">
+      <input type="tel" name="entry.868180908" placeholder="Phone Number *" required autocomplete="tel">
+      <select name="entry.318502905" required aria-label="How did you come to know about us?">
+        <option value="" disabled selected>How did you come to know about us?</option>
+        <option value="Google Ads / Search">Google Ads / Search</option>
+        <option value="Social Media">Social Media</option>
+        <option value="Word-of-mouth">Word-of-mouth</option>
+      </select>
+      <button type="submit" class="btn btn-accent">Submit Enquiry</button>
+    </form>
+
+    <iframe name="hidden_iframe" style="display:none;"></iframe>
+
+    <div class="modal-success" id="successMessage" style="display:none;">
+      <div class="modal-success-icon">&#10003;</div>
+      <h4>Thank you!</h4>
+      <p>We&rsquo;ve received your enquiry and will get back to you within 24 hours.</p>
+    </div>
+  </div>
+</div>
+<script src="../../common/js/cookieconsent.umd.js"></script>
+<script src="../../common/js/cookieconsent-init.js"></script>
+<script src="../../common/js/main.js"></script>
+<script src="../../common/js/formguard.js" defer></script>
+</body>
+</html>

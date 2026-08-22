@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Ascent of the Seeker — A Vedanta Game</title>
+<link rel="stylesheet" href="../common/css/styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg:           #FAF8F5;
+  --bg-surface:   #F0EDE7;
+  --bg-card:      #FFFFFF;
+  --border:       #E0D9D0;
+  --border-light: #EDE8E2;
+  --text:         #1C1C1C;
+  --text-muted:   #6B6560;
+  --text-light:   #9B9590;
+  --accent:       #B5621D;
+  --accent-dark:  #8F4A10;
+  --accent-light: #FDF0E3;
+  --accent-mid:   #E8923A;
+  --white:        #FFFFFF;
+  --sattva-color: #90C695;
+  --sattva-bg:    #E8F5E9;
+  --rajas-color:  #E57373;
+  --rajas-bg:     #FFEBEE;
+  --tamas-color:  #616161;
+  --tamas-bg:     #EEEEEE;
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+  --radius: 8px;
+  --radius-lg: 16px;
+  --shadow: 0 4px 16px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+  --transition: 0.25s ease;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+button { cursor: pointer; border: none; background: none; font-family: var(--font-body); }
+
+/* ── Layout ── */
+.game-shell {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+.game-header {
+  text-align: center;
+  padding: 18px 0 14px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+.game-header h1 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 3.6vw, 2.2rem);
+  letter-spacing: -0.01em;
+}
+.game-header h1 .accent { color: var(--accent); font-style: italic; }
+.game-header .sub {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* ── HUD : the personality gauges ── */
+.hud {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.gauge {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 8px 10px 9px;
+}
+.gauge-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+}
+.gauge-label .val { font-weight: 600; color: var(--text); font-size: 0.72rem; }
+.gauge-track {
+  height: 7px;
+  background: var(--bg-surface);
+  border-radius: 100px;
+  overflow: hidden;
+}
+.gauge-fill {
+  height: 100%;
+  border-radius: 100px;
+  transition: width 0.35s ease, background-color 0.35s ease;
+}
+.g-peace   .gauge-fill { background: var(--sattva-color); }
+.g-wisdom  .gauge-fill { background: var(--accent-mid); }
+.g-enthu   .gauge-fill { background: #64B5F6; }
+.g-detach  .gauge-fill { background: #BA9BD1; }
+.g-strength.gauge .gauge-fill,
+.g-strength .gauge-fill { background: #8D9E78; }
+.g-stress  .gauge-fill { background: var(--rajas-color); }
+
+/* ── Level bar ── */
+.level-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 8px 14px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.level-name {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+}
+.level-name .lv-num {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-light);
+  border-radius: 100px;
+  padding: 2px 10px;
+  margin-right: 10px;
+  vertical-align: 2px;
+}
+.level-goal { font-size: 0.8rem; color: var(--text-muted); }
+.level-steps { display: flex; gap: 5px; }
+.step-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+}
+.step-dot.done { background: var(--sattva-color); border-color: var(--sattva-color); }
+.step-dot.here { background: var(--accent); border-color: var(--accent); }
+
+/* ── Canvas stage ── */
+.stage-wrap {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-card);
+  box-shadow: var(--shadow);
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* message toast over canvas */
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%) translateY(10px);
+  background: rgba(28,28,28,0.88);
+  color: var(--white);
+  font-size: 0.82rem;
+  padding: 9px 18px;
+  border-radius: 100px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  max-width: 85%;
+  text-align: center;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── Overlays (start / teaching / fall / victory) ── */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(250,248,245,0.96);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 10;
+  overflow-y: auto;
+}
+.overlay.hidden { display: none; }
+.overlay-card {
+  max-width: 620px;
+  text-align: center;
+  animation: rise 0.5s ease;
+}
+@keyframes rise { from { opacity: 0; transform: translateY(16px);} to { opacity:1; transform: none;} }
+
+.overlay-card .eyebrow {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-light);
+  padding: 4px 14px;
+  border-radius: 100px;
+  margin-bottom: 14px;
+}
+.overlay-card h2 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: clamp(1.4rem, 3.4vw, 2rem);
+  margin-bottom: 12px;
+  line-height: 1.25;
+}
+.overlay-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+.overlay-card .verse {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--text);
+  border-left: 3px solid var(--accent);
+  padding: 6px 18px;
+  margin: 18px auto;
+  max-width: 480px;
+  text-align: left;
+  background: var(--bg-card);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.overlay-card .verse small {
+  display: block;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 0.72rem;
+  color: var(--text-light);
+  margin-top: 6px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 28px;
+  border-radius: 100px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: var(--transition);
+}
+.btn-primary { background: var(--text); color: var(--white); border: 1.5px solid var(--text); }
+.btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+.btn-outline { background: transparent; color: var(--text); border: 1.5px solid var(--border); margin-left: 8px; }
+.btn-outline:hover { border-color: var(--text); }
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 22px;
+  max-width: 460px;
+  margin: 16px auto 20px;
+  text-align: left;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+.controls-grid b {
+  font-weight: 600;
+  color: var(--text);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 1px 8px;
+  font-size: 0.76rem;
+  margin-right: 6px;
+  white-space: nowrap;
+}
+.locked-note { font-size: 0.75rem; color: var(--text-light); font-style: italic; }
+
+/* ── Touch controls ── */
+.touch-controls {
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  gap: 10px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.tc-group { display: flex; gap: 10px; }
+.tc-btn {
+  width: 58px; height: 58px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  font-size: 1.25rem;
+  color: var(--text);
+  display: flex; align-items: center; justify-content: center;
+  touch-action: none;
+  transition: background 0.15s ease;
+}
+.tc-btn:active { background: var(--accent-light); border-color: var(--accent); }
+.tc-btn.wide { width: auto; padding: 0 18px; border-radius: 100px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; }
+@media (hover: none) and (pointer: coarse) {
+  .touch-controls { display: flex; }
+}
+
+/* ── Legend below ── */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  justify-content: center;
+  margin-top: 14px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.dot.vice { background: var(--rajas-color); }
+.dot.scroll { background: var(--accent-mid); }
+.dot.pit { background: var(--tamas-color); }
+.dot.gate { background: var(--sattva-color); }
+
+@media (max-width: 720px) {
+  .hud { grid-template-columns: repeat(3, 1fr); }
+  .level-bar { justify-content: center; text-align: center; }
+}
+</style>
+  <link rel="stylesheet" href="../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+<body><!-- ── Announcement Bar ─────────────────────────────── -->
+<div class="announcement-bar" id="announcementBar">
+  <span>&#x1F514; Online Vedanta Classes Now Enrolling &mdash;
+    <a href="#" onclick="openModal(); return false;">Know More &rarr;</a>
+  </span>
+  <button class="announcement-close" onclick="closeAnnouncement()" aria-label="Close announcement">&#x2715;</button>
+</div>
+
+<!-- ── Header ──────────────────────────────────────── -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="../research.html" class="nav-link" data-nav="research">Research</a>
+      <a href="../activity.html" class="nav-link active" data-nav="activity">Activity</a>
+      <a href="../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Breathing room below the sticky header before page content begins -->
+<div class="header-spacer" aria-hidden="true"></div>
+
+<div class="page-subnav">
+  <div class="container page-subnav-inner">
+    <span class="page-subnav-crumb"><a href="../activity.html">Activity</a> / <span>The Ascent of the Seeker</span></span>
+  </div>
+</div>
+<div class="game-shell">
+  <header class="game-header">
+    <h1>The Ascent of the <span class="accent">Seeker</span></h1>
+    <div class="sub">Life is a game &middot; keep the destination in mind</div>
+  </header>
+
+  <div class="hud">
+    <div class="gauge g-peace"><div class="gauge-label">Peace of Mind <span class="val" id="v-peace">50</span></div><div class="gauge-track"><div class="gauge-fill" id="b-peace"></div></div></div>
+    <div class="gauge g-wisdom"><div class="gauge-label">Wisdom <span class="val" id="v-wisdom">10</span></div><div class="gauge-track"><div class="gauge-fill" id="b-wisdom"></div></div></div>
+    <div class="gauge g-enthu"><div class="gauge-label">Enthusiasm <span class="val" id="v-enthu">70</span></div><div class="gauge-track"><div class="gauge-fill" id="b-enthu"></div></div></div>
+    <div class="gauge g-detach"><div class="gauge-label">Detachment <span class="val" id="v-detach">10</span></div><div class="gauge-track"><div class="gauge-fill" id="b-detach"></div></div></div>
+    <div class="gauge g-strength"><div class="gauge-label">Inner Strength <span class="val" id="v-strength">60</span></div><div class="gauge-track"><div class="gauge-fill" id="b-strength"></div></div></div>
+    <div class="gauge g-stress"><div class="gauge-label">Stress <span class="val" id="v-stress">30</span></div><div class="gauge-track"><div class="gauge-fill" id="b-stress"></div></div></div>
+  </div>
+
+  <div class="level-bar">
+    <div class="level-name"><span class="lv-num" id="lv-num">Level 1</span><span id="lv-name">The Field of People</span></div>
+    <div class="level-goal" id="lv-goal">Gather understanding, reach the gate.</div>
+    <div class="level-steps" id="lv-steps"></div>
+  </div>
+
+  <div class="stage-wrap">
+    <canvas id="game" width="960" height="540"></canvas>
+    <div class="toast" id="toast"></div>
+
+    <!-- START OVERLAY -->
+    <div class="overlay" id="ov-start">
+      <div class="overlay-card">
+        <span class="eyebrow">A Vedanta Game</span>
+        <h2>Life is a game. Play it — don't get played by it.</h2>
+        <p>You are a seeker crossing nine fields of life. Each field holds its own obstructions — people, profession, possessions, and finally the enemies within: greed, envy, anger, sensuality. They cannot be jumped over forever. They dissolve only when met with <b>understanding</b>.</p>
+        <div class="verse">The boat without a captain is at the mercy of the winds. Let the intellect hold the reins, and the chariot reaches its destination.<small>— after Bhagavad Gita II.67 &amp; the chariot of Katha Upanishad</small></div>
+        <div class="controls-grid">
+          <div><b>← →</b> or <b>A D</b> move</div>
+          <div><b>↑</b> / <b>W</b> / <b>Space</b> jump</div>
+          <div><b>K</b> face a vice with knowledge</div>
+          <div><b>M</b> meditate <span class="locked-note">(unlocks at Level 8)</span></div>
+        </div>
+        <p style="font-size:0.82rem">Collect <b style="color:var(--accent)">scrolls of knowledge</b> to open each gate. Touching a vice raises stress. Falling into the dark pits of sensuality &amp; materiality drags you <i>down a level</i>. Keep the destination in mind.</p>
+        <button class="btn btn-primary" id="btn-start">Begin the Ascent</button>
+      </div>
+    </div>
+
+    <!-- INTERSTITIAL OVERLAY -->
+    <div class="overlay hidden" id="ov-inter">
+      <div class="overlay-card">
+        <span class="eyebrow" id="in-eyebrow">Level Complete</span>
+        <h2 id="in-title"></h2>
+        <div class="verse" id="in-verse"></div>
+        <p id="in-text"></p>
+        <button class="btn btn-primary" id="btn-next">Continue</button>
+      </div>
+    </div>
+
+    <!-- VICTORY OVERLAY -->
+    <div class="overlay hidden" id="ov-win" style="background: rgba(250,248,245,0.9)">
+      <div class="overlay-card">
+        <span class="eyebrow">Sayujyam — the merging</span>
+        <h2>Self-realisation</h2>
+        <p id="win-text"></p>
+        <div class="verse">You did not give up the world; the world gave you up. The petals fall when the flower becomes the fruit.<small>— The Holocaust of Attachment</small></div>
+        <button class="btn btn-primary" id="btn-replay">Play the Game of Life Again</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="touch-controls">
+    <div class="tc-group">
+      <button class="tc-btn" id="tc-left">←</button>
+      <button class="tc-btn" id="tc-right">→</button>
+    </div>
+    <div class="tc-group">
+      <button class="tc-btn wide" id="tc-know">Know</button>
+      <button class="tc-btn wide" id="tc-med">Meditate</button>
+      <button class="tc-btn" id="tc-jump">↑</button>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span><span class="dot vice"></span> obstruction (vice)</span>
+    <span><span class="dot scroll"></span> scroll of knowledge</span>
+    <span><span class="dot pit"></span> pit of sensuality — pulls you down a level</span>
+    <span><span class="dot gate"></span> gate to the next field</span>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   THE ASCENT OF THE SEEKER — a Vedanta platformer
+   Life is a game: nine fields, one destination.
+============================================================ */
+
+const W = 960, H = 540, GROUND = 500;
+const cv = document.getElementById('game');
+const cx = cv.getContext('2d');
+
+/* ---------- palette ---------- */
+const C = {
+  bg:'#FAF8F5', surface:'#F0EDE7', card:'#FFFFFF',
+  border:'#E0D9D0', text:'#1C1C1C', muted:'#6B6560', light:'#9B9590',
+  accent:'#B5621D', accentDark:'#8F4A10', accentLight:'#FDF0E3', accentMid:'#E8923A',
+  sattva:'#90C695', sattvaBg:'#E8F5E9', rajas:'#E57373', rajasBg:'#FFEBEE',
+  tamas:'#616161', tamasBg:'#EEEEEE'
+};
+
+/* ---------- player stats (the character parameters) ---------- */
+let stats;
+function freshStats(){
+  return { peace:50, wisdom:10, enthu:70, detach:10, strength:60, stress:30 };
+}
+function clampStats(){
+  for (const k in stats) stats[k] = Math.max(0, Math.min(100, stats[k]));
+}
+function adjust(deltas, msg){
+  for (const k in deltas) stats[k] += deltas[k];
+  clampStats();
+  updateHUD();
+  if (msg) toast(msg);
+}
+function spirituality(){ // composite: how established the seeker is
+  return Math.round((stats.peace + stats.wisdom + stats.detach + (100 - stats.stress)) / 4);
+}
+
+/* ---------- HUD ---------- */
+const hudMap = ['peace','wisdom','enthu','detach','strength','stress'];
+function updateHUD(){
+  hudMap.forEach(k=>{
+    document.getElementById('v-'+k).textContent = Math.round(stats[k]);
+    document.getElementById('b-'+k).style.width = stats[k] + '%';
+  });
+}
+
+let toastTimer = null;
+function toast(msg, ms=2600){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), ms);
+}
+
+/* ============================================================
+   LEVEL DEFINITIONS
+   Each vice: name, x, patrol range, speed, wisdom required to
+   dissolve it, and the stat damage it deals on contact.
+============================================================ */
+function P(x,y,w,h){ return {x,y,w,h}; }          // platform
+function V(name,x,y,range,speed,req,hurt,teach){  // vice
+  return {name,x,y,range,speed,req,hurt,teach, baseX:x, dir:1, alive:true, fade:1};
+}
+function S(x,y,teach){ return {x,y,taken:false,teach}; } // scroll
+function PIT(x,w){ return {x,w}; }                 // pit of sensuality
+
+const LEVELS = [
+/* ---------- LEVEL 1 ---------- */
+{
+  name:'The Field of People',
+  goal:'Family and friends pull in every direction. Understand, don\u2019t fight.',
+  sky:'#FAF8F5', hill:'#F0EDE7',
+  platforms:[ P(200,410,150,16), P(430,340,150,16), P(680,410,150,16) ],
+  pits:[ PIT(370,60) ],
+  vices:[
+    V('Expectation', 250, GROUND, 90, 1.0, 12, {stress:+8, peace:-5},
+      'Others\u2019 expectations agitate only the mind that seeks their approval.'),
+    V('Comparison', 700, GROUND, 100, 1.2, 15, {stress:+8, enthu:-5},
+      'Comparison is the mind measuring itself with borrowed rulers.')
+  ],
+  scrolls:[
+    S(270,378,'People behave as their nature dictates. Accept the world as it is \u2014 agitation ends.'),
+    S(500,308,'Attachment is not love. Love gives; attachment demands.')
+  ],
+  need:2,
+  teachTitle:'The world is as it is',
+  teachVerse:['People bearing strong likes and dislikes clash forcefully with the world. The discriminating intellect must override the whims of the mind.','after Bhagavad Gita V.25'],
+  teachText:'You handled people not by changing them, but by changing your understanding of them. The first field is crossed.'
+},
+/* ---------- LEVEL 2 ---------- */
+{
+  name:'The Household',
+  goal:'Duty at home \u2014 obligation, opinion, approval. Act; don\u2019t react.',
+  sky:'#FAF8F5', hill:'#F0EDE7',
+  platforms:[ P(150,420,120,16), P(340,350,130,16), P(540,280,130,16), P(760,380,120,16) ],
+  pits:[ PIT(290,55), PIT(700,55) ],
+  vices:[
+    V('Approval', 200, GROUND, 110, 1.3, 18, {stress:+9, peace:-6},
+      'The need for approval makes you a beggar at every door.'),
+    V('Obligation', 480, GROUND, 90, 1.1, 18, {stress:+8, enthu:-6},
+      'Duty done with resentment binds. Duty done with love liberates.'),
+    V('Opinion', 590, 248, 70, 1.4, 20, {peace:-8, stress:+6},
+      'Opinions of others are their thoughts, living rent-free in your mind.')
+  ],
+  scrolls:[
+    S(180,388,'Do your duty; you have a right to action alone, never to its fruits.'),
+    S(390,318,'A calm reply where a sharp one was expected \u2014 that is strength.'),
+    S(600,248,'Home is a field of practice, not a battlefield of egos.')
+  ],
+  need:3,
+  teachTitle:'Act, don\u2019t react',
+  teachVerse:['You have a right to action alone, never to its fruits. Let not the fruits of action be your motive.','Bhagavad Gita II.47'],
+  teachText:'The household tested your equanimity. You acted from duty, not from demand \u2014 and the field opened.'
+},
+/* ---------- LEVEL 3 ---------- */
+{
+  name:'The Marketplace of Friends',
+  goal:'Loyalty, gossip, jealousy among equals. Keep your own counsel.',
+  sky:'#FAF8F5', hill:'#F0EDE7',
+  platforms:[ P(120,400,110,16), P(300,320,120,16), P(500,250,120,16), P(700,330,110,16), P(830,430,90,16) ],
+  pits:[ PIT(250,50), PIT(640,55) ],
+  vices:[
+    V('Gossip', 170, GROUND, 120, 1.5, 22, {peace:-7, stress:+8},
+      'Gossip is the mind feeding on others to avoid looking at itself.'),
+    V('Jealousy', 450, GROUND, 100, 1.3, 25, {peace:-8, stress:+9},
+      'Envy at those above, arrogance at those below \u2014 both are the same disease.'),
+    V('Peer Pressure', 550, 218, 70, 1.6, 24, {enthu:-7, stress:+7},
+      'The crowd walks together \u2014 usually in circles.')
+  ],
+  scrolls:[
+    S(150,368,'A friend of the Self within is a friend of all.'),
+    S(350,288,'Praise and blame are two winds; the mountain moves for neither.'),
+    S(745,298,'Walk with the wise; or walk alone, like the elephant in the forest.')
+  ],
+  need:3,
+  teachTitle:'The mountain and the winds',
+  teachVerse:['Sorrow appears in the mask of joy, and joy in the mask of sorrow. The ignorant discard happiness and court sorrow.','Vedanta Treatise'],
+  teachText:'Basics are done \u2014 people no longer disturb you easily. But now the world offers a bigger toy: career, money, position. The stakes rise.'
+},
+/* ---------- LEVEL 4 ---------- */
+{
+  name:'The Tower of Profession',
+  goal:'Career, business, finances. Climb without being climbed upon.',
+  sky:'#F7F4EE', hill:'#EDE8E0',
+  platforms:[ P(100,430,120,16), P(280,360,120,16), P(460,290,120,16), P(640,220,120,16), P(820,300,100,16), P(760,420,90,16) ],
+  pits:[ PIT(230,55), PIT(420,50), PIT(600,50) ],
+  vices:[
+    V('Ambition', 150, GROUND, 130, 1.7, 28, {stress:+10, peace:-7},
+      'Ambition without direction burns the very fuel of life \u2014 the mind\u2019s peace.'),
+    V('Money-fear', 500, GROUND, 110, 1.5, 30, {stress:+10, enthu:-7},
+      'First you gain, then you fear losing what you gained. Desire fulfilled becomes fear.'),
+    V('Competition', 520, 258, 80, 1.8, 30, {peace:-8, stress:+8},
+      'Compete with your yesterday, not with your neighbour.'),
+    V('Workload', 690, 188, 70, 1.4, 32, {strength:-10, stress:+8},
+      'It is not the work that tires you; it is the worry woven through it.')
+  ],
+  scrolls:[
+    S(130,398,'Work is worship when the ego steps aside.'),
+    S(330,328,'Profit and loss are the weather of the world; sail by the compass, not the wind.'),
+    S(510,258,'Excellence is the offering; results are the world\u2019s business.'),
+    S(690,188,'A clear intellect does in one hour what an anxious mind cannot in ten.')
+  ],
+  need:4,
+  teachTitle:'The captain and the boat',
+  teachVerse:['Like a neglected boat perishing in the ocean, man perishes when his intellect is lost. The winds are the passions of the mind; the captain is the intellect.','after Bhagavad Gita II.67'],
+  teachText:'You climbed the tower \u2014 and found the view strangely flat. Success arrived; satisfaction did not. Something begins to feel hollow\u2026'
+},
+/* ---------- LEVEL 5 ---------- */
+{
+  name:'The Hollow Plain',
+  goal:'Everything achieved, nothing fulfilled. Cross the emptiness \u2014 it is a door, not a wall.',
+  sky:'#EFECE6', hill:'#E2DDD4', dim:0.22,
+  platforms:[ P(180,420,110,16), P(380,350,110,16), P(580,420,110,16), P(480,270,100,16) ],
+  pits:[ PIT(320,60), PIT(520,55), PIT(730,70) ],
+  vices:[
+    V('Boredom', 240, GROUND, 100, 0.8, 30, {enthu:-10, stress:+5},
+      'Boredom is the ache of a mind built for the Infinite, fed on the finite.'),
+    V('Hollowness', 620, GROUND, 120, 0.7, 32, {enthu:-9, peace:-5},
+      'The void you feel is not a lack in the world; it is the Self, unclaimed.'),
+    V('Restlessness', 430, 318, 80, 1.9, 34, {peace:-9, stress:+8},
+      'The mind moves from desire to desire, finding fulfilment in none.')
+  ],
+  scrolls:[
+    S(210,388,'Everything you seek in the world boils down to happiness \u2014 and happiness lies within.'),
+    S(430,318,'The wealth of the world cannot give you happiness. What a colossal blunder to keep looking there.'),
+    S(530,238,'This emptiness is grace: the toys have given you up. Now seek what is higher.')
+  ],
+  need:3,
+  teachTitle:'The void is a door',
+  teachVerse:['Your ignorance of the Self creates an imaginary void. You feel it until you regain the knowledge of Self.','after Bhagavad Gita VI'],
+  teachText:'The hollowness was not depression \u2014 it was the beginning of discrimination. The seeker turns, for the first time, inward. But the world makes one last offer\u2026'
+},
+/* ---------- LEVEL 6 ---------- */
+{
+  name:'The Palace of Name & Power',
+  goal:'The subtlest outer traps: name, fame, power, position. Refuse the crown.',
+  sky:'#F6F1E8', hill:'#EBE3D5',
+  platforms:[ P(120,410,110,16), P(300,330,110,16), P(480,250,110,16), P(660,330,110,16), P(820,410,100,16), P(480,430,100,16) ],
+  pits:[ PIT(250,50), PIT(430,45), PIT(610,50), PIT(770,45) ],
+  vices:[
+    V('Name', 170, GROUND, 120, 1.8, 36, {peace:-9, stress:+9},
+      'A name is a label on the water\u2019s wave. The wave rises and falls; the ocean remains.'),
+    V('Fame', 350, 298, 80, 1.9, 38, {peace:-9, stress:+9},
+      'Fame is the world\u2019s opinion \u2014 and the world changes its opinion daily.'),
+    V('Power', 530, 218, 80, 1.7, 40, {detach:-8, stress:+10},
+      'Power over others is a chain held from both ends.'),
+    V('Position', 710, 298, 80, 1.8, 38, {peace:-8, stress:+9},
+      'Chairs are for bodies. The Self needs no seat.')
+  ],
+  scrolls:[
+    S(150,378,'The toys of the grown are name, fame, power, position, money. Few conceive anything higher.'),
+    S(350,298,'Buddha was not a Buddhist, nor Christ a Christian. Stalwarts need no congregation.'),
+    S(530,218,'What you renounce with understanding falls away like petals before the fruit.'),
+    S(710,298,'Honour and dishonour, profit and loss \u2014 be the same in both, and you are free.')
+  ],
+  need:4,
+  teachTitle:'The petals fall',
+  teachVerse:['You do not give up anything in life. You can only take up something higher \u2014 and the lower gives way.','The Holocaust of Attachment'],
+  teachText:'The palace could not hold you. Now the real battle begins \u2014 not with the world, but within the personality itself. The enemies ahead wear your own face.'
+},
+/* ---------- LEVEL 7 ---------- */
+{
+  name:'The Inner Battlefield',
+  goal:'Greed, anger, lust, envy \u2014 the enemies within. Only knowledge dissolves them.',
+  sky:'#F2EDE9', hill:'#E5DCD2', inner:true,
+  platforms:[ P(140,420,100,16), P(320,340,100,16), P(500,260,100,16), P(680,340,100,16), P(830,260,90,16), P(500,440,100,16) ],
+  pits:[ PIT(270,50), PIT(450,45), PIT(630,45), PIT(790,40) ],
+  vices:[
+    V('Greed', 190, GROUND, 130, 2.0, 45, {peace:-10, stress:+11},
+      'Feed the desire and the thought-flow thickens into greed. The fire consumes all logs and asks for more.'),
+    V('Anger', 380, 308, 90, 2.2, 48, {peace:-12, strength:-8},
+      'Anger is desire deflected. It never arises without a desire beneath it.'),
+    V('Sensuality', 560, 228, 80, 2.0, 50, {detach:-10, stress:+10},
+      'The senses carry away the mind, the mind carries away the intellect \u2014 like wind carries a boat.'),
+    V('Envy', 730, 308, 80, 2.1, 48, {peace:-10, stress:+10},
+      'Envy looks up, arrogance looks down; wisdom looks within.'),
+    V('Delusion', 860, 228, 60, 1.6, 52, {wisdom:-6, peace:-8},
+      'From desire, greed; thwarted, anger; from anger, delusion; from delusion, loss of memory and reason.')
+  ],
+  scrolls:[
+    S(170,388,'Desire is the barrier personified as Satan, Shaitan, Mara, Asura \u2014 cross it, and God stands revealed.'),
+    S(370,308,'The mind is the monkey; the intellect is the trainer. Train, do not tranquillise.'),
+    S(550,228,'What is understood loses its command over you.'),
+    S(730,308,'The intellect must set the path; the mind must follow. \u201cGet thee behind me.\u201d'),
+    S(550,408,'Between mind and intellect the war is fought \u2014 and knowledge is the only weapon that wins it.')
+  ],
+  need:5,
+  teachTitle:'The war within is won by wisdom',
+  teachVerse:['For those freed from desire and anger, self-controlled, who have subdued the mind \u2014 the bliss of Brahman resides in them.','Bhagavad Gita V.26'],
+  teachText:'The inner enemies are quieter now \u2014 understood, not suppressed. Your mind is calm enough for the highest practice. A new discipline awakens: MEDITATION (press M when Peace \u2265 70).'
+},
+/* ---------- LEVEL 8 ---------- */
+{
+  name:'The Silent Ridge',
+  goal:'Meditate (M) when Peace \u2265 70 to restore strength and still the field. Cross the ridge.',
+  sky:'#F0EEF2', hill:'#DFDCE4', inner:true, meditation:true,
+  platforms:[ P(120,430,100,16), P(290,360,100,16), P(460,290,100,16), P(630,220,100,16), P(800,290,90,16), P(680,430,90,16), P(300,210,90,16) ],
+  pits:[ PIT(250,45), PIT(420,45), PIT(590,45), PIT(760,40) ],
+  vices:[
+    V('Wandering Mind', 200, GROUND, 140, 2.4, 55, {peace:-10, stress:+9},
+      'The mind is unsteady (asthira) and restless (chanchala) \u2014 it jumps like a monkey. Pull it back, again and again.'),
+    V('Old Vasanas', 350, 328, 90, 2.0, 58, {detach:-9, peace:-8},
+      'Old desires return in dreams and quiet hours. Meet them with the same knowledge that dissolved them.'),
+    V('Doubt', 520, 258, 80, 2.2, 58, {wisdom:-7, enthu:-8},
+      'Doubt whispers: turn back, the world was enough. It was not \u2014 you tested it for seven fields.'),
+    V('Spiritual Ego', 690, 188, 70, 1.8, 60, {peace:-10, wisdom:-5},
+      '\u201cI am so evolved\u201d \u2014 the subtlest trap. The ego survives by claiming even the spiritual.')
+  ],
+  scrolls:[
+    S(150,398,'Little by little let him withdraw, by the intellect held firm \u2014 shanaih shanaih, gently, gently.'),
+    S(340,178,'Chant, and let the intellect witness the chant. When the mind slips, bring it home.'),
+    S(520,258,'Meditation razes desires; indulgence raises them. Both are thought-flows \u2014 of opposite nature.'),
+    S(840,258,'The purer the mind, the easier the meditation. Blessed are the pure in heart.')
+  ],
+  need:4,
+  teachTitle:'The last portion of the journey',
+  teachVerse:['Having established the mind in the Self, let him not think of anything else.','Bhagavad Gita VI.25'],
+  teachText:'Strengthened by meditation and armed with Knowledge, one field remains \u2014 the ascent to That which you have always been.'
+},
+/* ---------- LEVEL 9 ---------- */
+{
+  name:'The Ascent to the Self',
+  goal:'The final climb. No scrolls remain \u2014 only the last thought, dissolving into Silence.',
+  sky:'#FDF6EA', hill:'#F5E8D0', inner:true, meditation:true, final:true,
+  platforms:[ P(80,440,100,16), P(240,380,90,16), P(390,320,90,16), P(530,260,90,16), P(660,200,90,16), P(780,140,90,16), P(300,250,80,14), P(160,310,80,14) ],
+  pits:[ PIT(200,45), PIT(350,40), PIT(490,40), PIT(620,40), PIT(740,40) ],
+  vices:[
+    V('Last Fear', 290, 348, 80, 2.0, 62, {peace:-10, strength:-8},
+      'The ego fears its own dissolution. It is the wave dreading the ocean.'),
+    V('Last Desire', 440, 288, 70, 2.1, 65, {peace:-9, detach:-8},
+      'Even the desire for liberation must finally be surrendered at the door.'),
+    V('I-ness', 580, 228, 70, 2.2, 68, {peace:-11, stress:+9},
+      'Remove the reflecting medium, and the reflection disappears. What remains is the all-pervading light.')
+  ],
+  scrolls:[
+    S(120,408,'Salokyam \u2014 you inhabit the realm of the Self.'),
+    S(330,218,'Samipyam \u2014 you draw nearer with every step.'),
+    S(700,168,'Sarupyam \u2014 you glimpse Its radiance in every experience.')
+  ],
+  need:3,
+  teachTitle:'', teachVerse:['',''], teachText:''
+}
+];
+
+/* ============================================================
+   GAME STATE
+============================================================ */
+let levelIdx = 0;
+let level = null;
+let player, vices, scrolls, gateOpen, taken, fallCount;
+let keys = {};
+let running = false;
+let meditating = false;
+let medUnlocked = false;
+let particles = [];
+let petals = [];
+let won = false;
+let frame = 0;
+let invuln = 0;
+let msgLock = 0;
+
+function loadLevel(i){
+  levelIdx = i;
+  level = LEVELS[i];
+  player = { x:50, y:GROUND-46, w:24, h:46, vx:0, vy:0, onGround:true, face:1 };
+  vices = level.vices.map(v => Object.assign({}, v, {x:v.baseX, dir:1, alive:true, fade:1}));
+  scrolls = level.scrolls.map(s => Object.assign({}, s, {taken:false}));
+  taken = 0; gateOpen = false; fallCount = 0;
+  particles = []; petals = []; meditating = false; invuln = 60;
+  medUnlocked = levelIdx >= 7; // level 8 (index 7) unlocks meditation
+  won = false;
+
+  document.getElementById('lv-num').textContent = 'Level ' + (i+1);
+  document.getElementById('lv-name').textContent = level.name;
+  document.getElementById('lv-goal').textContent = level.goal;
+  const steps = document.getElementById('lv-steps');
+  steps.innerHTML = '';
+  for (let n=0;n<LEVELS.length;n++){
+    const d = document.createElement('div');
+    d.className = 'step-dot' + (n<i?' done': n===i?' here':'');
+    steps.appendChild(d);
+  }
+  updateHUD();
+}
+
+/* ============================================================
+   INPUT
+============================================================ */
+addEventListener('keydown', e=>{
+  if (['ArrowLeft','ArrowRight','ArrowUp',' '].includes(e.key)) e.preventDefault();
+  keys[e.key.toLowerCase()] = true;
+  if (e.key === ' ') keys['arrowup'] = true;
+  if (e.key.toLowerCase() === 'k') tryKnowledge();
+});
+addEventListener('keyup', e=>{
+  keys[e.key.toLowerCase()] = false;
+  if (e.key === ' ') keys['arrowup'] = false;
+});
+
+function bindTouch(id, key, tap){
+  const el = document.getElementById(id);
+  if (!el) return;
+  const on = ev=>{ ev.preventDefault(); if (tap) tap(); else keys[key]=true; };
+  const off = ev=>{ ev.preventDefault(); if (!tap) keys[key]=false; };
+  el.addEventListener('touchstart', on, {passive:false});
+  el.addEventListener('touchend', off, {passive:false});
+  el.addEventListener('mousedown', on);
+  el.addEventListener('mouseup', off);
+  el.addEventListener('mouseleave', off);
+}
+bindTouch('tc-left','arrowleft');
+bindTouch('tc-right','arrowright');
+bindTouch('tc-jump','arrowup');
+bindTouch('tc-know',null, tryKnowledge);
+bindTouch('tc-med','m');
+
+/* ============================================================
+   MECHANICS
+============================================================ */
+function tryKnowledge(){
+  if (!running) return;
+  let nearest = null, nd = 1e9;
+  vices.forEach(v=>{
+    if (!v.alive) return;
+    const d = Math.hypot(v.x-(player.x+player.w/2), v.y-(player.y+player.h/2));
+    if (d < 85 && d < nd){ nd = d; nearest = v; }
+  });
+  if (!nearest){ toast('No obstruction near enough. Move closer and face it.'); return; }
+  if (stats.wisdom >= nearest.req){
+    nearest.alive = false;
+    burst(nearest.x, nearest.y, C.sattva);
+    adjust({peace:+6, detach:+4, stress:-6, enthu:+3});
+    toast('\u201c' + nearest.name + '\u201d dissolved. ' + nearest.teach, 4200);
+  } else {
+    adjust({stress:+3});
+    toast('Your understanding is not yet deep enough for \u201c' + nearest.name + '\u201d (needs Wisdom ' + nearest.req + '). Gather more scrolls.', 3600);
+  }
+}
+
+function hitVice(v){
+  if (invuln > 0) return;
+  invuln = 70;
+  adjust(v.hurt);
+  burst(player.x+player.w/2, player.y+player.h/2, C.rajas);
+  // knockback
+  player.vx = (player.x+player.w/2 < v.x) ? -7 : 7;
+  player.vy = -6;
+  toast('\u201c' + v.name + '\u201d strikes. ' + v.teach, 3800);
+  if (stats.stress >= 95){
+    toast('Overwhelmed by stress \u2014 the mind collapses. The field pulls you down\u2026', 3600);
+    demote();
+  }
+}
+
+function fellInPit(){
+  fallCount++;
+  adjust({detach:-8, peace:-8, stress:+12, enthu:-8});
+  burst(player.x+player.w/2, GROUND, C.tamas);
+  if (fallCount >= 2){
+    toast('Sensuality and materiality drag the seeker DOWN a level. Nectar first, poison after.', 4200);
+    demote();
+  } else {
+    toast('You slipped into the pit of indulgence. One more fall and the level drops.', 3600);
+    player.x = 50; player.y = GROUND - player.h; player.vx = player.vy = 0; invuln = 80;
+  }
+}
+
+function demote(){
+  const to = Math.max(0, levelIdx - 1);
+  stats.stress = Math.min(stats.stress, 70);
+  loadLevel(to);
+  toast('Back to ' + LEVELS[to].name + '. Rise again \u2014 the game continues.', 3800);
+}
+
+function burst(x,y,color){
+  for (let i=0;i<18;i++){
+    particles.push({x,y,vx:(Math.random()-0.5)*5,vy:(Math.random()-0.8)*5,life:40+Math.random()*20,color});
+  }
+}
+
+/* meditation */
+function updateMeditation(){
+  const wants = keys['m'];
+  if (wants && !medUnlocked){
+    if (frame % 90 === 0) toast('Meditation is not yet available. The mind must first be prepared (Level 8).');
+    meditating = false; return;
+  }
+  if (wants && medUnlocked){
+    if (stats.peace < 70){
+      if (frame % 90 === 0) toast('The mind is too agitated to meditate. Peace must be \u2265 70. Purify first \u2014 dissolve vices, gather knowledge.');
+      meditating = false; return;
+    }
+    if (!player.onGround){ meditating = false; return; }
+    meditating = true;
+    player.vx = 0;
+    if (frame % 6 === 0){
+      adjust({strength:+1, stress:-1, peace:+0.4, detach:+0.3});
+    }
+    if (frame % 20 === 0){
+      particles.push({x:player.x+player.w/2+(Math.random()-0.5)*30, y:player.y-6, vx:0, vy:-0.7, life:70, color:C.accentMid});
+    }
+  } else {
+    meditating = false;
+  }
+}
+
+/* ============================================================
+   UPDATE LOOP
+============================================================ */
+function update(){
+  frame++;
+  if (invuln > 0) invuln--;
+
+  updateMeditation();
+
+  /* --- player movement --- */
+  const speed = 3.1 + stats.enthu/60;        // enthusiasm quickens the step
+  const jumpPow = 11 + stats.strength/40;    // inner strength lifts the jump
+  if (!meditating){
+    if (keys['arrowleft'] || keys['a']) { player.vx = -speed; player.face = -1; }
+    else if (keys['arrowright'] || keys['d']) { player.vx = speed; player.face = 1; }
+    else player.vx *= 0.6;
+    if ((keys['arrowup']||keys['w']) && player.onGround){
+      player.vy = -jumpPow; player.onGround = false;
+    }
+  }
+  player.vy += 0.55;
+  if (player.vy > 14) player.vy = 14;
+  player.x += player.vx;
+  player.y += player.vy;
+  if (player.x < 0) player.x = 0;
+  if (player.x > W - player.w) player.x = W - player.w;
+
+  /* --- ground & pits --- */
+  player.onGround = false;
+  const footX = player.x + player.w/2;
+  let overPit = false;
+  for (const p of level.pits){
+    if (footX > p.x && footX < p.x + p.w) overPit = true;
+  }
+  if (!overPit && player.y + player.h >= GROUND){
+    player.y = GROUND - player.h; player.vy = 0; player.onGround = true;
+  }
+  /* platforms: land on top */
+  for (const pl of level.platforms){
+    if (player.vy >= 0 &&
+        player.x + player.w > pl.x && player.x < pl.x + pl.w &&
+        player.y + player.h >= pl.y && player.y + player.h <= pl.y + pl.h + player.vy + 1){
+      player.y = pl.y - player.h; player.vy = 0; player.onGround = true;
+    }
+  }
+  /* fell below screen (into pit) */
+  if (player.y > H + 40) fellInPit();
+
+  /* --- vices patrol --- */
+  const frozen = meditating; // meditation stills the field
+  vices.forEach(v=>{
+    if (!v.alive){ v.fade = Math.max(0, v.fade - 0.05); return; }
+    if (!frozen){
+      v.x += v.speed * v.dir;
+      if (v.x > v.baseX + v.range) v.dir = -1;
+      if (v.x < v.baseX - v.range) v.dir = 1;
+    }
+    const px = player.x + player.w/2, py = player.y + player.h/2;
+    if (Math.hypot(v.x - px, v.y - 14 - py) < 30) hitVice(v);
+  });
+
+  /* --- scrolls --- */
+  scrolls.forEach(s=>{
+    if (s.taken) return;
+    const px = player.x + player.w/2, py = player.y + player.h/2;
+    if (Math.hypot(s.x - px, s.y - py) < 30){
+      s.taken = true; taken++;
+      adjust({wisdom:+7, peace:+3, enthu:+2, stress:-2});
+      burst(s.x, s.y, C.accentMid);
+      toast('\uD83D\uDCDC ' + s.teach, 4200);
+      if (taken >= level.need && !gateOpen){
+        gateOpen = true;
+        setTimeout(()=>toast('The gate opens. Knowledge has cleared the way \u2014 keep the destination in mind.', 3200), 600);
+      }
+    }
+  });
+
+  /* --- gate --- */
+  const gx = W - 46, gy = level.final ? 60 : GROUND;
+  if (gateOpen){
+    const px = player.x + player.w/2, py = player.y + player.h/2;
+    const gyc = level.final ? 110 : GROUND - 40;
+    const xr = level.final ? 60 : 30, yr = level.final ? 90 : 60;
+    if (Math.abs(px - gx) < xr && Math.abs(py - gyc) < yr){
+      running = false;
+      if (level.final) winGame(); else completeLevel();
+    }
+  }
+
+  /* --- particles --- */
+  particles.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.vy+=0.05; p.life--; });
+  particles = particles.filter(p=>p.life>0);
+
+  /* passive drift: life keeps testing you */
+  if (frame % 240 === 0 && !meditating){
+    adjust({stress:+1, peace:-0.5});
+  }
+}
+
+/* ============================================================
+   DRAWING — minimalist, editorial, warm
+============================================================ */
+function drawBackdrop(){
+  cx.fillStyle = level.sky;
+  cx.fillRect(0,0,W,H);
+
+  if (level.inner){
+    // inner realm: concentric contemplative rings
+    cx.save();
+    cx.globalAlpha = 0.5;
+    cx.strokeStyle = C.border;
+    for (let r=60;r<=300;r+=60){
+      cx.beginPath(); cx.arc(W/2, 180, r, 0, Math.PI*2); cx.stroke();
+    }
+    cx.restore();
+  } else {
+    // gentle hills
+    cx.fillStyle = level.hill;
+    cx.beginPath();
+    cx.moveTo(0, 420);
+    cx.quadraticCurveTo(240, 330, 480, 410);
+    cx.quadraticCurveTo(720, 480, 960, 390);
+    cx.lineTo(W, H); cx.lineTo(0, H); cx.closePath();
+    cx.fill();
+  }
+
+  // sun / Self — grows with spirituality, always on the horizon: the destination
+  const sp = spirituality();
+  const rad = 22 + sp * 0.45;
+  const sunX = W - 90, sunY = 90;
+  const grd = cx.createRadialGradient(sunX, sunY, 4, sunX, sunY, rad*1.8);
+  grd.addColorStop(0, 'rgba(232,146,58,0.9)');
+  grd.addColorStop(1, 'rgba(232,146,58,0)');
+  cx.fillStyle = grd;
+  cx.beginPath(); cx.arc(sunX, sunY, rad*1.8, 0, Math.PI*2); cx.fill();
+  cx.fillStyle = C.accentMid;
+  cx.beginPath(); cx.arc(sunX, sunY, rad*0.5, 0, Math.PI*2); cx.fill();
+
+  // emptiness dim
+  if (level.dim){
+    cx.fillStyle = 'rgba(107,101,96,' + level.dim + ')';
+    cx.fillRect(0,0,W,H);
+  }
+
+  // ground line
+  cx.fillStyle = C.surface;
+  cx.fillRect(0, GROUND, W, H-GROUND);
+  cx.strokeStyle = C.border;
+  cx.lineWidth = 2;
+  cx.beginPath(); cx.moveTo(0, GROUND); cx.lineTo(W, GROUND); cx.stroke();
+
+  // pits
+  level.pits.forEach(p=>{
+    cx.fillStyle = level.sky;
+    cx.fillRect(p.x, GROUND-1, p.w, H-GROUND+1);
+    const g = cx.createLinearGradient(0, GROUND, 0, H);
+    g.addColorStop(0, 'rgba(97,97,97,0.15)');
+    g.addColorStop(1, 'rgba(97,97,97,0.6)');
+    cx.fillStyle = g;
+    cx.fillRect(p.x, GROUND, p.w, H-GROUND);
+    cx.fillStyle = C.tamas;
+    cx.font = '600 9px Inter, sans-serif';
+    cx.textAlign = 'center';
+    cx.fillText('indulgence', p.x + p.w/2, H-12);
+  });
+}
+
+function drawPlatforms(){
+  level.platforms.forEach(p=>{
+    cx.fillStyle = C.card;
+    cx.strokeStyle = C.border;
+    cx.lineWidth = 1.5;
+    roundRect(p.x, p.y, p.w, p.h, 6, true, true);
+    cx.fillStyle = C.accentLight;
+    roundRect(p.x, p.y, p.w, 4, 2, true, false);
+  });
+}
+
+function roundRect(x,y,w,h,r,fill,stroke){
+  cx.beginPath();
+  cx.moveTo(x+r,y);
+  cx.arcTo(x+w,y,x+w,y+h,r);
+  cx.arcTo(x+w,y+h,x,y+h,r);
+  cx.arcTo(x,y+h,x,y,r);
+  cx.arcTo(x,y,x+w,y,r);
+  cx.closePath();
+  if (fill) cx.fill();
+  if (stroke) cx.stroke();
+}
+
+function drawVice(v){
+  if (v.fade <= 0) return;
+  cx.save();
+  cx.globalAlpha = v.fade;
+  const bob = Math.sin(frame/14 + v.baseX) * 4;
+  const y = v.y - 26 + bob;
+  // shadow
+  cx.fillStyle = 'rgba(0,0,0,0.07)';
+  cx.beginPath(); cx.ellipse(v.x, v.y-2, 16, 4, 0, 0, Math.PI*2); cx.fill();
+  // orb
+  const canDissolve = stats.wisdom >= v.req;
+  cx.fillStyle = v.alive ? C.rajasBg : C.sattvaBg;
+  cx.strokeStyle = v.alive ? C.rajas : C.sattva;
+  cx.lineWidth = 2;
+  cx.beginPath(); cx.arc(v.x, y, 16, 0, Math.PI*2); cx.fill(); cx.stroke();
+  // agitation squiggle inside
+  cx.strokeStyle = v.alive ? C.rajas : C.sattva;
+  cx.lineWidth = 1.5;
+  cx.beginPath();
+  for (let i=-8;i<=8;i+=2){
+    cx.lineTo(v.x+i, y + Math.sin(i + frame/5)*3);
+  }
+  cx.stroke();
+  // name label
+  cx.fillStyle = C.text;
+  cx.font = '600 10px Inter, sans-serif';
+  cx.textAlign = 'center';
+  cx.fillText(v.name, v.x, y - 24);
+  cx.font = '500 8px Inter, sans-serif';
+  cx.fillStyle = canDissolve ? '#2E7D32' : C.light;
+  cx.fillText(canDissolve ? 'press K to dissolve' : 'wisdom ' + v.req, v.x, y - 13.5);
+  cx.restore();
+}
+
+function drawScroll(s){
+  if (s.taken) return;
+  const bob = Math.sin(frame/16 + s.x) * 3;
+  const y = s.y + bob;
+  cx.save();
+  cx.fillStyle = C.accentLight;
+  cx.strokeStyle = C.accent;
+  cx.lineWidth = 1.5;
+  roundRect(s.x-9, y-6, 18, 12, 3, true, true);
+  cx.strokeStyle = C.accentDark;
+  cx.beginPath();
+  cx.moveTo(s.x-5, y-2); cx.lineTo(s.x+5, y-2);
+  cx.moveTo(s.x-5, y+2); cx.lineTo(s.x+5, y+2);
+  cx.stroke();
+  // rolled ends
+  cx.fillStyle = C.accent;
+  cx.beginPath(); cx.arc(s.x-9, y, 3, 0, Math.PI*2); cx.fill();
+  cx.beginPath(); cx.arc(s.x+9, y, 3, 0, Math.PI*2); cx.fill();
+  cx.restore();
+}
+
+function drawGate(){
+  const gx = W - 46;
+  if (level.final){
+    // The Sanctum of the Self — radiant arch high on the last platform
+    const gy = 140;
+    const glow = gateOpen ? 1 : 0.35;
+    cx.save();
+    cx.globalAlpha = glow;
+    const grd = cx.createRadialGradient(gx, gy-20, 5, gx, gy-20, 70);
+    grd.addColorStop(0,'rgba(232,146,58,0.85)');
+    grd.addColorStop(1,'rgba(232,146,58,0)');
+    cx.fillStyle = grd;
+    cx.beginPath(); cx.arc(gx, gy-20, 70, 0, Math.PI*2); cx.fill();
+    cx.strokeStyle = C.accent;
+    cx.lineWidth = 3;
+    cx.beginPath();
+    cx.arc(gx, gy-10, 26, Math.PI, 0);
+    cx.lineTo(gx+26, gy+40); cx.moveTo(gx-26, gy-10); cx.lineTo(gx-26, gy+40);
+    cx.stroke();
+    cx.fillStyle = C.accentDark;
+    cx.font = '500 italic 13px "Playfair Display", serif';
+    cx.textAlign = 'center';
+    cx.fillText(gateOpen ? 'The Self awaits' : 'gather the three stages', gx, gy + 62);
+    cx.restore();
+  } else {
+    const gy = GROUND;
+    cx.save();
+    cx.strokeStyle = gateOpen ? C.sattva : C.border;
+    cx.fillStyle = gateOpen ? C.sattvaBg : C.card;
+    cx.lineWidth = 2.5;
+    cx.beginPath();
+    cx.moveTo(gx-22, gy);
+    cx.lineTo(gx-22, gy-58);
+    cx.arc(gx, gy-58, 22, Math.PI, 0);
+    cx.lineTo(gx+22, gy);
+    cx.closePath();
+    cx.fill(); cx.stroke();
+    if (!gateOpen){
+      cx.fillStyle = C.light;
+      cx.font = '600 9px Inter, sans-serif';
+      cx.textAlign = 'center';
+      cx.fillText('scrolls ' + taken + '/' + level.need, gx, gy - 28);
+    } else {
+      cx.fillStyle = '#2E7D32';
+      cx.font = '600 9px Inter, sans-serif';
+      cx.textAlign = 'center';
+      cx.fillText('open', gx, gy - 28);
+    }
+    cx.restore();
+  }
+}
+
+function drawPlayer(){
+  const {x, y, w, h, face} = player;
+  const cxp = x + w/2;
+  cx.save();
+  if (invuln > 0 && Math.floor(frame/4) % 2 === 0) cx.globalAlpha = 0.45;
+
+  // shadow
+  cx.fillStyle = 'rgba(0,0,0,0.08)';
+  cx.beginPath(); cx.ellipse(cxp, y+h, 14, 3.5, 0, 0, Math.PI*2); cx.fill();
+
+  if (meditating){
+    // seated lotus figure with aura
+    const auraR = 30 + Math.sin(frame/12)*4;
+    const grd = cx.createRadialGradient(cxp, y+22, 4, cxp, y+22, auraR);
+    grd.addColorStop(0,'rgba(232,146,58,0.45)');
+    grd.addColorStop(1,'rgba(232,146,58,0)');
+    cx.fillStyle = grd;
+    cx.beginPath(); cx.arc(cxp, y+22, auraR, 0, Math.PI*2); cx.fill();
+    // body triangle (robe)
+    cx.fillStyle = C.accent;
+    cx.beginPath();
+    cx.moveTo(cxp, y+14);
+    cx.lineTo(cxp-15, y+h);
+    cx.lineTo(cxp+15, y+h);
+    cx.closePath(); cx.fill();
+    // head
+    cx.fillStyle = '#E8C39E';
+    cx.beginPath(); cx.arc(cxp, y+9, 8, 0, Math.PI*2); cx.fill();
+    cx.restore();
+    return;
+  }
+
+  // walking/standing seeker: simple robed figure
+  const step = player.onGround && Math.abs(player.vx) > 0.5 ? Math.sin(frame/5)*4 : 0;
+  // robe
+  cx.fillStyle = C.accent;
+  cx.beginPath();
+  cx.moveTo(cxp, y+12);
+  cx.quadraticCurveTo(cxp - 11*face, y + h*0.6, cxp - 8 + step*0.5, y+h);
+  cx.lineTo(cxp + 8 + step*0.5, y+h);
+  cx.quadraticCurveTo(cxp + 11*face, y + h*0.6, cxp, y+12);
+  cx.closePath(); cx.fill();
+  // sash
+  cx.strokeStyle = C.accentDark;
+  cx.lineWidth = 2;
+  cx.beginPath(); cx.moveTo(cxp-7, y+22); cx.lineTo(cxp+7, y+26); cx.stroke();
+  // head
+  cx.fillStyle = '#E8C39E';
+  cx.beginPath(); cx.arc(cxp + 2*face, y+7, 8, 0, Math.PI*2); cx.fill();
+  // topknot
+  cx.fillStyle = C.text;
+  cx.beginPath(); cx.arc(cxp + 2*face, y-1, 3.2, 0, Math.PI*2); cx.fill();
+  cx.restore();
+}
+
+function drawParticles(){
+  particles.forEach(p=>{
+    cx.save();
+    cx.globalAlpha = Math.max(0, p.life/50);
+    cx.fillStyle = p.color;
+    cx.beginPath(); cx.arc(p.x, p.y, 3, 0, Math.PI*2); cx.fill();
+    cx.restore();
+  });
+}
+
+function draw(){
+  drawBackdrop();
+  drawPlatforms();
+  drawGate();
+  scrolls.forEach(drawScroll);
+  vices.forEach(drawVice);
+  drawPlayer();
+  drawParticles();
+
+  if (meditating){
+    cx.fillStyle = C.accentDark;
+    cx.font = '500 italic 15px "Playfair Display", serif';
+    cx.textAlign = 'center';
+    cx.fillText('\u2026shanaih shanaih \u2014 little by little, the mind withdraws\u2026', W/2, 40);
+  }
+}
+
+/* ============================================================
+   LEVEL COMPLETE / VICTORY
+============================================================ */
+function completeLevel(){
+  adjust({enthu:+8, peace:+5, detach:+5, stress:-10, strength:+5});
+  const l = level;
+  document.getElementById('in-eyebrow').textContent = 'Field ' + (levelIdx+1) + ' crossed';
+  document.getElementById('in-title').textContent = l.teachTitle;
+  document.getElementById('in-verse').innerHTML = l.teachVerse[0] + '<small>\u2014 ' + l.teachVerse[1] + '</small>';
+  document.getElementById('in-text').textContent = l.teachText;
+  document.getElementById('ov-inter').classList.remove('hidden');
+}
+document.getElementById('btn-next').addEventListener('click', ()=>{
+  document.getElementById('ov-inter').classList.add('hidden');
+  loadLevel(levelIdx + 1);
+  running = true;
+});
+
+function winGame(){
+  won = true;
+  const sp = spirituality();
+  document.getElementById('win-text').textContent =
+    'The seeker reached the destination of human life. The reflection merged into the light; the wave recognised the ocean. ' +
+    'Final spirituality: ' + sp + '/100 \u2014 peace ' + Math.round(stats.peace) + ', wisdom ' + Math.round(stats.wisdom) +
+    ', detachment ' + Math.round(stats.detach) + '. The gods and goddesses shower flowers and bow \u2014 for the one who conquered the mind has conquered all the worlds.';
+  // celebration runs behind the card
+  startCelebration();
+  setTimeout(()=>document.getElementById('ov-win').classList.remove('hidden'), 2600);
+}
+
+function startCelebration(){
+  petals = [];
+  for (let i=0;i<90;i++){
+    petals.push({
+      x: Math.random()*W, y: -Math.random()*H,
+      vy: 0.7 + Math.random()*1.4, sway: Math.random()*Math.PI*2,
+      size: 5 + Math.random()*5,
+      color: ['#F4A9A0','#F6C99F','#FDF0E3','#E8923A','#F2D8C0'][Math.floor(Math.random()*5)]
+    });
+  }
+  requestAnimationFrame(celebrate);
+}
+
+function celebrate(){
+  frame++;
+  // radiant field
+  cx.fillStyle = '#FDF6EA';
+  cx.fillRect(0,0,W,H);
+  const grd = cx.createRadialGradient(W/2, 190, 10, W/2, 190, 320);
+  grd.addColorStop(0,'rgba(232,146,58,0.55)');
+  grd.addColorStop(1,'rgba(232,146,58,0)');
+  cx.fillStyle = grd;
+  cx.fillRect(0,0,W,H);
+  // rays
+  cx.save();
+  cx.translate(W/2, 190);
+  cx.rotate(frame/400);
+  cx.strokeStyle = 'rgba(181,98,29,0.18)';
+  cx.lineWidth = 2;
+  for (let i=0;i<16;i++){
+    cx.rotate(Math.PI/8);
+    cx.beginPath(); cx.moveTo(0, 50); cx.lineTo(0, 300); cx.stroke();
+  }
+  cx.restore();
+  // the realised one — radiant seated figure at centre
+  cx.fillStyle = '#B5621D';
+  cx.beginPath();
+  cx.moveTo(W/2, 168);
+  cx.lineTo(W/2-24, 226); cx.lineTo(W/2+24, 226);
+  cx.closePath(); cx.fill();
+  cx.fillStyle = '#E8C39E';
+  cx.beginPath(); cx.arc(W/2, 158, 12, 0, Math.PI*2); cx.fill();
+  cx.strokeStyle = '#E8923A';
+  cx.lineWidth = 2.5;
+  cx.beginPath(); cx.arc(W/2, 158, 20 + Math.sin(frame/10)*2, 0, Math.PI*2); cx.stroke();
+
+  // gods & goddesses bowing at both sides
+  const bowAngles = Math.sin(frame/40)*0.06 + 0.5;
+  for (let i=0;i<3;i++){
+    drawBower(150 + i*70, 430, 1, bowAngles + i*0.03);
+    drawBower(W-150 - i*70, 430, -1, bowAngles + i*0.03);
+  }
+  cx.fillStyle = '#8F4A10';
+  cx.font = '500 italic 16px "Playfair Display", serif';
+  cx.textAlign = 'center';
+  cx.fillText('The devas shower flowers upon the one who reached the Destination.', W/2, 500);
+
+  // petals
+  petals.forEach(p=>{
+    p.y += p.vy;
+    p.sway += 0.03;
+    p.x += Math.sin(p.sway)*0.8;
+    if (p.y > H + 10){ p.y = -10; p.x = Math.random()*W; }
+    cx.save();
+    cx.translate(p.x, p.y);
+    cx.rotate(Math.sin(p.sway)*0.8);
+    cx.fillStyle = p.color;
+    cx.beginPath();
+    cx.ellipse(0, 0, p.size, p.size*0.55, 0, 0, Math.PI*2);
+    cx.fill();
+    cx.restore();
+  });
+
+  if (won) requestAnimationFrame(celebrate);
+}
+
+function drawBower(x, y, face, bow){
+  cx.save();
+  cx.translate(x, y);
+  cx.scale(face, 1);
+  cx.rotate(bow);
+  // halo
+  cx.strokeStyle = 'rgba(232,146,58,0.7)';
+  cx.lineWidth = 2;
+  cx.beginPath(); cx.arc(14, -34, 10, 0, Math.PI*2); cx.stroke();
+  // bowing body
+  cx.fillStyle = '#D8B08C';
+  cx.beginPath(); cx.arc(14, -34, 7, 0, Math.PI*2); cx.fill();
+  cx.strokeStyle = '#8F4A10';
+  cx.lineWidth = 5;
+  cx.lineCap = 'round';
+  cx.beginPath();
+  cx.moveTo(0, 0);
+  cx.quadraticCurveTo(4, -22, 14, -28);
+  cx.stroke();
+  // offering hands
+  cx.lineWidth = 3;
+  cx.beginPath(); cx.moveTo(12, -24); cx.lineTo(26, -30); cx.stroke();
+  cx.restore();
+}
+
+/* ============================================================
+   MAIN LOOP
+============================================================ */
+function loop(){
+  if (running){
+    update();
+    draw();
+  }
+  if (!won) requestAnimationFrame(loop);
+}
+
+document.getElementById('btn-start').addEventListener('click', ()=>{
+  document.getElementById('ov-start').classList.add('hidden');
+  stats = freshStats();
+  loadLevel(0);
+  running = true;
+  toast('Field 1. Collect the scrolls; the gate opens with knowledge.', 3200);
+});
+
+document.getElementById('btn-replay').addEventListener('click', ()=>{
+  won = false;
+  document.getElementById('ov-win').classList.add('hidden');
+  stats = freshStats();
+  loadLevel(0);
+  running = true;
+  requestAnimationFrame(loop);
+});
+
+/* boot: draw a still frame behind the start screen */
+stats = freshStats();
+loadLevel(0);
+draw();
+requestAnimationFrame(loop);
+
+</script><!-- ── Footer ───────────────────────────────────────── -->
+<footer class="footer" id="contact" aria-label="Site footer">
+  <div class="container">
+
+    <!-- Contact Form -->
+    <div class="footer-form-section fade-up">
+      <h3>Get in Touch</h3>
+      <p>
+        Interested in classes, speaking engagements,
+        or just want to connect? Would love to hear from you.
+      </p>
+
+      <form
+        class="contact-form"
+        id="footerContactForm"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+        method="POST"
+        target="hidden_iframe_footer"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="footerName">Name</label>
+          <input type="text" id="footerName" name="entry.1359782157" class="form-input" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMobile">Mobile</label>
+          <input type="tel" id="footerMobile" name="entry.868180908" class="form-input" placeholder="+91 00000 00000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerEmail">Email</label>
+          <input type="email" id="footerEmail" name="entry.1850310232" class="form-input" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMessage">Message</label>
+          <textarea id="footerMessage" name="entry.1412291420" class="form-input" placeholder="Write your message" rows="2" style="resize:vertical;padding-top:12px;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="sr-only" for="footerSubmit">Submit</label>
+          <button type="submit" id="footerSubmit" class="btn btn-accent" style="height:44px;border-radius:8px;white-space:nowrap;">Send Message</button>
+        </div>
+      </form>
+
+      <iframe name="hidden_iframe_footer" style="display:none;"></iframe>
+
+      <div id="footerSuccessMessage" style="display:none;margin-top:16px;">
+        <div style="background:#ecfdf3;color:#027a48;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;">
+          &#10003; Thank you! Your message has been submitted successfully.
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Grid -->
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" aria-label="Vedanta Study">
+          <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+        </a>
+        <p>
+          Bringing the timeless wisdom of Vedanta to modern life. Explore ancient philosophy
+          through writings, lectures, and interactive online classes.
+        </p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="mailto:info.vedanta.study@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../blog.html">Blogs</a></li>
+          <li><a href="../research.html">Research</a></li>
+          <li><a href="../activity.html">Activity</a></li>
+          <li><a href="../about.html">About Sekharendu</a></li>
+          <li><a href="../index.html#classes" onclick="openModal(); return false;">Online Classes</a></li>
+          <li><a href="#" onclick="openLoginModal(); return false;">Login</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
+          <li><a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer">Instagram Reels</a></li>
+          <li><a href="https://vedantaworld.org" target="_blank" rel="noopener noreferrer">Vedanta World</a></li>
+          <li><a href="mailto:info.vedanta.study@gmail.com">info.vedanta.study@gmail.com</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div style="display:flex;gap:20px;">
+        <a href="../privacy.html">Privacy Policy</a>
+          <a href="../cookies.html">Cookie Policy</a>
+        <a href="../terms.html">Terms of Use</a><a href="../sitemap.html">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Modal: Online Class Enquiry ──────────────── -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div class="modal-badge">Online Classes</div>
+    <h3 id="modalTitle">Know More About Classes</h3>
+    <p>Fill in your details and we&rsquo;ll reach out with class schedule, fees, and more.</p>
+
+    <form
+      class="modal-form"
+      id="enquiryForm"
+      action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+      method="POST"
+      target="hidden_iframe"
+    >
+      <input type="text" name="entry.1359782157" placeholder="Your Full Name *" required autocomplete="name">
+      <input type="email" name="entry.1850310232" placeholder="Email Address *" required autocomplete="email">
+      <input type="tel" name="entry.868180908" placeholder="Phone Number *" required autocomplete="tel">
+      <select name="entry.318502905" required aria-label="How did you come to know about us?">
+        <option value="" disabled selected>How did you come to know about us?</option>
+        <option value="Google Ads / Search">Google Ads / Search</option>
+        <option value="Social Media">Social Media</option>
+        <option value="Word-of-mouth">Word-of-mouth</option>
+      </select>
+      <button type="submit" class="btn btn-accent">Submit Enquiry</button>
+    </form>
+
+    <iframe name="hidden_iframe" style="display:none;"></iframe>
+
+    <div class="modal-success" id="successMessage" style="display:none;">
+      <div class="modal-success-icon">&#10003;</div>
+      <h4>Thank you!</h4>
+      <p>We&rsquo;ve received your enquiry and will get back to you within 24 hours.</p>
+    </div>
+  </div>
+</div>
+<script src="../common/js/cookieconsent.umd.js"></script>
+<script src="../common/js/cookieconsent-init.js"></script>
+<script src="../common/js/main.js"></script>
+<script src="../common/js/formguard.js" defer></script>
+</body>
+</html>

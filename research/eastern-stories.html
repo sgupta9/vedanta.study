@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wisdom of the East — Stories from Chinese, Japanese & Tibetan Traditions — vedanta.study</title>
+    <link rel="stylesheet" href="../common/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ── Page-specific: Eastern Wisdom Stories ── */
+        .stories-hero {
+            padding: 64px 0 56px;
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .stories-hero .hero-label {
+            margin-bottom: 16px;
+        }
+
+        .stories-hero h1 {
+            margin-bottom: 14px;
+        }
+
+        .stories-hero .hero-excerpt {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .search-section {
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border);
+            padding: 28px 0;
+            position: sticky;
+            top: 68px;
+            z-index: 850;
+        }
+
+        .search-bar-wrap {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .search-input-wrap {
+            flex: 1 1 300px;
+            position: relative;
+        }
+
+        .search-input-wrap i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .search-input-wrap input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            border: 1.5px solid var(--border);
+            border-radius: 100px;
+            background: var(--white);
+            font-size: 0.9rem;
+            color: var(--text);
+            transition: border-color var(--transition);
+        }
+
+        .search-input-wrap input:focus {
+            border-color: var(--accent);
+            outline: none;
+        }
+
+        .search-input-wrap input::placeholder {
+            color: var(--text-light);
+        }
+
+        .filter-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-light);
+            white-space: nowrap;
+        }
+
+        .tag-pill {
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            border: 1.5px solid var(--border);
+            background: var(--white);
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .tag-pill:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .tag-pill.active {
+            background: var(--accent);
+            color: var(--white);
+            border-color: var(--accent);
+        }
+
+        .clear-filters {
+            font-size: 0.78rem;
+            color: var(--accent);
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 6px 10px;
+            font-weight: 500;
+        }
+
+        .clear-filters:hover {
+            text-decoration: underline;
+        }
+
+        .results-count {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 12px;
+            display: none;
+        }
+
+        .results-count.show {
+            display: block;
+        }
+
+        .stories-section {
+            padding: 56px 0 72px;
+        }
+
+        .story-category {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            margin-bottom: 24px;
+            overflow: hidden;
+            transition: border-color var(--transition), box-shadow var(--transition);
+        }
+
+        .story-category:hover {
+            border-color: var(--accent);
+        }
+
+        .story-category.open {
+            box-shadow: var(--shadow);
+        }
+
+        .story-category.hidden {
+            display: none;
+        }
+
+        .cat-toggle {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 26px 28px;
+            text-align: left;
+            transition: background var(--transition);
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cat-toggle:hover {
+            background: var(--accent-light);
+        }
+
+        .cat-toggle:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: -2px;
+        }
+
+        .cat-icon {
+            flex: 0 0 auto;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--accent-light);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .cat-titles {
+            flex: 1 1 auto;
+        }
+
+        .cat-eyebrow {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .cat-name {
+            font-family: var(--font-heading);
+            font-weight: 500;
+            font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+            color: var(--text);
+            line-height: 1.25;
+        }
+
+        .cat-count {
+            flex: 0 0 auto;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--text-light);
+            background: var(--bg-surface);
+            padding: 4px 12px;
+            border-radius: 100px;
+            white-space: nowrap;
+        }
+
+        .cat-chevron {
+            flex: 0 0 auto;
+            color: var(--accent);
+            font-size: 0.85rem;
+            transition: transform var(--transition);
+        }
+
+        .story-category.open .cat-chevron {
+            transform: rotate(90deg);
+        }
+
+        .cat-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .cat-inner {
+            padding: 0 28px 28px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .cat-epigraph {
+            background: var(--bg-surface);
+            border-left: 3px solid var(--accent);
+            border-radius: var(--radius-sm);
+            padding: 14px 18px;
+            margin: 24px 0 8px;
+            font-family: var(--font-heading);
+            font-style: italic;
+            font-size: 1.02rem;
+            color: var(--text);
+        }
+
+        .cat-epigraph span {
+            display: block;
+            font-family: var(--font-body);
+            font-style: normal;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+            letter-spacing: 0.04em;
+        }
+
+        .story {
+            padding: 28px 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .story:last-child {
+            border-bottom: none;
+            padding-bottom: 8px;
+        }
+
+        .story.hidden {
+            display: none;
+        }
+
+        .story-head {
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+
+        .story-num {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 0.95rem;
+            min-width: 28px;
+        }
+
+        .story h3 {
+            font-size: 1.2rem;
+            color: var(--text);
+            flex: 1;
+        }
+
+        .story-source {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--accent-light);
+            color: var(--accent);
+            padding: 3px 12px;
+            border-radius: 100px;
+            font-size: 0.68rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin: 4px 0 14px 42px;
+        }
+
+        .story-source .tradition-icon {
+            font-size: 0.75rem;
+        }
+
+        .story .gist {
+            font-size: 0.94rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-left: 42px;
+        }
+
+        .story-message {
+            margin: 18px 0 0 42px;
+            background: var(--accent-light);
+            border-left: 3px solid var(--accent);
+            border-radius: var(--radius-sm);
+            padding: 16px 20px;
+        }
+
+        .story-message .msg-label {
+            display: block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--accent-dark);
+            margin-bottom: 8px;
+        }
+
+        .story-message p {
+            font-family: var(--font-heading);
+            font-style: italic;
+            font-size: 0.98rem;
+            color: var(--text);
+            line-height: 1.65;
+        }
+
+        .story-message ul {
+            margin: 10px 0 0 0;
+            padding-left: 18px;
+        }
+
+        .story-message ul li {
+            font-size: 0.9rem;
+            color: var(--text);
+            line-height: 1.7;
+            margin-bottom: 6px;
+            list-style: disc;
+        }
+
+        .story-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin: 14px 0 0 42px;
+        }
+
+        .story-tag {
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            background: var(--bg-surface);
+            padding: 3px 10px;
+            border-radius: 100px;
+            border: 1px solid var(--border-light);
+        }
+
+        .story-tag.vedanta {
+            background: var(--accent-light);
+            color: var(--accent-dark);
+            border-color: var(--accent-light);
+        }
+
+        .story-tag.tradition {
+            background: #E8E4DF;
+            color: #5A4A3A;
+            border-color: #D8D0C8;
+        }
+
+        .stories-footnote {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.85rem;
+            margin-top: 40px;
+        }
+
+        .stories-footnote .shanti {
+            font-family: var(--font-heading);
+            font-size: 1.05rem;
+            color: var(--accent);
+            letter-spacing: 0.2em;
+            margin-bottom: 10px;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 64px 24px;
+            color: var(--text-muted);
+        }
+
+        .no-results.show {
+            display: block;
+        }
+
+        .no-results i {
+            font-size: 2.5rem;
+            color: var(--border);
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .no-results h3 {
+            font-size: 1.3rem;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .search-section {
+                top: 0;
+            }
+
+            .cat-toggle {
+                padding: 20px 18px;
+                gap: 14px;
+            }
+
+            .cat-inner {
+                padding: 0 18px 22px;
+            }
+
+            .cat-count {
+                display: none;
+            }
+
+            .story-source,
+            .story .gist,
+            .story-message,
+            .story-tags {
+                margin-left: 0;
+            }
+
+            .story-head {
+                gap: 8px;
+            }
+
+            .search-bar-wrap {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .cat-body,
+            .cat-chevron {
+                transition: none;
+            }
+        }
+    </style>
+    <base target="_blank">
+  <link rel="stylesheet" href="../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+
+<body>
+    <!-- ── Announcement Bar ─────────────────────────────── -->
+    <div class="announcement-bar" id="announcementBar">
+        <span>&#x1F514; Online Vedanta Classes Now Enrolling &mdash;
+            <a href="#" onclick="openModal(); return false;">Know More &rarr;</a>
+        </span>
+        <button class="announcement-close" onclick="closeAnnouncement()"
+            aria-label="Close announcement">&#x2715;</button>
+    </div>
+
+    <!-- ── Header ──────────────────────────────────────── -->
+    <header class="header" id="header">
+  <div class="container">
+    <a href="../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="../research.html" class="nav-link active" data-nav="research">Research</a>
+      <a href="../activity.html" class="nav-link" data-nav="activity">Activity</a>
+      <a href="../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+    <div class="header-spacer" aria-hidden="true"></div>
+<div class="header-spacer" aria-hidden="true"></div>
+
+ <div class="page-subnav">
+        <div class="container page-subnav-inner">
+            <span class="page-subnav-crumb"><a href="../research.html">Research</a> / <span>Stories from the East</span></span>
+            <div class="page-subnav-links">
+                <a href="stories.html">Stories from Scriptures</a>
+                <a href="eastern-stories.html" class="page-subnav-cta">Eastern Wisdom</a>
+            </div>
+        </div>
+    </div>
+   
+
+    <!-- ── Hero ── -->
+    <section class="stories-hero">
+        <div class="container">
+            <span class="hero-label">Wisdom Beyond Borders</span>
+            <h1>Stories from the Eastern Traditions</h1>
+            <p class="hero-excerpt">Inspirational tales from Chinese Taoism, Japanese Zen, Tibetan Buddhism, and world
+                folklore — each retold to reveal the Vedantic truths they silently carry. Search by tradition, concept,
+                or philosophical theme to find the story your journey needs.</p>
+        </div>
+    </section>
+
+    <!-- ── Search & Filters ── -->
+    <section class="search-section" id="searchSection">
+        <div class="container">
+            <div class="search-bar-wrap">
+                <div class="search-input-wrap">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="storySearch"
+                        placeholder="Search stories, messages, traditions, or concepts..." autocomplete="off">
+                </div>
+                <div class="filter-tags">
+                    <span class="filter-label">Filter:</span>
+                    <button class="tag-pill" data-filter="all">All</button>
+                    <button class="tag-pill" data-filter="chinese">Chinese</button>
+                    <button class="tag-pill" data-filter="japanese">Japanese</button>
+                    <button class="tag-pill" data-filter="tibetan">Tibetan</button>
+                    <button class="tag-pill" data-filter="traditional">Traditional</button>
+                </div>
+            </div>
+            <div class="filter-tags" style="margin-top: 12px;">
+                <span class="filter-label">Concepts:</span>
+                <button class="tag-pill" data-filter="atma-vidya">Atma-Vidya</button>
+                <button class="tag-pill" data-filter="vairagya">Vairagya</button>
+                <button class="tag-pill" data-filter="karma-yoga">Karma Yoga</button>
+                <button class="tag-pill" data-filter="bhakti">Bhakti</button>
+                <button class="tag-pill" data-filter="maya">Maya</button>
+                <button class="tag-pill" data-filter="sharanagati">Sharanagati</button>
+                <button class="tag-pill" data-filter="karuna">Karuna</button>
+                <button class="tag-pill" data-filter="dharma">Dharma</button>
+                <button class="tag-pill" data-filter="moksha">Moksha</button>
+                <button class="clear-filters" id="clearFilters" style="display:none;">Clear all</button>
+            </div>
+            <div class="results-count" id="resultsCount"></div>
+        </div>
+    </section>
+
+    <!-- ── Stories ── -->
+    <main class="stories-section">
+        <div class="container" style="max-width: 960px;">
+
+            <!-- ============ CATEGORY I: Self-Knowledge ============ -->
+            <section class="story-category" id="self-knowledge" data-concepts="atma-vidya moksha maya">
+                <button class="cat-toggle" aria-expanded="false">
+                    <span class="cat-icon"><i class="fas fa-eye"></i></span>
+                    <span class="cat-titles">
+                        <span class="cat-eyebrow">Atma-Vidya &middot; The Knowledge of Self</span>
+                        <span class="cat-name">Who Am I? — Stories of Recognition</span>
+                    </span>
+                    <span class="cat-count">4 stories</span>
+                    <span class="cat-chevron">&#9654;</span>
+                </button>
+                <div class="cat-body">
+                    <div class="cat-inner">
+                        <div class="cat-epigraph">"The Self is not something to be found outside. It is the very one who
+                            seeks."
+                            <span>Tao Te Ching &middot; Zhuangzi &middot; Upanishadic resonance</span>
+                        </div>
+
+                        <article class="story" data-tradition="chinese" data-concepts="atma-vidya maya moksha">
+                            <div class="story-head"><span class="story-num">01</span>
+                                <h3>Zhuangzi's Butterfly Dream</h3>
+                            </div>
+                            <span class="story-source"><i class="fas fa-yin-yang tradition-icon"></i> Chinese Taoism
+                                &middot; Zhuangzi</span>
+                            <p class="gist">The philosopher Zhuangzi once dreamed he was a butterfly, fluttering happily
+                                among flowers, completely a butterfly, unaware of ever having been a man. Upon waking,
+                                he was Zhuangzi again — but then he wondered: was he Zhuangzi who had dreamed he was a
+                                butterfly, or was he a butterfly now dreaming it was Zhuangzi? The distinction between
+                                self and other, between dreamer and dreamed, dissolved in his contemplation. He realised
+                                that what we call "I" shifts with the state of consciousness, and therefore none of
+                                these identities is the ultimate truth.</p>
+                            <div class="story-message"><span class="msg-label">The Vedantic Message</span>
+                                <p>The waking state is as much a dream as the sleeping state. The one who witnesses both
+                                    is the true Self — changeless, beyond all identities. Just as the dream-Zhuangzi was
+                                    not the real Zhuangzi, the waking ego is not the real You.</p>
+                                <ul>
+                                    <li><strong>Mandukya Upanishad:</strong> The Self is the fourth state (Turiya)
+                                        beyond waking, dreaming, and deep sleep.</li>
+                                    <li><strong>Adi Shankara:</strong> The world is a superimposition upon Brahman, like
+                                        a snake upon a rope.</li>
+                                    <li><strong>Practice:</strong> Ask "Who is the witness of this thought?" — the
+                                        question itself dissolves the false identity.</li>
+                                </ul>
+                            </div>
+                            <div class="story-tags">
+                                <span class="story-tag vedanta">Atma-Vidya</span>
+                                <span class="story-tag vedanta">Maya</span>
+                                <span class="story-tag vedanta">Moksha</span>
+                                <span class="story-tag tradition">Chinese</span>
+                                <span class="story-tag tradition">Taoism</span>
+                            </div>
+                        </article>
+
+                        <article class="story" data-tradition="japanese" data-concepts="atma-vidya moksha">
+                            <div class="story-head"><span class="story-num">02</span>
+                                <h3>The Sound of One Hand Clapping</h3>
+                            </div>
+                            <span class="story-source"><i class="fas fa-torii-gate tradition-icon"></i> Japanese Zen
+                                &middot; Koan Tradition</span>
+                            <p class="gist">A young monk approached the Zen master Hakuin and asked for the secret of
+                                enlightenment. The master gave him a koan: "What is the sound of one hand clapping?" The
+                                monk retreated to meditate. For three years he sat in silence, listening, trying to hear
+                                what one hand could produce. He heard the wind, the rain, his own heartbeat — but
+                                nothing that satisfied the koan. One day, while washing his bowl, the sound of water
+                                striking stone broke through his conceptual mind. He realised the koan was not a puzzle
+                                to solve but a trap to break. The "one hand" was the Self; its "clapping" was the entire
+                                universe arising from silence. He returned laughing, and the master simply nodded.</p>
+                            <div class="story-message"><span class="msg-label">The Vedantic Message</span>
+                                <p>The Self is one without a second. It needs no other to "clap," no object to know
+                                    itself. The world is the Self experiencing itself — not two hands meeting, but one
+                                    hand waving at itself in a mirror.</p>
+                                <ul>
+                                    <li><strong>Chandogya Upanishad:</strong> Tat tvam asi — That thou art. The One
+                                        without a second.</li>
+                                    <li><strong>Ramana Maharshi:</strong> Self-enquiry asks "Who am I?" until the
+                                        questioner dissolves.</li>
+                                    <li><strong>Practice:</strong> Do not seek an answer — seek the seeker. The one who
+                                        asks is the answer.</li>
+                                </ul>
+                            </div>
+                            <div class="story-tags">
+                                <span class="story-tag vedanta">Atma-Vidya</span>
+                                <span class="story-tag vedanta">Moksha</span>
+                                <span class="story-tag tradition">Japanese</span>
+                                <span class="story-tag tradition">Zen</span>
+                            </div>
+                        </article>
+
+                        <article class="story" data-tradition="tibetan" data-concepts="atma-vidya maya">
+                            <div class="story-head"><span class="story-num">03</span>
+                                <h3>Milarepa and the Demons in the Cave</h3>
+                            </div>
+                            <span class="story-source"><i class="fas fa-dharmachakra tradition-icon"></i> Tibetan
+                                Buddhism &middot; Life of Milarepa</span>
+                            <p class="gist">The great yogi Milarepa was meditating in a remote cave when a host of
+                                terrifying demons appeared — fanged, flaming, howling. He tried every exorcism, every
+                                mantra, every prayer he knew. The demons only grew more numerous and more horrifying.
+                                Finally, exhausted, Milarepa surrendered completely. He opened his heart and invited the
+                                demons to eat him. "I offer you this body — do what you will." The moment he stopped
+                                resisting, the demons vanished. They had never been outside him; they were projections
+                                of his own fears, his own ego-clinging. The cave was empty, and so was his mind.</p>
+                            <div class="story-message"><span class="msg-label">The Vedantic Message</span>
+                                <p>The demons of desire, fear, and anger exist only in the mind that resists them. The
+                                    Self is untouched by either the demon or its vanishing. Resistance creates the
+                                    obstacle; surrender reveals the ever-free nature of awareness.</p>
+                                <ul>
+                                    <li><strong>Bhagavad Gita 2.56:</strong> The sage who is undisturbed by sorrow and
+                                        unattached to pleasure is fit for immortality.</li>
+                                    <li><strong>Ashtavakra Gita:</strong> You are the solitary witness of all that is —
+                                        forever free.</li>
+                                    <li><strong>Practice:</strong> When a negative emotion arises, do not fight it.
+                                        Witness it without ownership; it will dissolve like mist in sunlight.</li>
+                                </ul>
+                            </div>
+                            <div class="story-tags">
+                                <span class="story-tag vedanta">Atma-Vidya</span>
+                                <span class="story-tag vedanta">Maya</span>
+                                <span class="story-tag tradition">Tibetan</span>
+                                <span class="story-tag tradition">Buddhism</span>
+                            </div>
+                        </article>
+
+                        <article class="story" data-tradition="traditional" data-concepts="atma-vidya maya">
+                            <div class="story-head"><span class="story-num">04</span>
+                                <h3>The Four Blind Men and the Elephant</h3>
+                            </div>
+                            <span class="story-source"><i class="fas fa-globe tradition-icon"></i> Traditional &middot;
+                                Jataka &amp; World Folklore</span>
+                            <p class="gist">Four blind men were led to an elephant and asked to describe what they
+                                encountered. The first, grasping the leg, said it was a pillar. The second, feeling the
+                                tail, declared it a rope. The third, touching the ear, insisted it was a fan. The
+                                fourth, holding the trunk, argued it was a snake. Each was certain; each called the
+                                others fools. A sighted man passing by laughed and explained: "You each hold a part, but
+                                none of you grasps the whole." Yet the story has a deeper turn — even the sighted man
+                                sees only the elephant's outer form. The elephant itself does not know it is an
+                                elephant. Only the one who is neither blind nor sighted, neither part nor whole, knows
+                                the truth.</p>
+                            <div class="story-message"><span class="msg-label">The Vedantic Message</span>
+                                <p>The senses give partial truths; the mind synthesises but still misses the essence.
+                                    The Self is not any attribute, not any part — it is the whole, and yet beyond the
+                                    whole. The knower of the elephant is not the elephant.</p>
+                                <ul>
+                                    <li><strong>Katha Upanishad:</strong> The Self is to be heard of, reflected on, and
+                                        meditated upon — not grasped by the senses.</li>
+                                    <li><strong>Adi Shankara:</strong> Brahman is the substrate of all names and forms,
+                                        yet remains untouched by them.</li>
+                                    <li><strong>Practice:</strong> When you judge a person or situation, ask: "Am I
+                                        holding the leg and calling it the elephant?"</li>
+                                </ul>
+                            </div>
+                            <div class="story-tags">
+                                <span class="story-tag vedanta">Atma-Vidya</span>
+                                <span class="story-tag vedanta">Maya</span>
+                                <span class="story-tag tradition">Traditional</span>
+                                <span class="story-tag tradition">Jataka</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ CATEGORY II: Impermanence & Vairagya ============ -->
+            <section class="story-category" id="impermanence" data-concepts="vairagya maya dharma">
+                <button class="cat-toggle" aria-expanded="false">
+                    <span class="cat-icon"><i class="fas fa-wind"></i></span>
+                    <span class="cat-titles">
+                        <span class="cat-eyebrow">Anitya & Vairagya &middot; Impermanence and Renunciation</span>
+                        <span class="cat-name">The Art of Letting Go</span>
+                    </span>
+                    <span class="cat-count">4 stories</span>
+                    <span class="cat-chevron">&#9654;</span>
+                </button>
+                <div class="cat-body">
+                    <div class="cat-inner">
+                        <div class="cat-epigraph">"All conditioned things are impermanent. When one sees this with
+                            wisdom, one turns away from suffering."
+                            <span>Dhammapada 277 &middot; The Buddha</span>
+                        </div>
+
+                        <article class="story" data-tradition="japanese" data-concepts="vairagya maya">
+                            <div class="story-head"><span class="story-num">05</span>
+                                <h3>The Tea Master and the Broken Bowl</h3>
+                            </div>
+                            <span class="story-source"><i class="fas fa-torii-gate tradition-icon"></i> Japanese Zen
+                                &middot; Wabi-Sabi Tradition</span>
+                            <p class="gist">A great tea master had a single bowl that he cherished above all else — a
+                                perfect vessel of rare glaze, inherited from his teacher. One day a student, nervous
+                                during a ceremony, dropped it. It shattered into a dozen pieces. The student fell to his
+                                knees in shame, expecting expulsion. Instead, the master smiled, gathered the fragments,
+                                and said, "Now it is more beautiful than before." He had the bowl repaired with gold
+                                lacquer in the art of <em>kintsugi</em> — golden joinery. When the bowl was returned,
+                                its cracks gleamed like rivers of light. The master served tea in it that very evening
+                                and told his students: "Nothing that is broken is ever lost. The cracks are where the
+                                light enters."</p>
+                            <div class="story-message"><span class="msg-label">The Vedantic Message</span>
+                                <p>The world of form is impermanent; everything breaks, everything passes. But the Self
+                                    is never broken, never lost. The gold of awareness fills every crack of experience.
+                                    Vairagya is not rejection of the world but the recognition that nothing here can be
+                                    permanently held.</p>
+                                <ul>
+                                    <li><strong>Bhagavad Gita 2.14:</strong> The non-permanent appearance of happiness
+                                        and distress, and their disappearance in due course, are like the appearance and
+                                        disappearance of winter and summer seasons.</li>
+                                    <li><strong>Taittiriya Upanishad:</strong> From bliss, all beings are born; by bliss
+                                        they are sustained; into bliss they return.</li>
+                                    <li><strong>Practice:</strong> When you lose something precious, do not rush to
+                                        replace it. Sit with the loss. The space it leaves is where grace enters.</li>
+                                </ul>
+                            </div>
+                            <div class="story-tags">
+                                <span class="story-tag vedanta">Vairagya</span>
+                                <span class="story-tag vedanta">Maya</span>
+                                <span class="story-tag tradition">Japanese</span>
+                                <span class="story-tag tradition">Zen</span>
+                            </div>
+                        </article>
+
+                        <article class="story" data-tradition="chinese" data-concepts="vairagya dharma">
+                            <div class="story-head"><span class="story-num">06</span>
+                                <h3>The Old Man at the Frontier</h3>
+                            </div>
+                            <span class="story-source"><i class="fas fa-yin-yang tradition-icon"></i> Chinese Taoism
+                                &middot; Traditional Parable</span>
+                            <p class="gist">An old man living on the northern frontier lost his horse. His neighbours
+                                came to console him: "What bad luck!" The old man replied, "How do you know it is bad?"
+                                A few days later, the horse returned, bringing with it a herd of wild horses. The
+                                neighbours returned: "What good fortune!" The old man said, "How do you know it is
+                                good?" Later, his son broke his leg trying to tame one of the wild horses. Again the
+                                neighbours: "What misfortune!" Again the old man: "How do you know?" Soon after, a war
+                                broke out, and all able-bodied young men were conscripted and killed — except the son
+                                with the broken leg.</p>
+                            <div class="story-message"><span class="msg-label">The Vedantic Message</span>
+                                <p>The mind labels events as "good" or "bad" from its limited vantage. The wise reserve
+                                    judgment, knowing that every event is a thread in a tapestry too vast to see whole.
+                                    Equanimity (<em>samatva</em>) is the mark of one who has transcended the pairs of
+                                    opposites.</p>
+                                <ul>
+                                    <li><strong>Bhagavad Gita 2.48:</strong> Perform action with equanimity, abandoning
+                                        attachment to success and failure. Such equanimity is called yoga.</li>
+                                    <li><strong>Isavasya Upanishad:</strong> Tena tyaktena bhunjitha — enjoy by
+                                        renouncing. Do not cling to any result.</li>
+                                    <li><strong>Practice:</strong> When something "bad" happens, say silently: "This too
+                                        is the Lord's gift. I do not yet know its purpose."</li>
+                                </ul>
+                            </div>
+                            <div class="story-tags">
+                                <span class="story-tag vedanta">Vairagya</span>
+                                <span class="story-tag vedanta">Dharma</span>
+                                <span class="story-tag tradition">Chinese</span>
+                                <span class="story-tag tradition">Taoism</span>
+                            </div>
+                        </article>
+
+                        <article class="story" data-tradition="tibetan" data-concepts="vairagya maya moksha">
+                            <div class="story-head"><span class="story-num">07</span>
+                                <h3>The Monk and the Sand Mandala</h3>
+                            </div>
+                            <span class="story-source"><i class="fas fa-dharmachakra tradition-icon"></i> Tibetan
+                                Buddhism &middot; Vajrayana Tradition</span>
+                            <p class="gist">Tibetan monks spend weeks or months creating intricate mandalas from
+                                coloured sand — millions of grains placed one by one with meditative precision. The
+                                designs are breathtaking, sacred geometries representing the entire cosmos. When the
+                                mandala is complete, the monks gather around it in silence. Then, with ritual chants,
+                                they sweep the sand together and pour it into a river. The creation is destroyed. The
+                                monks do not mourn; they celebrate. They have practiced non-attachment not by avoiding
+                                creation but by creating fully and releasing fully. The mandala was never meant to last;
+                                it was meant to teach.</p>
+                            <div class="story-message"><span class="msg-label">The Vedantic Message</span>
+                                <p>The entire universe is a cosmic mandala — beautiful, intricate, and destined to
+                                    dissolve. To cling to any form is to suffer; to create without attachment is to play
+                                    the Lord's own game (<em>lila</em>).</p>
+                                <ul>
+                                    <li><strong>Bhagavad Gita 8.19:</strong> Again and again, all beings come into being
+                                        from the unmanifest, and again and again they dissolve into the unmanifest.</li>
+                                    <li><strong>Brihadaranyaka Upanishad:</strong> This universe is a tree of which the
+                                        root is Brahman. Cut the root, and the tree falls.</li>
+                                    <li><strong>Practice:</strong> Create something beautiful today — a meal, a word, a
+                                        gesture — and release it without expecting gratitude or permanence.</li>
+                                </ul>
+                            </div>
+                            <div class="story-tags">
+                                <span class="story-tag vedanta">Vairagya</span>
+                                <span class="story-tag vedanta">Maya</span>
+                                <span class="story-tag vedanta">Moksha</span>
+                                <span class="story-tag tradition">Tibetan</span>
+                                <span class="story-tag tradition">Buddhism</span>
+                            </div>
+                        </article>
+
+                        <article class="story" data-tradition="japanese" data-concepts="vairagya dharma">
+                            <div class="story-head"><span class="story-num">08</span>
+                                <h3>The Samurai and the Cherry Blossom</h3>
+                            </div>
+                            <span class="story-source"><i class="fas fa-torii-gate tradition-icon"></i> Japanese Bushido
+                                &middot; Traditional Story</span>
+                            <p class="gist">A young samurai, fierce and ambitious, asked his master: "What is the way of
+                                the warrior?" The master took him to a garden where cherry trees were in full bloom.
+                                "Watch," he said. The samurai stood for hours as petals fell one by one, carpeting the
+                                ground in pink snow. "The cherry blossom does not cling to the branch," said the master.
+                                "It falls at the peak of its beauty, without regret. That is the way of the warrior — to
+                                live fully, to die gracefully, to hold nothing back and leave nothing unsaid." The
+                                samurai wept. He had sought power; he found poetry.</p>
+                            <div class="story-message"><span class="msg-label">The Vedantic Message</span>
+                                <p>Life is brief; death is certain. The wise do not postpone their dharma. Vairagya is
+                                    not the absence of love but the fullness of love without clinging — like the blossom
+                                    that gives itself completely to the wind.</p>
+                                <ul>
+                                    <li><strong>Katha Upanishad:</strong> The Self is birthless and deathless. What dies
+                                        is only the body, like a garment cast off.</li>
+                                    <li><strong>Bhagavad Gita 2.20:</strong> The Self is not born, nor does it die. It
+                                        does not come into being, nor does it cease to be.</li>
+                                    <li><strong>Practice:</strong> Each morning, remind yourself: "This could be my last
+                                        day. What would I do differently?" Then do it.</li>
+                                </ul>
+                            </div>
+                            <div class="story-tags">
+                                <span class="story-tag vedanta">Vairagya</span>
+                                <span class="story-tag vedanta">Dharma</span>
+                                <span class="story-tag tradition">Japanese</span>
+                                <span class="story-tag tradition">Bushido</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ CATEGORY III: Karma Yoga ============ -->
+            <section class="story-category" id="karma-yoga" data-concepts="karma-yoga dharma">
+                <button class="cat-toggle" aria-expanded="false">
+                    <span class="cat-icon"><i class="fas fa-hand-fist"></i></span>
+                    <span class="cat-titles">
+                        <span class="cat-eyebrow">Karma Yoga &middot; The Yoga of Action</span>
+                        <span class="cat-name">Duty Without Attachment</span>
+                    </span>
+                    <span class="cat-count">4 stories</span>
+                    <span class="cat-chevron">&#9654;</span>
+                </button>
+                <div class="cat-body">
+                    <div class="cat-inner">
+                        <div class="cat-epigraph">"To action alone hast thou a right, and never at all to its fruits."
+                            <span>Bhagavad Gita 2.47 &middot; Sri Krishna</span>
+                        </div>
+
+                        <article class="story" data-tradition="chinese" data-concepts="karma-yoga dharma">
+                            <div class="story-head"><span class="story-num">09</span>
+                                <h3>Cook Ding and the Ox</h3>
+                            </div>
+                            <span class="story-source"><i class="fas fa-yin-yang tradition-icon"></i> Chinese Taoism
+                                &middot; Zhuangzi</span>
+                            <p class="gist">Lord Wenhui watched his cook Ding carve an ox with such effortless grace
+                                that the blade sang through the joints as if guided by music. "How do you do this?" he
+                                asked. Ding replied, "When I began, I saw the whole ox. After three years, I no longer
+                                saw the whole ox — only the spaces between the joints. Now I move by spirit, not by
+                                sight. My blade finds the natural openings where there is no resistance. A good cook
+                                changes his blade yearly because he cuts; an ordinary cook changes it monthly because he
+                                hacks. I have used this same blade for nineteen years and it is still sharp." This is
+                                <em>wu wei</em> — effortless action that follows the nature of things rather than
+                                forcing them.</p>
+                            <div class="story-message"><span class="msg-label">The Vedantic Message</span>
+                                <p>Karma-yoga is not more action but right action — action in harmony with cosmic order
+                                    (<em>rta</em>). When the ego's "I am doing" dissolves, action flows like Ding's
+                                    blade: precise, unresisted, perfect.</p>
+                                <ul>
+                                    <li><strong>Bhagavad Gita 2.50:</strong> The wise, possessed of equanimity, abandon
+                                        the fruits of action and are freed from the bondage of birth.</li>
+                                    <li><strong>Isavasya Upanishad:</strong> Kurvan eva ihakarmani — performing actions
+                                        here, one should wish to live a hundred years.</li>
+                                    <li><strong>Practice:</strong> In any task, stop trying harder and start observing
+                                        deeper. Find the "spaces between the joints" — the effortless path.</li>
+                                </ul>
+                            </div>
+                            <div class="story-tags">
+                                <span class="story-tag vedanta">Karma Yoga</span>
+                                <span class="story-tag vedanta">Dharma</span>
+                                <span class="story-tag tradition">Chinese</span>
+                                <span class="story-tag tradition">Taoism</span>
+                            </div>
+                        </article>
+
+                        <article class="story" data-tradition="japanese" data-concepts="karma-yoga dharma">
+                            <div class="story-head"><span class="story-num">10</span>
+                                <h3>The Two Monks and the Woman</h3>
+                            </div>
+                            <span class="story-source"><i class="fas fa-torii-gate tradition-icon"></i> Japanese Zen
+                                &middot; Traditional Parable</span>
+                            <p class="gist">Two monks were traveling when they came to a river where a noblewoman stood,
+                                unable to cross. The older monk lifted her onto his shoulders, carried her across, and
+                                set her down on the other side. The younger monk was shocked — their order strictly
+                                forbade touching women. For miles he walked in silent agitation. Finally he burst out:
+                                "How could you carry that woman? We are forbidden!" The older monk replied, "I set her
+                                down by the riverbank. Are you still carrying her?" The younger monk realised he had
+                                been carrying not a woman but an idea — a rule turned into resentment, a principle
+                                twisted into pride.</p>
+                            <div class="story-message"><span class="msg-label">The Vedantic Message</span>
+                                <p>True discipline (<em>tapas</em>) is internal, not external. The rule was meant to
+                                    protect the mind from attachment; when the mind attaches to the rule itself, the
+                                    medicine becomes the disease. Karma-yoga is action without the baggage of "should
+                                    have" and "should not have."</p>
+                                <ul>
+                                    <li><strong>Bhagavad Gita 3.42:</strong> The senses are higher than sense-objects,
+                                        the mind higher than the senses, and the intellect higher than the mind.</li>
+                                    <li><strong>Taittiriya Upanishad:</strong> Speak the truth. Do your duty. Do not
+                                        neglect the study of the scriptures.</li>
+                                    <li><strong>Practice:</strong> When you find yourself mentally replaying a past
+                                        event, ask: "Am I still carrying the woman across the river?" Set her down.</li>
+                                </ul>
+                            </div>
+                            <div class="story-tags">
+                                <span class="story-tag vedanta">Karma Yoga</span>
+                                <span class="story-tag vedanta">Dharma</span>
+                                <span class="story-tag tradition">Japanese</span>
+                                <span class="story-tag tradition">Zen</span>
+                            </div>
+                        </article>
+
+                        <article class="story" data-tradition="chinese" data-concepts="karma-yoga dharma">
+                            <div class="story-head"><span class="story-num">11</span>
+                                <h3>The Empty Boat</h3>
+                            </div>
+                            <span class="story-source"><i class="fas fa-yin-yang tradition-icon"></i> Chinese Taoism
+                                &middot; Zhuangzi</span>
+                            <p class="gist">A man is crossing a river when another boat crashes into his. He leaps up,
+                                furious, ready to curse the careless pilot — but the boat is empty. There is no one to
+                                blame. His anger evaporates instantly. Zhuangzi uses this to teach: all the anger,
+                                resentment, and conflict we feel toward others is only possible because we believe there
+                                is a "someone" in the other boat. Remove the ego from the other, and peace remains. But
+                                why stop there? Remove the ego from your own boat, and even when someone truly is there,
+                                there is no one to be offended.</p>
+                            <div class="story-message"><span class="msg-label">The Vedantic Message</span>
+                                <p>The ego (<em>ahankara</em>) is the root of duality. When the "other" is recognised as
+                                    non-different from the Self, anger becomes impossible. The empty boat is the world
+                                    seen without the projection of a separate ego.</p>
+                                <ul>
+                                    <li><strong>Bhagavad Gita 5.18:</strong> The sage sees the same Self in a learned
+                                        brahmana, a cow, an elephant, and a dog-eater.</li>
+                                    <li><strong>Chandogya Upanishad:</strong> Where there is duality, there is fear.
+                                        Where there is oneness, fear ceases.</li>
+                                    <li><strong>Practice:</strong> When someone offends you, imagine them as an empty
+                                        boat — a bundle of causes and conditions, not an enemy.</li>
+                                </ul>
+                            </div>
+                            <div class="story-tags">
+                                <span class="story-tag vedanta">Karma Yoga</span>
+                                <span class="story-tag vedanta">Dharma</span>
+                                <span class="story-tag tradition">Chinese</span>
+                                <span class="story-tag tradition">Taoism</span>
+                            </div>
+                        </article>
+
+                        <article class="story" data-tradition="japanese" data-concepts="karma-yoga dharma">
+                            <div class="story-head"><span class="story-num">12</span>
+                                <h3>The Stonecutter's Ambition</h3>
+                            </div>
+                            <span class="story-source"><i class="fas fa-torii-gate tradition-icon"></i> Japanese Folk
+                                Tale</span>
+                            <p class="gist">A stonecutter laboured in the heat, envying the rich merchant who passed by
+                                in a palanquin. "If only I were powerful," he sighed — and suddenly he was the merchant.
+                                Then he saw a prince and wished to be royalty — and became the prince. He saw the sun
+                                scorch the earth and wished to be the sun. He became the sun, but a cloud blocked his
+                                rays. He became the cloud, but the mountain stood firm against his storms. He became the
+                                mountain — the highest, the immovable. Then he felt a chipping at his base: a
+                                stonecutter, swinging his hammer. In the end, he understood: every station has its power
+                                and its vulnerability. The stonecutter returned to his work, but now with contentment.
+                            </p>
+                            <div class="story-message"><span class="msg-label">The Vedantic Message</span>
+                                <p>The Bhagavad Gita teaches <em>svadharma</em> — one's own duty, however humble, is
+                                    superior to another's duty, however grand. No external station brings lasting
+                                    fulfilment because fulfilment is not a position but an inner alignment.</p>
+                                <ul>
+                                    <li><strong>Bhagavad Gita 3.35:</strong> Better is one's own duty, though
+                                        imperfectly performed, than the duty of another well performed.</li>
+                                    <li><strong>Bhagavad Gita 18.46:</strong> By worshipping the Lord from whom all
+                                        beings originate, a man attains perfection through his own natural work.</li>
+                                    <li><strong>Practice:</strong> List three things you do well that others overlook.
+                                        These are hints of your svadharma. Honour them.</li>
+                                </ul>
+                            </div>
+                            <div class="story-tags">
+                                <span class="story-tag vedanta">Karma Yoga</span>
+                                <span class="story-tag vedanta">Dharma</span>
+                                <span class="story-tag tradition">Japanese</span>
+                                <span class="story-tag tradition">Folk</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ CATEGORY IV: Compassion & Bhakti ============ -->
+            <section class="story-category" id="compassion" data-concepts="bhakti karuna dharma">
+                <button class="cat-toggle" aria-expanded="false">
+                    <span class="cat-icon"><i class="fas fa-heart"></i></span>
+                    <span class="cat-titles">
+                        <span class="cat-eyebrow">Bhakti & Karuna &middot; Devotion and Compassion</span>
+                        <span class="cat-name">Love as the Path</span>
+                    </span>
+                    <span class="cat-count">4 stories</span>
+                    <span class="cat-chevron">&#9654;</span>
+                </button>
+                <div class="cat-body">
+                    <div class="cat-inner">
+                        <div class="cat-epigraph">"The dew of compassion is a greater thing than the waters of the
+                            mighty ocean."
+                            <span>Jataka Tales</span>
+                        </div>
+
+                        <article class="story" data-tradition="tibetan" data-concepts="bhakti karuna dharma">
+                            <div class="story-head"><span class="story-num">13</span>
+                                <h3>The Hungry Tigress</h3>
+                            </div>
+                            <span class="story-source"><i class="fas fa-dharmachakra tradition-icon"></i> Tibetan
+                                &middot; Jataka Tale</span>
+                            <p class="gist">In a previous birth, the Bodhisattva was a prince who came upon a starving
+                                tigress, so weakened by hunger that she could not even nurse her cubs. She was on the
+                                verge of eating them. Moved to the core, the prince first sent his companions away, then
+                                lay down before her, offering his own body as food. The tigress was too weak to attack.
+                                Undeterred, the prince cut his own throat with a sharp bamboo so that her first taste of
+                                blood might give her strength to feed. In that moment of total self-offering, he
+                                attained a higher birth — not because he sought it, but because the ego had been
+                                completely transcended.</p>
+                            <div class="story-message"><span class="msg-label">The Vedantic Message</span>
+                                <p>The Self is never diminished by giving. What is offered in true compassion is only
+                                    the perishable body; the giver remains untouched, like the sky that holds the rain
+                                    but is never wet. This is <em>niskama-karma</em> — action without desire for result,
+                                    action as worship.</p>
+                                <ul>
+                                    <li><strong>Bhagavad Gita 18.5:</strong> Acts of sacrifice, charity, and penance
+                                        should never be abandoned; they purify even the wise.</li>
+                                    <li><strong>Katha Upanishad:</strong> The Self is free from sin, free from old age,
+                                        free from death, free from sorrow, free from hunger and thirst.</li>
+                                    <li><strong>Practice:</strong> Once a day, give something without expectation — a
+                                        smile, a moment of attention, a small service. Notice how the giver, not the
+                                        receiver, is transformed.</li>
+                                </ul>
+                            </div>
+                            <div class="story-tags">
+                                <span class="story-tag vedanta">Bhakti</span>
+                                <span class="story-tag vedanta">Karuna</span>
+                                <span class="story-tag vedanta">Dharma</span>
+                                <span class="story-tag tradition">Tibetan</span>
+                                <span class="story-tag tradition">Jataka</span>
+                            </div>
+                        </article>
+
+                        <article class="story" data-tradition="chinese" data-concepts="karuna dharma">
+                            <div class="story-head"><span class="story-num">14</span>
+                                <h3>The Cracked Pot</h3>
+                            </div>
+                            <span class="story-source"><i class="fas fa-yin-yang tradition-icon"></i> Chinese Taoism
+                                &middot; Folk Tale</span>
+                            <p class="gist">A water bearer had two pots hanging from a yoke across his shoulders. One
+                                was perfect; the other had a crack. Every day he walked from the stream to his master's
+                                house, and by the time he arrived, the cracked pot was only half full. It wept at its
+                                imperfection. "I am useless," it said. "I fail you every day." The bearer smiled and led
+                                the pot to look at the path: on one side, flowers bloomed in wild abundance; on the
+                                other, nothing grew. "I have always known of your crack," he said. "So I planted seeds
+                                on your side of the path. Every day you water them. Without your flaw, there would be no
+                                flowers." The pot understood: its very imperfection was its gift to the world.</p>
+                            <div class="story-message"><span class="msg-label">The Vedantic Message</span>
+                                <p>The whole universe has the Self as its essence — including what we call "flawed."
+                                    Isvara does not make mistakes; what we call cracks are channels through which grace
+                                    flows. Service (<em>seva</em>) does not require perfection; it requires presence.
+                                </p>
+                                <ul>
+                                    <li><strong>Bhagavad Gita 9.26:</strong> Whoever offers Me with devotion a leaf, a
+                                        flower, a fruit, or water — that offering of devotion I accept.</li>
+                                    <li><strong>Chandogya Upanishad:</strong> All this is Brahman. What we see as broken
+                                        is Brahman appearing as broken.</li>
+                                    <li><strong>Practice:</strong> Name one "flaw" in yourself. Ask: "How has this crack
+                                        watered flowers along my path?"</li>
+                                </ul>
+                            </div>
+                            <div class="story-tags">
+                                <span class="story-tag vedanta">Karuna</span>
+                                <span class="story-tag vedanta">Dharma</span>
+                                <span class="story-tag tradition">Chinese</span>
+                                <span class="story-tag tradition">Taoism</span>
+                            </div>
+                        </article>
+
+                        <article class="story" data-tradition="japanese" data-concepts="bhakti karuna">
+                            <div class="story-head"><span class="story-num">15</span>
+                                <h3>The Monk and the Stray Dog</h3>
+                            </div>
+                            <span class="story-source"><i class="fas fa-torii-gate tradition-icon"></i> Japanese Zen
+                                &middot; Traditional Story</span>
+                            <p class="gist">A Zen monk found a starving stray dog at the temple gate. The other monks
+                                wanted to chase it away — "It is unclean, it will disturb our meditation." But the
+                                master took the dog into his own quarters, fed it from his own bowl, and named it
+                                <em>Mu</em> — the Zen word for "nothingness" or "emptiness." For years, Mu followed the
+                                master everywhere. When the master died, Mu refused to leave his grave. The monks built
+                                a small shelter for the dog, and it lived out its days there. Visitors would ask: "Why
+                                did the master love a stray dog so much?" The answer was always the same: "The master
+                                saw no difference between himself and the dog. To love the dog was to love the Self."
+                            </p>
+                            <div class="story-message"><span class="msg-label">The Vedantic Message</span>
+                                <p>Bhakti is not love directed upward to a distant God; it is love that recognises the
+                                    Self in all beings. The dog was not "saved" by the master — the master was saved by
+                                    the dog, from the coldness of spiritual pride.</p>
+                                <ul>
+                                    <li><strong>Bhagavad Gita 6.29:</strong> A true yogi sees Me in all beings and every
+                                        being in Me.</li>
+                                    <li><strong>Brihadaranyaka Upanishad:</strong> This Self is to be seen, heard,
+                                        reflected upon, and meditated upon.</li>
+                                    <li><strong>Practice:</strong> Look at the next animal or person you would normally
+                                        ignore. See the Self looking back.</li>
+                                </ul>
+                            </div>
+                            <div class="story-tags">
+                                <span class="story-tag vedanta">Bhakti</span>
+                                <span class="story-tag vedanta">Karuna</span>
+                                <span class="story-tag tradition">Japanese</span>
+                                <span class="story-tag tradition">Zen</span>
+                            </div>
+                        </article>
+
+                        <article class="story" data-tradition="tibetan" data-concepts="bhakti karuna moksha">
+                            <div class="story-head"><span class="story-num">16</span>
+                                <h3>The Yogi and the Proud Princess</h3>
+                            </div>
+                            <span class="story-source"><i class="fas fa-dharmachakra tradition-icon"></i> Tibetan
+                                &middot; Dharma Story</span>
+                            <p class="gist">A wandering yogi came to a kingdom where the princess was known for her
+                                pride and cruelty. She would mock beggars, refuse alms, and boast that no one was her
+                                equal in beauty or wisdom. The yogi sat outside her window for three days without
+                                eating, meditating. On the fourth day, she sent a servant to ask what he wanted.
+                                "Nothing from you," he said. "I am practising <em>tonglen</em> — breathing in your
+                                suffering and breathing out peace." The princess laughed: "I have no suffering! I have
+                                everything!" The yogi replied, "Then why do you need to say it?" Stung, she ordered him
+                                beaten. He accepted the blows in silence, and in his eyes she saw not anger but
+                                unbearable sadness — sadness for her. That night, for the first time, she wept not for
+                                herself but for the person she had become.</p>
+                            <div class="story-message"><span class="msg-label">The Vedantic Message</span>
+                                <p>Karuna is not pity but identity — seeing oneself in the other so completely that
+                                    their pain is felt as one's own. Love that depends on the other's behaviour is
+                                    trade. Love that persists despite the other's behaviour is bhakti.</p>
+                                <ul>
+                                    <li><strong>Bhagavad Gita 12.13:</strong> He who is non-hating toward all beings,
+                                        friendly and compassionate, free from the sense of "mine" and egoism — he is
+                                        dear to Me.</li>
+                                    <li><strong>Chandogya Upanishad:</strong> Where there is otherness, there is fear.
+                                        Where there is oneness, love abounds.</li>
+                                    <li><strong>Practice:</strong> When someone harms you, do not retaliate. Send them a
+                                        silent blessing. This is the highest tonglen.</li>
+                                </ul>
+                            </div>
+                            <div class="story-tags">
+                                <span class="story-tag vedanta">Bhakti</span>
+                                <span class="story-tag vedanta">Karuna</span>
+                                <span class="story-tag vedanta">Moksha</span>
+                                <span class="story-tag tradition">Tibetan</span>
+                                <span class="story-tag tradition">Buddhism</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ CATEGORY V: Maya & Illusion ============ -->
+            <section class="story-category" id="maya" data-concepts="maya atma-vidya moksha">
+                <button class="cat-toggle" aria-expanded="false">
+                    <span class="cat-icon"><i class="fas fa-masks-theater"></i></span>
+                    <span class="cat-titles">
+                        <span class="cat-eyebrow">Maya &middot; The Veil of Perception</span>
+                        <span class="cat-name">Seeing Through the Illusion</span>
+                    </span>
+                    <span class="cat-count">4 stories</span>
+                    <span class="cat-chevron">&#9654;</span>
+                </button>
+                <div class="cat-body">
+                    <div class="cat-inner">
+                        <div class="cat-epigraph">"The world is illusory; Brahman alone is real. Brahman is the world."
+                            <span>Sankaracarya &middot; Brahma-jnana</span>
+                        </div>
+
+                        <article class="story" data-tradition="chinese" data-concepts="maya atma-vidya">
+                            <div class="story-head"><span class="story-num">17</span>
+                                <h3>The Archer and the Painter</h3>
+                            </div>
+                            <span class="story-source"><i class="fas fa-yin-yang tradition-icon"></i> Chinese &middot;
+                                Confucian Parable</span>
+                            <p class="gist">A famous archer, proud of his skill, visited a master painter and asked to
+                                see his work. The painter took him to a bamboo grove and said, "Watch." For an hour he
+                                simply looked at a single bamboo stalk — its curve, its joints, the play of light on its
+                                leaves. Then he returned to his studio and painted it in a few swift strokes. The archer
+                                was unimpressed: "I could do that." The painter smiled: "Then do it." The archer tried
+                                for days and produced only clumsy lines. "Why can I hit a target at a hundred paces but
+                                cannot paint a bamboo?" The painter replied, "Because when you shoot, you look at the
+                                target. When I paint, I become the bamboo."</p>
+                            <div class="story-message"><span class="msg-label">The Vedantic Message</span>
+                                <p>The painter's secret was <em>ekagrata</em> (one-pointedness) so complete that the
+                                    subject-object division dissolved. In Vedanta, this is the highest meditation: not
+                                    thinking <em>about</em> Brahman but <em>being</em> Brahman. The archer's skill was
+                                    great, but it remained dualistic; the painter's art touched non-duality.</p>
+                                <ul>
+                                    <li><strong>Chandogya Upanishad 6.8.7:</strong> Tat tvam asi — That thou art. The
+                                        knower, the known, and the knowing merge into one.</li>
+                                    <li><strong>Bhagavad Gita 6.30:</strong> He who sees Me everywhere and sees
+                                        everything in Me — I am not lost to him, and he is not lost to Me.</li>
+                                    <li><strong>Practice:</strong> In any activity, stop "doing" it and "become" it. The
+                                        cook becomes the cooking; the musician becomes the music.</li>
+                                </ul>
+                            </div>
+                            <div class="story-tags">
+                                <span class="story-tag vedanta">Maya</span>
+                                <span class="story-tag vedanta">Atma-Vidya</span>
+                                <span class="story-tag tradition">Chinese</span>
+                                <span class="story-tag tradition">Confucian</span>
+                            </div>
+                        </article>
+
+                        <article class="story" data-tradition="japanese" data-concepts="maya atma-vidya moksha">
+                            <div class="story-head"><span class="story-num">18</span>
+                                <h3>The Samurai and the Zen Master</h3>
+                            </div>
+                            <span class="story-source"><i class="fas fa-torii-gate tradition-icon"></i> Japanese Zen
+                                &middot; Traditional Story</span>
+                            <p class="gist">A fierce samurai, known for his cruelty, storms into a Zen monastery and
+                                demands: "Monk! Teach me about heaven and hell!" The master looks at him with contempt
+                                and says, "Why would I waste my breath on a brute like you? You are nothing but a sword
+                                with an appetite." The samurai's face flushes purple with rage. His hand flies to his
+                                sword. In that instant, the master says softly, "That is hell." The samurai freezes. In
+                                the shock of recognition, his hand drops from the hilt. His shoulders relax. Tears fill
+                                his eyes. The master smiles: "And that is heaven."</p>
+                            <div class="story-message"><span class="msg-label">The Vedantic Message</span>
+                                <p>Hell and heaven are not locations but states of mind — conditions of the inner
+                                    instrument (<em>antahkarana</em>). The same moment can be bondage or liberation,
+                                    depending on whether the ego or the witness is active. Maya makes us believe we are
+                                    the samurai; knowledge reveals we are the master.</p>
+                                <ul>
+                                    <li><strong>Katha Upanishad:</strong> The wise choose <em>sreya</em> (the ultimately
+                                        good) over <em>preya</em> (the immediately pleasant).</li>
+                                    <li><strong>Bhagavad Gita 2.56:</strong> He whose mind is not agitated in adversity,
+                                        who is free from desire in prosperity — him the wise call a sage of steady mind.
+                                    </li>
+                                    <li><strong>Practice:</strong> When anger arises, do not act. Pause and ask: "Is
+                                        this hell?" The question itself creates the space for heaven.</li>
+                                </ul>
+                            </div>
+                            <div class="story-tags">
+                                <span class="story-tag vedanta">Maya</span>
+                                <span class="story-tag vedanta">Atma-Vidya</span>
+                                <span class="story-tag vedanta">Moksha</span>
+                                <span class="story-tag tradition">Japanese</span>
+                                <span class="story-tag tradition">Zen</span>
+                            </div>
+                        </article>
+
+                        <article class="story" data-tradition="tibetan" data-concepts="maya moksha">
+                            <div class="story-head"><span class="story-num">19</span>
+                                <h3>The Yogi and the Dreaming King</h3>
+                            </div>
+                            <span class="story-source"><i class="fas fa-dharmachakra tradition-icon"></i> Tibetan
+                                Buddhism &middot; Traditional Teaching</span>
+                            <p class="gist">A king once had a vivid dream in which he was a beggar, starving in the
+                                streets of a foreign city. He woke in a panic, reached for his royal robes, and sighed
+                                with relief: "Thank God it was only a dream." That same night, a yogi meditating nearby
+                                entered a deep samadhi and saw the king's dream as clearly as the king had. When the
+                                yogi emerged, he went to the king and said: "You are relieved that the beggar was a
+                                dream. But tell me — what makes you so sure the king is not?" The king was stunned. The
+                                yogi continued: "The beggar suffered in the dream; the king suffers in the waking. Both
+                                are states of mind. Only the one who witnesses both is real."</p>
+                            <div class="story-message"><span class="msg-label">The Vedantic Message</span>
+                                <p>The waking state is as much a superimposition upon the Self as the dream state. The
+                                    one who witnesses both is the true Self — changeless, beyond all identities. To
+                                    identify with the waking king is no wiser than identifying with the dreaming beggar.
+                                </p>
+                                <ul>
+                                    <li><strong>Mandukya Upanishad:</strong> The fourth state (Turiya) is not subjective
+                                        experience, nor objective experience, nor intermediate experience, nor the
+                                        suppression of experience. It is the cessation of all relative existence.</li>
+                                    <li><strong>Ashtavakra Gita:</strong> You are the solitary witness of all that is —
+                                        forever free.</li>
+                                    <li><strong>Practice:</strong> Before sleeping, remind yourself: "I am the witness
+                                        of this waking world, as I am the witness of dreams."</li>
+                                </ul>
+                            </div>
+                            <div class="story-tags">
+                                <span class="story-tag vedanta">Maya</span>
+                                <span class="story-tag vedanta">Moksha</span>
+                                <span class="story-tag tradition">Tibetan</span>
+                                <span class="story-tag tradition">Buddhism</span>
+                            </div>
+                        </article>
+
+                        <article class="story" data-tradition="traditional" data-concepts="maya atma-vidya moksha">
+                            <div class="story-head"><span class="story-num">20</span>
+                                <h3>The Rope and the Snake</h3>
+                            </div>
+                            <span class="story-source"><i class="fas fa-globe tradition-icon"></i> Traditional &middot;
+                                Vedantic Analogy (Universal)</span>
+                            <p class="gist">A man walking at dusk sees a snake coiled on the path and leaps back — heart
+                                pounding, sweat breaking, feet ready to run. His fear is real, his trembling is real,
+                                his misery is real. But the snake is not: a friend brings a lamp, and in its light there
+                                lies only a rope. Where did the snake go? Nowhere — it never came. It was "born" of dim
+                                light and died in bright light, having lived only in the perceiver. The rope never
+                                became a snake, yet it fully supported the snake-experience; likewise Brahman never
+                                becomes the anxious world, yet supports our entire experience of it. Remove the darkness
+                                of ignorance, and samsara is not destroyed — it is discovered never to have been.</p>
+                            <div class="story-message"><span class="msg-label">The Vedantic Message</span>
+                                <p>Our sufferings are real as experiences but unreal in fact — errors of perception upon
+                                    the Real. The world of fear is not to be fought but to be seen through. Knowledge is
+                                    the lamp: no snake was ever killed by a light, and no bondage survives right
+                                    understanding.</p>
+                                <ul>
+                                    <li><strong>Adi Shankara:</strong> Brahman is the only reality; the world is an
+                                        apparent modification (<em>vivarta</em>) of Brahman.</li>
+                                    <li><strong>Bhagavad Gita 4.9:</strong> One who knows the divine nature of My birth
+                                        and activities does not take birth again after leaving this body.</li>
+                                    <li><strong>Practice:</strong> When you feel fear, ask: "Is this a rope or a snake?"
+                                        Bring the lamp of enquiry to every dark corner of the mind.</li>
+                                </ul>
+                            </div>
+                            <div class="story-tags">
+                                <span class="story-tag vedanta">Maya</span>
+                                <span class="story-tag vedanta">Atma-Vidya</span>
+                                <span class="story-tag vedanta">Moksha</span>
+                                <span class="story-tag tradition">Traditional</span>
+                                <span class="story-tag tradition">Universal</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ CATEGORY VI: Surrender & Sharanagati ============ -->
+            <section class="story-category" id="surrender" data-concepts="sharanagati bhakti moksha">
+                <button class="cat-toggle" aria-expanded="false">
+                    <span class="cat-icon"><i class="fas fa-hands-praying"></i></span>
+                    <span class="cat-titles">
+                        <span class="cat-eyebrow">Sharanagati &middot; Total Surrender</span>
+                        <span class="cat-name">The Grace of Letting the Lord Lead</span>
+                    </span>
+                    <span class="cat-count">4 stories</span>
+                    <span class="cat-chevron">&#9654;</span>
+                </button>
+                <div class="cat-body">
+                    <div class="cat-inner">
+                        <div class="cat-epigraph">"When all self-effort ends in helplessness, grace begins."
+                            <span>Bhagavatam &middot; Theme of Gajendra-moksha</span>
+                        </div>
+
+                        <article class="story" data-tradition="japanese" data-concepts="sharanagati bhakti">
+                            <div class="story-head"><span class="story-num">21</span>
+                                <h3>The Student and the Tea Ceremony</h3>
+                            </div>
+                            <span class="story-source"><i class="fas fa-torii-gate tradition-icon"></i> Japanese Zen
+                                &middot; Chanoyu Tradition</span>
+                            <p class="gist">A student came to a tea master and said, "Teach me the way of tea." The
+                                master replied, "First, watch." For three days the student sat silently while the master
+                                prepared tea with painstaking precision — measuring the water, warming the bowl,
+                                whisking the matcha in perfect circles. On the fourth day, the student said, "I have
+                                watched. Now let me try." The master handed him the bowl. The student tried to replicate
+                                every movement but spilled the water, broke the whisk, and burned his fingers. The
+                                master took the bowl back and said, "You were trying to make tea. I was offering tea.
+                                The difference is surrender." For three more years, the student practiced until one day
+                                he forgot he was practicing. That day, the master smiled and said, "Now the tea is
+                                ready."</p>
+                            <div class="story-message"><span class="msg-label">The Vedantic Message</span>
+                                <p>Sharanagati is not passivity but the dissolution of the "I am the doer" idea. When
+                                    the student stopped trying to be the maker of tea and became the vessel through
+                                    which tea was made, grace flowed. The Lord does not ask for our skill; He asks for
+                                    our surrender.</p>
+                                <ul>
+                                    <li><strong>Bhagavad Gita 18.66:</strong> Abandon all duties and take refuge in Me
+                                        alone. I shall liberate you from all sins; do not grieve.</li>
+                                    <li><strong>Srimad Bhagavatam:</strong> When the devotee has done all he can and
+                                        still finds himself helpless, the Lord rushes to his aid.</li>
+                                    <li><strong>Practice:</strong> In any task today, say inwardly: "I am not the doer;
+                                        You are. I offer this action to You." Notice the peace that follows.</li>
+                                </ul>
+                            </div>
+                            <div class="story-tags">
+                                <span class="story-tag vedanta">Sharanagati</span>
+                                <span class="story-tag vedanta">Bhakti</span>
+                                <span class="story-tag tradition">Japanese</span>
+                                <span class="story-tag tradition">Zen</span>
+                            </div>
+                        </article>
+
+                        <article class="story" data-tradition="tibetan" data-concepts="sharanagati moksha">
+                            <div class="story-head"><span class="story-num">22</span>
+                                <h3>The Pilgrim and the Mountain</h3>
+                            </div>
+                            <span class="story-source"><i class="fas fa-dharmachakra tradition-icon"></i> Tibetan
+                                Buddhism &middot; Traditional Teaching</span>
+                            <p class="gist">A pilgrim set out to reach the sacred mountain of Kailash. He walked for
+                                months, crossing rivers and deserts, his feet bleeding, his body exhausted. One night,
+                                in a blizzard, he collapsed and wept: "I cannot go on. I surrender." In that moment of
+                                total surrender, he looked up and realised — he had been circling the mountain for three
+                                days. It was right beside him. He had been so focused on the destination that he had
+                                missed the presence. He laughed until tears froze on his cheeks. The mountain had never
+                                been far; his striving had made it seem distant.</p>
+                            <div class="story-message"><span class="msg-label">The Vedantic Message</span>
+                                <p>The Self is not far; it is the nearest of the near. Our striving creates the illusion
+                                    of distance. Sharanagati is the recognition that we have already arrived — we only
+                                    need to stop running.</p>
+                                <ul>
+                                    <li><strong>Katha Upanishad:</strong> The Self, though hidden in all beings, does
+                                        not shine forth. But it is seen by the subtle seers through their sharp and
+                                        pointed intellect.</li>
+                                    <li><strong>Bhagavad Gita 6.30:</strong> He who sees Me everywhere and sees
+                                        everything in Me — I am not lost to him, and he is not lost to Me.</li>
+                                    <li><strong>Practice:</strong> Stop seeking for one minute. Simply be. The mountain
+                                        is here. The Self is here. You are here.</li>
+                                </ul>
+                            </div>
+                            <div class="story-tags">
+                                <span class="story-tag vedanta">Sharanagati</span>
+                                <span class="story-tag vedanta">Moksha</span>
+                                <span class="story-tag tradition">Tibetan</span>
+                                <span class="story-tag tradition">Buddhism</span>
+                            </div>
+                        </article>
+
+                        <article class="story" data-tradition="chinese" data-concepts="sharanagati dharma">
+                            <div class="story-head"><span class="story-num">23</span>
+                                <h3>The Farmer and the River</h3>
+                            </div>
+                            <span class="story-source"><i class="fas fa-yin-yang tradition-icon"></i> Chinese Taoism
+                                &middot; Traditional Parable</span>
+                            <p class="gist">A farmer's fields were flooded by the river. His neighbours came to
+                                commiserate: "What terrible luck!" The farmer replied, "Maybe." The next season, the
+                                flood left behind rich silt, and his crop was the best in the village. The neighbours
+                                returned: "What good fortune!" The farmer replied, "Maybe." The following year, the
+                                king's tax collectors took his surplus for a war. "Misfortune!" cried the neighbours.
+                                "Maybe," said the farmer. The war ended, the king was deposed, and the new ruler
+                                rewarded those who had suffered — the farmer became a lord. "Fortune!" shouted the
+                                neighbours. "Maybe," smiled the farmer. He had learned the Taoist secret: do not label,
+                                do not resist, do not cling. Flow like water.</p>
+                            <div class="story-message"><span class="msg-label">The Vedantic Message</span>
+                                <p>Sharanagati is the ultimate "maybe" — the refusal to judge events as good or bad
+                                    because we trust the Lord's design. The farmer's equanimity was not indifference but
+                                    deep faith in the cosmic order (<em>rta</em>).</p>
+                                <ul>
+                                    <li><strong>Bhagavad Gita 2.48:</strong> Perform action with equanimity, abandoning
+                                        attachment to success and failure. Such equanimity is called yoga.</li>
+                                    <li><strong>Isavasya Upanishad:</strong> Tena tyaktena bhunjitha — enjoy by
+                                        renouncing. Do not cling to any result.</li>
+                                    <li><strong>Practice:</strong> When something unexpected happens today, say "Maybe"
+                                        instead of "Why me?" Watch the mind settle.</li>
+                                </ul>
+                            </div>
+                            <div class="story-tags">
+                                <span class="story-tag vedanta">Sharanagati</span>
+                                <span class="story-tag vedanta">Dharma</span>
+                                <span class="story-tag tradition">Chinese</span>
+                                <span class="story-tag tradition">Taoism</span>
+                            </div>
+                        </article>
+
+                        <article class="story" data-tradition="japanese" data-concepts="sharanagati bhakti moksha">
+                            <div class="story-head"><span class="story-num">24</span>
+                                <h3>The Last Poem of Ryokan</h3>
+                            </div>
+                            <span class="story-source"><i class="fas fa-torii-gate tradition-icon"></i> Japanese Zen
+                                &middot; Life of Ryokan</span>
+                            <p class="gist">Ryokan, the great Zen poet-monk, lived as a hermit in a tiny hut. He had no
+                                possessions but a begging bowl and a brush. When he fell ill and knew death was near,
+                                his disciples gathered, weeping. Ryokan smiled and wrote his final poem: "My legacy? The
+                                wind in the pines, the moon on the water. I leave nothing and take nothing. The hut will
+                                collapse, the poems will scatter, and I will be the sky that holds it all." He died
+                                laughing. His hut did collapse; his poems were preserved by chance. But the sky remains.
+                            </p>
+                            <div class="story-message"><span class="msg-label">The Vedantic Message</span>
+                                <p>Sharanagati is the death of the "mine" and "thine." Ryokan left no legacy because he
+                                    knew he was the legacy — the Self that outlives every form. To die laughing is the
+                                    mark of one who has never been born.</p>
+                                <ul>
+                                    <li><strong>Katha Upanishad:</strong> The wise man, having realised the Self as
+                                        deathless and birthless, does not grieve.</li>
+                                    <li><strong>Bhagavad Gita 2.20:</strong> The Self is not born, nor does it die.
+                                        Having been, it will never cease to be.</li>
+                                    <li><strong>Practice:</strong> Write your own "last poem" — not with pen and paper,
+                                        but by living today as if nothing belongs to you and everything is gift.</li>
+                                </ul>
+                            </div>
+                            <div class="story-tags">
+                                <span class="story-tag vedanta">Sharanagati</span>
+                                <span class="story-tag vedanta">Bhakti</span>
+                                <span class="story-tag vedanta">Moksha</span>
+                                <span class="story-tag tradition">Japanese</span>
+                                <span class="story-tag tradition">Zen</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- No results message -->
+            <div class="no-results" id="noResults">
+                <i class="fas fa-search"></i>
+                <h3>No stories found</h3>
+                <p>Try adjusting your search terms or filters to find what you are looking for.</p>
+            </div>
+
+            <div class="stories-footnote">
+                <div class="shanti">&#x0950; &#x0936;&#x093E;&#x0928;&#x094D;&#x0924;&#x093F;&#x0903;
+                    &#x0936;&#x093E;&#x0928;&#x094D;&#x0924;&#x093F;&#x0903;
+                    &#x0936;&#x093E;&#x0928;&#x094D;&#x0924;&#x093F;&#x0903;</div>
+                <p>Stories retold from Chinese Taoist classics, Japanese Zen and Bushido traditions,<br>Tibetan Buddhist
+                    teachings, and universal folklore — each illuminated through the lens of Vedanta.</p>
+            </div>
+
+        </div>
+    </main>
+    <!-- ── Footer ───────────────────────────────────────── -->
+    <footer class="footer" id="contact" aria-label="Site footer">
+        <div class="container">
+
+            <!-- Contact Form -->
+            <div class="footer-form-section fade-up">
+                <h3>Get in Touch</h3>
+                <p>
+                    Interested in classes, speaking engagements,
+                    or just want to connect? Would love to hear from you.
+                </p>
+
+                <form class="contact-form" id="footerContactForm"
+                    action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+                    method="POST" target="hidden_iframe_footer" novalidate>
+                    <div class="form-group">
+                        <label for="footerName">Name</label>
+                        <input type="text" id="footerName" name="entry.1359782157" class="form-input"
+                            placeholder="Your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="footerMobile">Mobile</label>
+                        <input type="tel" id="footerMobile" name="entry.868180908" class="form-input"
+                            placeholder="+91 00000 00000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="footerEmail">Email</label>
+                        <input type="email" id="footerEmail" name="entry.1850310232" class="form-input"
+                            placeholder="your@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="footerMessage">Message</label>
+                        <textarea id="footerMessage" name="entry.1412291420" class="form-input"
+                            placeholder="Write your message" rows="2"
+                            style="resize:vertical;padding-top:12px;"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="sr-only" for="footerSubmit">Submit</label>
+                        <button type="submit" id="footerSubmit" class="btn btn-accent"
+                            style="height:44px;border-radius:8px;white-space:nowrap;">Send Message</button>
+                    </div>
+                </form>
+
+                <iframe name="hidden_iframe_footer" style="display:none;"></iframe>
+
+                <div id="footerSuccessMessage" style="display:none;margin-top:16px;">
+                    <div
+                        style="background:#ecfdf3;color:#027a48;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;">
+                        &#10003; Thank you! Your message has been submitted successfully.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Grid -->
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="../index.html" class="logo" aria-label="Vedanta Study">
+                        <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+                    </a>
+                    <p>
+                        Bringing the timeless wisdom of Vedanta to modern life. Explore ancient philosophy
+                        through writings, lectures, and interactive online classes.
+                    </p>
+                    <div class="footer-social" aria-label="Social media links">
+                        <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer"
+                            aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                        <a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer"
+                            aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a href="mailto:info.vedanta.study@gmail.com" aria-label="Email"><i class="fas fa-envelope"
+                                aria-hidden="true"></i></a>
+                    </div>
+                </div>
+
+                <nav class="footer-col" aria-label="Quick links">
+                    <h4>Navigate</h4>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../blog.html">Blogs</a></li>
+                        <li><a href="../research.html">Research</a></li>
+                        <li><a href="../activity.html">Activity</a></li>
+                        <li><a href="../about.html">About Sekharendu</a></li>
+                        <li><a href="../index.html#classes" onclick="openModal(); return false;">Online Classes</a></li>
+                        <li><a href="#" onclick="openLoginModal(); return false;">Login</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="footer-col" aria-label="Resources">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="https://www.youtube.com/@vedanta-study" target="_blank"
+                                rel="noopener noreferrer">YouTube Channel</a></li>
+                        <li><a href="https://www.instagram.com/vedanta.studies/" target="_blank"
+                                rel="noopener noreferrer">Instagram Reels</a></li>
+                        <li><a href="https://vedantaworld.org" target="_blank" rel="noopener noreferrer">Vedanta
+                                World</a></li>
+                        <li><a href="mailto:info.vedanta.study@gmail.com">info.vedanta.study@gmail.com</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="footer-bottom">
+                <div style="display:flex;gap:20px;">
+                    <a href="../privacy.html">Privacy Policy</a>
+          <a href="../cookies.html">Cookie Policy</a>
+                    <a href="../terms.html">Terms of Use</a><a href="../sitemap.html">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ── Modal: Online Class Enquiry ──────────────── -->
+    <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+            <div class="modal-badge">Online Classes</div>
+            <h3 id="modalTitle">Know More About Classes</h3>
+            <p>Fill in your details and we&rsquo;ll reach out with class schedule, fees, and more.</p>
+
+            <form class="modal-form" id="enquiryForm"
+                action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+                method="POST" target="hidden_iframe">
+                <input type="text" name="entry.1359782157" placeholder="Your Full Name *" required autocomplete="name">
+                <input type="email" name="entry.1850310232" placeholder="Email Address *" required autocomplete="email">
+                <input type="tel" name="entry.868180908" placeholder="Phone Number *" required autocomplete="tel">
+                <select name="entry.318502905" required aria-label="How did you come to know about us?">
+                    <option value="" disabled selected>How did you come to know about us?</option>
+                    <option value="Google Ads / Search">Google Ads / Search</option>
+                    <option value="Social Media">Social Media</option>
+                    <option value="Word-of-mouth">Word-of-mouth</option>
+                </select>
+                <button type="submit" class="btn btn-accent">Submit Enquiry</button>
+            </form>
+
+            <iframe name="hidden_iframe" style="display:none;"></iframe>
+
+            <div class="modal-success" id="successMessage" style="display:none;">
+                <div class="modal-success-icon">&#10003;</div>
+                <h4>Thank you!</h4>
+                <p>We&rsquo;ve received your enquiry and will get back to you within 24 hours.</p>
+            </div>
+        </div>
+    </div>
+    <script>
+        // ===== Collapsible categories =====
+        document.querySelectorAll('.cat-toggle').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const cat = btn.closest('.story-category');
+                const body = cat.querySelector('.cat-body');
+                const open = cat.classList.toggle('open');
+                btn.setAttribute('aria-expanded', open);
+                body.style.maxHeight = open ? body.scrollHeight + 'px' : '0px';
+            });
+        });
+
+        window.addEventListener('resize', () => {
+            document.querySelectorAll('.story-category.open .cat-body').forEach(b => {
+                b.style.maxHeight = b.scrollHeight + 'px';
+            });
+        });
+
+        // Open first category by default
+        document.querySelector('.cat-toggle').click();
+
+        // ===== Search & Filter Logic =====
+        const searchInput = document.getElementById('storySearch');
+        const filterTags = document.querySelectorAll('.tag-pill');
+        const clearBtn = document.getElementById('clearFilters');
+        const resultsCount = document.getElementById('resultsCount');
+        const noResults = document.getElementById('noResults');
+        const allStories = document.querySelectorAll('.story');
+        const allCategories = document.querySelectorAll('.story-category');
+
+        let activeFilter = 'all';
+        let searchQuery = '';
+
+        function normalize(str) {
+            return str.toLowerCase().replace(/[^a-z0-9\s]/g, '');
+        }
+
+        function updateVisibility() {
+            let visibleStories = 0;
+            let visibleCategories = 0;
+
+            allCategories.forEach(cat => {
+                let catHasVisible = false;
+                const stories = cat.querySelectorAll('.story');
+
+                stories.forEach(story => {
+                    const tradition = story.dataset.tradition || '';
+                    const concepts = (story.dataset.concepts || '').toLowerCase();
+                    const searchData = (story.dataset.search || '').toLowerCase();
+                    const text = story.textContent.toLowerCase();
+
+                    const matchesSearch = !searchQuery ||
+                        text.includes(searchQuery) ||
+                        searchData.includes(searchQuery) ||
+                        normalize(text).includes(normalize(searchQuery));
+
+                    const matchesFilter = activeFilter === 'all' ||
+                        tradition === activeFilter ||
+                        concepts.includes(activeFilter);
+
+                    if (matchesSearch && matchesFilter) {
+                        story.classList.remove('hidden');
+                        catHasVisible = true;
+                        visibleStories++;
+                    } else {
+                        story.classList.add('hidden');
+                    }
+                });
+
+                if (catHasVisible) {
+                    cat.classList.remove('hidden');
+                    visibleCategories++;
+                    // Auto-open categories that have visible stories
+                    if (!cat.classList.contains('open')) {
+                        cat.classList.add('open');
+                        const body = cat.querySelector('.cat-body');
+                        const toggle = cat.querySelector('.cat-toggle');
+                        body.style.maxHeight = body.scrollHeight + 'px';
+                        toggle.setAttribute('aria-expanded', 'true');
+                    }
+                } else {
+                    cat.classList.add('hidden');
+                }
+            });
+
+            // Show/hide no results message
+            if (visibleStories === 0 && (searchQuery || activeFilter !== 'all')) {
+                noResults.classList.add('show');
+            } else {
+                noResults.classList.remove('show');
+            }
+
+            // Update results count
+            if (searchQuery || activeFilter !== 'all') {
+                resultsCount.textContent = visibleStories + ' stor' + (visibleStories === 1 ? 'y' : 'ies') + ' found';
+                resultsCount.classList.add('show');
+            } else {
+                resultsCount.classList.remove('show');
+            }
+
+            // Show/hide clear button
+            clearBtn.style.display = (searchQuery || activeFilter !== 'all') ? 'inline-block' : 'none';
+        }
+
+        // Search input handler
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value.trim().toLowerCase();
+            updateVisibility();
+        });
+
+        // Filter tag handlers
+        filterTags.forEach(tag => {
+            tag.addEventListener('click', () => {
+                const filter = tag.dataset.filter;
+
+                if (tag.classList.contains('active')) {
+                    // Toggle off
+                    tag.classList.remove('active');
+                    activeFilter = 'all';
+                } else {
+                    // Remove active from all, set active on clicked
+                    filterTags.forEach(t => t.classList.remove('active'));
+                    tag.classList.add('active');
+                    activeFilter = filter;
+                }
+
+                updateVisibility();
+            });
+        });
+
+        // Clear filters handler
+        clearBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            searchQuery = '';
+            activeFilter = 'all';
+            filterTags.forEach(t => t.classList.remove('active'));
+            document.querySelector('[data-filter="all"]').classList.add('active');
+            updateVisibility();
+        });
+
+        // ===== Mobile menu toggle =====
+        const menuToggle = document.getElementById('menuToggle');
+        const mainNav = document.getElementById('mainNav');
+        if (menuToggle && mainNav) {
+            menuToggle.addEventListener('click', () => {
+                mainNav.classList.toggle('open');
+                menuToggle.setAttribute('aria-expanded', mainNav.classList.contains('open'));
+            });
+        }
+
+        // ===== Sticky header shadow =====
+        const header = document.querySelector('.header');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 4);
+        });
+
+        // ===== Announcement bar close =====
+        function closeAnnouncement() {
+            const bar = document.getElementById('announcementBar');
+            if (bar) bar.style.display = 'none';
+        }
+
+        // ===== Modal functions =====
+        function openModal() {
+            document.getElementById('modalOverlay').classList.add('active');
+        }
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+        }
+        function openLoginModal() {
+            document.getElementById('loginModalOverlay').classList.add('active');
+        }
+        function closeLoginModal() {
+            document.getElementById('loginModalOverlay').classList.remove('active');
+        }
+
+        // Close modals on overlay click
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) overlay.classList.remove('active');
+            });
+        });
+
+        // Close modals on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
+            }
+        });
+    </script>
+
+    <script src="../common/js/cookieconsent.umd.js"></script>
+<script src="../common/js/cookieconsent-init.js"></script>
+<script src="../common/js/main.js"></script>
+<script src="../common/js/formguard.js" defer></script>
+</body>
+
+</html>

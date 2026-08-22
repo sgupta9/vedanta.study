@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sādhanā Journal — Daily Spiritual Ledger | vedanta.study</title>
+<!-- Site stylesheet (design tokens shared with vedanta.study) -->
+<link rel="stylesheet" href="../common/css/styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ============================================================
+   Sādhanā Journal — page styles
+   Follows vedanta.study theme: warm cream, saffron accent,
+   Playfair Display headings + Inter body.
+   Tokens are re-declared so the page also works standalone.
+============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg:           #FAF8F5;
+  --bg-surface:   #F0EDE7;
+  --bg-card:      #FFFFFF;
+  --border:       #E0D9D0;
+  --border-light: #EDE8E2;
+  --text:         #1C1C1C;
+  --text-muted:   #6B6560;
+  --text-light:   #9B9590;
+  --accent:       #B5621D;
+  --accent-dark:  #8F4A10;
+  --accent-light: #FDF0E3;
+  --accent-mid:   #E8923A;
+  --white:        #FFFFFF;
+  --sattva-color: #90C695;
+  --sattva-bg:    #E8F5E9;
+  --rajas-color:  #E57373;
+  --rajas-bg:     #FFEBEE;
+  --tamas-color:  #616161;
+  --tamas-bg:     #EEEEEE;
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+  --radius:  8px;
+  --radius-lg: 16px;
+  --shadow-soft: 0 2px 20px rgba(0,0,0,0.06);
+  --transition: 0.25s ease;
+  --container: 960px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1,h2,h3,h4 { font-family: var(--font-heading); font-weight: 500; line-height: 1.25; }
+button { cursor: pointer; border: none; background: none; font-family: var(--font-body); }
+input, textarea, select { font-family: var(--font-body); font-size: 0.95rem; outline: none; color: var(--text); }
+
+.container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 24px; }
+
+/* ── Header ── */
+.header {
+  position: sticky; top: 0; z-index: 900;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.header .container { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.logo-text { font-family: var(--font-heading); font-size: 1.4rem; font-weight: 600; letter-spacing: -0.01em; }
+.logo-accent { color: var(--accent); }
+.header-actions { display: flex; gap: 10px; align-items: center; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 22px; border-radius: 100px;
+  font-size: 0.85rem; font-weight: 500; letter-spacing: 0.01em;
+  transition: var(--transition);
+}
+.btn-accent { background: var(--accent); color: var(--white); border: 1.5px solid var(--accent); }
+.btn-accent:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.btn-outline { background: transparent; color: var(--text); border: 1.5px solid var(--border); }
+.btn-outline:hover { border-color: var(--text); }
+
+/* ── Page intro ── */
+.page-hero { padding: 52px 0 36px; border-bottom: 1px solid var(--border); }
+.hero-label {
+  display: inline-block; font-size: 0.72rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--accent); background: var(--accent-light);
+  padding: 4px 12px; border-radius: 100px; margin-bottom: 18px;
+}
+.page-hero h1 { font-size: clamp(1.9rem, 4vw, 2.7rem); margin-bottom: 12px; }
+.page-hero p { color: var(--text-muted); max-width: 640px; font-size: 1rem; line-height: 1.75; }
+.page-hero .maxim {
+  margin-top: 18px; font-family: var(--font-heading); font-style: italic;
+  color: var(--accent-dark); font-size: 1.02rem;
+}
+
+/* ── Day setup ── */
+.day-setup {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 28px;
+  margin: 32px 0 8px;
+}
+.setup-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.field label {
+  display: block; font-size: 0.72rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--text-muted); margin-bottom: 7px;
+}
+.field input[type="date"], .field input[type="time"], .field input[type="number"], .field input[type="text"] {
+  width: 100%; padding: 10px 12px;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg); transition: var(--transition);
+}
+.field input:focus { border-color: var(--accent); background: var(--white); }
+.tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
+.tag-row .tag-label { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-right: 4px; }
+.day-tag {
+  padding: 6px 16px; border-radius: 100px;
+  border: 1.5px solid var(--border);
+  font-size: 0.8rem; font-weight: 500; color: var(--text-muted);
+  transition: var(--transition); background: var(--white);
+}
+.day-tag:hover { border-color: var(--accent); color: var(--accent); }
+.day-tag.selected { background: var(--accent); border-color: var(--accent); color: var(--white); }
+.day-tag.selected.sattva { background: var(--sattva-color); border-color: var(--sattva-color); color: #1B4D1F; }
+.day-tag.selected.rajas  { background: var(--rajas-color);  border-color: var(--rajas-color);  color: #5E1010; }
+.day-tag.selected.tamas  { background: var(--tamas-color);  border-color: var(--tamas-color);  color: var(--white); }
+
+/* ── Foldable sections ── */
+.journal { padding: 28px 0 60px; }
+.fold {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+.fold-head {
+  width: 100%;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 26px;
+  text-align: left;
+  transition: background var(--transition);
+}
+.fold-head:hover { background: var(--bg-surface); }
+.fold-head .fh-left { display: flex; align-items: baseline; gap: 14px; }
+.fold-num {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em;
+  color: var(--accent); text-transform: uppercase;
+}
+.fold-title { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 500; }
+.fold-sub { font-size: 0.8rem; color: var(--text-light); margin-left: 2px; }
+.fh-right { display: flex; align-items: center; gap: 14px; }
+.fold-score {
+  font-size: 0.8rem; font-weight: 600; color: var(--accent-dark);
+  background: var(--accent-light); border-radius: 100px; padding: 4px 12px;
+  min-width: 64px; text-align: center;
+}
+.chevron { transition: transform var(--transition); color: var(--text-light); font-size: 0.9rem; }
+.fold.open .chevron { transform: rotate(180deg); }
+.fold-body { display: none; padding: 4px 26px 28px; border-top: 1px solid var(--border-light); }
+.fold.open .fold-body { display: block; }
+.fold-note { font-size: 0.86rem; color: var(--text-muted); margin: 16px 0 20px; line-height: 1.7; max-width: 680px; }
+.fold-note em { color: var(--accent-dark); font-style: normal; font-weight: 500; }
+
+/* ── Grading rows ── */
+.grade-row {
+  display: grid; grid-template-columns: 260px 1fr 46px;
+  gap: 18px; align-items: center;
+  padding: 11px 0; border-bottom: 1px dashed var(--border-light);
+}
+.grade-row:last-of-type { border-bottom: none; }
+.grade-name { font-size: 0.92rem; font-weight: 500; }
+.grade-name .sanskrit { display: block; font-size: 0.75rem; color: var(--text-light); font-style: italic; font-weight: 400; }
+.grade-row input[type="range"] {
+  width: 100%; -webkit-appearance: none; appearance: none;
+  height: 5px; border-radius: 3px;
+  background: linear-gradient(to right, var(--accent) 0%, var(--accent) var(--fill,0%), var(--border-light) var(--fill,0%));
+}
+.grade-row input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 17px; height: 17px; border-radius: 50%;
+  background: var(--white); border: 2px solid var(--accent);
+  cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+.grade-row input[type="range"]::-moz-range-thumb {
+  width: 15px; height: 15px; border-radius: 50%;
+  background: var(--white); border: 2px solid var(--accent); cursor: pointer;
+}
+.grade-val { font-weight: 600; font-size: 0.95rem; text-align: right; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+
+.check-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--border-light); }
+.check-row:last-of-type { border-bottom: none; }
+.check-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
+.check-row label { font-size: 0.92rem; cursor: pointer; }
+.check-row label .hint { display: block; font-size: 0.78rem; color: var(--text-light); }
+
+.inline-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 6px 0 14px; }
+
+/* ── Guna chart (matches site .chart-table language) ── */
+.chart-table { width: 100%; border-collapse: collapse; margin: 10px 0 6px; }
+.chart-table th, .chart-table td { padding: 13px 16px; text-align: center; border: 1px solid var(--border-light); font-size: 0.9rem; }
+.chart-table thead th { background: var(--bg-surface); font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+.chart-table th.sattva-header { background: var(--sattva-bg); color: #2E7D32; }
+.chart-table th.rajas-header  { background: var(--rajas-bg);  color: #C62828; }
+.chart-table th.tamas-header  { background: var(--tamas-bg);  color: #424242; }
+.chart-table input[type="number"] {
+  width: 72px; padding: 9px; text-align: center;
+  border: 1px solid var(--border-light); border-radius: 4px; font-size: 1rem;
+}
+.chart-table input.sattva-input:focus { border-color: var(--sattva-color); box-shadow: 0 0 0 3px rgba(144,198,149,0.2); }
+.chart-table input.rajas-input:focus  { border-color: var(--rajas-color);  box-shadow: 0 0 0 3px rgba(229,115,115,0.2); }
+.chart-table input.tamas-input:focus  { border-color: var(--tamas-color);  box-shadow: 0 0 0 3px rgba(97,97,97,0.2); }
+.guna-total { font-size: 0.85rem; margin-top: 6px; font-weight: 600; }
+.guna-total.valid { color: #2E7D32; }
+.guna-total.invalid { color: #C62828; }
+.guna-bars { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+.gbar { display: flex; align-items: center; gap: 14px; }
+.gbar .gname { width: 70px; font-size: 0.8rem; font-weight: 600; }
+.gbar .gname.s { color: #2E7D32; } .gbar .gname.r { color: #C62828; } .gbar .gname.t { color: #424242; }
+.gbar .gtrack { flex: 1; height: 22px; background: var(--bg-surface); border-radius: 12px; overflow: hidden; }
+.gbar .gfill { height: 100%; border-radius: 12px; transition: width 0.5s ease; }
+.gfill.s { background: var(--sattva-color); } .gfill.r { background: var(--rajas-color); } .gfill.t { background: var(--tamas-color); }
+.gbar .gpct { width: 44px; text-align: right; font-weight: 600; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+
+/* ── Text areas ── */
+.ta-block { margin-bottom: 18px; }
+.ta-block label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; }
+.ta-block label .hint { font-weight: 400; color: var(--text-light); }
+.ta-block textarea {
+  width: 100%; min-height: 74px; resize: vertical;
+  padding: 12px 14px; border: 1px solid var(--border);
+  border-radius: var(--radius); background: var(--bg);
+  line-height: 1.6; transition: var(--transition);
+}
+.ta-block textarea:focus { border-color: var(--accent); background: var(--white); }
+
+/* ── Dashboard ── */
+.dashboard {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 32px 28px;
+  margin-bottom: 18px;
+}
+.dash-grid { display: grid; grid-template-columns: 220px 1fr; gap: 36px; align-items: center; }
+.overall-ring { text-align: center; }
+.overall-ring svg { display: block; margin: 0 auto 10px; }
+.overall-num { font-family: var(--font-heading); font-size: 2.6rem; font-weight: 600; fill: var(--text); }
+.overall-cap { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); }
+.suggested-tag { margin-top: 8px; font-size: 0.85rem; color: var(--text-muted); }
+.suggested-tag strong { color: var(--accent-dark); }
+.score-bars { display: flex; flex-direction: column; gap: 13px; }
+.sbar { display: grid; grid-template-columns: 190px 1fr 46px; gap: 14px; align-items: center; }
+.sbar .sname { font-size: 0.84rem; font-weight: 500; }
+.sbar .strack { height: 12px; background: var(--bg-surface); border-radius: 8px; overflow: hidden; }
+.sbar .sfill { height: 100%; border-radius: 8px; background: linear-gradient(90deg, var(--accent-mid), var(--accent)); transition: width 0.5s ease; }
+.sbar .sval { font-size: 0.85rem; font-weight: 600; text-align: right; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+
+/* ── Footer ── */
+.page-footer { border-top: 1px solid var(--border); padding: 36px 0 48px; text-align: center; }
+.page-footer .verse { font-family: var(--font-heading); font-style: italic; font-size: 1.05rem; color: var(--text-muted); max-width: 560px; margin: 0 auto 8px; }
+.page-footer .src { font-size: 0.78rem; color: var(--text-light); }
+.persist-note { font-size: 0.8rem; color: var(--text-light); text-align: center; margin-top: 14px; }
+
+/* ── Responsive ── */
+@media (max-width: 820px) {
+  .setup-grid { grid-template-columns: 1fr 1fr; }
+  .grade-row { grid-template-columns: 1fr; gap: 8px; }
+  .grade-val { text-align: left; }
+  .dash-grid { grid-template-columns: 1fr; }
+  .sbar { grid-template-columns: 130px 1fr 40px; }
+  .inline-fields { grid-template-columns: 1fr; }
+}
+
+/* ── Print / PDF ── */
+@media print {
+  .header, .btn, .chevron, .persist-note, .no-print { display: none !important; }
+  body { background: var(--white); }
+  .fold, .day-setup, .dashboard { box-shadow: none; border: 1px solid var(--border); break-inside: avoid; }
+  .fold-body { display: block !important; }
+  .page-hero { padding: 12px 0; }
+  .journal { padding: 10px 0; }
+  textarea { border: 1px solid var(--border-light); }
+  a[href]::after { content: ""; }
+}
+</style>
+  <link rel="stylesheet" href="../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+<body>
+
+<!-- ── Header ── --><!-- ── Announcement Bar ─────────────────────────────── -->
+<div class="announcement-bar" id="announcementBar">
+  <span>&#x1F514; Online Vedanta Classes Now Enrolling &mdash;
+    <a href="#" onclick="openModal(); return false;">Know More &rarr;</a>
+  </span>
+  <button class="announcement-close" onclick="closeAnnouncement()" aria-label="Close announcement">&#x2715;</button>
+</div>
+
+<!-- ── Header ──────────────────────────────────────── -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="../research.html" class="nav-link" data-nav="research">Research</a>
+      <a href="../activity.html" class="nav-link active" data-nav="activity">Activity</a>
+      <a href="../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Breathing room below the sticky header before page content begins -->
+<div class="header-spacer" aria-hidden="true"></div>
+
+<div class="page-subnav">
+  <div class="container page-subnav-inner">
+    <span class="page-subnav-crumb"><a href="../activity.html">Activity</a> / <span>Sādhanā Journal</span></span>
+  </div>
+</div>
+<!-- ── Intro ── -->
+<section class="page-hero">
+  <div class="container">
+    <span class="hero-label">Daily Spiritual Ledger</span>
+    <h1>Sādhanā Journal</h1>
+    <p>A business maintains its accounts daily. A seeker must do the same. This ledger records the day, grades it against the qualities of a seeker, and shows where the intellect governed the mind — and where it did not. Fill it every night with the introspection. Observe. Do not condemn.</p>
+    <p class="maxim">“You must raise yourself by yourself.” — Bhagavad Gītā</p>
+    <div style="margin-top:22px;">
+      <button type="button" id="pdfBtn" class="btn btn-accent"><i class="fas fa-download" aria-hidden="true"></i> Download as PDF</button>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+
+  <!-- ── Day setup ── -->
+  <div class="day-setup" id="daySetup">
+    <div class="setup-grid">
+      <div class="field"><label for="fDate">Date</label><input type="date" id="fDate"></div>
+      <div class="field"><label for="fWake">Rose at</label><input type="time" id="fWake" class="scored"></div>
+      <div class="field"><label for="fBed">Retired at (last night)</label><input type="time" id="fBed"></div>
+      <div class="field"><label for="fStudy">Morning study (minutes)</label><input type="number" id="fStudy" class="scored" min="0" max="240" placeholder="60–90"></div>
+    </div>
+    <div class="tag-row">
+      <span class="tag-label">Tag the day</span>
+      <button type="button" class="day-tag sattva" data-tag="Sāttvik">Sāttvik</button>
+      <button type="button" class="day-tag rajas" data-tag="Rājasik">Rājasik</button>
+      <button type="button" class="day-tag tamas" data-tag="Tāmasik">Tāmasik</button>
+      <button type="button" class="day-tag" data-tag="Mixed">Mixed</button>
+    </div>
+  </div>
+
+  <main class="journal">
+
+    <!-- ══ 1. DAILY DISCIPLINES ══ -->
+    <section class="fold open" id="secDiscipline">
+      <button type="button" class="fold-head" aria-expanded="true">
+        <span class="fh-left">
+          <span class="fold-num">I</span>
+          <span>
+            <span class="fold-title">Daily Disciplines</span>
+            <span class="fold-sub">— study, reflection, introspection</span>
+          </span>
+        </span>
+        <span class="fh-right"><span class="fold-score" data-score="discipline">– /10</span><span class="chevron">▼</span></span>
+      </button>
+      <div class="fold-body">
+        <p class="fold-note">The ship needs dry-docking daily. Sixty to ninety minutes of study and reflection in the <em>sāttvik hours (4–6 am)</em> strengthens the intellect. Five to six minutes of introspection at night keeps it alert. These two practices are the spine of the day. Everything else in this ledger depends on them.</p>
+        <div class="check-row">
+          <input type="checkbox" id="cStudy" class="scored">
+          <label for="cStudy">Studied in the early hours <span class="hint">Vedanta Treatise / Gītā — study, not mere reading</span></label>
+        </div>
+        <div class="grade-row">
+          <span class="grade-name">Reflection on what was studied <span class="sanskrit">manana — thought over independently, questioned, not accepted on authority</span></span>
+          <input type="range" min="0" max="10" value="0" id="rReflect" class="scored">
+          <span class="grade-val">0</span>
+        </div>
+        <div class="check-row">
+          <input type="checkbox" id="cIntro" class="scored">
+          <label for="cIntro">Night introspection done <span class="hint">recollected the day in sequence, 5–6 minutes, without analysing or criticising</span></label>
+        </div>
+        <div class="check-row">
+          <input type="checkbox" id="cEarly" class="scored">
+          <label for="cEarly">Retired early last night <span class="hint">early to bed governs early rising — the tāmasik hours are for rest, not indulgence</span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ 2. GUNA PROPORTION ══ -->
+    <section class="fold" id="secGuna">
+      <button type="button" class="fold-head" aria-expanded="false">
+        <span class="fh-left">
+          <span class="fold-num">II</span>
+          <span>
+            <span class="fold-title">Guṇa Proportion of the Day</span>
+            <span class="fold-sub">— sattva · rajas · tamas</span>
+          </span>
+        </span>
+        <span class="fh-right"><span class="fold-score" data-score="guna">– /10</span><span class="chevron">▼</span></span>
+      </button>
+      <div class="fold-body">
+        <p class="fold-note">Every person is a composition of the three guṇas. Estimate the proportion the day expressed: <em>sattva</em> — poised, contemplative, objective; <em>rajas</em> — rushing, worrying, desire-ridden activity; <em>tamas</em> — lethargy, indolence, indifference. The three must total 100. The direction of growth: raise sattva, channel rajas, reduce tamas.</p>
+        <table class="chart-table">
+          <thead>
+            <tr>
+              <th class="sattva-header">Sattva %</th>
+              <th class="rajas-header">Rajas %</th>
+              <th class="tamas-header">Tamas %</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="number" min="0" max="100" value="0" id="gS" class="sattva-input scored"></td>
+              <td><input type="number" min="0" max="100" value="0" id="gR" class="rajas-input scored"></td>
+              <td><input type="number" min="0" max="100" value="0" id="gT" class="tamas-input scored"></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="guna-total" id="gunaTotal">Total: 0 / 100</div>
+        <div class="guna-bars">
+          <div class="gbar"><span class="gname s">Sattva</span><div class="gtrack"><div class="gfill s" id="barS" style="width:0%"></div></div><span class="gpct" id="pctS">0%</span></div>
+          <div class="gbar"><span class="gname r">Rajas</span><div class="gtrack"><div class="gfill r" id="barR" style="width:0%"></div></div><span class="gpct" id="pctR">0%</span></div>
+          <div class="gbar"><span class="gname t">Tamas</span><div class="gtrack"><div class="gfill t" id="barT" style="width:0%"></div></div><span class="gpct" id="pctT">0%</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ 3. QUALITIES OF THE SEEKER ══ -->
+    <section class="fold" id="secQualities">
+      <button type="button" class="fold-head" aria-expanded="false">
+        <span class="fh-left">
+          <span class="fold-num">III</span>
+          <span>
+            <span class="fold-title">Qualities of the Seeker</span>
+            <span class="fold-sub">— Gītā chapters XIII &amp; XVI</span>
+          </span>
+        </span>
+        <span class="fh-right"><span class="fold-score" data-score="qualities">– /10</span><span class="chevron">▼</span></span>
+      </button>
+      <div class="fold-body">
+        <p class="fold-note">These values constitute knowledge; what opposes them is ignorance. Do not attempt all at once — they are interrelated. <em>Grade honestly how each expressed today, 0 to 10.</em> Practise the few that inspire you; the rest will follow.</p>
+        <div class="grade-row"><span class="grade-name">Humility <span class="sanskrit">amānitvam — no pride in possession, status, attainment</span></span><input type="range" min="0" max="10" value="0" class="q scored"><span class="grade-val">0</span></div>
+        <div class="grade-row"><span class="grade-name">Unpretentiousness <span class="sanskrit">adambhitvam — just yourself, no more, no less</span></span><input type="range" min="0" max="10" value="0" class="q scored"><span class="grade-val">0</span></div>
+        <div class="grade-row"><span class="grade-name">Harmlessness <span class="sanskrit">ahiṁsā — in action, word and thought</span></span><input type="range" min="0" max="10" value="0" class="q scored"><span class="grade-val">0</span></div>
+        <div class="grade-row"><span class="grade-name">Forgiveness <span class="sanskrit">kṣamā — sympathy for the helplessness of beings</span></span><input type="range" min="0" max="10" value="0" class="q scored"><span class="grade-val">0</span></div>
+        <div class="grade-row"><span class="grade-name">Uprightness <span class="sanskrit">ārjavam — true to conscience and conviction</span></span><input type="range" min="0" max="10" value="0" class="q scored"><span class="grade-val">0</span></div>
+        <div class="grade-row"><span class="grade-name">Steadfastness <span class="sanskrit">dhṛti — consistency of pursuit despite body and mind's demands</span></span><input type="range" min="0" max="10" value="0" class="q scored"><span class="grade-val">0</span></div>
+        <div class="grade-row"><span class="grade-name">Purity <span class="sanskrit">śaucam — physical, mental, intellectual; environment included</span></span><input type="range" min="0" max="10" value="0" class="q scored"><span class="grade-val">0</span></div>
+        <div class="grade-row"><span class="grade-name">Regulated intake <span class="sanskrit">laghvāśī — measured 'eating' by all five senses, not food alone</span></span><input type="range" min="0" max="10" value="0" class="q scored"><span class="grade-val">0</span></div>
+        <div class="grade-row"><span class="grade-name">Dispassion <span class="sanskrit">vairāgya — reduced craving for what the world offers</span></span><input type="range" min="0" max="10" value="0" class="q scored"><span class="grade-val">0</span></div>
+        <div class="grade-row"><span class="grade-name">Cheerfulness <span class="sanskrit">maintained through trial and challenge, expressed discreetly</span></span><input type="range" min="0" max="10" value="0" class="q scored"><span class="grade-val">0</span></div>
+        <div class="grade-row"><span class="grade-name">Absence of anger <span class="sanskrit">akrodha — no desire obstructed today, or the obstruction observed calmly</span></span><input type="range" min="0" max="10" value="0" class="q scored"><span class="grade-val">0</span></div>
+        <div class="grade-row"><span class="grade-name">Selflessness <span class="sanskrit">the acid test of spirituality — ego and egocentric desire reduced</span></span><input type="range" min="0" max="10" value="0" class="q scored"><span class="grade-val">0</span></div>
+      </div>
+    </section>
+
+    <!-- ══ 4. INTELLECT OVER MIND ══ -->
+    <section class="fold" id="secIntellect">
+      <button type="button" class="fold-head" aria-expanded="false">
+        <span class="fh-left">
+          <span class="fold-num">IV</span>
+          <span>
+            <span class="fold-title">Intellect over Mind</span>
+            <span class="fold-sub">— sense control &amp; the weakness under watch</span>
+          </span>
+        </span>
+        <span class="fh-right"><span class="fold-score" data-score="intellect">– /10</span><span class="chevron">▼</span></span>
+      </button>
+      <div class="fold-body">
+        <p class="fold-note">The mind is the child; the intellect, the adult. Self-control is not fleeing the sense objects — it is <em>moving among them with the senses supervised</em>. The fall is a ladder: contact → attachment → desire → anger → delusion → destruction. The intellect must catch the thought-flow at the first rung, while it is a trickle — not at the plains, where it is a torrent. A slip recorded without self-condemnation is data for the intellect. A slip hidden is a desire nourished.</p>
+
+        <div class="inline-fields">
+          <div class="field">
+            <label for="fWeak">Field under watch <span style="text-transform:none;letter-spacing:0;">(name the specific weakness)</span></label>
+            <input type="text" id="fWeak" placeholder="e.g. sensual thought-flow in idle hours">
+          </div>
+          <div class="field">
+            <label for="fTrigger">When does the mind pick it up? <span style="text-transform:none;letter-spacing:0;">(time / mood / place)</span></label>
+            <input type="text" id="fTrigger" placeholder="e.g. late night, fatigue, alone with the phone">
+          </div>
+        </div>
+
+        <div class="grade-row"><span class="grade-name">Senses supervised <span class="sanskrit">the mind reached for an object; the intellect was present, questioning</span></span><input type="range" min="0" max="10" value="0" id="rSense" class="scored"><span class="grade-val">0</span></div>
+        <div class="grade-row"><span class="grade-name">Thought-flow caught early <span class="sanskrit">at the trickle — before attachment thickened into desire</span></span><input type="range" min="0" max="10" value="0" id="rCatch" class="scored"><span class="grade-val">0</span></div>
+        <div class="grade-row"><span class="grade-name">Acted from decision, not impulse <span class="sanskrit">intellect available at the time of action, not after</span></span><input type="range" min="0" max="10" value="0" id="rDecide" class="scored"><span class="grade-val">0</span></div>
+        <div class="grade-row"><span class="grade-name">Free from likes and dislikes <span class="sanskrit">rāga-dveṣa — choices made by judgement, not preference</span></span><input type="range" min="0" max="10" value="0" id="rRaga" class="scored"><span class="grade-val">0</span></div>
+        <div class="grade-row"><span class="grade-name">Vigilance in the field under watch <span class="sanskrit">the specific weakness named above — how alert was the guard today</span></span><input type="range" min="0" max="10" value="0" id="rVigil" class="scored"><span class="grade-val">0</span></div>
+        <div class="check-row">
+          <input type="checkbox" id="cNoCondemn" class="scored">
+          <label for="cNoCondemn">Observed the slip without condemning myself <span class="hint">involvement in merit or demerit breaks introspection and breeds cynicism — awareness alone is asked</span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ 5. ACTION IN THE WORLD ══ -->
+    <section class="fold" id="secKarma">
+      <button type="button" class="fold-head" aria-expanded="false">
+        <span class="fh-left">
+          <span class="fold-num">V</span>
+          <span>
+            <span class="fold-title">Action in the World</span>
+            <span class="fold-sub">— karma yoga at work and home</span>
+          </span>
+        </span>
+        <span class="fh-right"><span class="fold-score" data-score="karma">– /10</span><span class="chevron">▼</span></span>
+      </button>
+      <div class="fold-body">
+        <p class="fold-note">The spiritual field is not apart from the working day. Action performed with a <em>higher ideal beyond self-centred interest</em>, with concentration and consistency, exhausts vāsanās. Selfishness is the measure by which spirituality is tested — not hours of ritual.</p>
+        <div class="grade-row"><span class="grade-name">Worked towards an ideal beyond myself <span class="sanskrit">family, institution, society — the wider the ideal, the less the ego</span></span><input type="range" min="0" max="10" value="0" id="rIdeal" class="scored"><span class="grade-val">0</span></div>
+        <div class="grade-row"><span class="grade-name">Concentration in the present action <span class="sanskrit">mind not rambling to past worry or future anxiety</span></span><input type="range" min="0" max="10" value="0" id="rConc" class="scored"><span class="grade-val">0</span></div>
+        <div class="grade-row"><span class="grade-name">Unanxious about results <span class="sanskrit">acted well; left the fruit alone</span></span><input type="range" min="0" max="10" value="0" id="rFruit" class="scored"><span class="grade-val">0</span></div>
+        <div class="grade-row"><span class="grade-name">Service rendered <span class="sanskrit">some act today for another, with nothing sought in return</span></span><input type="range" min="0" max="10" value="0" id="rServe" class="scored"><span class="grade-val">0</span></div>
+      </div>
+    </section>
+
+    <!-- ══ 6. REFLECTION & DIRECTION ══ -->
+    <section class="fold" id="secReflect">
+      <button type="button" class="fold-head" aria-expanded="false">
+        <span class="fh-left">
+          <span class="fold-num">VI</span>
+          <span>
+            <span class="fold-title">Reflection &amp; Direction</span>
+            <span class="fold-sub">— unscored; the record itself is the discipline</span>
+          </span>
+        </span>
+        <span class="fh-right"><span class="fold-score" style="background:var(--bg-surface);color:var(--text-light)">notes</span><span class="chevron">▼</span></span>
+      </button>
+      <div class="fold-body">
+        <p class="fold-note">Write plainly. The intellect grows by expression — study, reflection, <em>writing</em>. What is written is faced; what is faced can be worked upon.</p>
+        <div class="ta-block"><label for="tWell">Where the intellect governed well today</label><textarea id="tWell" placeholder="Moments the mind was directed, not obeyed…"></textarea></div>
+        <div class="ta-block"><label for="tSlip">Where the mind slipped — and what the intellect learns from it <span class="hint">(state the fact; no verdict)</span></label><textarea id="tSlip" placeholder="The object, the moment, the trickle that became a stream…"></textarea></div>
+        <div class="ta-block"><label for="tWorking">Areas I am working on now</label><textarea id="tWorking" placeholder="Current fields of practice…"></textarea></div>
+        <div class="ta-block"><label for="tWant">Areas I want to take up</label><textarea id="tWant" placeholder="Qualities or disciplines to begin…"></textarea></div>
+        <div class="ta-block"><label for="tNew">New areas I am exploring</label><textarea id="tNew" placeholder="New study, new service, new field…"></textarea></div>
+        <div class="ta-block"><label for="tResolve">One resolve for tomorrow <span class="hint">(one only — the mind scatters, the intellect fixes)</span></label><textarea id="tResolve" style="min-height:52px" placeholder="A single, specific, measurable resolve…"></textarea></div>
+      </div>
+    </section>
+
+    <!-- ══ DASHBOARD ══ -->
+    <section class="dashboard" id="dashboard">
+      <div class="dash-grid">
+        <div class="overall-ring">
+          <svg width="170" height="170" viewBox="0 0 170 170">
+            <circle cx="85" cy="85" r="74" fill="none" stroke="#F0EDE7" stroke-width="11"/>
+            <circle id="ringFill" cx="85" cy="85" r="74" fill="none" stroke="#B5621D" stroke-width="11"
+                    stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="465"
+                    transform="rotate(-90 85 85)" style="transition: stroke-dashoffset 0.6s ease"/>
+            <text x="85" y="92" text-anchor="middle" class="overall-num" id="overallNum">0</text>
+            <text x="85" y="114" text-anchor="middle" style="font-size:0.65rem; fill:#9B9590; font-family:Inter, sans-serif; letter-spacing:0.1em;">OF 100</text>
+          </svg>
+          <div class="overall-cap">Score of the Day</div>
+          <div class="suggested-tag" id="suggestedTag">Ledger suggests: <strong>–</strong></div>
+        </div>
+        <div class="score-bars">
+          <div class="sbar"><span class="sname">I · Daily Disciplines</span><div class="strack"><div class="sfill" id="sbDiscipline" style="width:0%"></div></div><span class="sval" id="svDiscipline">0</span></div>
+          <div class="sbar"><span class="sname">II · Guṇa (sattva)</span><div class="strack"><div class="sfill" id="sbGuna" style="width:0%"></div></div><span class="sval" id="svGuna">0</span></div>
+          <div class="sbar"><span class="sname">III · Seeker's Qualities</span><div class="strack"><div class="sfill" id="sbQualities" style="width:0%"></div></div><span class="sval" id="svQualities">0</span></div>
+          <div class="sbar"><span class="sname">IV · Intellect over Mind</span><div class="strack"><div class="sfill" id="sbIntellect" style="width:0%"></div></div><span class="sval" id="svIntellect">0</span></div>
+          <div class="sbar"><span class="sname">V · Action in the World</span><div class="strack"><div class="sfill" id="sbKarma" style="width:0%"></div></div><span class="sval" id="svKarma">0</span></div>
+        </div>
+      </div>
+    </section>
+
+    <p class="persist-note">This page holds today's entry only. Download the PDF each night — the dated PDFs are your permanent ledger. Compare month against month; the graph of your life is drawn there.</p>
+
+  </main>
+</div>
+
+<footer class="page-footer">
+  <div class="container">
+    <p class="verse">“But the self-controlled man, free from likes and dislikes, moving among objects with his senses under control, attains peace.”</p>
+    <p class="src">Bhagavad Gītā II.64 · Journal format after the teaching method of A. Parthasarathy</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // ── Foldable headers ──
+  document.querySelectorAll('.fold-head').forEach(function (head) {
+    head.addEventListener('click', function () {
+      var fold = head.parentElement;
+      var open = fold.classList.toggle('open');
+      head.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+  window.addEventListener('beforeprint', function () {
+    document.querySelectorAll('.fold').forEach(function (f) { f.classList.add('open'); });
+  });
+
+  // ── Default date = today ──
+  document.getElementById('fDate').valueAsDate = new Date();
+
+  // ── Day tag chips ──
+  document.querySelectorAll('.day-tag').forEach(function (tag) {
+    tag.addEventListener('click', function () {
+      document.querySelectorAll('.day-tag').forEach(function (t) { t.classList.remove('selected'); });
+      tag.classList.add('selected');
+    });
+  });
+
+  // ── Slider fill + value display ──
+  function paintRange(r) {
+    var pct = (r.value / r.max) * 100;
+    r.style.setProperty('--fill', pct + '%');
+    var val = r.closest('.grade-row').querySelector('.grade-val');
+    if (val) val.textContent = r.value;
+  }
+  document.querySelectorAll('input[type="range"]').forEach(function (r) {
+    paintRange(r);
+    r.addEventListener('input', function () { paintRange(r); computeAll(); });
+  });
+
+  // ── Scoring helpers ──
+  function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
+
+  function wakeScore() {
+    var v = document.getElementById('fWake').value;
+    if (!v) return null;
+    var parts = v.split(':');
+    var mins = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+    if (mins <= 270) return 10;      // ≤ 4:30 — sattvik hours honoured
+    if (mins <= 330) return 8;       // ≤ 5:30
+    if (mins <= 360) return 6;       // ≤ 6:00
+    if (mins <= 420) return 4;       // ≤ 7:00
+    return 2;
+  }
+  function studyScore() {
+    var v = document.getElementById('fStudy').value;
+    if (v === '') return null;
+    var m = clamp(parseInt(v, 10) || 0, 0, 240);
+    if (m >= 60) return 10;
+    if (m >= 45) return 8;
+    if (m >= 30) return 6;
+    if (m > 0)  return 3;
+    return 0;
+  }
+  function avg(arr) {
+    var vals = arr.filter(function (x) { return x !== null && !isNaN(x); });
+    if (!vals.length) return 0;
+    return vals.reduce(function (a, b) { return a + b; }, 0) / vals.length;
+  }
+
+  function sectionScores() {
+    // I. Discipline
+    var disc = avg([
+      wakeScore(),
+      studyScore(),
+      document.getElementById('cStudy').checked ? 10 : 0,
+      parseInt(document.getElementById('rReflect').value, 10),
+      document.getElementById('cIntro').checked ? 10 : 0,
+      document.getElementById('cEarly').checked ? 10 : 0
+    ]);
+
+    // II. Guna — score follows sattva proportion
+    var s = clamp(parseInt(document.getElementById('gS').value, 10) || 0, 0, 100);
+    var r = clamp(parseInt(document.getElementById('gR').value, 10) || 0, 0, 100);
+    var t = clamp(parseInt(document.getElementById('gT').value, 10) || 0, 0, 100);
+    var total = s + r + t;
+    var guna = total > 0 ? (s / total) * 10 : 0;
+
+    // III. Qualities
+    var qVals = Array.prototype.map.call(document.querySelectorAll('.q'), function (q) { return parseInt(q.value, 10); });
+    var qual = avg(qVals);
+
+    // IV. Intellect
+    var intel = avg([
+      parseInt(document.getElementById('rSense').value, 10),
+      parseInt(document.getElementById('rCatch').value, 10),
+      parseInt(document.getElementById('rDecide').value, 10),
+      parseInt(document.getElementById('rRaga').value, 10),
+      parseInt(document.getElementById('rVigil').value, 10),
+      document.getElementById('cNoCondemn').checked ? 10 : 0
+    ]);
+
+    // V. Karma
+    var karma = avg([
+      parseInt(document.getElementById('rIdeal').value, 10),
+      parseInt(document.getElementById('rConc').value, 10),
+      parseInt(document.getElementById('rFruit').value, 10),
+      parseInt(document.getElementById('rServe').value, 10)
+    ]);
+
+    return { discipline: disc, guna: guna, qualities: qual, intellect: intel, karma: karma,
+             gunaRaw: { s: s, r: r, t: t, total: total } };
+  }
+
+  // Weights: disciplines and intellect carry the greatest load —
+  // the two practices and the field of weakness are the work itself.
+  var WEIGHTS = { discipline: 0.25, guna: 0.15, qualities: 0.20, intellect: 0.25, karma: 0.15 };
+
+  function computeAll() {
+    var sc = sectionScores();
+
+    // Guna table paint
+    var g = sc.gunaRaw;
+    var tot = document.getElementById('gunaTotal');
+    tot.textContent = 'Total: ' + g.total + ' / 100';
+    tot.className = 'guna-total ' + (g.total === 100 ? 'valid' : 'invalid');
+    var denom = g.total > 0 ? g.total : 1;
+    document.getElementById('barS').style.width = (g.s / denom * 100) + '%';
+    document.getElementById('barR').style.width = (g.r / denom * 100) + '%';
+    document.getElementById('barT').style.width = (g.t / denom * 100) + '%';
+    document.getElementById('pctS').textContent = Math.round(g.s / denom * 100) + '%';
+    document.getElementById('pctR').textContent = Math.round(g.r / denom * 100) + '%';
+    document.getElementById('pctT').textContent = Math.round(g.t / denom * 100) + '%';
+
+    // Section badges + dashboard bars
+    ['discipline', 'guna', 'qualities', 'intellect', 'karma'].forEach(function (key) {
+      var v = sc[key];
+      var badge = document.querySelector('.fold-score[data-score="' + key + '"]');
+      if (badge) badge.textContent = v.toFixed(1) + ' /10';
+      var cap = key.charAt(0).toUpperCase() + key.slice(1);
+      var bar = document.getElementById('sb' + cap);
+      var val = document.getElementById('sv' + cap);
+      if (bar) bar.style.width = (v * 10) + '%';
+      if (val) val.textContent = v.toFixed(1);
+    });
+
+    // Overall
+    var overall = 0;
+    for (var k in WEIGHTS) overall += sc[k] * 10 * WEIGHTS[k];
+    overall = Math.round(overall);
+    document.getElementById('overallNum').textContent = overall;
+    var circ = 2 * Math.PI * 74;
+    var ring = document.getElementById('ringFill');
+    ring.setAttribute('stroke-dasharray', circ);
+    ring.setAttribute('stroke-dashoffset', circ * (1 - overall / 100));
+
+    // Suggested tag from guna proportion
+    var suggestion = '–';
+    if (g.total > 0) {
+      if (g.s >= g.r && g.s >= g.t) suggestion = 'Sāttvik';
+      else if (g.r >= g.t) suggestion = 'Rājasik';
+      else suggestion = 'Tāmasik';
+      var spread = Math.max(g.s, g.r, g.t) - Math.min(g.s, g.r, g.t);
+      if (spread <= 10) suggestion = 'Mixed';
+    }
+    document.getElementById('suggestedTag').innerHTML = 'Ledger suggests: <strong>' + suggestion + '</strong>';
+  }
+
+  // Recompute on any scored input
+  document.querySelectorAll('.scored').forEach(function (el) {
+    el.addEventListener('input', computeAll);
+    el.addEventListener('change', computeAll);
+  });
+
+  // ── PDF ──
+  document.getElementById('pdfBtn').addEventListener('click', function () {
+    document.querySelectorAll('.fold').forEach(function (f) { f.classList.add('open'); });
+    var d = document.getElementById('fDate').value || new Date().toISOString().slice(0, 10);
+    var oldTitle = document.title;
+    document.title = 'Sadhana-Journal-' + d;
+    window.print();
+    document.title = oldTitle;
+  });
+
+  // ── Reset ──
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    if (!confirm('Clear all entries for the day?')) return;
+    document.querySelectorAll('input[type="range"]').forEach(function (r) { r.value = 0; paintRange(r); });
+    document.querySelectorAll('input[type="checkbox"]').forEach(function (c) { c.checked = false; });
+    document.querySelectorAll('input[type="number"], input[type="time"], input[type="text"]').forEach(function (i) { i.value = ''; });
+    document.querySelectorAll('textarea').forEach(function (t) { t.value = ''; });
+    document.querySelectorAll('.day-tag').forEach(function (t) { t.classList.remove('selected'); });
+    document.getElementById('fDate').valueAsDate = new Date();
+    computeAll();
+  });
+
+  computeAll();
+})();
+</script><!-- ── Footer ───────────────────────────────────────── -->
+<footer class="footer" id="contact" aria-label="Site footer">
+  <div class="container">
+
+    <!-- Contact Form -->
+    <div class="footer-form-section fade-up">
+      <h3>Get in Touch</h3>
+      <p>
+        Interested in classes, speaking engagements,
+        or just want to connect? Would love to hear from you.
+      </p>
+
+      <form
+        class="contact-form"
+        id="footerContactForm"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+        method="POST"
+        target="hidden_iframe_footer"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="footerName">Name</label>
+          <input type="text" id="footerName" name="entry.1359782157" class="form-input" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMobile">Mobile</label>
+          <input type="tel" id="footerMobile" name="entry.868180908" class="form-input" placeholder="+91 00000 00000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerEmail">Email</label>
+          <input type="email" id="footerEmail" name="entry.1850310232" class="form-input" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMessage">Message</label>
+          <textarea id="footerMessage" name="entry.1412291420" class="form-input" placeholder="Write your message" rows="2" style="resize:vertical;padding-top:12px;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="sr-only" for="footerSubmit">Submit</label>
+          <button type="submit" id="footerSubmit" class="btn btn-accent" style="height:44px;border-radius:8px;white-space:nowrap;">Send Message</button>
+        </div>
+      </form>
+
+      <iframe name="hidden_iframe_footer" style="display:none;"></iframe>
+
+      <div id="footerSuccessMessage" style="display:none;margin-top:16px;">
+        <div style="background:#ecfdf3;color:#027a48;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;">
+          &#10003; Thank you! Your message has been submitted successfully.
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Grid -->
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" aria-label="Vedanta Study">
+          <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+        </a>
+        <p>
+          Bringing the timeless wisdom of Vedanta to modern life. Explore ancient philosophy
+          through writings, lectures, and interactive online classes.
+        </p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="mailto:info.vedanta.study@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../blog.html">Blogs</a></li>
+          <li><a href="../research.html">Research</a></li>
+          <li><a href="../activity.html">Activity</a></li>
+          <li><a href="../about.html">About Sekharendu</a></li>
+          <li><a href="../index.html#classes" onclick="openModal(); return false;">Online Classes</a></li>
+          <li><a href="#" onclick="openLoginModal(); return false;">Login</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
+          <li><a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer">Instagram Reels</a></li>
+          <li><a href="https://vedantaworld.org" target="_blank" rel="noopener noreferrer">Vedanta World</a></li>
+          <li><a href="mailto:info.vedanta.study@gmail.com">info.vedanta.study@gmail.com</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div style="display:flex;gap:20px;">
+        <a href="../privacy.html">Privacy Policy</a>
+          <a href="../cookies.html">Cookie Policy</a>
+        <a href="../terms.html">Terms of Use</a><a href="../sitemap.html">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Modal: Online Class Enquiry ──────────────── -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div class="modal-badge">Online Classes</div>
+    <h3 id="modalTitle">Know More About Classes</h3>
+    <p>Fill in your details and we&rsquo;ll reach out with class schedule, fees, and more.</p>
+
+    <form
+      class="modal-form"
+      id="enquiryForm"
+      action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+      method="POST"
+      target="hidden_iframe"
+    >
+      <input type="text" name="entry.1359782157" placeholder="Your Full Name *" required autocomplete="name">
+      <input type="email" name="entry.1850310232" placeholder="Email Address *" required autocomplete="email">
+      <input type="tel" name="entry.868180908" placeholder="Phone Number *" required autocomplete="tel">
+      <select name="entry.318502905" required aria-label="How did you come to know about us?">
+        <option value="" disabled selected>How did you come to know about us?</option>
+        <option value="Google Ads / Search">Google Ads / Search</option>
+        <option value="Social Media">Social Media</option>
+        <option value="Word-of-mouth">Word-of-mouth</option>
+      </select>
+      <button type="submit" class="btn btn-accent">Submit Enquiry</button>
+    </form>
+
+    <iframe name="hidden_iframe" style="display:none;"></iframe>
+
+    <div class="modal-success" id="successMessage" style="display:none;">
+      <div class="modal-success-icon">&#10003;</div>
+      <h4>Thank you!</h4>
+      <p>We&rsquo;ve received your enquiry and will get back to you within 24 hours.</p>
+    </div>
+  </div>
+</div>
+<script src="../common/js/cookieconsent.umd.js"></script>
+<script src="../common/js/cookieconsent-init.js"></script>
+<script src="../common/js/main.js"></script>
+<script src="../common/js/formguard.js" defer></script>
+</body>
+</html>

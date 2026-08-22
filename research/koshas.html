@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The cakras and the pañca-kośa — what they mean, their actual textual sources and dates, each centre in detail, an honest comparison with modern neurophysiology, what 'moving energy' means in Vedānta, and a staged guideline with āsana glyphs for moving from the gross to the subtle.">
+  <meta name="keywords" content="chakra, kosha, panchakosha, kundalini, sushumna, nadi, Vedanta, Shankara, Katha Upanishad, Taittiriya, Hatha Yoga Pradipika, Shatchakranirupana, Woodroffe, gross to subtle, Vedanta Study">
+  <meta property="og:title" content="Cakras and Ko&#347;as &mdash; From the Gross to the Subtle">
+  <meta property="og:description" content="A scripture-grounded and historically honest study of the cakras, their place among the five sheaths, and what ascent actually means in Vedānta.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://vedanta.study/research/koshas.html">
+  <meta property="og:image" content="/common/images/og_image2.jpg">
+
+  <title>Cakras and Ko&#347;as &mdash; From the Gross to the Subtle | Vedanta Study</title>
+
+  <link rel="stylesheet" href="../common/css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+  --cs-sanskrit:#8F4A10; --cs-translit:#6B6560; --cs-word:#B5621D;
+  --cs-concept:#7A6A55; --cs-msg-bg:#FDF0E3; --cs-leaf:#FBF7F0;
+  --c1:#9C3B2E; --c2:#C46A2A; --c3:#C9A227; --c4:#5F7A5A; --c5:#4A6E86; --c6:#5B4A78; --c7:#6E5B7B;
+}
+.cs-hero-dev{font-family:var(--font-heading);font-size:clamp(1.5rem,4vw,2.2rem);color:var(--accent);letter-spacing:.04em;margin-bottom:8px;line-height:1.4;}
+.cs-hero-source{font-size:.86rem !important;color:var(--text-light) !important;margin-top:14px;border-left:2px solid var(--border);padding-left:12px;}
+.cs-stats{display:flex;flex-wrap:wrap;gap:32px;margin-top:28px;}
+.cs-stats .num{font-family:var(--font-heading);font-size:1.7rem;color:var(--accent-dark);line-height:1.1;}
+.cs-stats .lbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--text-light);margin-top:4px;}
+
+.cs-toolbar{position:sticky;top:0;z-index:40;background:rgba(250,248,245,.94);backdrop-filter:blur(8px);border-top:1px solid var(--border-light);border-bottom:1px solid var(--border);padding:14px 0;margin-bottom:36px;}
+.cs-toolbar-inner{display:flex;flex-direction:column;gap:12px;}
+.cs-search-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.cs-search{flex:1;min-width:240px;display:flex;align-items:center;gap:10px;background:var(--white);border:1.5px solid var(--border);border-radius:100px;padding:9px 18px;transition:border-color var(--transition);}
+.cs-search:focus-within{border-color:var(--accent);}
+.cs-search i{color:var(--text-light);font-size:.9rem;}
+.cs-search input{border:none;background:none;flex:1;font-size:.92rem;color:var(--text);}
+.cs-filter-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.cs-filter-lbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--text-light);font-weight:600;}
+.cs-filter-row select{background:var(--white);border:1.5px solid var(--border);border-radius:100px;padding:7px 14px;font-size:.85rem;color:var(--text);cursor:pointer;max-width:100%;}
+#activeFilter{display:none;align-items:center;gap:8px;background:var(--accent-light);color:var(--accent-dark);border:1px solid var(--accent);border-radius:100px;padding:5px 8px 5px 14px;font-size:.8rem;font-weight:600;}
+#activeFilter button{color:var(--accent-dark);font-size:.85rem;line-height:1;padding:2px 6px;}
+#resultCount{font-size:.8rem;color:var(--text-light);margin-left:auto;}
+
+.cs-block{padding:8px 0 44px;}
+.cs-block .section-title{margin-bottom:18px;}
+.cs-lede{color:var(--text-muted);max-width:800px;margin-bottom:22px;}
+.cs-prose{max-width:830px;}
+.cs-prose p{margin-bottom:14px;color:var(--text-muted);}
+.cs-prose p b{color:var(--text);}
+.cs-prose h4{margin:24px 0 8px;color:var(--text);}
+.cs-prose ul,.cs-prose ol{margin:0 0 16px 0;}
+.cs-prose ul li,.cs-prose ol li{position:relative;padding-left:22px;margin-bottom:9px;color:var(--text-muted);line-height:1.65;}
+.cs-prose ul li::before{content:'';position:absolute;left:5px;top:.65em;width:5px;height:5px;border-radius:50%;background:var(--accent);}
+.cs-prose ol{counter-reset:n;}
+.cs-prose ol li{padding-left:28px;}
+.cs-prose ol li::before{counter-increment:n;content:counter(n)'.';position:absolute;left:0;top:0;color:var(--accent);font-weight:700;font-size:.85rem;}
+
+details.cs-fold{background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius-lg);margin-bottom:14px;overflow:hidden;}
+details.cs-fold>summary{list-style:none;cursor:pointer;padding:16px 22px;font-family:var(--font-heading);font-size:1.08rem;color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:12px;}
+details.cs-fold>summary::-webkit-details-marker{display:none;}
+details.cs-fold>summary::after{content:'\2039';transform:rotate(-90deg);color:var(--accent);font-size:1.5rem;line-height:1;transition:transform var(--transition);}
+details.cs-fold[open]>summary::after{transform:rotate(90deg);}
+.cs-fold-body{padding:0 22px 20px;}
+
+.cs-tw{overflow-x:auto;margin-bottom:18px;-webkit-overflow-scrolling:touch;}
+table.cs-dt{width:100%;border-collapse:collapse;font-size:.87rem;min-width:620px;}
+table.cs-dt caption{caption-side:top;text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--accent);padding-bottom:9px;}
+table.cs-dt th{text-align:left;font-size:.7rem;text-transform:uppercase;letter-spacing:.09em;color:var(--text-light);font-weight:700;padding:9px 11px;border-bottom:1px solid var(--border);vertical-align:bottom;}
+table.cs-dt td{padding:10px 11px;border-bottom:1px solid var(--border-light);color:var(--text-muted);vertical-align:top;line-height:1.55;}
+table.cs-dt tbody tr:nth-child(odd){background:var(--bg-surface);}
+table.cs-dt td:first-child,table.cs-dt th:first-child{color:var(--text);font-weight:600;}
+.cs-san{font-style:italic;color:var(--cs-word);}
+.cs-tnote{font-size:.8rem;color:var(--text-light);font-style:italic;margin:-8px 0 22px;max-width:830px;line-height:1.65;}
+
+/* status pills */
+.pill{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:100px;white-space:nowrap;}
+.pill-y{background:#E7EFE6;color:#3F5C3A;border:1px solid #BFD3BC;}
+.pill-m{background:#FBF1DF;color:#8A6417;border:1px solid #E2CFA4;}
+.pill-n{background:#F7E9E6;color:#8E3421;border:1px solid #E0BFB7;}
+
+/* chakra panels */
+.cs-ck{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px 24px;margin-bottom:18px;border-left-width:4px;}
+.cs-ck-head{display:flex;align-items:baseline;gap:13px;flex-wrap:wrap;margin-bottom:4px;}
+.cs-ck-head h3{margin:0;}
+.cs-ck-dev{font-family:var(--font-heading);font-size:1.1rem;color:var(--accent);}
+.cs-ck-meta{font-size:.73rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-light);font-weight:600;}
+.cs-ck p{font-size:.92rem;color:var(--text-muted);line-height:1.7;margin-bottom:11px;}
+.cs-ck p b{color:var(--text);}
+.cs-ck p:last-child{margin-bottom:0;}
+
+/* glyphs */
+.glyph{width:44px;height:44px;stroke:var(--accent-dark);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;}
+.glyph circle{fill:none;}
+td.gcell{width:56px;text-align:center;}
+
+.cs-callout{background:var(--cs-msg-bg);border-left:3px solid var(--accent);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:15px 19px;margin:0 0 22px;max-width:830px;}
+.cs-callout .lbl{display:block;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:6px;}
+.cs-callout p{font-size:.93rem;color:var(--text);line-height:1.7;margin:0 0 11px;}
+.cs-callout p:last-child{margin-bottom:0;}
+.cs-warn{background:#FBF2F0;border-left-color:#B4472F;}
+.cs-warn .lbl{color:#8E3421;}
+.cs-cool{background:#F1F4F6;border-left-color:#4A6E86;}
+.cs-cool .lbl{color:#38566B;}
+
+.cs-verse{border:1px solid var(--border-light);border-radius:var(--radius);padding:20px 22px;margin-bottom:16px;background:var(--cs-leaf);scroll-margin-top:120px;}
+.cs-verse.hidden{display:none;}
+.cs-verse-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
+.cs-num{font-size:.72rem;font-weight:700;letter-spacing:.06em;color:var(--white);background:var(--accent);padding:3px 11px;border-radius:100px;}
+.cs-src{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-light);border:1px solid var(--border);border-radius:100px;padding:2px 10px;}
+.cs-dev{font-family:var(--font-heading);font-size:1.2rem;line-height:1.85;color:var(--cs-sanskrit);white-space:pre-line;margin-bottom:8px;}
+.cs-iast{font-size:.9rem;font-style:italic;color:var(--cs-translit);white-space:pre-line;line-height:1.7;margin-bottom:12px;}
+.cs-trans{font-size:1rem;color:var(--text);line-height:1.7;margin-bottom:14px;}
+.cs-msg{background:var(--cs-msg-bg);border-left:3px solid var(--accent);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:12px 16px;margin-bottom:14px;}
+.cs-msg-lbl{display:block;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:5px;}
+.cs-msg p{font-size:.95rem;color:var(--text);line-height:1.6;}
+.cs-note{font-size:.78rem;color:var(--text-light);font-style:italic;margin-bottom:12px;padding-left:12px;border-left:2px solid var(--border);}
+.cs-comm{font-size:.88rem;color:var(--text-muted);line-height:1.7;background:var(--bg-surface);border:1px solid var(--border-light);border-radius:var(--radius-sm);padding:12px 15px;margin-top:10px;}
+.cs-comm b{display:block;font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:5px;}
+details.cs-sub{border-top:1px solid var(--border-light);}
+details.cs-sub>summary{list-style:none;cursor:pointer;padding:10px 0;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);display:flex;align-items:center;gap:8px;}
+details.cs-sub>summary::-webkit-details-marker{display:none;}
+details.cs-sub>summary::before{content:'+';color:var(--accent);font-weight:400;font-size:1rem;width:12px;}
+details.cs-sub[open]>summary::before{content:'\2013';}
+.cs-sub-body{padding:2px 0 16px 20px;}
+dl.cs-words{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:.88rem;}
+dl.cs-words dt{color:var(--cs-word);font-weight:600;font-style:italic;}
+dl.cs-words dd{color:var(--text-muted);}
+.cs-expl{font-size:.94rem;color:var(--text-muted);line-height:1.75;}
+.cs-expl b{color:var(--text);}
+.cs-tag-wrap{display:flex;flex-wrap:wrap;gap:7px;}
+button.cs-tag{background:var(--white);color:var(--cs-concept);border:1px solid var(--border);padding:4px 12px;border-radius:100px;font-size:.76rem;font-weight:500;transition:var(--transition);}
+button.cs-tag:hover{border-color:var(--accent);color:var(--accent-dark);background:var(--accent-light);}
+.cs-theme-head{font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;font-weight:700;color:var(--accent);margin:30px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--border-light);}
+mark{background:#FCE3B8;color:var(--text);padding:0 2px;border-radius:2px;}
+
+.cs-keypoints{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;}
+.cs-kp{background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius);padding:18px 20px;}
+.cs-kp b{display:block;font-family:var(--font-heading);font-size:1.02rem;color:var(--text);margin-bottom:6px;font-weight:500;}
+.cs-kp span{font-size:.88rem;color:var(--text-muted);line-height:1.6;}
+.cs-ref{display:inline-block;font-size:.72rem;color:var(--accent);font-weight:600;margin-left:5px;}
+
+#idxSearch{width:100%;max-width:420px;background:var(--white);border:1.5px solid var(--border);border-radius:100px;padding:9px 18px;font-size:.9rem;margin-bottom:24px;}
+#idxContainer{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;}
+.cs-idx-entry{background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius);padding:16px 18px;}
+.cs-idx-entry h4{font-size:.98rem;color:var(--accent-dark);margin-bottom:6px;}
+.cs-idx-def{font-size:.85rem;color:var(--text-muted);line-height:1.6;margin-bottom:9px;}
+.cs-idx-refs{display:flex;flex-wrap:wrap;gap:6px;}
+.cs-idx-ref{font-size:.74rem;color:var(--text-muted);background:var(--bg-surface);border:1px solid var(--border-light);border-radius:100px;padding:2px 9px;transition:var(--transition);}
+.cs-idx-ref:hover{background:var(--accent);color:var(--white);border-color:var(--accent);}
+
+.cs-top{position:fixed;right:24px;bottom:24px;z-index:50;width:42px;height:42px;border-radius:50%;background:var(--text);color:var(--white);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);transition:var(--transition);}
+.cs-top:hover{background:var(--accent);}
+@media (max-width:768px){
+  .cs-stats{gap:22px;} .cs-verse,.cs-ck{padding:16px 14px;} .cs-dev{font-size:1.08rem;}
+  dl.cs-words{grid-template-columns:1fr;gap:2px;} dl.cs-words dd{margin-bottom:8px;}
+  #resultCount{margin-left:0;} .cs-top{right:14px;bottom:14px;}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important;}}
+</style>
+  <link rel="stylesheet" href="../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="g-tada" viewBox="0 0 48 48"><circle cx="24" cy="8" r="3.2"/><path d="M24 11.5V28M24 15l-6 11M24 15l6 11M24 28l-3 14M24 28l3 14"/></symbol>
+<symbol id="g-vrksa" viewBox="0 0 48 48"><circle cx="24" cy="9" r="3.2"/><path d="M24 12.5V28M24 15l-5-10M24 15l5-10M24 28v14M24 30l7 5-7 3"/></symbol>
+<symbol id="g-mala" viewBox="0 0 48 48"><circle cx="24" cy="11" r="3.2"/><path d="M24 14.5V26M24 18l-6 8M24 18l6 8M24 26l-8 6 1 10M24 26l8 6-1 10"/></symbol>
+<symbol id="g-vira" viewBox="0 0 48 48"><circle cx="24" cy="10" r="3.2"/><path d="M24 13.5V26M12 17h24M24 26l10 8v8M24 26L13 42"/></symbol>
+<symbol id="g-setu" viewBox="0 0 48 48"><circle cx="9" cy="35" r="3.2"/><path d="M12.5 35C20 22 30 22 35 31M35 31v11M13 37l14 4"/></symbol>
+<symbol id="g-bhuja" viewBox="0 0 48 48"><circle cx="13" cy="14" r="3.2"/><path d="M16 15.5c5 5 8 12 16 15M32 30.5l12 2M18 18v13"/></symbol>
+<symbol id="g-dhanu" viewBox="0 0 48 48"><circle cx="13" cy="21" r="3.2"/><path d="M16 22c7-8 16-6 21 3M37 25l4-10M17 25l22-3"/></symbol>
+<symbol id="g-nava" viewBox="0 0 48 48"><circle cx="11" cy="16" r="3.2"/><path d="M14 18l10 12M24 30l14-12M15 22l17 2"/></symbol>
+<symbol id="g-twist" viewBox="0 0 48 48"><circle cx="24" cy="10" r="3.2"/><path d="M24 13.5V28M24 18l9 5M24 20l-8 7M24 28l10 4M24 28l-9 7 11 2"/></symbol>
+<symbol id="g-ustra" viewBox="0 0 48 48"><circle cx="28" cy="14" r="3.2"/><path d="M26 16.5c-4 6-4 10-2 15M24 31.5l-5 9M25 21l6 10"/></symbol>
+<symbol id="g-matsya" viewBox="0 0 48 48"><circle cx="10" cy="31" r="3.2"/><path d="M13.5 31c6-6 12-6 18-4M31.5 27l12 2M16 33h14"/></symbol>
+<symbol id="g-sarva" viewBox="0 0 48 48"><circle cx="24" cy="41" r="3.2"/><path d="M24 38V8M24 34l-7 5M24 34l7 5"/></symbol>
+<symbol id="g-hala" viewBox="0 0 48 48"><circle cx="13" cy="40" r="3.2"/><path d="M16.5 40L24 14M24 14l14 25"/></symbol>
+<symbol id="g-simha" viewBox="0 0 48 48"><circle cx="24" cy="11" r="3.2"/><path d="M24 14.5V30M24 18l-10 12M24 18l10 12M24 30l-10 6M24 30l10 6M22 12h4"/></symbol>
+<symbol id="g-bala" viewBox="0 0 48 48"><circle cx="12" cy="34" r="3.2"/><path d="M15.5 33l15-6M30.5 27l6 8-6 6M15 35H6"/></symbol>
+<symbol id="g-sirsa" viewBox="0 0 48 48"><circle cx="24" cy="40" r="3.2"/><path d="M13 42l11-4 11 4M24 37V8"/></symbol>
+<symbol id="g-padma" viewBox="0 0 48 48"><circle cx="24" cy="10" r="3.2"/><path d="M24 13.5V28M24 18l-9 10M24 18l9 10M12 32q12-6 24 0-12 8-24 0"/></symbol>
+<symbol id="g-pascimo" viewBox="0 0 48 48"><circle cx="16" cy="26" r="3.2"/><path d="M19 27l11 4M30 31h14M18 29l24 4"/></symbol>
+<symbol id="g-baddha" viewBox="0 0 48 48"><circle cx="24" cy="11" r="3.2"/><path d="M24 14.5V28M24 19l-7 14M24 19l7 14M14 36q10-7 20 0-10 5-20 0"/></symbol>
+<symbol id="g-sava" viewBox="0 0 48 48"><circle cx="8" cy="30" r="3.2"/><path d="M11.5 30h28M39.5 30l5 3M39.5 30l5-3"/></symbol>
+</defs></svg>
+
+<header class="header" id="header">
+  <div class="container">
+    <a href="../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="../research.html" class="nav-link active" data-nav="research">Research</a>
+      <a href="../activity.html" class="nav-link" data-nav="activity">Activity</a>
+      <a href="../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="header-spacer" aria-hidden="true"></div>
+
+<div class="page-subnav">
+  <div class="container page-subnav-inner">
+    <span class="page-subnav-crumb"><a href="../research.html">Research</a> / <span>Cakras and Ko&#347;as</span></span>
+    <div class="page-subnav-links">
+      <a href="#introduction">Introduction</a>
+      <a href="#sources">Sources</a>
+      <a href="#centres">The Centres</a>
+      <a href="#biology">Biology</a>
+      <a href="#energy">&ldquo;Moving Energy&rdquo;</a>
+      <a href="#koshas">Cakra &amp; Ko&#347;a</a>
+      <a href="#practice">Practice</a>
+      <a href="#asana">&#256;sana Table</a>
+      <a href="#verses">Verses</a>
+      <a href="#concept-index">Index</a>
+    </div>
+  </div>
+</div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero-inner">
+      <span class="section-label">Research &middot; Yoga and Ved&#257;nta</span>
+      <div class="cs-hero-dev">&#2359;&#2335;&#2381;&#2330;&#2325;&#2381;&#2352;&#2306; &#2346;&#2333;&#2381;&#2330;&#2325;&#2379;&#2358;&#2358;&#2381;&#2330;</div>
+      <h1>Cakras and Ko&#347;as</h1>
+      <p>What a cakra actually is, where the doctrine genuinely comes from and when, each centre in detail, an honest reckoning with modern neurophysiology, what &ldquo;moving energy&rdquo; can responsibly mean in Ved&#257;nta &mdash; and a staged guideline, with posture glyphs, for the movement from the gross to the subtle.</p>
+      <p class="cs-hero-source">Principal Upani&#7779;ads and Bhagavad G&#299;t&#257; with &#346;a&#7749;kara&rsquo;s <em>bh&#257;&#7779;ya</em> &middot; Ha&#7789;ha Yoga Prad&#299;pik&#257; with Brahm&#257;nanda&rsquo;s <em>Jyotsn&#257;</em> &middot; Yoga Upani&#7779;ads &middot; Pūrṇānanda&rsquo;s <em>&#7778;a&#7789;-cakra-nir&#363;pa&#7751;a</em> with K&#257;l&#299;cara&#7751;a&rsquo;s <em>&#7788;&#299;k&#257;</em></p>
+      <div class="cs-stats">
+        <div><div class="num">6+1</div><div class="lbl">Centres</div></div>
+        <div><div class="num">5</div><div class="lbl">Ko&#347;as</div></div>
+        <div><div class="num">21</div><div class="lbl">Verses studied</div></div>
+        <div><div class="num">93</div><div class="lbl">Concepts tagged</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cs-toolbar">
+  <div class="container cs-toolbar-inner">
+    <div class="cs-search-row">
+      <div class="cs-search">
+        <i class="fas fa-search" aria-hidden="true"></i>
+        <input id="searchBox" type="search" placeholder="Search the verses &mdash; e.g. nadi, sukshma, kundalini, samadarshana" aria-label="Search verses">
+      </div>
+      <button class="btn btn-outline" id="expandAll">Expand all</button>
+      <button class="btn btn-outline" id="collapseAll">Collapse all</button>
+    </div>
+    <div class="cs-filter-row">
+      <span class="cs-filter-lbl">Filter by concept</span>
+      <select id="tagFilter" aria-label="Filter by concept"><option value="">All concepts&hellip;</option></select>
+      <span id="activeFilter"><span id="activeFilterName"></span><button id="clearFilter" aria-label="Clear concept filter">&#10005;</button></span>
+      <span id="resultCount" aria-live="polite"></span>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="container">
+
+    <!-- ══ INTRODUCTION ══ -->
+    <section class="cs-block" id="introduction">
+      <span class="section-label">Orientation</span>
+      <h2 class="section-title">What a Cakra Means</h2>
+
+      <div class="cs-prose">
+        <p><b><i>Cakra</i></b> means <b>wheel</b>. In the Tantric and ha&#7789;ha literature it names a centre in the <i>subtle</i> body where <i>n&#257;&#7693;&#299;s</i> &mdash; channels of vital function &mdash; converge, visualised as a lotus with a fixed number of petals, each carrying a Sanskrit letter, with a presiding element, seed-syllable and deity.</p>
+        <p>Two clarifications are needed before anything else, because almost every popular account gets one or both wrong.</p>
+        <p><b>First: cakras are not in the physical body.</b> This is not a modern sceptical qualification &mdash; it is the position of the tradition&rsquo;s own most careful transmitter. Sir John Woodroffe, who translated the <i>&#7778;a&#7789;-cakra-nir&#363;pa&#7751;a</i> and did more than anyone to bring this material to the West, states explicitly in <i>The Serpent Power</i> that the cakras belong to the <i>s&#363;k&#7779;ma &#347;ar&#299;ra</i> and are not to be sought in a dissection. They have gross correlates; they are not gross structures. Your question located them in the <i>annamaya ko&#347;a</i>. On the classical account they belong chiefly to the <b><i>pr&#257;&#7751;amaya</i> and <i>manomaya</i></b> sheaths &mdash; and that correction, far from weakening the doctrine, is what makes it intelligible.</p>
+        <p><b>Second: the cakra system is not Upani&#7779;adic, and it is not part of &#346;a&#7749;kara&rsquo;s Ved&#257;nta.</b> The principal Upani&#7779;ads contain <i>n&#257;&#7693;&#299;s</i>, a heart-centre, a channel to the crown, and a lotus in the heart &mdash; genuine antecedents, all quoted in the verses below. They contain no six-cakra scheme, no kundalin&#299;, and no spinal ascent. The system as we have it emerges in the Tantric literature from around the tenth century and is systematised much later. <b>&#346;a&#7749;kara nowhere teaches it</b>, and his commentaries on the relevant Upani&#7779;adic passages read them quite differently.</p>
+        <p>Saying this plainly is not a dismissal. It is the condition of taking the material seriously. What the cakra tradition offers, read carefully, is <b>a map of levels of human functioning and of the desires that hold a person at each level</b> &mdash; and that map turns out to correspond closely to something Ved&#257;nta states directly and without any anatomy at all.</p>
+      </div>
+
+      <div class="cs-callout">
+        <span class="lbl">The position taken on this page</span>
+        <p>Three readings of the cakras are available. The <b>literalist</b> holds that they are real structures with measurable energy, awaiting scientific confirmation &mdash; a position the evidence does not support and which the classical texts do not require. The <b>dismissive</b> holds that they are superstition &mdash; a position that fails to account for why the map is so consistent across traditions and so useful in practice. The <b>third</b>, taken here, is that the cakras are a <b>phenomenological and symbolic map of levels of identification and desire</b>, expressed in the physiological vocabulary available to its authors, with real correlates in the nervous and endocrine systems but no independent physics. On this reading almost everything in the tradition can be retained, and nothing has to be defended that cannot be.</p>
+      </div>
+    </section>
+
+    <!-- ══ SOURCES ══ -->
+    <section class="cs-block" id="sources">
+      <span class="section-label">Provenance</span>
+      <h2 class="section-title">Where the Doctrine Actually Comes From</h2>
+
+      <div class="cs-tw">
+      <table class="cs-dt">
+        <caption>The textual layers, in order</caption>
+        <thead><tr><th>Layer</th><th>Approximate date</th><th>What it contains</th><th>Cakras?</th></tr></thead>
+        <tbody>
+          <tr><td>&#7770;g &amp; Atharva Veda</td><td>c. 1500&ndash;900 BCE</td><td>Healing hymns, plant lore, <i>pr&#257;&#7751;a</i> as a cosmic principle</td><td><span class="pill pill-n">No</span></td></tr>
+          <tr><td>Principal Upani&#7779;ads<br><span style="font-weight:400">Cha&#772;ndogya, B&#7771;had&#257;ra&#7751;yaka, Ka&#7789;ha, Pra&#347;na, Mu&#7751;&#7693;aka</span></td><td>c. 800&ndash;300 BCE</td><td>101 <i>n&#257;&#7693;&#299;s</i> of the heart; one rising to the crown; the lotus of the heart; five <i>pr&#257;&#7751;as</i> by region; the five <i>ko&#347;as</i>; the ladder of senses&ndash;mind&ndash;intellect&ndash;Self</td><td><span class="pill pill-n">No</span></td></tr>
+          <tr><td>Yoga S&#363;tra of Pata&#241;jali</td><td>c. 350&ndash;450 CE</td><td><i>Sa&#7745;yama</i> on the navel, the throat pit, the heart and the crown as loci of specific attainments (3.29&ndash;3.34)</td><td><span class="pill pill-m">Loci only</span></td></tr>
+          <tr><td>Early Tantra<br><span style="font-weight:400">Kubjik&#257;mata, M&#257;lin&#299;vijayottara, Netra Tantra</span></td><td>c. 8th&ndash;11th c. CE</td><td>The <b>earliest known six-cakra systems</b>; lotus imagery, seed syllables, presiding deities, the ascent of &#346;akti</td><td><span class="pill pill-y">Yes</span></td></tr>
+          <tr><td>Early ha&#7789;ha<br><span style="font-weight:400">Am&#7771;tasiddhi, Gorak&#7779;a&#347;ataka, Dattātreyayoga&#347;&#257;stra</span></td><td>c. 11th&ndash;13th c. CE</td><td><i>Ku&#7751;&#7693;alin&#299;</i>, <i>bandhas</i>, the union of <i>pr&#257;&#7751;a</i> and <i>ap&#257;na</i>, the piercing of the <i>granthis</i></td><td><span class="pill pill-y">Yes</span></td></tr>
+          <tr><td>Yoga Upani&#7779;ads<br><span style="font-weight:400">Yoga-c&#363;&#7693;&#257;ma&#7751;i, Yoga-ku&#7751;&#7693;alin&#299;, Dhy&#257;nabindu, &#346;&#257;&#7751;&#7693;ilya</span></td><td>c. 12th&ndash;16th c. CE</td><td>The Tantric system restated in Vedic idiom; the <i>&#7779;a&#7789;-cakra</i> named as required knowledge</td><td><span class="pill pill-y">Yes</span></td></tr>
+          <tr><td>Classical ha&#7789;ha<br><span style="font-weight:400">Ha&#7789;ha Yoga Prad&#299;pik&#257;, &#346;iva Sa&#7745;hit&#257;, Ghera&#7751;&#7693;a Sa&#7745;hit&#257;</span></td><td>c. 15th&ndash;17th c. CE</td><td>The synthesis: &#257;sana, pr&#257;&#7751;&#257;y&#257;ma, mudr&#257;, bandha, and ku&#7751;&#7693;alin&#299; as the support of all practice</td><td><span class="pill pill-y">Yes</span></td></tr>
+          <tr><td><b>&#7778;a&#7789;-cakra-nir&#363;pa&#7751;a</b> of P&#363;r&#7751;&#257;nanda<br><span style="font-weight:400">with K&#257;l&#299;cara&#7751;a&rsquo;s commentary</span></td><td>1577 CE</td><td><b>The single most detailed classical description</b> &mdash; petals, letters, elements, deities, colours, seed-syllables for each of the six, and the sahasr&#257;ra beyond</td><td><span class="pill pill-y">Yes</span></td></tr>
+          <tr><td>Modern transmission<br><span style="font-weight:400">Vivek&#257;nanda 1896; Woodroffe 1918; Motoyama 1978</span></td><td>19th&ndash;20th c.</td><td>The identification of cakras with <b>nerve plexuses</b> &mdash; which originates here, not in any classical text</td><td><span class="pill pill-m">Reinterpreted</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="cs-tnote">Dates for the Tantric and ha&#7789;ha material follow the current scholarly consensus represented by James Mallinson and Mark Singleton&rsquo;s <em>Roots of Yoga</em> (2017) and Mallinson&rsquo;s work on the <em>Am&#7771;tasiddhi</em>. Dating in this field is genuinely contested and the ranges given are approximate.</p>
+
+      <div class="cs-callout cs-cool">
+        <span class="lbl">Two points that follow</span>
+        <p><b>The seven-cakra scheme is a modern default.</b> The classical texts overwhelmingly count <b>six</b>, with <i>sahasr&#257;ra</i> named separately as the goal rather than as a station. Some Tantric systems count nine, twelve or more; the number is not fixed across the literature, which is itself evidence about what kind of thing is being described.</p>
+        <p><b>The rainbow colour scheme is twentieth-century.</b> The classical texts assign colours, but not the spectrum &mdash; the &#7778;a&#7789;-cakra-nir&#363;pa&#7751;a gives m&#363;l&#257;dh&#257;ra as crimson, sv&#257;dhi&#7779;&#7789;h&#257;na as vermilion, ma&#7751;ip&#363;ra as the colour of a rain-cloud, an&#257;hata as red, vi&#347;uddha as smoky-purple. The red-orange-yellow-green-blue-indigo-violet sequence is a Western theosophical import, popularised in the 1970s. It is harmless as a mnemonic and misleading as history.</p>
+      </div>
+    </section>
+
+    <!-- ══ THE CENTRES ══ -->
+    <section class="cs-block" id="centres">
+      <span class="section-label">The Map</span>
+      <h2 class="section-title">The Centres in Detail</h2>
+      <p class="cs-lede">Classical attributes as given chiefly in the <i>&#7778;a&#7789;-cakra-nir&#363;pa&#7751;a</i>, alongside the reading of each centre as a level of desire and identification.</p>
+
+      <div class="cs-tw">
+      <table class="cs-dt">
+        <caption>Classical attributes</caption>
+        <thead><tr><th>Centre</th><th>Location</th><th>Petals</th><th>Element / <i>tanm&#257;tra</i></th><th><i>B&#299;ja</i></th><th><i>Granthi</i></th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--c1)">M&#363;l&#257;dh&#257;ra</td><td>Base of spine, perineum</td><td>4</td><td>Earth / smell</td><td>LA&#7745;</td><td>Brahma-granthi</td></tr>
+          <tr><td style="color:var(--c2)">Sv&#257;dhi&#7779;&#7789;h&#257;na</td><td>Sacrum, genital region</td><td>6</td><td>Water / taste</td><td>VA&#7745;</td><td>&mdash;</td></tr>
+          <tr><td style="color:var(--c3)">Ma&#7751;ip&#363;ra</td><td>Navel</td><td>10</td><td>Fire / form</td><td>RA&#7745;</td><td>&mdash;</td></tr>
+          <tr><td style="color:var(--c4)">An&#257;hata</td><td>Heart</td><td>12</td><td>Air / touch</td><td>YA&#7745;</td><td>Vi&#7779;&#7751;u-granthi</td></tr>
+          <tr><td style="color:var(--c5)">Vi&#347;uddha</td><td>Throat</td><td>16</td><td>Ether / sound</td><td>HA&#7745;</td><td>&mdash;</td></tr>
+          <tr><td style="color:var(--c6)">&#256;j&#241;&#257;</td><td>Between the brows</td><td>2</td><td>Beyond the elements / mind</td><td>O&#7745;</td><td>Rudra-granthi</td></tr>
+          <tr><td style="color:var(--c7)">Sahasr&#257;ra</td><td>Crown</td><td>1000</td><td>Beyond all</td><td>Silence</td><td>&mdash;</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="cs-tnote">Note the descending petal counts at <i>&#257;j&#241;&#257;</i> and the elemental sequence: earth, water, fire, air, ether &mdash; <b>ascending exactly in order of decreasing grossness</b>, which is the clearest internal evidence that the diagram is a map of subtlety rather than of anatomy.</p>
+
+      <div class="cs-ck" style="border-left-color:var(--c1)">
+        <div class="cs-ck-head"><span class="cs-ck-dev">&#2350;&#2370;&#2354;&#2366;&#2343;&#2366;&#2352;</span><h3>M&#363;l&#257;dh&#257;ra</h3><span class="cs-ck-meta">Root support &middot; Earth &middot; Survival</span></div>
+        <p><b>The level of survival and security.</b> <i>M&#363;la</i> = root, <i>&#257;dh&#257;ra</i> = support. Everything rests here, which is why the tradition treats it as the foundation and not as something to be escaped. The associated element is earth, the heaviest and most stable.</p>
+        <p><b>Desire at this level:</b> to continue, to be safe, to have enough. Food, shelter, money, physical safety, territory, the known.</p>
+        <p><b>Identification:</b> with the body and with what maintains it. The world is sorted into what threatens and what protects.</p>
+        <p><b>Settled:</b> steadiness, patience, groundedness, the capacity to endure. <b>Disturbed:</b> chronic anxiety about security, hoarding, fear, rigidity &mdash; or, at the other extreme, a rootlessness that cannot commit to anything.</p>
+      </div>
+
+      <div class="cs-ck" style="border-left-color:var(--c2)">
+        <div class="cs-ck-head"><span class="cs-ck-dev">&#2360;&#2381;&#2357;&#2366;&#2343;&#2367;&#2359;&#2381;&#2336;&#2366;&#2344;</span><h3>Sv&#257;dhi&#7779;&#7789;h&#257;na</h3><span class="cs-ck-meta">Her own abode &middot; Water &middot; Pleasure</span></div>
+        <p><b>The level of appetite and enjoyment.</b> Water is the element &mdash; fluid, flowing, taking the shape of whatever contains it, which is an exact image of appetite.</p>
+        <p><b>Desire at this level:</b> pleasure, novelty, sensation, procreation, taste. Not survival but enjoyment.</p>
+        <p><b>Identification:</b> with what one enjoys. The world is sorted into the pleasant and the unpleasant &mdash; and this is precisely the <i>r&#257;ga&ndash;dve&#7779;a</i> pair that Ved&#257;nta identifies as the engine of bondage.</p>
+        <p><b>Settled:</b> healthy enjoyment, creativity, warmth, ease with the body. <b>Disturbed:</b> compulsion, addiction, restless seeking of the next thing &mdash; or a repression that mistakes deadness for detachment. The tradition is clear that <b>suppression is not ascent</b>.</p>
+      </div>
+
+      <div class="cs-ck" style="border-left-color:var(--c3)">
+        <div class="cs-ck-head"><span class="cs-ck-dev">&#2350;&#2339;&#2367;&#2346;&#2370;&#2352;</span><h3>Ma&#7751;ip&#363;ra</h3><span class="cs-ck-meta">City of jewels &middot; Fire &middot; Power</span></div>
+        <p><b>The level of will, effort and achievement.</b> Fire is the element, and the location is that of <i>j&#257;&#7789;har&#257;gni</i>, the digestive fire &mdash; the same principle transforming food and transforming the world.</p>
+        <p><b>Desire at this level:</b> to accomplish, to be effective, to be recognised, to prevail. Ambition, status, mastery, control.</p>
+        <p><b>Identification:</b> with one&rsquo;s role, achievements and capacities. The world is sorted into the useful and the obstructive, allies and rivals.</p>
+        <p><b>Settled:</b> confidence, initiative, the capacity to finish what is begun. <b>Disturbed:</b> domination, anger, restless competitiveness, burnout &mdash; or a collapse of will that cannot begin at all. This is the level at which most capable adults live, and it is a real achievement to have reached; <b>the difficulty is that it cannot be satisfied</b>, since there is always more to accomplish.</p>
+      </div>
+
+      <div class="cs-ck" style="border-left-color:var(--c4)">
+        <div class="cs-ck-head"><span class="cs-ck-dev">&#2309;&#2344;&#2366;&#2361;&#2340;</span><h3>An&#257;hata</h3><span class="cs-ck-meta">Unstruck &middot; Air &middot; Love</span></div>
+        <p><b>The level of relationship.</b> The name means <b>unstruck</b> &mdash; the sound that is not produced by two things colliding, and therefore the first thing in the scheme that does not depend on an object. This is the classical hinge of the whole ascent.</p>
+        <p><b>Desire at this level:</b> to love and be loved, to belong, to give. Not to have and not to achieve, but to be in relation.</p>
+        <p><b>Identification:</b> with those one loves &mdash; and here the <b>first genuine widening</b> occurs. The area of identification expands beyond the boundary of one&rsquo;s own body and interest for the first time, which is why the <i>Vi&#7779;&#7751;u-granthi</i> is placed here: what is loved becomes what one is attached to.</p>
+        <p><b>Settled:</b> compassion, gratitude, generosity, the ability to be moved. <b>Disturbed:</b> grief, dependence, jealousy, sentimentality &mdash; the love that narrows rather than widens.</p>
+      </div>
+
+      <div class="cs-ck" style="border-left-color:var(--c5)">
+        <div class="cs-ck-head"><span class="cs-ck-dev">&#2357;&#2367;&#2358;&#2369;&#2342;&#2381;&#2343;</span><h3>Vi&#347;uddha</h3><span class="cs-ck-meta">Purified &middot; Ether &middot; Expression</span></div>
+        <p><b>The level of expression and truthfulness.</b> Ether is the subtlest element and the medium of sound; sixteen petals, the most of any centre below the crown, corresponding to the sixteen vowels.</p>
+        <p><b>Desire at this level:</b> to express what is true, to communicate, to be understood, to give form to what one has grasped. The teacher&rsquo;s and the artist&rsquo;s level.</p>
+        <p><b>Identification:</b> with what one holds to be true, rather than with what one enjoys or achieves.</p>
+        <p><b>Settled:</b> clarity, honesty, the ability to say the difficult thing simply and to listen. <b>Disturbed:</b> the inability to speak, or the compulsion to &mdash; and, characteristically, <b>speaking what is expected rather than what is seen.</b></p>
+      </div>
+
+      <div class="cs-ck" style="border-left-color:var(--c6)">
+        <div class="cs-ck-head"><span class="cs-ck-dev">&#2310;&#2332;&#2381;&#2334;&#2366;</span><h3>&#256;j&#241;&#257;</h3><span class="cs-ck-meta">Command &middot; Beyond the elements &middot; Insight</span></div>
+        <p><b>The level of discrimination.</b> The name means <b>command</b> &mdash; both the command received from the teacher and the governing authority of a clear intellect. No element is assigned: the elemental series has been exhausted, and only two petals remain, standing for the last duality of knower and known.</p>
+        <p><b>Desire at this level:</b> to understand. Not to use, not to achieve, not even to express &mdash; simply to see what is the case.</p>
+        <p><b>Identification:</b> with understanding itself. This is <i>vij&#241;&#257;namaya</i>, and it is the level of <i>viveka</i>, discrimination between the real and the apparent.</p>
+        <p><b>The Rudra-granthi is placed here</b>, and the tradition&rsquo;s explanation is the most interesting thing in the whole scheme: <b>the last knot is attachment to one&rsquo;s own insight and spiritual attainment</b> &mdash; the subtlest form of &ldquo;I&rdquo;, and the hardest to detect, because it looks exactly like progress.</p>
+      </div>
+
+      <div class="cs-ck" style="border-left-color:var(--c7)">
+        <div class="cs-ck-head"><span class="cs-ck-dev">&#2360;&#2361;&#2360;&#2381;&#2352;&#2366;&#2352;</span><h3>Sahasr&#257;ra</h3><span class="cs-ck-meta">Thousand-petalled &middot; Beyond all &middot; The Self</span></div>
+        <p><b>Not a station but the goal.</b> The classical texts count six cakras and describe the sahasr&#257;ra separately &mdash; it is where the ascent ends, not another place to reach along the way. A thousand petals means an uncountable number; no seed-syllable is assigned, because sound itself has been transcended.</p>
+        <p><b>Desire at this level:</b> none. Not desire suppressed, but desire having nothing left outside itself to want &mdash; which is what B&#7771;had&#257;ra&#7751;yaka means by the state of one who has no desires: <i>he does not depart; being Brahman, he attains Brahman.</i></p>
+        <p><b>Identification:</b> unbounded. Not with the body, an emotion, an achievement, a relationship or an understanding, but with <b>the principle common to all</b> &mdash; and the criterion, per &#298;&#347;&#257;v&#257;sya 6, is behavioural: nothing repels.</p>
+        <p><b>The Ved&#257;ntic caution:</b> since the Self is <i>already</i> what one is, this is <b>not an attainment but a recognition</b>. Ka&#7789;ha 1.3.11 is explicit &mdash; there is nothing beyond the Puru&#7779;a &mdash; and &#346;a&#7749;kara insists that what is ever-present cannot be produced by any technique. <b>A crown reached is a crown misunderstood.</b></p>
+      </div>
+    </section>
+
+    <!-- ══ BIOLOGY ══ -->
+    <section class="cs-block" id="biology">
+      <span class="section-label">Correlation</span>
+      <h2 class="section-title">The Cakras and Modern Biology</h2>
+
+      <div class="cs-callout cs-warn">
+        <span class="lbl">Where this identification comes from</span>
+        <p>The equation of cakras with <b>nerve plexuses</b> is not classical. It appears first in <b>Swami Vivek&#257;nanda&rsquo;s <em>R&#257;ja Yoga</em> (1896)</b>, which describes the spinal centres in the language of nineteenth-century neurology, and is developed in <b>Woodroffe&rsquo;s <em>The Serpent Power</em> (1918)</b>. Crucially, <b>Woodroffe himself rejected a simple equation</b>: he presents the plexuses as the gross correlates of centres that are themselves in the subtle body, and warns against confusing the two. The correspondences below are therefore best treated as a <b>nineteenth- and twentieth-century interpretive overlay</b> &mdash; often illuminating, historically anachronistic, and not evidence of anything.</p>
+      </div>
+
+      <div class="cs-tw">
+      <table class="cs-dt">
+        <caption>Commonly drawn correspondences, and their standing</caption>
+        <thead><tr><th>Centre</th><th>Nervous correlate</th><th>Endocrine correlate</th><th>What is actually established</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--c1)">M&#363;l&#257;dh&#257;ra</td><td>Inferior hypogastric / pelvic plexus; pelvic floor musculature; sacral parasympathetic outflow</td><td>Adrenals (by function, not location)</td><td><span class="pill pill-y">Anatomy real</span> The plexus exists and governs pelvic function. <span class="pill pill-n">Link speculative</span> No evidence it mediates &ldquo;security&rdquo; as such, though pelvic floor tone does track threat states</td></tr>
+          <tr><td style="color:var(--c2)">Sv&#257;dhi&#7779;&#7789;h&#257;na</td><td>Sacral plexus; hypogastric plexus</td><td>Gonads</td><td><span class="pill pill-y">Anatomy real</span> <span class="pill pill-m">Partial</span> Reproductive and urinary innervation matches the described region closely</td></tr>
+          <tr><td style="color:var(--c3)">Ma&#7751;ip&#363;ra</td><td><b>Coeliac (solar) plexus</b>; the enteric nervous system; gut&ndash;brain axis via the vagus</td><td>Pancreas, adrenal medulla</td><td><span class="pill pill-y">Strong</span> The best-supported correspondence. The coeliac plexus is a genuine autonomic hub; the enteric system contains hundreds of millions of neurons; the gut&ndash;brain axis is well established and gut states demonstrably affect mood</td></tr>
+          <tr><td style="color:var(--c4)">An&#257;hata</td><td>Cardiac plexus; vagal afferents from heart and lungs</td><td>Thymus</td><td><span class="pill pill-y">Strong</span> Cardiac vagal afferents outnumber efferents; heart-rate variability tracks emotional regulation robustly. <span class="pill pill-m">Note</span> The thymus involutes after puberty, which weakens that half of the correspondence</td></tr>
+          <tr><td style="color:var(--c5)">Vi&#347;uddha</td><td>Pharyngeal and cervical plexus; recurrent laryngeal nerve; superior vagal branches</td><td><b>Thyroid and parathyroid</b></td><td><span class="pill pill-y">Anatomy real</span> The thyroid sits precisely where described and is a major metabolic regulator. Throat constriction under emotional stress is well documented</td></tr>
+          <tr><td style="color:var(--c6)">&#256;j&#241;&#257;</td><td>Cavernous plexus; optic chiasm; hypothalamus</td><td><b>Pituitary</b></td><td><span class="pill pill-y">Anatomy real</span> The pituitary&ndash;hypothalamic axis governs the endocrine system, which fits &ldquo;command&rdquo; remarkably well. <span class="pill pill-n">Coincidence?</span> The classical texts had no knowledge of it</td></tr>
+          <tr><td style="color:var(--c7)">Sahasr&#257;ra</td><td>Cerebral cortex; default mode network</td><td><b>Pineal</b></td><td><span class="pill pill-m">Mixed</span> The pineal is real but its function is circadian, not cognitive. Reduced default-mode-network activity in advanced meditators is a genuine and replicated finding</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="cs-prose">
+        <h4>What the evidence does and does not support</h4>
+        <ul>
+          <li><b>Well supported:</b> that slow, extended-exhalation breathing raises <b>vagal tone</b> and shifts autonomic balance toward the parasympathetic, measurable in heart-rate variability. The mechanistic account is set out in <b>Gerritsen &amp; Band, &ldquo;Breath of Life: The Respiratory Vagal Stimulation Model of Contemplative Activity&rdquo;</b>, <i>Frontiers in Human Neuroscience</i> (2018).</li>
+          <li><b>Well supported:</b> that <b>interoception</b> &mdash; the sense of the body&rsquo;s internal state, processed largely in the <b>insular cortex</b> &mdash; is a real and trainable faculty. See <b>A. D. Craig, &ldquo;How do you feel? Interoception&rdquo;</b>, <i>Nature Reviews Neuroscience</i> (2002). This is the nearest modern construct to what cakra meditation actually trains: <b>attention directed to interior bodily regions</b>.</li>
+          <li><b>Plausible, actively researched:</b> the vagal/GABA model of yoga&rsquo;s effects proposed in <b>Streeter et al., &ldquo;Effects of yoga on the autonomic nervous system, gamma-aminobutyric acid, and allostasis&rdquo;</b>, <i>Medical Hypotheses</i> (2012). Explicitly a hypothesis paper.</li>
+          <li><b>Contested:</b> Porges&rsquo; <b>polyvagal theory</b>, widely cited in yoga circles, has been substantively criticised on comparative-anatomy grounds. Cite it with care.</li>
+          <li><b>Not established:</b> that cakras are <b>anatomical structures</b>; that any novel form of energy has been detected; that the AMI device measurements of Hiroshi Motoyama (1978) have been independently replicated. They have not.</li>
+          <li><b>Historically decisive:</b> the correspondence table above was constructed <b>after</b> the anatomy was known, by matching described locations to structures already discovered. That is retrofitting, and it is not evidence &mdash; however satisfying the matches look.</li>
+        </ul>
+        <p><b>The fair conclusion.</b> The cakra locations are <b>regions where interoceptive signal is unusually dense and emotionally salient</b> &mdash; the gut, the heart, the throat, the space behind the brows. Anyone who attends closely to their own interior will find these regions, which is why comparable maps recur in unrelated traditions. That is a real finding about human physiology and attention. <b>It is not a vindication of a subtle-energy physics, and it does not need to be</b> &mdash; the map is useful for what it actually is.</p>
+      </div>
+    </section>
+
+    <!-- ══ ENERGY ══ -->
+    <section class="cs-block" id="energy">
+      <span class="section-label">The Central Question</span>
+      <h2 class="section-title">What Does &ldquo;Moving Energy&rdquo; Actually Mean?</h2>
+
+      <div class="cs-prose">
+        <p>This is the question on which the whole subject turns, and it deserves a direct answer.</p>
+        <p><b>In Ved&#257;nta, <i>pr&#257;&#7751;a</i> is not energy in the physical sense.</b> It is not a fluid, a field, or a quantity that could in principle appear in a conservation law. It is the name of <b>the level of vital function</b> &mdash; the second sheath &mdash; which is inner to the body and outer to the mind. Nothing in the Upani&#7779;ads suggests it is measurable, and the tradition never proposes to measure it.</p>
+        <p>So what could rise? Three answers are available, and they are compatible.</p>
+        <h4>1. What rises is attention</h4>
+        <p>The most defensible reading, and the one that matches practice. To &ldquo;bring energy to the heart centre&rdquo; is, operationally, <b>to place sustained attention in the region of the chest and to keep it there</b>. This is not metaphorical hand-waving: attention directed to a bodily region measurably changes activity in the corresponding interoceptive maps, and changes the felt quality of that region. Everything the practitioner reports is consistent with this and requires nothing further.</p>
+        <h4>2. What rises is the level from which one operates</h4>
+        <p>This is the Ved&#257;ntic reading proper, and it follows directly from Ka&#7789;ha 1.3.10 and G&#299;t&#257; 3.42. The law is: <b>the gross cannot control the subtle; the subtle controls the gross.</b> To &ldquo;move upward&rdquo; is therefore <b>to shift the seat of operation</b> from body, to mind, to intellect, to the Self &mdash; each subtler and therefore governing the last. Nothing travels. What changes is <b>which faculty is in charge.</b></p>
+        <h4>3. What rises is where desire is invested</h4>
+        <p>The most practically useful reading, and the one B&#7771;had&#257;ra&#7751;yaka 4.4.5 licenses: <i>as is one&rsquo;s desire, so is one&rsquo;s resolve; as the resolve, so the action; as the action, so what one becomes.</i> A person is held at a level <b>by what he wants</b>. Ascent is not a transfer of substance up a channel &mdash; it is <b>the maturing of desire</b>, from survival, to pleasure, to power, to love, to truth, to understanding, to the desirelessness that is one&rsquo;s own nature.</p>
+        <p>On all three readings, one thing is constant: <b>there is nothing to push and nowhere to push it.</b> The vertical imagery is a map of subtlety, and up means <i>finer and more governing</i>, not <i>higher in the body</i>.</p>
+      </div>
+
+      <div class="cs-callout">
+        <span class="lbl">A test you can actually apply</span>
+        <p>Ask: <b>what does my mind go to when it is not occupied?</b> Not what I believe, not what I practise &mdash; what it actually goes to, unbidden, in the gap between two tasks. Money and safety; pleasure and the next enjoyment; work and standing; a person; something one has understood and wants to convey; or nothing in particular, restfully. <b>That is where your centre of gravity is</b>, and it is a far more reliable indicator than any sensation felt during practice. Ascent, if it is happening, shows up here first &mdash; and it shows up slowly.</p>
+      </div>
+    </section>
+
+    <!-- ══ CAKRA AND KOŚA ══ -->
+    <section class="cs-block" id="koshas">
+      <span class="section-label">Integration</span>
+      <h2 class="section-title">Cakra, Ko&#347;a, and the Widening of Identity</h2>
+
+      <div class="cs-tw">
+      <table class="cs-dt">
+        <caption>The two maps aligned</caption>
+        <thead><tr><th>Ko&#347;a</th><th>Faculty</th><th>Centres chiefly involved</th><th>Desire</th><th>Area of identification</th></tr></thead>
+        <tbody>
+          <tr><td class="cs-san">Annamaya</td><td>Body</td><td>M&#363;l&#257;dh&#257;ra</td><td>Survival, safety, sufficiency</td><td><b>Narrowest.</b> One body. Others sorted by physical appearance, resemblance, proximity &mdash; race, region, family, tribe</td></tr>
+          <tr><td class="cs-san">Pr&#257;&#7751;amaya</td><td>Vitality</td><td>Sv&#257;dhi&#7779;&#7789;h&#257;na, Ma&#7751;ip&#363;ra</td><td>Pleasure, vigour, effectiveness, achievement</td><td>Those who serve or obstruct one&rsquo;s appetites and aims. Allies and rivals</td></tr>
+          <tr><td class="cs-san">Manomaya</td><td>Mind &mdash; feeling</td><td>An&#257;hata</td><td>Love, belonging, connection</td><td><b>First real widening.</b> Those one feels with &mdash; beyond appearance, but bounded by affection</td></tr>
+          <tr><td class="cs-san">Vij&#241;&#257;namaya</td><td>Intellect &mdash; knowing</td><td>Vi&#347;uddha, &#256;j&#241;&#257;</td><td>Truth, understanding, clarity</td><td>Wider still. Those who share values and understanding, whether or not one likes them or resembles them</td></tr>
+          <tr><td class="cs-san">&#256;nandamaya</td><td>The causal covering</td><td>&#256;j&#241;&#257; &rarr; Sahasr&#257;ra</td><td>The last, subtlest &ldquo;I&rdquo; &mdash; attachment to one&rsquo;s own attainment</td><td>Almost universal, but a knower still stands apart from what is known</td></tr>
+          <tr><td><b>&#256;tman</b></td><td>The Self &mdash; witness</td><td>Sahasr&#257;ra (as goal)</td><td>None. Nothing stands outside</td><td><b>Boundless.</b> The principle common to all. Differences are not denied; identity was simply never located in them</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="cs-prose">
+        <h4>Why going deeper is going wider</h4>
+        <p>This is the structural insight, and the table above is its demonstration. <b>The deeper one goes into oneself, the wider the area over which one can identify</b> &mdash; and the reason is that <b>each successive level is less individuated than the last</b>.</p>
+        <ul>
+          <li><b>Your body is unique.</b> No one else has it. Identify there and your identity is one body wide, and everything else is other.</li>
+          <li><b>Your emotions are not unique.</b> Grief is grief; the fear of loss is the same in every person who has it. Identify at the level of feeling and the boundary moves outward &mdash; you can now recognise yourself in someone who looks nothing like you.</li>
+          <li><b>Understanding is less individuated still.</b> A truth understood is the same truth for anyone who understands it. Identify at the level of the intellect and one can recognise oneself in the dead, the distant and the unlike.</li>
+          <li><b>The Self is not individuated at all.</b> Awareness has no distinguishing features by which one could be marked off from another. Identify there and there is nothing left outside.</li>
+        </ul>
+        <p>This is precisely G&#299;t&#257; 5.18 &mdash; the wise see the same in a br&#257;hma&#7751;a, a cow, an elephant, a dog and an outcaste. &#346;a&#7749;kara is careful about the claim: <b>the sameness is of the Self, not of the forms.</b> The wise are not blind to difference; they simply do not locate identity in it.</p>
+
+        <h4>How the cakra map explains evolution of desire</h4>
+        <p>Read as a hierarchy of desire, the sequence has an internal logic that is genuinely explanatory.</p>
+        <ol>
+          <li><b>Each level is satisfied only by moving up, never by getting more of the same.</b> Enough money never produces security; more pleasure never produces contentment; more achievement never produces sufficiency. The desire at each level is structurally unsatisfiable at that level.</li>
+          <li><b>A lower desire cannot be defeated at its own level.</b> This is G&#299;t&#257; 3.42 exactly: bodily restraint alone will not conquer an appetite. What actually dissolves a desire is <b>the arrival of a more interesting one</b> &mdash; which is why the tradition prescribes cultivation rather than suppression, and why forced abstinence so reliably fails.</li>
+          <li><b>Which is why the ascent must be in order.</b> A person whose survival is genuinely insecure cannot be argued into equanimity; someone starved of affection will not find the intellect satisfying. <b>The lower is not a mistake to be escaped but a foundation to be secured</b> &mdash; the first centre is called <i>&#257;dh&#257;ra</i>, support, for exactly this reason.</li>
+          <li><b>And why the last knot is the hardest.</b> The <i>Rudra-granthi</i> at &#257;j&#241;&#257; is attachment to one&rsquo;s own spiritual attainment &mdash; an &ldquo;I&rdquo; that has given up everything except being the one who has given up everything. It is undetectable from inside, because it wears the appearance of progress.</li>
+        </ol>
+      </div>
+
+      <div class="cs-callout cs-cool">
+        <span class="lbl">The honest relation between the two systems</span>
+        <p>Ved&#257;nta <b>does not require the cakra system</b>. The path of <i>&#347;rava&#7751;a</i>, <i>manana</i> and <i>nididhy&#257;sana</i> proceeds entirely without it, and &#346;a&#7749;kara teaches it nowhere. The cakras belong to <i>up&#257;san&#257;</i> &mdash; meditative practice on a form &mdash; which the tradition regards as <b>preparatory</b>: it steadies and purifies the instrument, and cannot itself produce knowledge of the Self, because that Self is not an object to be attained. <b>The value of the cakra map for a Ved&#257;ntin is diagnostic rather than doctrinal.</b> It gives a vocabulary for locating where one is currently operating and what is holding one there. Used that way it is useful. Used as a physics, it becomes exactly the kind of superimposition Ved&#257;nta exists to remove.</p>
+      </div>
+    </section>
+
+    <!-- ══ PRACTICE ══ -->
+    <section class="cs-block" id="practice">
+      <span class="section-label">Guideline</span>
+      <h2 class="section-title">Moving from the Lower to the Higher</h2>
+      <p class="cs-lede">A staged programme, in the order the tradition gives it. The order is not decorative: each stage supplies the stability the next requires.</p>
+
+      <div class="cs-tw">
+      <table class="cs-dt">
+        <caption>The stages</caption>
+        <thead><tr><th>Stage</th><th>What is being secured</th><th>Practice</th><th>Sign that it is done</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>1. Secure the base</td>
+            <td>M&#363;l&#257;dh&#257;ra &mdash; the <i>annamaya</i> foundation</td>
+            <td>Regular sleep and meals; adequate livelihood; physical safety; standing and grounding &#257;sana; time outdoors. Ordinary, unglamorous life-ordering</td>
+            <td>The mind is not habitually occupied with security. If it is, no further stage will hold</td>
+          </tr>
+          <tr>
+            <td>2. Regulate appetite</td>
+            <td>Sv&#257;dhi&#7779;&#7789;h&#257;na &mdash; moderation, not suppression</td>
+            <td><i>Mit&#257;h&#257;ra</i> &mdash; measured eating; G&#299;t&#257; 6.17&rsquo;s <i>yukta</i> in food, recreation, sleep and waking; hip-opening &#257;sana; noticing the impulse before acting on it</td>
+            <td>Pleasures are enjoyed without being needed. The gap between impulse and action becomes perceptible</td>
+          </tr>
+          <tr>
+            <td>3. Steady the breath</td>
+            <td>Pr&#257;&#7751;amaya &mdash; the bridge between body and mind</td>
+            <td><i>N&#257;&#7693;&#299;-&#347;odhana</i>; slow breathing with exhalation longer than inhalation; ten to twenty minutes daily. This is the one physiologically well-supported technique in the whole system</td>
+            <td>The breath can be lengthened at will, and doing so reliably changes the state of mind</td>
+          </tr>
+          <tr>
+            <td>4. Direct effort outward</td>
+            <td>Ma&#7751;ip&#363;ra &mdash; will placed in service of something beyond itself</td>
+            <td><i>Karma yoga</i>: work done well, with attention to the action and detachment from the result. Core-strengthening and twisting &#257;sana</td>
+            <td>Work is done with full effort and without anxiety about outcome. Failure is instructive rather than devastating</td>
+          </tr>
+          <tr>
+            <td>5. Widen the feeling</td>
+            <td>An&#257;hata &mdash; the <i>manomaya</i> ceiling</td>
+            <td><i>Bhakti</i>; service that brings no credit; deliberate practice of <i>maitr&#299;</i>, <i>karu&#7751;&#257;</i>, <i>mudit&#257;</i>, <i>upek&#7779;&#257;</i> (Yoga S&#363;tra 1.33); backbends and chest-opening &#257;sana</td>
+            <td>Concern extends to people from whom nothing is expected. The circle of the <i>we</i> has enlarged</td>
+          </tr>
+          <tr>
+            <td>6. Speak and hear the truth</td>
+            <td>Vi&#347;uddha &mdash; expression matched to understanding</td>
+            <td><i>Satya</i> in speech; chanting and <i>japa</i>; genuine listening; <i>&#347;rava&#7751;a</i> &mdash; study of the texts under a teacher; inversions and throat-region &#257;sana</td>
+            <td>One says what is seen rather than what is expected, and can be silent without discomfort</td>
+          </tr>
+          <tr>
+            <td>7. Sharpen discrimination</td>
+            <td>&#256;j&#241;&#257; &mdash; <i>vij&#241;&#257;namaya</i> in command</td>
+            <td><i>Manana</i> &mdash; reasoned reflection until doubts are removed; <i>viveka</i> between the real and the apparent; <i>tr&#257;&#7789;aka</i> and one-pointed concentration; forward folds and stillness</td>
+            <td>The intellect governs the emotions rather than rationalising them. Positions are held from understanding, not from preference</td>
+          </tr>
+          <tr>
+            <td>8. Abide</td>
+            <td>Sahasr&#257;ra &mdash; recognition, not attainment</td>
+            <td><i>Nididhy&#257;sana</i> &mdash; sustained dwelling on what has been understood, until it is no longer a conclusion held but the standpoint from which one sees. Seated meditation; <i>&#347;av&#257;sana</i></td>
+            <td>&#298;&#347;&#257;v&#257;sya&rsquo;s criterion: <b>nothing repels</b>. Not an experience &mdash; a settled way of seeing</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="cs-callout cs-warn">
+        <span class="lbl">Four cautions the classical texts insist upon</span>
+        <p><b>Do not force.</b> The ha&#7789;ha texts attach explicit warnings to aggressive practice, and the modern literature on the same phenomena &mdash; intense concentrative practice producing anxiety, derealisation, insomnia or dysregulation &mdash; is now substantial. Vigorous pr&#257;&#7751;&#257;y&#257;ma, breath retention and forceful kriy&#257;s are not to be self-taught, and are contraindicated in pregnancy, uncontrolled hypertension, glaucoma, retinal disease, epilepsy and acute psychiatric illness. <b>Inversions require prior competence and supervision.</b></p>
+        <p><b>Do not skip.</b> Attempting the higher stages while the lower is insecure produces spiritual bypassing &mdash; the appearance of transcendence over an unaddressed foundation.</p>
+        <p><b>Do not measure by sensation.</b> Tingling, heat or light at a bodily location indicates attention and autonomic change, not attainment. The tradition&rsquo;s criteria are behavioural, and given in the last column above.</p>
+        <p><b>Do not go alone.</b> Ha&#7789;ha Yoga Prad&#299;pik&#257; 3.2 makes <i>guru-pras&#257;da</i> a condition in the very verse that introduces the process. This is not deference &mdash; it is that one cannot see one&rsquo;s own third knot.</p>
+      </div>
+    </section>
+
+    <!-- ══ ĀSANA ══ -->
+    <section class="cs-block" id="asana">
+      <span class="section-label">Reference</span>
+      <h2 class="section-title">&#256;sana by Centre</h2>
+
+      <div class="cs-prose">
+        <p><b>How posture is supposed to work &mdash; the honest mechanism.</b> The classical claim is not that a posture pumps energy upward. It is the chain of Ha&#7789;ha Yoga Prad&#299;pik&#257; 2.2: <b>posture steadies the body &rarr; a steady body permits a regulated breath &rarr; a regulated breath steadies the mind.</b> Pata&#241;jali says the same in two words &mdash; <i>sthira-sukham &#257;sanam</i> &mdash; and Sv&#257;tm&#257;r&#257;ma is explicit that ha&#7789;ha exists for the sake of r&#257;ja yoga.</p>
+        <p>What can be said with confidence about each link: postures alter the length and tone of the respiratory muscles and so change what breathing patterns are available; backbends open the thorax and lengthen inhalation, forward folds and gentle compression favour longer exhalation and raise vagal tone; inversions alter baroreceptor loading at the carotid sinus, producing a measurable autonomic response; and sustained attention to a bodily region during a posture is <b>interoceptive training</b>, which is what &ldquo;awareness at the centre&rdquo; operationally amounts to. <b>Nothing further needs to be claimed, and nothing further can be.</b></p>
+        <p>The mapping of specific postures to specific cakras is a <b>modern pedagogical convention</b>, not classical &mdash; the ha&#7789;ha texts assign &#257;sanas to therapeutic effects, not to centres. It is retained here because it is a useful organiser, not because it has textual authority.</p>
+      </div>
+
+      <div class="cs-tw">
+      <table class="cs-dt">
+        <caption>Postures by centre, with what each is doing</caption>
+        <thead><tr><th colspan="2">Posture</th><th>Sanskrit</th><th>Centre</th><th>What it is actually doing</th></tr></thead>
+        <tbody>
+          <tr><td class="gcell"><svg class="glyph"><use href="#g-tada"/></svg></td><td>Mountain</td><td class="cs-san">T&#257;&#7693;&#257;sana</td><td style="color:var(--c1)">M&#363;l&#257;dh&#257;ra</td><td>Establishes vertical alignment and even weight through the feet; the reference posture against which all standing work is judged</td></tr>
+          <tr><td class="gcell"><svg class="glyph"><use href="#g-mala"/></svg></td><td>Garland squat</td><td class="cs-san">M&#257;l&#257;sana</td><td style="color:var(--c1)">M&#363;l&#257;dh&#257;ra</td><td>Deep hip and ankle flexion; engages the pelvic floor and lengthens the lumbar spine; strongly settling</td></tr>
+          <tr><td class="gcell"><svg class="glyph"><use href="#g-vira"/></svg></td><td>Warrior II</td><td class="cs-san">V&#299;rabhadr&#257;sana II</td><td style="color:var(--c1)">M&#363;l&#257;dh&#257;ra</td><td>Sustained isometric load through the legs; builds tolerance for effort and steadiness under strain</td></tr>
+          <tr><td class="gcell"><svg class="glyph"><use href="#g-vrksa"/></svg></td><td>Tree</td><td class="cs-san">V&#7771;k&#7779;&#257;sana</td><td style="color:var(--c1)">M&#363;l&#257;dh&#257;ra</td><td>Single-leg balance; demands continuous proprioceptive correction, which occupies and thereby quiets discursive attention</td></tr>
+          <tr><td class="gcell"><svg class="glyph"><use href="#g-baddha"/></svg></td><td>Bound angle</td><td class="cs-san">Baddha ko&#7751;&#257;sana</td><td style="color:var(--c2)">Sv&#257;dhi&#7779;&#7789;h&#257;na</td><td>Opens the hips and adductors; the classical seated posture for pelvic-region attention</td></tr>
+          <tr><td class="gcell"><svg class="glyph"><use href="#g-setu"/></svg></td><td>Bridge</td><td class="cs-san">Setu bandh&#257;sana</td><td style="color:var(--c2)">Sv&#257;dhi&#7779;&#7789;h&#257;na</td><td>Mild inversion with hip extension; lengthens hip flexors and opens the thorax without strain</td></tr>
+          <tr><td class="gcell"><svg class="glyph"><use href="#g-nava"/></svg></td><td>Boat</td><td class="cs-san">N&#257;v&#257;sana</td><td style="color:var(--c3)">Ma&#7751;ip&#363;ra</td><td>Sustained abdominal engagement at the navel region; increases intra-abdominal pressure and interoceptive signal there</td></tr>
+          <tr><td class="gcell"><svg class="glyph"><use href="#g-dhanu"/></svg></td><td>Bow</td><td class="cs-san">Dhanur&#257;sana</td><td style="color:var(--c3)">Ma&#7751;ip&#363;ra</td><td>Prone backbend with abdominal compression against the floor; strong stimulation of the coeliac plexus region</td></tr>
+          <tr><td class="gcell"><svg class="glyph"><use href="#g-twist"/></svg></td><td>Seated twist</td><td class="cs-san">Ardha matsyendr&#257;sana</td><td style="color:var(--c3)">Ma&#7751;ip&#363;ra</td><td>Axial rotation with visceral compression; restricts and then releases diaphragmatic movement on one side</td></tr>
+          <tr><td class="gcell"><svg class="glyph"><use href="#g-bhuja"/></svg></td><td>Cobra</td><td class="cs-san">Bhuja&#7749;g&#257;sana</td><td style="color:var(--c4)">An&#257;hata</td><td>Thoracic extension; opens the front of the chest and lengthens the available inhalation</td></tr>
+          <tr><td class="gcell"><svg class="glyph"><use href="#g-ustra"/></svg></td><td>Camel</td><td class="cs-san">U&#7779;&#7789;r&#257;sana</td><td style="color:var(--c4)">An&#257;hata</td><td>Deep thoracic extension; markedly increases chest expansion and is often reported as emotionally opening</td></tr>
+          <tr><td class="gcell"><svg class="glyph"><use href="#g-matsya"/></svg></td><td>Fish</td><td class="cs-san">Matsy&#257;sana</td><td style="color:var(--c4)">An&#257;hata &rarr; Vi&#347;uddha</td><td>Chest lifted with the throat extended; the classical counterpose to shoulderstand, bridging the two regions</td></tr>
+          <tr><td class="gcell"><svg class="glyph"><use href="#g-sarva"/></svg></td><td>Shoulderstand</td><td class="cs-san">Sarv&#257;&#7749;g&#257;sana</td><td style="color:var(--c5)">Vi&#347;uddha</td><td>Inversion with chin lock; alters carotid baroreceptor loading and compresses the thyroid region. <b>Requires supervision</b></td></tr>
+          <tr><td class="gcell"><svg class="glyph"><use href="#g-hala"/></svg></td><td>Plough</td><td class="cs-san">Hal&#257;sana</td><td style="color:var(--c5)">Vi&#347;uddha</td><td>Full spinal flexion in inversion; strong cervical loading. <b>Contraindicated with any neck problem</b></td></tr>
+          <tr><td class="gcell"><svg class="glyph"><use href="#g-simha"/></svg></td><td>Lion</td><td class="cs-san">Si&#7745;h&#257;sana</td><td style="color:var(--c5)">Vi&#347;uddha</td><td>Forceful exhalation with tongue extended; releases habitual jaw and throat tension &mdash; more useful than its appearance suggests</td></tr>
+          <tr><td class="gcell"><svg class="glyph"><use href="#g-bala"/></svg></td><td>Child</td><td class="cs-san">B&#257;l&#257;sana</td><td style="color:var(--c6)">&#256;j&#241;&#257;</td><td>Forehead grounded, breath directed into the back body; among the most reliably parasympathetic postures available</td></tr>
+          <tr><td class="gcell"><svg class="glyph"><use href="#g-pascimo"/></svg></td><td>Seated forward fold</td><td class="cs-san">Pa&#347;cimott&#257;n&#257;sana</td><td style="color:var(--c6)">&#256;j&#241;&#257;</td><td>Sustained flexion with a long exhalation; turns attention inward and slows the breath without instruction</td></tr>
+          <tr><td class="gcell"><svg class="glyph"><use href="#g-sirsa"/></svg></td><td>Headstand</td><td class="cs-san">&#346;&#299;r&#7779;&#257;sana</td><td style="color:var(--c6)">&#256;j&#241;&#257; &rarr; Sahasr&#257;ra</td><td>Full inversion. Classically the &ldquo;king of &#257;sanas&rdquo;. <b>Genuinely risky &mdash; not to be attempted without competent instruction, and contraindicated in hypertension, glaucoma and cervical pathology</b></td></tr>
+          <tr><td class="gcell"><svg class="glyph"><use href="#g-padma"/></svg></td><td>Lotus / easy seat</td><td class="cs-san">Padm&#257;sana / Sukh&#257;sana</td><td style="color:var(--c7)">Sahasr&#257;ra</td><td>The actual meditation posture, and the only one Pata&#241;jali is concerned with: a seat that is steady and comfortable enough to be forgotten</td></tr>
+          <tr><td class="gcell"><svg class="glyph"><use href="#g-sava"/></svg></td><td>Corpse</td><td class="cs-san">&#346;av&#257;sana</td><td style="color:var(--c7)">Sahasr&#257;ra</td><td>Complete release with awareness retained &mdash; the practice of being present without doing, which is the whole of <i>nididhy&#257;sana</i> in bodily form</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="cs-tnote">Glyphs are schematic aids to recognition, not instruction in form. Learn postures from a qualified teacher; the inversions in particular carry real risk of cervical and retinal injury when self-taught.</p>
+    </section>
+
+    <!-- ══ VERSES ══ -->
+    <section class="cs-block" id="verses">
+      <span class="section-label">Sources</span>
+      <h2 class="section-title">The Verses</h2>
+      <p class="cs-lede">Sanskrit, transliteration, word-by-word meaning, translation, the essential message, explanation and classical commentary. Click any concept tag to gather related verses.</p>
+      <div id="verseContainer"></div>
+    </section>
+
+    <!-- ══ KEY POINTS ══ -->
+    <section class="cs-block" id="key-points">
+      <span class="section-label">Summary</span>
+      <h2 class="section-title">Key Points at a Glance</h2>
+      <div class="cs-keypoints">
+        <div class="cs-kp"><b>Cakras are not in the physical body</b><span>Woodroffe, who transmitted the material, says so explicitly. They belong to the subtle body and have gross correlates only. <span class="cs-ref">The Serpent Power</span></span></div>
+        <div class="cs-kp"><b>The Upani&#7779;ads have no cakras</b><span>They have n&#257;&#7693;&#299;s, a heart-centre, a channel to the crown and a lotus. The six-cakra system arrives roughly a millennium later. <span class="cs-ref">Ka&#7789;ha 2.3.16</span></span></div>
+        <div class="cs-kp"><b>&#346;a&#7749;kara does not teach it</b><span>The cakra system belongs to Tantra and ha&#7789;ha, absorbed into Vedic idiom by the late Yoga Upani&#7779;ads. <span class="cs-ref">Yoga-c&#363;&#7693;&#257;ma&#7751;i 3</span></span></div>
+        <div class="cs-kp"><b>Six, not seven</b><span>Sahasr&#257;ra is classically the goal, not a station. The rainbow colours are a twentieth-century import. <span class="cs-ref">&#7778;a&#7789;-cakra-nir&#363;pa&#7751;a</span></span></div>
+        <div class="cs-kp"><b>The elements ascend by subtlety</b><span>Earth, water, fire, air, ether &mdash; the strongest internal evidence that the diagram maps subtlety, not anatomy.</span></div>
+        <div class="cs-kp"><b>The subtle governs the gross</b><span>Senses, objects, mind, intellect, Self &mdash; each higher because subtler, and therefore controlling. <span class="cs-ref">Ka&#7789;ha 1.3.10</span></span></div>
+        <div class="cs-kp"><b>A desire cannot be beaten at its own level</b><span>Which is why the G&#299;t&#257; answers the problem of compulsion with the ladder of subtlety, not with restraint. <span class="cs-ref">G&#299;t&#257; 3.42</span></span></div>
+        <div class="cs-kp"><b>Nothing travels upward</b><span>What changes is which faculty governs and where desire is invested. As is the desire, so the resolve, the action, and what one becomes. <span class="cs-ref">B&#7771;had&#257;ra&#7751;yaka 4.4.5</span></span></div>
+        <div class="cs-kp"><b>Breath is the one real handle</b><span>Pr&#257;&#7751;a lies between body and mind, so it is reachable from below and registers above. The best-supported claim in the tradition. <span class="cs-ref">HYP 2.2</span></span></div>
+        <div class="cs-kp"><b>The best biological correlate is interoception</b><span>Cakra meditation is attention directed to interior bodily regions &mdash; a real, trainable faculty seated largely in the insula. <span class="cs-ref">Craig 2002</span></span></div>
+        <div class="cs-kp"><b>The plexus mapping is retrofitted</b><span>Built after the anatomy was known, by matching described locations to structures already discovered. Not evidence. <span class="cs-ref">Vivek&#257;nanda 1896</span></span></div>
+        <div class="cs-kp"><b>Deeper is wider</b><span>Each level inward is less individuated, so the area of identification enlarges: one body, then those one feels with, then those one understands, then all. <span class="cs-ref">G&#299;t&#257; 5.18</span></span></div>
+        <div class="cs-kp"><b>The last knot looks like progress</b><span>Rudra-granthi is attachment to one&rsquo;s own attainment &mdash; an &ldquo;I&rdquo; that has renounced everything except being the renouncer. <span class="cs-ref">HYP 3.2</span></span></div>
+        <div class="cs-kp"><b>The criterion is behavioural</b><span>Not sensation, not visions. Nothing repels &mdash; <i>na vijugupsate</i>. <span class="cs-ref">&#298;&#347;&#257;v&#257;sya 6</span></span></div>
+        <div class="cs-kp"><b>The crown is not a destination</b><span>Than the Puru&#7779;a there is nothing higher. What is ever-present cannot be produced by technique, only recognised. <span class="cs-ref">Ka&#7789;ha 1.3.11</span></span></div>
+        <div class="cs-kp"><b>Ved&#257;nta does not need the map</b><span>&#346;rava&#7751;a, manana and nididhy&#257;sana proceed without it. The cakras are up&#257;san&#257; &mdash; preparatory, and useful diagnostically.</span></div>
+      </div>
+    </section>
+
+    <!-- ══ INDEX ══ -->
+    <section class="cs-block" id="concept-index" style="padding-bottom:60px">
+      <span class="section-label">Reference</span>
+      <h2 class="section-title">Index of Concepts</h2>
+      <p class="cs-lede">Every term used on this page, with its meaning and links to the verses in which it appears.</p>
+      <input id="idxSearch" type="search" placeholder="Filter concepts&hellip;" aria-label="Filter concept index">
+      <div id="idxContainer"></div>
+    </section>
+
+  </div>
+</main>
+
+<a class="cs-top" href="#header" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+      <div class="footer-legal" style="display:flex;gap:20px;flex-wrap:wrap;"><a href="../privacy.html">Privacy Policy</a>
+          <a href="../cookies.html">Cookie Policy</a><a href="../terms.html">Terms of Use</a><a href="../sitemap.html">Sitemap</a></div>
+      <p>&copy; 2026 vedanta.study &mdash; Learn, Live and Share the ancient wisdom</p>
+      <p><a href="../research.html">&larr; Back to Research</a></p>
+    </div>
+  </div>
+</footer>
+
+<script id="data" type="application/json">{"themes":{"anteced":"Upaniṣadic antecedents — the nāḍīs and the heart","hierarchy":"The law of the gross and the subtle","kosha":"The five sheaths","prana":"Prāṇa, breath and mind","tantra":"The cakra and kuṇḍalinī texts","desire":"Desire, and what one becomes","widening":"The widening of identity"},"verses":[{"n":"Kaṭha Upaniṣad 2.3.16","src":"Kaṭha Upaniṣad","theme":"anteced","dev":"शतं चैका च हृदयस्य नाड्यस्तासां मूर्धानमभिनिःसृतैका।\nतयोर्ध्वमायन्नमृतत्वमेति विष्वङ्ङन्या उत्क्रमणे भवन्ति॥","iast":"śataṁ caikā ca hṛdayasya nāḍyas tāsāṁ mūrdhānam abhiniḥsṛtaikā |\ntayordhvam āyann amṛtatvam eti viṣvaṅṅ anyā utkramaṇe bhavanti ||","w":[["śatam ca ekā ca","a hundred and one"],["hṛdayasya","of the heart"],["nāḍyaḥ","channels"],["tāsām","among them"],["mūrdhānam","to the crown of the head"],["abhiniḥsṛtā ekā","one goes forth"],["tayā ūrdhvam āyan","going upward by that"],["amṛtatvam eti","attains immortality"],["viṣvak anyāḥ","the others in all directions"],["utkramaṇe bhavanti","serve for departure"]],"t":"A hundred and one are the channels of the heart; of these one issues forth to the crown. Going upward by that one attains immortality; the others serve for departure in various directions.","msg":"The oldest layer of the tradition already has channels, a heart-centre, and one that goes up to the crown. It has no cakras.","e":"This verse — repeated almost word for word at Chāndogya 8.6.6 — is <b>the genuine Upaniṣadic seed of everything later</b>. Three elements are present: a plurality of &lt;i&gt;nāḍīs&lt;/i&gt;, a centre in the heart, and a single privileged channel rising to the &lt;i&gt;mūrdhan&lt;/i&gt;, the crown, which the later tradition names &lt;i&gt;suṣumṇā&lt;/i&gt;. What is &lt;b&gt;not&lt;/b&gt; present is any system of six or seven cakras, any lotus imagery arranged along the spine, and any &lt;i&gt;kuṇḍalinī&lt;/i&gt;. Śaṅkara's comment on the parallel Chāndogya passage is worth noting: he reads the upward passage as <b>occurring at death for one who has meditated</b>, not as a technique performed in life. <b>This is the honest starting point</b> — the cakra system develops from these materials, but it develops, and it does so much later.","tags":["nāḍī","suṣumṇā","hṛdaya","mūrdhan","amṛtatva","antecedent","upaniṣad"],"comm":"Śaṅkarācārya, commenting on the parallel at Chāndogya 8.6.6, takes the upward passage through the crown as the course of one who has meditated upon the Self, taken at the time of departure; the other channels lead to further embodiment."},{"n":"Muṇḍaka Upaniṣad 2.2.6","src":"Muṇḍaka Upaniṣad","theme":"anteced","dev":"अरा इव रथनाभौ संहता यत्र नाड्यः\nस एषोऽन्तश्चरते बहुधा जायमानः।","iast":"arā iva rathanābhau saṁhatā yatra nāḍyaḥ\nsa eṣo 'ntaś carate bahudhā jāyamānaḥ |","w":[["arāḥ iva","like spokes"],["ratha-nābhau","in the hub of a wheel"],["saṁhatāḥ","gathered together"],["yatra nāḍyaḥ","where the channels"],["saḥ eṣaḥ","that very one"],["antaḥ carate","moves within"],["bahudhā jāyamānaḥ","becoming manifold"]],"t":"Where the channels are gathered together like spokes in the hub of a wheel — there He moves within, becoming manifold.","msg":"A hub with spokes radiating from it. The image that will later become a lotus with petals begins as a wheel.","e":"The word &lt;i&gt;cakra&lt;/i&gt; means <b>wheel</b>, and this verse supplies the image before the term is technical. Nāḍīs converge at a centre as spokes converge at a hub; the Self moves within and appears as many. Two things follow. First, <b>the geometry of the later cakra diagrams is already here</b> — a centre with radiating lines — even though the doctrine is not. Second, the Upaniṣad's interest is squarely metaphysical: the point of the image is not anatomy but &lt;i&gt;bahudhā jāyamānaḥ&lt;/i&gt;, the one appearing as many. Śaṅkara reads the hub as the heart and the moving one as the Self. <b>When the Tantric texts later place lotuses along the spine, they are elaborating a picture the Upaniṣads used to make a point about unity in multiplicity.</b>","tags":["cakra","nāḍī","hṛdaya","upaniṣad","antecedent","bahudhā","unity"],"comm":"Śaṅkarācārya: the hub is the heart, in which the channels meet; and the one who moves within, appearing manifold through the limiting adjuncts, is none other than the Self."},{"n":"Chāndogya Upaniṣad 8.1.1","src":"Chāndogya Upaniṣad","theme":"anteced","dev":"अथ यदिदमस्मिन्ब्रह्मपुरे दहरं पुण्डरीकं वेश्म दहरोऽस्मिन्नन्तराकाशस्तस्मिन्यदन्तस्तदन्वेष्टव्यं तद्वाव विजिज्ञासितव्यम्॥","iast":"atha yad idam asmin brahmapure daharaṁ puṇḍarīkaṁ veśma daharo 'sminn antarākāśas tasmin yad antas tad anveṣṭavyaṁ tad vāva vijijñāsitavyam ||","w":[["asmin brahma-pure","in this city of Brahman (the body)"],["daharam","small"],["puṇḍarīkam veśma","lotus-shaped dwelling"],["daharaḥ antarākāśaḥ","a small space within"],["tasmin yat antaḥ","that which is within it"],["tat anveṣṭavyam","that should be sought"],["tat vāva vijijñāsitavyam","that indeed should be enquired into"]],"t":"In this city of Brahman there is a small lotus-shaped dwelling, and within it a small space. What is within that should be sought; that indeed should be enquired into.","msg":"The lotus appears here, in the heart, as a dwelling for space. It is an object of enquiry, not a place to send energy.","e":"The &lt;b&gt;&lt;i&gt;dahara-vidyā&lt;/i&gt;&lt;/b&gt; is the source of the lotus imagery that the Tantric tradition will later multiply along the spine. Note carefully what the Upaniṣad does with it. The lotus is &lt;b&gt;a locus for meditation and enquiry&lt;/b&gt; — &lt;i&gt;anveṣṭavyam&lt;/i&gt;, &lt;i&gt;vijijñāsitavyam&lt;/i&gt; — and what is sought inside it is not a force but &lt;i&gt;ākāśa&lt;/i&gt;, space, which the text goes on to identify with Brahman itself. Śaṅkara devotes considerable attention to establishing that the small space is not literal ether but the Self. <b>The methodological difference from the cakra literature is real and worth keeping in view</b>: here the lotus is an aid to &lt;i&gt;jñāna&lt;/i&gt;; there it becomes a station in a technique. Both are legitimate, but they are different projects, and conflating them causes most of the confusion in modern accounts.","tags":["dahara-vidyā","hṛdaya","puṇḍarīka","ākāśa","upāsanā","brahman","upaniṣad"],"comm":"Śaṅkarācārya establishes at length that the small space within the lotus of the heart is Brahman itself, and not the elemental ether, since the qualities afterwards attributed to it — freedom from sin, from age, from death and from sorrow — can belong to nothing else."},{"n":"Kaṭha Upaniṣad 1.3.10","src":"Kaṭha Upaniṣad","theme":"hierarchy","dev":"इन्द्रियेभ्यः परा ह्यर्था अर्थेभ्यश्च परं मनः।\nमनसस्तु परा बुद्धिर्बुद्धेरात्मा महान् परः॥","iast":"indriyebhyaḥ parā hy arthā arthebhyaś ca paraṁ manaḥ |\nmanasas tu parā buddhir buddher ātmā mahān paraḥ ||","w":[["indriyebhyaḥ","than the senses"],["parāḥ","higher, subtler"],["arthāḥ","the sense objects"],["arthebhyaḥ ca param manaḥ","and higher than the objects is the mind"],["manasaḥ tu parā buddhiḥ","but higher than the mind is the intellect"],["buddheḥ ātmā mahān paraḥ","higher than the intellect is the great Self"]],"t":"Higher than the senses are the objects; higher than the objects, the mind; higher than the mind, the intellect; and higher than the intellect, the great Self.","msg":"A ladder of subtlety, stated once and for all. Each rung is finer than the one below and governs it.","e":"This verse and the one that follows are <b>the Vedāntic backbone of any ascent doctrine</b>, cakras or otherwise. &lt;i&gt;Para&lt;/i&gt; here means higher in the sense of &lt;b&gt;subtler and therefore governing&lt;/b&gt; — Śaṅkara glosses it as &lt;i&gt;sūkṣmatara&lt;/i&gt;, and the ordering is causal, not merely evaluative. The principle is the one the tradition states as a law: <b>the gross cannot control the subtle; the subtle controls the gross.</b> A body is moved by a mind, a mind is directed by an intellect, and the intellect is illumined by the Self. The practical corollary governs everything on this page. <b>Any real ascent is a change in where one operates from, not a substance travelling upward</b> — and the verse gives the sequence in which that change can occur. Whatever cakras may be, this is the ladder they are a picture of.","tags":["gross-subtle","indriya","manas","buddhi","ātman","hierarchy","sūkṣma","vedānta"],"comm":"Śaṅkarācārya glosses para throughout as sūkṣmatara — subtler — and notes that each is called higher because it is the inner controller of what precedes it, being nearer to the Self."},{"n":"Kaṭha Upaniṣad 1.3.11","src":"Kaṭha Upaniṣad","theme":"hierarchy","dev":"महतः परमव्यक्तमव्यक्तात्पुरुषः परः।\nपुरुषान्न परं किंचित्सा काष्ठा सा परा गतिः॥","iast":"mahataḥ param avyaktam avyaktāt puruṣaḥ paraḥ |\npuruṣān na paraṁ kiṁcit sā kāṣṭhā sā parā gatiḥ ||","w":[["mahataḥ param avyaktam","higher than the great one is the unmanifest"],["avyaktāt puruṣaḥ paraḥ","higher than the unmanifest is the Puruṣa"],["puruṣāt na param kiṁcit","than the Puruṣa there is nothing higher"],["sā kāṣṭhā","that is the limit"],["sā parā gatiḥ","that is the supreme goal"]],"t":"Higher than the great one is the unmanifest; higher than the unmanifest is the Puruṣa. Than the Puruṣa there is nothing higher: that is the limit, that is the supreme goal.","msg":"The ladder has a top, and it is not a state or a location. It is the one who was aware at every rung.","e":"The sequence completes: senses, objects, mind, intellect, &lt;i&gt;mahat&lt;/i&gt;, &lt;i&gt;avyakta&lt;/i&gt;, &lt;i&gt;puruṣa&lt;/i&gt; — and then &lt;b&gt;&lt;i&gt;puruṣān na paraṁ kiṁcit&lt;/i&gt;&lt;/b&gt;, an explicit stop. The word &lt;i&gt;kāṣṭhā&lt;/i&gt; means the finishing post of a race. Two consequences are important for anyone reading cakra literature. First, <b>the goal is not the topmost station but the recognition of what was present throughout</b> — the Self was equally the witness at the level of the senses. Second, since there is nothing beyond it, <b>no technique can produce it</b>; techniques can only remove what obscures it. Śaṅkara is characteristically firm: the Puruṣa is not attained as a new acquisition but realised as one's own nature. <b>Read against the cakra diagrams, this verse is the warning that the crown is a symbol, not a destination.</b>","tags":["puruṣa","avyakta","mahat","kāṣṭhā","parā-gati","hierarchy","vedānta","mokṣa"],"comm":"Śaṅkarācārya: the Puruṣa is called the limit and the supreme goal because, being the innermost Self, there is nothing further to be reached; the seeker does not attain it as something new but ceases to be ignorant of it."},{"n":"Bhagavad Gītā 3.42","src":"Bhagavad Gītā","theme":"hierarchy","dev":"इन्द्रियाणि पराण्याहुरिन्द्रियेभ्यः परं मनः।\nमनसस्तु परा बुद्धिर्यो बुद्धेः परतस्तु सः॥","iast":"indriyāṇi parāṇy āhur indriyebhyaḥ paraṁ manaḥ |\nmanasas tu parā buddhir yo buddheḥ paratas tu saḥ ||","w":[["indriyāṇi parāṇi āhuḥ","the senses, they say, are superior (to the body)"],["indriyebhyaḥ param manaḥ","higher than the senses is the mind"],["manasaḥ tu parā buddhiḥ","higher than the mind is the intellect"],["yaḥ buddheḥ parataḥ tu saḥ","and He who is higher than the intellect is That"]],"t":"The senses, they say, are superior to the body; higher than the senses is the mind; higher than the mind, the intellect; and He who is beyond the intellect is That.","msg":"Body, senses, mind, intellect, Self — the same ladder, given in the Gītā as the instruction for handling desire.","e":"The Gītā restates the Kaṭha hierarchy, and <b>the context is what makes it useful</b>: Kṛṣṇa has just been asked what compels a person to act wrongly against his own will, and has answered &lt;i&gt;kāma&lt;/i&gt;. This verse is the response — <b>you cannot defeat a desire at its own level.</b> The instruction that follows (3.43) is to know the Self as higher than the intellect, steady oneself by that, and so overcome the enemy in the form of desire. Śaṅkara's point in his commentary is precise: the senses are called higher than the body because they are subtler and control it, and the same relation obtains at each step. <b>This is the single most practical statement of the gross-to-subtle law in the whole literature</b>, because it tells you what to do with it: an appetite that will not yield to bodily restraint may yield to emotional understanding, and what resists emotional understanding may yield to clear discrimination.","tags":["gross-subtle","kāma","indriya","manas","buddhi","ātman","hierarchy","vedānta"],"comm":"Śaṅkarācārya: each is said to be higher as being subtler, more internal and pervasive; knowing the Self as beyond even the intellect, one should restrain the self by the Self and slay desire, which is otherwise hard to overcome."},{"n":"Kaṭha Upaniṣad 1.3.3–4","src":"Kaṭha Upaniṣad","theme":"hierarchy","dev":"आत्मानं रथिनं विद्धि शरीरं रथमेव तु।\nबुद्धिं तु सारथिं विद्धि मनः प्रग्रहमेव च॥\nइन्द्रियाणि हयानाहुर्विषयांस्तेषु गोचरान्।","iast":"ātmānaṁ rathinaṁ viddhi śarīraṁ ratham eva tu |\nbuddhiṁ tu sārathiṁ viddhi manaḥ pragraham eva ca ||\nindriyāṇi hayān āhur viṣayāṁs teṣu gocarān |","w":[["ātmānam rathinam viddhi","know the Self to be the rider in the chariot"],["śarīram ratham eva tu","and the body to be the chariot"],["buddhim tu sārathim viddhi","know the intellect to be the charioteer"],["manaḥ pragraham eva ca","and the mind to be the reins"],["indriyāṇi hayān āhuḥ","the senses, they say, are the horses"],["viṣayān teṣu gocarān","and the objects the roads they range over"]],"t":"Know the Self as the rider, the body as the chariot, the intellect as the charioteer and the mind as the reins; the senses are the horses and the objects the roads on which they range.","msg":"Every part has a job. Trouble arises only when the reins are slack and the charioteer is asleep.","e":"The chariot is <b>the most complete diagram of the human being in the Upaniṣads</b>, and it is more useful than any cakra chart for ordinary purposes because it specifies &lt;b&gt;relations&lt;/b&gt; rather than locations. Read it as an operating manual. Horses (senses) are not the problem — a chariot without them goes nowhere. The failure mode is stated in the verses that follow: when the charioteer is undiscriminating and the reins are loose, the horses run wild. <b>What corresponds to 'raising energy' here is simply the charioteer waking up</b> — the intellect resuming its function. Note also that the rider does nothing: the Self &lt;i&gt;owns the journey but does not drive&lt;/i&gt;, which is exactly the &lt;i&gt;sākṣī&lt;/i&gt; doctrine. Śaṅkara stresses that the destination reached depends entirely on the charioteer.","tags":["ratha-kalpanā","ātman","buddhi","manas","indriya","sākṣī","viveka","vedānta"],"comm":"Śaṅkarācārya: he whose charioteer is discriminating and whose reins are held firm reaches the end of the road, the supreme abode of Viṣṇu; he whose charioteer is undiscerning does not reach it, but returns to saṁsāra."},{"n":"Taittirīya Upaniṣad 2.1.1","src":"Taittirīya Upaniṣad","theme":"kosha","dev":"स वा एष पुरुषोऽन्नरसमयः॥","iast":"sa vā eṣa puruṣo 'nnarasamayaḥ ||","w":[["saḥ vai eṣaḥ puruṣaḥ","this person indeed"],["anna-rasa-mayaḥ","is made of the essence of food"]],"t":"This person here is made of the essence of food.","msg":"The outermost sheath is the one made of food. It is named first because it is the one nobody doubts.","e":"The &lt;i&gt;Bhṛgu-vallī&lt;/i&gt;'s <b>pañca-kośa</b> analysis begins with the &lt;i&gt;annamaya&lt;/i&gt;, and its method is &lt;i&gt;adhyāropa-apavāda&lt;/i&gt; — provisional acceptance followed by withdrawal. The body is presented as the Self, then found to be a sheath with something subtler within. Śaṅkara emphasises that the sheaths are called &lt;i&gt;kośa&lt;/i&gt; — scabbard — because each <b>conceals what it contains</b> while also being shaped by it. <b>Two corrections to popular accounts follow.</b> First, the sheaths are not layers stacked like an onion in space; they interpenetrate, and the subtler pervades the grosser. Second — directly relevant here — <b>the cakras of the Tantric texts are not located in the annamaya kośa.</b> They belong to the &lt;i&gt;sūkṣma śarīra&lt;/i&gt;, chiefly at the level of prāṇa and manas, and have gross correlates without being gross structures.","tags":["annamaya-kośa","pañca-kośa","adhyāropa-apavāda","śarīra","anna","vedānta"],"comm":"Śaṅkarācārya: it is called a kośa, a sheath, as a sword is contained within its scabbard; each sheath conceals the Self within, and is to be set aside in turn until the innermost is reached."},{"n":"Taittirīya Upaniṣad 2.2.1","src":"Taittirīya Upaniṣad","theme":"kosha","dev":"तस्माद्वा एतस्मादन्नरसमयात्। अन्योऽन्तर आत्मा प्राणमयः। तेनैष पूर्णः॥","iast":"tasmād vā etasmād annarasamayāt | anyo 'ntara ātmā prāṇamayaḥ | tenaiṣa pūrṇaḥ ||","w":[["tasmāt vai etasmāt","than that indeed"],["anna-rasa-mayāt","the sheath made of food"],["anyaḥ antaraḥ ātmā","there is another, inner self"],["prāṇa-mayaḥ","made of prāṇa"],["tena eṣaḥ pūrṇaḥ","by that this one is filled"]],"t":"Other than and within this sheath made of food is another self, made of prāṇa. By that this one is filled.","msg":"The physical body is filled by something it does not contain. Prāṇa gives the body its shape from inside.","e":"This is <b>where the cakras actually belong</b>. The &lt;i&gt;prāṇamaya kośa&lt;/i&gt; is inner to the physical and pervades it — &lt;i&gt;tena eṣa pūrṇaḥ&lt;/i&gt;, 'by that this one is filled' — and the text explicitly says it takes the same form as the body. The &lt;i&gt;nāḍīs&lt;/i&gt; and &lt;i&gt;cakras&lt;/i&gt; of the yogic literature are described as structures of this sheath and of the &lt;i&gt;manomaya&lt;/i&gt; within it, which is why Woodroffe insisted they are not to be found by dissection. <b>The Upaniṣad also supplies the mechanism the haṭha texts will later exploit</b>: because prāṇa is inner to the body and outer to the mind, it is <b>the one sheath accessible from both sides</b> — reachable through breath from below and affecting mind from above. That single structural fact is the entire rationale of prāṇāyāma, and of āsana as its preparation.","tags":["prāṇamaya-kośa","prāṇa","nāḍī","cakra","sūkṣma-śarīra","pañca-kośa","vedānta"],"comm":"Śaṅkarācārya notes that the prāṇamaya has the same form as the annamaya, as molten metal takes the form of the mould; and that it is inner to it, being subtler and its sustainer."},{"n":"Taittirīya Upaniṣad 2.4.1","src":"Taittirīya Upaniṣad","theme":"kosha","dev":"विज्ञानं यज्ञं तनुते। कर्माणि तनुतेऽपि च।\nविज्ञानं देवाः सर्वे ब्रह्म ज्येष्ठमुपासते॥","iast":"vijñānaṁ yajñaṁ tanute | karmāṇi tanute 'pi ca |\nvijñānaṁ devāḥ sarve brahma jyeṣṭham upāsate ||","w":[["vijñānam","the discriminating faculty, the intellect"],["yajñam tanute","performs sacrifice"],["karmāṇi tanute api ca","and performs all actions"],["devāḥ sarve","all the gods"],["brahma jyeṣṭham","as the eldest Brahman"],["upāsate","worship, meditate upon"]],"t":"The intellect performs the sacrifice, and it performs all actions too. All the gods meditate upon the intellect as the eldest Brahman.","msg":"The intellect is what actually acts. Everything else merely carries out what it has decided.","e":"The &lt;i&gt;vijñānamaya kośa&lt;/i&gt; is the sheath of &lt;b&gt;determination and knowing&lt;/b&gt;, and the Upaniṣad's claim is strong: it is the &lt;i&gt;kartā&lt;/i&gt;, the agent, and the deities themselves worship it as the eldest. In the sequence of sheaths, &lt;i&gt;vijñāna&lt;/i&gt; is inner to &lt;i&gt;manas&lt;/i&gt; — <b>the intellect is subtler than emotion and therefore governs it</b>, which is the same law as Kaṭha 1.3.10. This matters directly for the practical question on this page. A person operating from &lt;i&gt;manomaya&lt;/i&gt; identifies through likes and dislikes; one operating from &lt;i&gt;vijñānamaya&lt;/i&gt; identifies through understanding, values and the nature of things. <b>Moving from the one to the other is a real and describable change</b> — and it is far closer to what the cakra literature means by ascent than any account involving a substance in a tube.","tags":["vijñānamaya-kośa","buddhi","kartṛtva","manomaya-kośa","pañca-kośa","vedānta","viveka"],"comm":"Śaṅkarācārya: vijñāna is here the determinative faculty, the agent in all rites and actions; it is called the eldest Brahman because, among the sheaths so far described, it is the subtlest and nearest to the Self."},{"n":"Praśna Upaniṣad 3.5","src":"Praśna Upaniṣad","theme":"prana","dev":"पायूपस्थेऽपानं चक्षुःश्रोत्रे मुखनासिकाभ्यां प्राणः स्वयं प्रातिष्ठते मध्ये तु समानः॥","iast":"pāyūpasthe 'pānaṁ cakṣuḥśrotre mukhanāsikābhyāṁ prāṇaḥ svayaṁ prātiṣṭhate madhye tu samānaḥ ||","w":[["pāyu-upasthe","in the organs of excretion and generation"],["apānam","apāna is placed"],["cakṣuḥ-śrotre","in the eyes and ears"],["mukha-nāsikābhyām","by mouth and nostrils"],["prāṇaḥ svayam prātiṣṭhate","prāṇa itself is established"],["madhye tu samānaḥ","and in the middle, samāna"]],"t":"Apāna is placed in the organs of excretion and generation; prāṇa itself is established in the eyes, the ears, the mouth and the nostrils; and samāna in the middle.","msg":"Prāṇa is already distributed by region in the Upaniṣads — lower, middle and upper — long before anyone draws a lotus there.","e":"The &lt;i&gt;Praśna&lt;/i&gt;'s account of the five prāṇas gives <b>a genuinely early regional map of vital function</b>: &lt;i&gt;apāna&lt;/i&gt; below, &lt;i&gt;samāna&lt;/i&gt; in the middle, &lt;i&gt;prāṇa&lt;/i&gt; in the head and chest, &lt;i&gt;vyāna&lt;/i&gt; pervading, &lt;i&gt;udāna&lt;/i&gt; rising. The correspondence with the later cakra scheme is real but partial — &lt;b&gt;the regions match, the doctrine does not.&lt;/b&gt; The Praśna is answering a question about what sustains the body, not describing stations of ascent. It is fair to say that the cakra system inherits this regional division of prāṇa; it is not fair to say the cakra system is taught here. <b>The one element that does carry forward intact</b> is the pairing of &lt;i&gt;prāṇa&lt;/i&gt; and &lt;i&gt;apāna&lt;/i&gt;, whose union in the middle region the haṭha texts will make the central mechanism of arousing kuṇḍalinī.","tags":["prāṇa","apāna","samāna","vyāna","udāna","antecedent","upaniṣad","region"],"comm":"Śaṅkarācārya: the vital breath, though one, is spoken of as fivefold by reason of its different functions and seats, as one and the same fire assumes different names according to the offices it performs."},{"n":"Haṭha Yoga Pradīpikā 2.2","src":"Haṭha Yoga Pradīpikā","theme":"prana","dev":"चले वाते चलं चित्तं निश्चले निश्चलं भवेत्।\nयोगी स्थाणुत्वमाप्नोति ततो वायुं निरोधयेत्॥","iast":"cale vāte calaṁ cittaṁ niścale niścalaṁ bhavet |\nyogī sthāṇutvam āpnoti tato vāyuṁ nirodhayet ||","w":[["cale vāte","when the breath moves"],["calam cittam","the mind moves"],["niścale","when it is still"],["niścalam bhavet","it becomes still"],["yogī sthāṇutvam āpnoti","the yogī attains steadiness"],["tataḥ vāyum nirodhayet","therefore one should restrain the breath"]],"t":"When the breath moves the mind moves; when it is still, the mind becomes still. The yogī thereby attains steadiness; therefore one should restrain the breath.","msg":"Breath and mind are coupled. That coupling is the only handle the body gives you on the mind.","e":"This verse is <b>the operative principle of the whole haṭha tradition</b>, and it is also the one claim in that tradition with substantial modern support. The logic is structural and follows from the kośa scheme: the &lt;i&gt;prāṇamaya&lt;/i&gt; lies between body and mind, so it can be reached from the body and will register in the mind. &lt;b&gt;Physiologically this is not mysterious.&lt;/b&gt; Slow nasal breathing with extended exhalation raises vagal tone and shifts autonomic balance toward the parasympathetic; the change is measurable in heart-rate variability and is reliably accompanied by a change in subjective state. <b>What the verse does not license</b> is the inference that any other yogic claim is thereby confirmed. It states one coupling, and that coupling is real. Svātmārāma's own framing is worth noting: he presents haṭha explicitly as <b>preparation for rāja yoga</b>, not as an end.","tags":["prāṇāyāma","citta","vāyu","haṭha-yoga","prāṇamaya-kośa","autonomic","mechanism"],"comm":"Brahmānanda (Jyotsnā) explains that the mind and the vital air are mutually dependent, like water and its wave; hence the restraint of one accomplishes the restraint of the other, and breath is taken as the means because it alone is directly accessible to will."},{"n":"Yoga-cūḍāmaṇi Upaniṣad 3","src":"Yoga Upaniṣads","theme":"tantra","dev":"षट्चक्रं षोडशाधारं त्रिलक्ष्यं व्योमपञ्चकम्।\nसम्यगेतन्न जानाति स योगी नामतो भवेत्॥","iast":"ṣaṭcakraṁ ṣoḍaśādhāraṁ trilakṣyaṁ vyomapañcakam |\nsamyag etan na jānāti sa yogī nāmato bhavet ||","w":[["ṣaṭ-cakram","the six cakras"],["ṣoḍaśa-ādhāram","the sixteen supports"],["tri-lakṣyam","the three objects of concentration"],["vyoma-pañcakam","the five spaces"],["samyak etat na jānāti","does not rightly know this"],["saḥ yogī nāmataḥ bhavet","he is a yogī in name only"]],"t":"The six cakras, the sixteen supports, the three objects of concentration and the five spaces — one who does not rightly know these is a yogī in name only.","msg":"Here the system appears fully formed: six cakras, in a list, as required knowledge. This text is roughly two thousand years younger than the Kaṭha.","e":"This is one of the clearest early statements of the <b>ṣaṭ-cakra system as a settled doctrine</b>, and it belongs to the &lt;i&gt;Yoga Upaniṣads&lt;/i&gt; — a late group, generally dated between the twelfth and sixteenth centuries CE and preserved chiefly in the South Indian Muktikā collection of 108. <b>Dating matters here, and the honest position is straightforward.</b> These texts carry the name Upaniṣad but are not part of the classical corpus commented upon by Śaṅkara; they represent the absorption of Tantric and haṭha material into the Vedāntic idiom. The verse's tone — technical, listing, and dismissive of those who lack the knowledge — is characteristic of the yoga literature rather than of the principal Upaniṣads, which nowhere make such knowledge a qualification. <b>Six cakras are named here, not seven</b>: &lt;i&gt;sahasrāra&lt;/i&gt; is counted separately, as the goal rather than as a station.","tags":["ṣaṭ-cakra","yoga-upaniṣad","dating","sahasrāra","tantra","textual-history"],"note":"The Yoga Upaniṣads are late texts, generally placed between the 12th and 16th centuries CE. They are not among the principal Upaniṣads commented upon by Śaṅkara."},{"n":"Haṭha Yoga Pradīpikā 3.1","src":"Haṭha Yoga Pradīpikā","theme":"tantra","dev":"सशैलवनधात्रीणां यथाधारोऽहिनायकः।\nसर्वेषां योगतन्त्राणां तथाधारो हि कुण्डली॥","iast":"saśailavanadhātrīṇāṁ yathādhāro 'hināyakaḥ |\nsarveṣāṁ yogatantrāṇāṁ tathādhāro hi kuṇḍalī ||","w":[["sa-śaila-vana-dhātrīṇām","of the earth with its mountains and forests"],["yathā ādhāraḥ","as the support is"],["ahi-nāyakaḥ","the lord of serpents (Śeṣa)"],["sarveṣām yoga-tantrāṇām","of all the yogic practices"],["tathā ādhāraḥ hi kuṇḍalī","so indeed is kuṇḍalī the support"]],"t":"As the lord of serpents supports the earth with its mountains and forests, so kuṇḍalī is the support of all yogic practices.","msg":"Kuṇḍalinī is introduced by analogy with a mythological serpent holding up the world. The register is deliberately symbolic.","e":"Svātmārāma's image is worth reading closely, because <b>it tells you what kind of claim is being made</b>. Śeṣa supporting the earth is a cosmological symbol, not a geological proposition, and kuṇḍalī is introduced in exactly that register. The word means 'she who is coiled'; the coiling is at the base, and the imagery of a serpent asleep in three and a half turns comes from this literature and from the Tantric texts behind it, not from the Upaniṣads. <b>The strongest available reading is neither literalist nor dismissive.</b> Something is being described — a reserve of capacity, ordinarily dormant and locally bound — in the only vocabulary the culture had for describing interior states. <b>The error is to treat a symbolic anatomy as a factual one</b>, and Woodroffe, who did more than anyone to transmit this material, said so plainly.","tags":["kuṇḍalinī","haṭha-yoga","symbol","tantra","mūlādhāra","ādhāra"],"comm":"Brahmānanda (Jyotsnā): kuṇḍalī is so called from being coiled; she is said to sleep at the mūlādhāra closing the mouth of the suṣumṇā, and until she is awakened the door of liberation remains shut."},{"n":"Haṭha Yoga Pradīpikā 3.2","src":"Haṭha Yoga Pradīpikā","theme":"tantra","dev":"सुप्ता गुरुप्रसादेन यदा जागर्ति कुण्डली।\nतदा सर्वाणि पद्मानि भिद्यन्ते ग्रन्थयोऽपि च॥","iast":"suptā guruprasādena yadā jāgarti kuṇḍalī |\ntadā sarvāṇi padmāni bhidyante granthayo 'pi ca ||","w":[["suptā","asleep"],["guru-prasādena","by the grace of the teacher"],["yadā jāgarti kuṇḍalī","when kuṇḍalī awakens"],["tadā sarvāṇi padmāni","then all the lotuses"],["bhidyante","are pierced"],["granthayaḥ api ca","and the knots also"]],"t":"When the sleeping kuṇḍalī awakens by the grace of the teacher, then all the lotuses are pierced, and the knots as well.","msg":"Note the condition: by the grace of the teacher. The text does not present this as a self-administered technique.","e":"Three things in this verse are routinely dropped in modern accounts. First, &lt;b&gt;&lt;i&gt;guru-prasādena&lt;/i&gt;&lt;/b&gt; — the classical texts are unanimous that this is undertaken under a qualified teacher, and Svātmārāma states it in the very verse that introduces the process. Second, the &lt;b&gt;&lt;i&gt;granthis&lt;/i&gt;&lt;/b&gt;: three knots — &lt;i&gt;brahma&lt;/i&gt; at the base, &lt;i&gt;viṣṇu&lt;/i&gt; at the heart, &lt;i&gt;rudra&lt;/i&gt; between the brows — which the tradition understands as the deep attachments that hold a person at a given level, respectively to security and habit, to relationship and emotion, and to knowledge and spiritual identity itself. <b>The third knot is the most interesting</b>, because it says that the subtlest attachment is to one's own attainment. Third, the piercing is described as happening &lt;i&gt;to&lt;/i&gt; the practitioner rather than being performed by him. <b>The overwhelming emphasis of the classical texts is on preparation and patience</b>, and they attach explicit warnings to forcing the process.","tags":["kuṇḍalinī","granthi","padma","guru","haṭha-yoga","caution","attachment"],"comm":"Brahmānanda (Jyotsnā): the knots are so named because they bind; while they remain, the vital air cannot pass upward through the suṣumṇā, and the piercing of them is not to be attempted without instruction."},{"n":"Bṛhadāraṇyaka Upaniṣad 4.4.5","src":"Bṛhadāraṇyaka Upaniṣad","theme":"desire","dev":"स यथाकामो भवति तत्क्रतुर्भवति। यत्क्रतुर्भवति तत्कर्म कुरुते। यत्कर्म कुरुते तदभिसंपद्यते॥","iast":"sa yathākāmo bhavati tatkratur bhavati | yatkratur bhavati tatkarma kurute | yatkarma kurute tad abhisaṁpadyate ||","w":[["saḥ yathā-kāmaḥ bhavati","as is his desire"],["tat-kratuḥ bhavati","so is his resolve"],["yat-kratuḥ bhavati","as is his resolve"],["tat-karma kurute","so is the action he performs"],["yat-karma kurute","as is the action he performs"],["tat abhisaṁpadyate","so does he become"]],"t":"As is a person's desire, so is his resolve; as is his resolve, so is the action he performs; as is his action, so does he become.","msg":"Desire, resolve, action, becoming — a four-step chain, and the first step decides the last.","e":"This is <b>the most important verse on this page for anyone who wants to know what 'raising energy' could actually mean.</b> The chain is &lt;i&gt;kāma → kratu → karma → abhisampatti&lt;/i&gt;: what you want shapes what you resolve, which shapes what you do, which shapes what you become. Śaṅkara's comment is decisive — a person &lt;b&gt;becomes&lt;/b&gt; what he has desired, because desire determines the direction of the whole apparatus. <b>Read this against the cakra scheme and the map becomes intelligible without any physics.</b> The ascent through the cakras is, in Vedāntic terms, a <b>relocation of desire</b>: from survival, to pleasure, to power, to relationship, to expression of what is true, to understanding, to the desirelessness that is one's own nature. <b>You do not move energy. You change what you want — and everything downstream follows.</b>","tags":["kāma","kratu","karma","becoming","desire","identification","vedānta","evolution"],"comm":"Śaṅkarācārya: the man of desires transmigrates according to his desire; his resolve follows his desire, his action his resolve, and his attainment his action. Hence desire is the root of the whole transmigratory course."},{"n":"Bhagavad Gītā 2.62–63","src":"Bhagavad Gītā","theme":"desire","dev":"ध्यायतो विषयान्पुंसः सङ्गस्तेषूपजायते।\nसङ्गात्सञ्जायते कामः कामात्क्रोधोऽभिजायते॥\nक्रोधाद्भवति संमोहः संमोहात्स्मृतिविभ्रमः।\nस्मृतिभ्रंशाद् बुद्धिनाशो बुद्धिनाशात्प्रणश्यति॥","iast":"dhyāyato viṣayān puṁsaḥ saṅgas teṣūpajāyate |\nsaṅgāt sañjāyate kāmaḥ kāmāt krodho 'bhijāyate ||\nkrodhād bhavati saṁmohaḥ saṁmohāt smṛtivibhramaḥ |\nsmṛtibhraṁśād buddhināśo buddhināśāt praṇaśyati ||","w":[["dhyāyataḥ viṣayān","for one dwelling on objects"],["saṅgaḥ","attachment"],["upajāyate","arises"],["saṅgāt sañjāyate kāmaḥ","from attachment is born desire"],["kāmāt krodhaḥ abhijāyate","from desire arises anger"],["krodhāt bhavati saṁmohaḥ","from anger comes delusion"],["saṁmohāt smṛti-vibhramaḥ","from delusion, confusion of memory"],["smṛti-bhraṁśāt buddhi-nāśaḥ","from loss of memory, destruction of the intellect"],["buddhi-nāśāt praṇaśyati","and from destruction of the intellect, he perishes"]],"t":"For one who dwells on objects, attachment to them arises; from attachment desire is born, and from desire, anger. From anger comes delusion, from delusion confusion of memory, from confusion of memory the destruction of the intellect — and from that, he is lost.","msg":"Descent has a mechanism too, and it starts with nothing more than dwelling on something.","e":"If Bṛhadāraṇyaka 4.4.5 describes ascent, <b>this describes the fall</b>, and with unusual precision. The first step is not indulgence but &lt;i&gt;dhyāna&lt;/i&gt; — merely dwelling, letting attention rest repeatedly on an object. Everything else follows without further decision. <b>The chain's endpoint is the loss of &lt;i&gt;buddhi&lt;/i&gt;</b> — which, on the hierarchy of Kaṭha 1.3.10, means falling from the governing level to the governed. Śaṅkara notes that anger arises specifically when desire is obstructed, and that the ruin is complete when the intellect, the charioteer, is disabled. <b>The practical consequence for anyone working with the cakra map is exact</b>: the level at which one operates is not held by a single decision but by the <b>habitual direction of attention</b>, and it can be lost by inattention alone. This is why the tradition prescribes daily practice rather than occasional resolve.","tags":["kāma","krodha","saṅga","buddhi-nāśa","smṛti","attention","descent","vedānta"],"comm":"Śaṅkarācārya: dwelling upon objects gives rise to attachment; anger arises when desire is thwarted; and when memory of the teaching is confounded, the intellect is destroyed, and a person then differs in nothing from one who is dead."},{"n":"Bhagavad Gītā 6.5","src":"Bhagavad Gītā","theme":"desire","dev":"उद्धरेदात्मनात्मानं नात्मानमवसादयेत्।\nआत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मनः॥","iast":"uddhared ātmanātmānaṁ nātmānam avasādayet |\nātmaiva hy ātmano bandhur ātmaiva ripur ātmanaḥ ||","w":[["uddharet","one should lift up"],["ātmanā ātmānam","the self by the Self"],["na ātmānam avasādayet","one should not let the self sink"],["ātmā eva hi ātmanaḥ bandhuḥ","for the self alone is the friend of the self"],["ātmā eva ripuḥ ātmanaḥ","and the self alone is its enemy"]],"t":"One should lift oneself up by oneself, and not let oneself sink; for the self alone is the friend of the self, and the self alone its enemy.","msg":"The lifting is done by you, on you, with nothing borrowed. There is no external agency in this operation.","e":"The verse is the Gītā's warrant for <b>self-directed ascent</b>, and Śaṅkara's reading of the two &lt;i&gt;ātman&lt;/i&gt;s is what makes it practical: the self that lifts is <b>the self as governed by the discriminating intellect</b>; the self that is lifted is the self identified with body and senses. The same word is used because it is the same person operating at two levels. <b>This is the clearest available statement of what an ascent through levels actually consists in</b> — not the movement of anything, but one part of the personality taking charge of another. The following verse (6.6) adds the condition: the self is a friend to one who has conquered it, and behaves as an enemy to one who has not. <b>The relevance to the cakra map is direct: whatever the diagrams depict, the work described here is the ordinary and unglamorous business of the higher governing the lower, repeatedly, in the face of habit.</b>","tags":["uddhāra","ātman","viveka","self-effort","abhyāsa","vedānta","hierarchy"],"comm":"Śaṅkarācārya: let a man raise himself by himself, sunk as he is in the ocean of the world; for none other is the friend, and none other the enemy, than one's own self."},{"n":"Īśāvāsya Upaniṣad 6","src":"Īśāvāsya Upaniṣad","theme":"widening","dev":"यस्तु सर्वाणि भूतान्यात्मन्येवानुपश्यति।\nसर्वभूतेषु चात्मानं ततो न विजुगुप्सते॥","iast":"yas tu sarvāṇi bhūtāny ātmany evānupaśyati |\nsarvabhūteṣu cātmānaṁ tato na vijugupsate ||","w":[["yaḥ tu","but one who"],["sarvāṇi bhūtāni","all beings"],["ātmani eva anupaśyati","sees in the Self alone"],["sarva-bhūteṣu ca ātmānam","and the Self in all beings"],["tataḥ na vijugupsate","thereafter does not shrink away, does not feel revulsion"]],"t":"One who sees all beings in the Self alone, and the Self in all beings, thereafter shrinks from nothing.","msg":"The test of a widened identity is stated negatively and unmistakably: nothing repels you any more.","e":"The Upaniṣad supplies <b>a verifiable criterion</b>, which is unusual and valuable. The mark of the widened identification is &lt;i&gt;na vijugupsate&lt;/i&gt; — &lt;b&gt;the absence of recoil&lt;/b&gt;. Śaṅkara glosses &lt;i&gt;jugupsā&lt;/i&gt; as the aversion that arises from seeing another as other; where nothing is other, there is nothing to shrink from. <b>Set against the ladder of identification, this is the summit stated in terms of behaviour rather than experience.</b> One who identifies by physical appearance recoils from bodies unlike his own; one who identifies emotionally recoils from those who feel differently; one who identifies through ideas recoils from those who think differently. <b>Each ascent removes a class of recoil, and the verse names the endpoint as the removal of all of them.</b> This — not any inner phenomenon — is how the tradition proposes to check whether an ascent has occurred.","tags":["identification","ātman","sarva-bhūta","jugupsā","criterion","vedānta","samadarśana"],"comm":"Śaṅkarācārya: aversion arises from perceiving difference; for one who sees the identity of the Self in all beings, there remains nothing separate to be shunned, and therefore no revulsion."},{"n":"Bhagavad Gītā 6.29","src":"Bhagavad Gītā","theme":"widening","dev":"सर्वभूतस्थमात्मानं सर्वभूतानि चात्मनि।\nईक्षते योगयुक्तात्मा सर्वत्र समदर्शनः॥","iast":"sarvabhūtastham ātmānaṁ sarvabhūtāni cātmani |\nīkṣate yogayuktātmā sarvatra samadarśanaḥ ||","w":[["sarva-bhūta-stham ātmānam","the Self abiding in all beings"],["sarva-bhūtāni ca ātmani","and all beings in the Self"],["īkṣate","sees"],["yoga-yukta-ātmā","one whose self is established in yoga"],["sarvatra sama-darśanaḥ","seeing the same everywhere"]],"t":"One whose self is established in yoga sees the Self abiding in all beings and all beings in the Self, seeing the same everywhere.","msg":"Sameness of vision is given as the definition of being established — not as a feeling that visits occasionally.","e":"&lt;b&gt;&lt;i&gt;Sama-darśana&lt;/i&gt;&lt;/b&gt; is the Gītā's term for the widened identification, and the phrasing is careful. It is not that differences vanish — the next verses continue to speak of beings — but that <b>the same principle is recognised in all of them</b>. Śaṅkara insists that this is a matter of &lt;i&gt;darśana&lt;/i&gt;, seeing, that is, of knowledge, not of emotion or effort. <b>The relevance here is that it names the state which the cakra literature symbolises as sahasrāra</b>, and names it functionally: a settled way of seeing. Notice too that it is stated of one already &lt;i&gt;yoga-yukta&lt;/i&gt; — established — so it is a <b>description of arrival, not an instruction for practice</b>. Attempting to manufacture sameness of vision before the intellect is clear produces sentiment rather than insight, which is why the tradition orders the sheaths as it does.","tags":["samadarśana","identification","yoga","ātman","sahasrāra","vedānta","jñāna"],"comm":"Śaṅkarācārya: he sees the Self, one and the same, in all beings from Brahmā down to a clump of grass; this equal vision is the fruit of knowledge and is not attained by any other means."},{"n":"Bhagavad Gītā 5.18","src":"Bhagavad Gītā","theme":"widening","dev":"विद्याविनयसम्पन्ने ब्राह्मणे गवि हस्तिनि।\nशुनि चैव श्वपाके च पण्डिताः समदर्शिनः॥","iast":"vidyāvinayasampanne brāhmaṇe gavi hastini |\nśuni caiva śvapāke ca paṇḍitāḥ samadarśinaḥ ||","w":[["vidyā-vinaya-sampanne","endowed with learning and humility"],["brāhmaṇe","in a brāhmaṇa"],["gavi","in a cow"],["hastini","in an elephant"],["śuni","in a dog"],["śva-pāke ca","and in an outcaste"],["paṇḍitāḥ","the wise"],["sama-darśinaḥ","see the same"]],"t":"In a learned and humble brāhmaṇa, in a cow, an elephant, a dog and an outcaste, the wise see the same.","msg":"The list is deliberately graded from the most honoured to the most despised — and the point is that the grading is irrelevant to what is seen.","e":"The verse is constructed as a provocation, and it repays reading as one. <b>The five examples descend by every social and biological measure the audience held</b>, and the claim is that the wise see the same in all of them. Śaṅkara is careful about what is being claimed: &lt;b&gt;the sameness is of the Self, not of the forms&lt;/b&gt; — the &lt;i&gt;paṇḍita&lt;/i&gt; does not fail to notice that a dog is not a brāhmaṇa, but he does not locate identity in that difference. <b>This is the precise sense in which going deeper is going wider.</b> One who identifies at the level of the body has an identity as narrow as a body; at the level of emotion, as wide as those he feels with; at the level of understanding, as wide as those he can comprehend. <b>At the level of the Self the area of identification has no boundary at all — not because differences are denied, but because identity was never located in them.</b>","tags":["samadarśana","identification","ātman","upādhi","vedānta","jñāna","equality"],"comm":"Śaṅkarācārya: the wise see the same not in the bodies, which differ by nature and by the guṇas, but in the Self, which is untouched by the qualities of its adjuncts, as the sun is unaffected by the vessels of water in which it is reflected."}],"glossary":{"cakra":"Wheel. In the Tantric and haṭha literature, a centre in the subtle body where nāḍīs converge, visualised as a lotus with a fixed number of petals. Not an anatomical structure, and not taught in the principal Upaniṣads.","nāḍī":"Channel. The Upaniṣads count 101 issuing from the heart; the later texts count 72,000, of which iḍā, piṅgalā and suṣumṇā are chief.","suṣumṇā":"The central channel, running from the base to the crown; the one channel through which ascent is said to occur. Its Upaniṣadic antecedent is the single nāḍī of Kaṭha 2.3.16.","iḍā":"The lunar channel, terminating at the left nostril; cooling, associated with the parasympathetic in modern correlations.","piṅgalā":"The solar channel, terminating at the right nostril; heating, associated with the sympathetic in modern correlations.","kuṇḍalinī":"'She who is coiled' — the latent capacity said to rest at the base of the spine. Introduced in the haṭha texts by explicit analogy with mythological imagery.","granthi":"Knot. Three are named — brahma at the base, viṣṇu at the heart, rudra between the brows — understood as the deep attachments that hold a person at a given level.","mūlādhāra":"The root support, at the base of the spine. Four petals, element earth, bīja LAṀ. Associated with survival, security and grounding.","svādhiṣṭhāna":"'Her own abode', at the sacrum. Six petals, element water, bīja VAṀ. Associated with pleasure, procreation and appetite.","maṇipūra":"'City of jewels', at the navel. Ten petals, element fire, bīja RAṀ. Associated with digestion, power, will and achievement.","anāhata":"'Unstruck', at the heart. Twelve petals, element air, bīja YAṀ. Associated with love, relationship and compassion.","viśuddha":"'Purified', at the throat. Sixteen petals, element ether, bīja HAṀ. Associated with expression, speech and truthfulness.","ājñā":"'Command', between the brows. Two petals, beyond the elements, bīja OṀ. Associated with insight, discrimination and intuition.","sahasrāra":"The thousand-petalled lotus at the crown. Counted separately from the six as the goal rather than a station; not itself a cakra in several classical texts.","ṣaṭ-cakra":"The six-cakra system, as distinct from the popular seven. Sahasrāra is classically the goal, not the sixth or seventh station.","padma":"Lotus. The standard image for a cakra, derived from the Upaniṣadic lotus of the heart at Chāndogya 8.1.1.","bīja":"Seed syllable assigned to each cakra for meditative use.","tanmātra":"Subtle element — sound, touch, form, taste, smell — correlated with the cakras from the base upward in reverse order of grossness.","prāṇa":"Vital function; the second sheath. Fivefold as prāṇa, apāna, samāna, vyāna, udāna. Not 'energy' in the physical sense, and not measurable as such.","apāna":"The downward vital function, seated below; its union with prāṇa is the central mechanism of the haṭha texts.","prāṇāyāma":"Regulation of the breath, and through it of prāṇa and mind. The one classical technique with substantial modern physiological support.","pañca-kośa":"The five sheaths — annamaya, prāṇamaya, manomaya, vijñānamaya, ānandamaya — each subtler than and pervading the one before.","annamaya-kośa":"The food sheath; the physical body.","prāṇamaya-kośa":"The vital sheath, inner to the body and outer to the mind. Where the nāḍīs and cakras are located, and the one sheath reachable from both directions.","manomaya-kośa":"The mental sheath — the faculty of feeling, liking and disliking.","vijñānamaya-kośa":"The sheath of the discriminating intellect; the agent in all action, and the level at which values and understanding operate.","ānandamaya-kośa":"The bliss sheath; the causal body, the subtlest covering.","sūkṣma-śarīra":"The subtle body — prāṇa, mind and intellect together. The locus of the cakras.","gross-subtle":"The law that the subtle governs the gross and not the reverse; the basis of the sequence body → mind → intellect → Self.","adhyāropa-apavāda":"The Vedāntic method of provisional superimposition followed by withdrawal, by which the sheaths are taken up and set aside in turn.","upāsanā":"Meditative worship on a form or symbol. The cakra practices belong to this category, not to jñāna.","jñāna":"Direct knowledge of the Self; distinguished in Vedānta from upāsanā, which prepares for it but does not produce it.","kāma":"Desire. The first link in the chain kāma → kratu → karma → becoming.","kratu":"Resolve; the settled intention that follows desire.","samadarśana":"Sameness of vision — recognising the same Self in all beings without denying their differences. The functional criterion of the widened identity.","jugupsā":"Recoil, aversion arising from seeing another as other. Its absence is the Īśāvāsya's test of realisation.","identification":"The area over which one takes something to be oneself. Narrow at the physical level, widening at the emotional and intellectual, boundless at the level of the Self.","sākṣī":"The witness; the Self as that which is aware of every level without being any of them.","upādhi":"Limiting adjunct — body, mind or intellect — through which the one Self appears many.","āsana":"Posture. In Patañjali, sthira-sukham āsanam — steady and comfortable seat; in haṭha, extended to a system of physical postures preparing the body for prāṇāyāma.","bandha":"Lock — mūla, uḍḍīyāna, jālandhara — used in the haṭha texts to direct prāṇa.","haṭha-yoga":"The system of physical and breath practices set out in texts such as the Haṭha Yoga Pradīpikā, presented by its own authors as preparation for rāja yoga.","rāja-yoga":"The meditative yoga of Patañjali, which the haṭha texts name as their own goal.","vagal-tone":"The degree of parasympathetic influence via the vagus nerve, indexed by heart-rate variability. Modifiable by slow breathing, and the best-supported physiological mechanism behind classical prāṇāyāma claims.","interoception":"The sense of the internal state of the body, processed largely in the insular cortex. The nearest modern construct to what cakra practice trains.","autonomic":"Pertaining to the autonomic nervous system, with its sympathetic and parasympathetic divisions; often mapped onto piṅgalā and iḍā respectively."}}</script>
+<script>
+(function(){
+"use strict";
+var DATA=JSON.parse(document.getElementById('data').textContent);
+var box=document.getElementById('verseContainer');
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function slug(n){return 'v-'+n.replace(/[^A-Za-z0-9.]/g,'').replace(/\./g,'-');}
+var html='';
+Object.keys(DATA.themes).forEach(function(th){
+  var list=DATA.verses.filter(function(v){return v.theme===th;});
+  if(!list.length) return;
+  html+='<div class="cs-theme-head">'+esc(DATA.themes[th])+'</div>';
+  list.forEach(function(v){
+    var words=v.w.map(function(x){return '<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>';}).join('');
+    var tags=v.tags.map(function(t){return '<button class="cs-tag" data-tag="'+esc(t)+'">'+esc(t)+'</button>';}).join('');
+    var note=v.note?'<p class="cs-note">'+esc(v.note)+'</p>':'';
+    var comm=v.comm?'<div class="cs-comm"><b>Commentary</b>'+esc(v.comm)+'</div>':'';
+    html+='<article class="cs-verse" id="'+slug(v.n)+'" data-n="'+esc(v.n)+'" data-tags="'+esc(v.tags.join('|'))+'">'
+      +'<div class="cs-verse-meta"><span class="cs-num">'+esc(v.n)+'</span><span class="cs-src">'+esc(v.src)+'</span></div>'
+      +'<div class="cs-dev">'+esc(v.dev)+'</div>'
+      +'<div class="cs-iast">'+esc(v.iast)+'</div>'
+      +'<div class="cs-trans">'+esc(v.t)+'</div>'+note
+      +'<div class="cs-msg"><span class="cs-msg-lbl">The message</span><p>'+v.msg+'</p></div>'
+      +'<details class="cs-sub"><summary>Word-by-word</summary><div class="cs-sub-body"><dl class="cs-words">'+words+'</dl></div></details>'
+      +'<details class="cs-sub"><summary>Explanation</summary><div class="cs-sub-body"><p class="cs-expl">'+v.e+'</p>'+comm+'</div></details>'
+      +'<details class="cs-sub"><summary>Concepts</summary><div class="cs-sub-body"><div class="cs-tag-wrap">'+tags+'</div></div></details>'
+      +'</article>';
+  });
+});
+box.innerHTML=html;
+
+var tagCounts={};
+DATA.verses.forEach(function(v){v.tags.forEach(function(t){tagCounts[t]=(tagCounts[t]||0)+1;});});
+var tagSel=document.getElementById('tagFilter');
+var allTags=Object.keys(tagCounts).sort(function(a,b){return a.localeCompare(b);});
+function addGroup(label,list){
+  if(!list.length) return;
+  var g=document.createElement('optgroup'); g.label=label;
+  list.forEach(function(t){var o=document.createElement('option');o.value=t;o.textContent=t+' ('+tagCounts[t]+')';g.appendChild(o);});
+  tagSel.appendChild(g);
+}
+addGroup('Cross-cutting concepts',allTags.filter(function(t){return tagCounts[t]>1;}));
+addGroup('Appearing in one verse',allTags.filter(function(t){return tagCounts[t]===1;}));
+
+var search=document.getElementById('searchBox'),count=document.getElementById('resultCount');
+var activeF=document.getElementById('activeFilter'),activeFNm=document.getElementById('activeFilterName');
+var activeTag='';
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+function clearMarks(card){
+  card.querySelectorAll('mark').forEach(function(m){m.replaceWith(document.createTextNode(m.textContent));});
+  card.querySelectorAll('.cs-dev,.cs-iast,.cs-trans,.cs-expl,.cs-msg p,dt,dd').forEach(function(el){el.normalize();});
+}
+function markIn(el,q){
+  var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[];
+  while(w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach(function(n){
+    var t=n.textContent,i=norm(t).indexOf(q); if(i<0) return;
+    var mk=document.createElement('mark'); mk.textContent=t.slice(i,i+q.length);
+    var after=document.createTextNode(t.slice(i+q.length));
+    n.textContent=t.slice(0,i);
+    n.parentNode.insertBefore(mk,n.nextSibling);
+    n.parentNode.insertBefore(after,mk.nextSibling);
+  });
+}
+function apply(){
+  var q=norm(search.value.trim()),shown=0;
+  document.querySelectorAll('.cs-verse').forEach(function(card){
+    clearMarks(card);
+    var tagOk=!activeTag||card.dataset.tags.split('|').indexOf(activeTag)>-1;
+    var textOk=true;
+    if(q){textOk=(norm(card.textContent)+' '+norm(card.dataset.n)).indexOf(q)>-1;}
+    var ok=tagOk&&textOk;
+    card.classList.toggle('hidden',!ok);
+    if(ok){shown++;
+      if(q){['.cs-dev','.cs-iast','.cs-trans','.cs-expl','.cs-words','.cs-msg'].forEach(function(sel){
+        var el=card.querySelector(sel); if(el) markIn(el,q);});
+        card.querySelectorAll('details.cs-sub').forEach(function(s){if(s.querySelector('mark')) s.open=true;});
+      }
+    }
+  });
+  document.querySelectorAll('.cs-theme-head').forEach(function(h){
+    var el=h.nextElementSibling,any=false;
+    while(el&&!el.classList.contains('cs-theme-head')){
+      if(el.classList.contains('cs-verse')&&!el.classList.contains('hidden')) any=true;
+      el=el.nextElementSibling;
+    }
+    h.style.display=any?'':'none';
+  });
+  count.textContent=(q||activeTag)?(shown+(shown===1?' verse shown':' verses shown')):'';
+  activeF.style.display=activeTag?'inline-flex':'none';
+  if(activeTag) activeFNm.textContent=activeTag;
+}
+search.addEventListener('input',apply);
+tagSel.addEventListener('change',function(){activeTag=tagSel.value;apply();});
+document.getElementById('clearFilter').addEventListener('click',function(){activeTag='';tagSel.value='';apply();});
+document.addEventListener('click',function(e){
+  var t=e.target.closest('button.cs-tag'); if(!t) return;
+  activeTag=t.dataset.tag; tagSel.value=activeTag; apply();
+  document.getElementById('verses').scrollIntoView();
+});
+document.getElementById('expandAll').addEventListener('click',function(){document.querySelectorAll('details').forEach(function(d){d.open=true;});});
+document.getElementById('collapseAll').addEventListener('click',function(){document.querySelectorAll('details').forEach(function(d){d.open=false;});});
+
+var tagRefs={};
+DATA.verses.forEach(function(v){v.tags.forEach(function(t){(tagRefs[t]=tagRefs[t]||[]).push(v.n);});});
+var idxBox=document.getElementById('idxContainer');
+var concepts=Object.keys(tagRefs).concat(Object.keys(DATA.glossary)).filter(function(v,i,a){return a.indexOf(v)===i;})
+  .sort(function(a,b){return norm(a).localeCompare(norm(b));});
+idxBox.innerHTML=concepts.map(function(c){
+  var refs=(tagRefs[c]||[]).map(function(n){return '<a class="cs-idx-ref" href="#'+slug(n)+'">'+esc(n)+'</a>';}).join('');
+  var def=DATA.glossary[c]?'<p class="cs-idx-def">'+esc(DATA.glossary[c])+'</p>':'';
+  return '<div class="cs-idx-entry" data-c="'+esc(norm(c))+'"><h4>'+esc(c)+'</h4>'+def+'<div class="cs-idx-refs">'+refs+'</div></div>';
+}).join('');
+document.getElementById('idxSearch').addEventListener('input',function(){
+  var q=norm(this.value.trim());
+  idxBox.querySelectorAll('.cs-idx-entry').forEach(function(el){
+    el.style.display=(!q||el.dataset.c.indexOf(q)>-1||norm(el.textContent).indexOf(q)>-1)?'':'none';
+  });
+});
+function openTarget(){
+  var h=location.hash; if(h.indexOf('#v-')!==0) return;
+  var el=document.querySelector(h); if(!el) return;
+  el.querySelectorAll('details.cs-sub').forEach(function(d){d.open=true;});
+  el.scrollIntoView({block:'center'});
+}
+window.addEventListener('hashchange',openTarget); openTarget();
+var header=document.getElementById('header');
+window.addEventListener('scroll',function(){header.classList.toggle('scrolled',window.scrollY>10);});
+var mt=document.getElementById('menuToggle'),nav=document.getElementById('mainNav');
+if(mt) mt.addEventListener('click',function(){var open=nav.classList.toggle('open');mt.setAttribute('aria-expanded',open);});
+})();
+</script>
+<script src="../common/js/cookieconsent.umd.js"></script>
+<script src="../common/js/cookieconsent-init.js"></script>
+<script src="../common/js/main.js"></script>
+</body>
+</html>

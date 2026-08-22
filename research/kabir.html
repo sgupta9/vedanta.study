@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kabīr ke Dohe — a study companion. Authentic sākhīs of Kabir organised by philosophical concept, with Devanagari text, transliteration, word-by-word meaning and translation.">
+  <title>Kabīr ke Dohe — Study Companion | Vedanta Study</title>
+  <link rel="stylesheet" href="../common/css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ── Page-specific: Kabīr Dohe companion ── */
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;500;600&display=swap');
+
+    .dev { font-family: 'Noto Serif Devanagari', var(--font-heading), serif; }
+
+    .doha-controls {
+      position: sticky;
+      top: 68px;
+      z-index: 500;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .doha-controls-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .doha-controls .blog-search-bar { margin-top: 0; flex: 1; min-width: 240px; }
+    .doha-count {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      white-space: nowrap;
+    }
+    .doha-toolbtns { display: flex; gap: 8px; }
+    .doha-toolbtns .btn-ghost { padding: 7px 16px; }
+
+    .cat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .cat-chip {
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      border-radius: 100px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--text-muted);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .cat-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .cat-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--white);
+    }
+    .cat-chip .chip-count { opacity: 0.65; font-size: 0.72rem; margin-left: 4px; }
+
+    .doha-section { margin-bottom: 56px; scroll-margin-top: 140px; }
+    .doha-section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .doha-section-head h2 { font-size: 1.35rem; font-weight: 600; margin: 0; }
+    .doha-section-head .dev-sub { color: var(--accent); font-size: 1.1rem; }
+    .doha-section-head span.sec-count { font-size: 0.85rem; color: var(--text-light); }
+    .doha-section-intro {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      max-width: 760px;
+    }
+
+    /* Accordion card */
+    .doha-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      margin-bottom: 14px;
+      overflow: hidden;
+      transition: box-shadow var(--transition);
+      scroll-margin-top: 150px;
+    }
+    .doha-card:hover { box-shadow: var(--shadow-sm); }
+    .doha-card.open { box-shadow: var(--shadow); }
+
+    .doha-head {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 22px;
+      text-align: left;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .doha-head-main { flex: 1; }
+    .doha-first-line {
+      font-size: 1.12rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .doha-head-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .doha-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 2px 9px;
+      border-radius: 100px;
+    }
+    .doha-tier {
+      font-size: 0.68rem;
+      padding: 2px 9px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      color: var(--text-light);
+      letter-spacing: 0.03em;
+    }
+    .doha-tier.tA { border-color: var(--sattva-color); color: #2E7D32; background: var(--sattva-bg); }
+    .doha-tier.tC { border-color: var(--rajas-color); color: #C62828; background: var(--rajas-bg); }
+    .doha-toggle-icon {
+      flex-shrink: 0;
+      width: 30px; height: 30px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      transition: var(--transition);
+      margin-top: 4px;
+    }
+    .doha-card.open .doha-toggle-icon { transform: rotate(180deg); background: var(--accent-light); color: var(--accent); }
+
+    .doha-body { display: none; padding: 0 22px 24px; }
+    .doha-card.open .doha-body { display: block; }
+
+    .doha-full {
+      background: var(--bg-surface);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 16px;
+    }
+    .doha-full .dev-text {
+      font-size: 1.22rem;
+      line-height: 2;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .doha-full .roman-text {
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .doha-block-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin: 18px 0 10px;
+    }
+    .word-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .word-pair {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 7px;
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 5px 11px;
+      font-size: 0.85rem;
+    }
+    .word-pair .w { font-weight: 500; color: var(--text); }
+    .word-pair .g { color: var(--text-muted); }
+    .word-pair .g::before { content: "· "; color: var(--accent-mid); }
+
+    .doha-translation {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--text);
+    }
+    .doha-note {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: var(--accent-light);
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+    }
+    .doha-note strong { color: var(--accent-dark); }
+    .doha-source {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--text-light);
+    }
+
+    .authenticity-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      margin-bottom: 48px;
+      font-size: 0.92rem;
+      line-height: 1.75;
+      color: var(--text-muted);
+    }
+    .authenticity-panel h3 { margin-bottom: 10px; font-size: 1.15rem; color: var(--text); }
+    .authenticity-panel .tier-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+    .no-results {
+      display: none;
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-light);
+    }
+
+    @media (max-width: 768px) {
+      .doha-controls { top: 68px; }
+      .doha-full .dev-text { font-size: 1.08rem; }
+      .doha-head { padding: 15px 16px; }
+      .doha-body { padding: 0 16px 20px; }
+    }
+  </style>
+  <link rel="stylesheet" href="../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+<body><!-- ── Announcement Bar ─────────────────────────────── -->
+<div class="announcement-bar" id="announcementBar">
+  <span>&#x1F514; Online Vedanta Classes Now Enrolling &mdash;
+    <a href="#" onclick="openModal(); return false;">Know More &rarr;</a>
+  </span>
+  <button class="announcement-close" onclick="closeAnnouncement()" aria-label="Close announcement">&#x2715;</button>
+</div>
+
+<!-- ── Header ──────────────────────────────────────── -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="../research.html" class="nav-link active" data-nav="research">Research</a>
+      <a href="../activity.html" class="nav-link" data-nav="activity">Activity</a>
+      <a href="../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Breathing room below the sticky header before page content begins -->
+<div class="header-spacer" aria-hidden="true"></div>
+
+<div class="page-subnav">
+  <div class="container page-subnav-inner">
+    <span class="page-subnav-crumb"><a href="../research.html">Research</a> / <span>Kabīr ke Dohe</span></span>
+  </div>
+</div>
+<!-- ── Sub-navigation: concept jump links ─────────── -->
+<nav class="page-subnav" aria-label="Doha categories">
+  <div class="container" id="subnavLinks">
+    <span class="subnav-label">Concepts</span>
+    <!-- populated by JS -->
+  </div>
+</nav>
+
+<div class="header-spacer" aria-hidden="true"></div>
+
+<main>
+  <!-- ── Page hero ─────────────────────────────────── -->
+  <section class="page-hero">
+    <div class="container page-hero-inner">
+      <div class="section-label">Study Companion</div>
+      <h1>Kabīr ke Dohe <span class="dev" style="color:var(--accent);">— कबीर की साखियाँ</span></h1>
+      <p>
+        The sākhīs of Kabir (c. 1398–1518), arranged by philosophical concept.
+        Each doha is given in Devanagari, Roman transliteration, word-by-word gloss,
+        translation, and a note on its subtler <span class="dev">निर्गुण</span> import —
+        with its textual attestation marked honestly.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Sticky controls: search / filter / expand ── -->
+  <div class="doha-controls">
+    <div class="container">
+      <div class="doha-controls-inner">
+        <div class="blog-search-bar">
+          <span class="search-icon"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></span>
+          <input type="search" id="dohaSearch" placeholder="Search dohas — Hindi, Roman, tags, meaning… (e.g. माया, guru, ego)" aria-label="Search dohas">
+        </div>
+        <span class="doha-count" id="dohaCount"></span>
+        <div class="doha-toolbtns">
+          <button class="btn btn-ghost" id="expandAll">Expand all</button>
+          <button class="btn btn-ghost" id="collapseAll">Collapse all</button>
+        </div>
+      </div>
+      <div class="cat-chips" id="catChips"></div>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:48px;">
+    <div class="container">
+
+      <!-- ── Authenticity note ── -->
+      <div class="authenticity-panel">
+        <h3><i class="fas fa-scale-balanced" style="color:var(--accent);margin-right:8px;"></i>A note on authenticity</h3>
+        <p>
+          Kabir composed orally; nothing survives in his hand. His verses reach us through three early textual
+          streams — the <em>Bījak</em> (Kabir-panthī east), the <em>Kabīr Granthāvalī</em> (Rajasthani/Dādū-panthī west),
+          and the saloks preserved in the <em>Ādi Granth / Gurū Granth Sāhib</em> (1604) — plus a vast later oral and
+          anthology tradition in which verses were freely attributed to him. Wording varies across all streams;
+          the texts below follow the versions standard in modern Hindi collections. Each doha carries a tier badge:
+        </p>
+        <div class="tier-legend">
+          <span class="doha-tier tA">A · Early textual traditions</span>
+          <span class="doha-tier">B · Later anthologies &amp; oral tradition; attribution traditional</span>
+          <span class="doha-tier tC">C · Attribution doubtful (likely later composition)</span>
+        </div>
+        <p style="margin-top:12px;">
+          Tier A marks verses attested (often with variants) in one or more of the early streams. Tier B verses are
+          universally sung as Kabir's and consistent with his idiom, but lack early manuscript confirmation I can vouch
+          for. Tier C verses circulate under his name yet show a modern idiom. Specific verses can be re-verified
+          against critical editions (Śyāmsundar Dās, P. N. Tivārī, Callewaert) on request.
+        </p>
+      </div>
+
+      <div id="dohaRoot"></div>
+
+      <div class="no-results" id="noResults">
+        <i class="fas fa-wind" style="font-size:1.6rem;margin-bottom:12px;display:block;"></i>
+        No dohas match your search. <span class="dev">जिन खोजा तिन पाइया</span> — try a broader term.
+      </div>
+
+    </div>
+  </section>
+</main>
+<!-- ── Footer ───────────────────────────────────────── -->
+<footer class="footer" id="contact" aria-label="Site footer">
+  <div class="container">
+
+    <!-- Contact Form -->
+    <div class="footer-form-section fade-up">
+      <h3>Get in Touch</h3>
+      <p>
+        Interested in classes, speaking engagements,
+        or just want to connect? Would love to hear from you.
+      </p>
+
+      <form
+        class="contact-form"
+        id="footerContactForm"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+        method="POST"
+        target="hidden_iframe_footer"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="footerName">Name</label>
+          <input type="text" id="footerName" name="entry.1359782157" class="form-input" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMobile">Mobile</label>
+          <input type="tel" id="footerMobile" name="entry.868180908" class="form-input" placeholder="+91 00000 00000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerEmail">Email</label>
+          <input type="email" id="footerEmail" name="entry.1850310232" class="form-input" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMessage">Message</label>
+          <textarea id="footerMessage" name="entry.1412291420" class="form-input" placeholder="Write your message" rows="2" style="resize:vertical;padding-top:12px;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="sr-only" for="footerSubmit">Submit</label>
+          <button type="submit" id="footerSubmit" class="btn btn-accent" style="height:44px;border-radius:8px;white-space:nowrap;">Send Message</button>
+        </div>
+      </form>
+
+      <iframe name="hidden_iframe_footer" style="display:none;"></iframe>
+
+      <div id="footerSuccessMessage" style="display:none;margin-top:16px;">
+        <div style="background:#ecfdf3;color:#027a48;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;">
+          &#10003; Thank you! Your message has been submitted successfully.
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Grid -->
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" aria-label="Vedanta Study">
+          <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+        </a>
+        <p>
+          Bringing the timeless wisdom of Vedanta to modern life. Explore ancient philosophy
+          through writings, lectures, and interactive online classes.
+        </p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="mailto:info.vedanta.study@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../blog.html">Blogs</a></li>
+          <li><a href="../research.html">Research</a></li>
+          <li><a href="../activity.html">Activity</a></li>
+          <li><a href="../about.html">About Sekharendu</a></li>
+          <li><a href="../index.html#classes" onclick="openModal(); return false;">Online Classes</a></li>
+          <li><a href="#" onclick="openLoginModal(); return false;">Login</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
+          <li><a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer">Instagram Reels</a></li>
+          <li><a href="https://vedantaworld.org" target="_blank" rel="noopener noreferrer">Vedanta World</a></li>
+          <li><a href="mailto:info.vedanta.study@gmail.com">info.vedanta.study@gmail.com</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div style="display:flex;gap:20px;">
+        <a href="../privacy.html">Privacy Policy</a>
+          <a href="../cookies.html">Cookie Policy</a>
+        <a href="../terms.html">Terms of Use</a><a href="../sitemap.html">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Modal: Online Class Enquiry ──────────────── -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div class="modal-badge">Online Classes</div>
+    <h3 id="modalTitle">Know More About Classes</h3>
+    <p>Fill in your details and we&rsquo;ll reach out with class schedule, fees, and more.</p>
+
+    <form
+      class="modal-form"
+      id="enquiryForm"
+      action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+      method="POST"
+      target="hidden_iframe"
+    >
+      <input type="text" name="entry.1359782157" placeholder="Your Full Name *" required autocomplete="name">
+      <input type="email" name="entry.1850310232" placeholder="Email Address *" required autocomplete="email">
+      <input type="tel" name="entry.868180908" placeholder="Phone Number *" required autocomplete="tel">
+      <select name="entry.318502905" required aria-label="How did you come to know about us?">
+        <option value="" disabled selected>How did you come to know about us?</option>
+        <option value="Google Ads / Search">Google Ads / Search</option>
+        <option value="Social Media">Social Media</option>
+        <option value="Word-of-mouth">Word-of-mouth</option>
+      </select>
+      <button type="submit" class="btn btn-accent">Submit Enquiry</button>
+    </form>
+
+    <iframe name="hidden_iframe" style="display:none;"></iframe>
+
+    <div class="modal-success" id="successMessage" style="display:none;">
+      <div class="modal-success-icon">&#10003;</div>
+      <h4>Thank you!</h4>
+      <p>We&rsquo;ve received your enquiry and will get back to you within 24 hours.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   Kabīr Dohe — data
+   dev: Devanagari · rom: transliteration · words: [word, gloss]
+   tr: translation · note: subtle meaning · tier: A/B/C · src: attestation
+============================================================ */
+const CATEGORIES = [
+  { id:"guru",     en:"The Guru",                  dev:"गुरु-तत्त्व",
+    intro:"For Kabir the satguru is not a person but the awakening principle — the one who opens the inner eye (locan ughāṛnā) to what was always present." },
+  { id:"smaran",   en:"Remembrance",               dev:"सुमिरन",
+    intro:"Sumiran (smaraṇa) is the heart of Kabir's sādhanā: not mechanical repetition but unbroken inward remembrance — ajapā-jāp." },
+  { id:"man",      en:"The Mind",                  dev:"मन",
+    intro:"The man (mind) is both the knot and the key. Kabir neither suppresses nor indulges it; he asks it to turn." },
+  { id:"maya",     en:"Māyā",                      dev:"माया",
+    intro:"Kabir's māyā is no abstract adhyāsa-doctrine but a living trickster — the sweet, binding power that outlives every body it deceives." },
+  { id:"aham",     en:"Ego & Pride",               dev:"अहंकार",
+    intro:"The 'main' (I) is the one door-blocker. Where the I stands, Hari cannot; the lane of love is too narrow for two." },
+  { id:"kal",      en:"Impermanence & Death",      dev:"काल",
+    intro:"Kāl — time-as-death — grinds all between its two stones. Kabir's urgency is not morbidity but the vairāgya that makes practice immediate." },
+  { id:"prem",     en:"Love & Longing",            dev:"प्रेम-विरह",
+    intro:"Prem is Kabir's supreme pramāṇa: two-and-a-half letters that outweigh all the pothīs. Viraha, its burning absence, is itself the path." },
+  { id:"advaita",  en:"The Indwelling One",        dev:"निर्गुण तत्त्व",
+    intro:"Kabir's nirguṇa non-dualism: pot in water, water in pot; musk in the deer; the drop merged in the sea that can no longer be pointed out." },
+  { id:"vani",     en:"Speech",                    dev:"वाणी",
+    intro:"Speech as sādhanā: the word has no hands or feet, yet it heals and it wounds. Right speech dissolves the āpā (self-conceit) of the speaker first." },
+  { id:"sadhana",  en:"Practice & Patience",       dev:"साधना",
+    intro:"Effort ripens in its own season. The rope of steady abhyāsa marks even stone; the diver, not the shore-sitter, finds the pearl." },
+  { id:"sang",     en:"Company & the Critic",      dev:"संगति",
+    intro:"Satsaṅga heals, kusaṅga afflicts around the clock — and the critic, kept close, is a free soap that cleans without water." },
+  { id:"khandana", en:"Critique of Ritual",        dev:"बाह्याडंबर-खंडन",
+    intro:"Kabir's iconoclasm spares no one — pandit or mullah, stone-worship or loud azān. The target is externalised religion that leaves the mind untouched." },
+  { id:"viveka",   en:"Discernment & Contentment", dev:"विवेक-संतोष",
+    intro:"The fruit of the path: seeing one's own fault first, truth as the highest tapas, and the royal freedom of wanting nothing." }
+];
+
+const DOHAS = [
+/* ─── GURU ─── */
+{ cat:"guru", tags:["guru","govinda","gratitude"], tier:"B", src:"Popular tradition; a variant appears in Granthāvalī collections.",
+  dev:"गुरु गोविन्द दोऊ खड़े, काके लागूं पांय।<br>बलिहारी गुरु आपने, गोविन्द दियो बताय॥",
+  rom:"guru govinda doū khaṛe, kāke lāgūṁ pāṁya, balihārī guru āpane, govinda diyo batāya.",
+  words:[["गुरु","the teacher"],["गोविन्द","Govinda, God"],["दोऊ","both"],["खड़े","standing"],["काके","at whose"],["लागूं पांय","shall I touch feet"],["बलिहारी","I offer myself in gratitude"],["आपने","to my own (guru)"],["दियो बताय","revealed, pointed out"]],
+  tr:"Guru and Govinda both stand before me — whose feet shall I touch first? I offer myself to the Guru, for it was he who revealed Govinda.",
+  note:"The dilemma is rhetorical: <strong>Govinda is not an object found without the guru's pointing-out (upadeśa)</strong>. The verse quietly asserts that revelation, not the revealed, is prior in the order of sādhanā — a vernacular form of the śāstra's guru-vākya as pramāṇa." },
+
+{ cat:"guru", tags:["guru","grace","inner eye"], tier:"A", src:"Kabīr Granthāvalī (guru ko aṅga).",
+  dev:"सतगुरु की महिमा अनंत, अनंत किया उपगार।<br>लोचन अनंत उघाड़िया, अनंत दिखावणहार॥",
+  rom:"sataguru kī mahimā ananta, ananta kiyā upagāra, locana ananta ughāṛiyā, ananta dikhāvaṇahāra.",
+  words:[["सतगुरु","true guru"],["महिमा","glory"],["अनंत","endless, infinite"],["उपगार","benefaction, grace"],["लोचन","eyes"],["उघाड़िया","opened, unveiled"],["दिखावणहार","the one who shows"],["अनंत (दिखाया)","the Infinite (was shown)"]],
+  tr:"Endless is the true guru's glory, endless his grace: he opened the endless eye, and showed me the Endless itself.",
+  note:"Four-fold play on <strong>ananta</strong>: infinite glory, infinite grace, an infinite (inner) eye, and the Infinite shown. The 'endless eye' is the jñāna-cakṣu — the seeing that is not an act of the eyes but their ground." },
+
+{ cat:"guru", tags:["guru","body","amrita"], tier:"B", src:"Later anthologies; attribution traditional.",
+  dev:"यह तन विष की बेलरी, गुरु अमृत की खान।<br>शीश दिये जो गुरु मिले, तो भी सस्ता जान॥",
+  rom:"yaha tana viṣa kī belarī, guru amṛta kī khāna, śīśa diye jo guru mile, to bhī sastā jāna.",
+  words:[["यह तन","this body"],["विष","poison"],["बेलरी","creeper, vine"],["अमृत","nectar of immortality"],["खान","mine, quarry"],["शीश","head"],["दिये","by giving"],["मिले","is obtained"],["सस्ता","cheap"],["जान","know it"]],
+  tr:"This body is a creeper of poison; the guru is a mine of nectar. If the guru is gained at the price of one's head, know it a bargain.",
+  note:"'Giving the head' is Kabir's standing cipher for <strong>surrender of the ahaṅkāra</strong>, not literal death — the same currency demanded at the 'house of love'. Deha (poison-vine) and guru (amṛta) frame mumukṣutva as an exchange of the perishable for the deathless." },
+
+{ cat:"guru", tags:["guru","discipline","potter"], tier:"A", src:"Kabīr Granthāvalī tradition.",
+  dev:"गुरु कुम्हार शिष कुंभ है, गढ़ि-गढ़ि काढ़ै खोट।<br>अंतर हाथ सहार दै, बाहर बाहै चोट॥",
+  rom:"guru kumhāra śiṣa kumbha hai, gaṛhi-gaṛhi kāṛhai khoṭa, antara hātha sahāra dai, bāhara bāhai coṭa.",
+  words:[["कुम्हार","potter"],["शिष","disciple"],["कुंभ","pot"],["गढ़ि-गढ़ि","shaping again and again"],["काढ़ै","removes"],["खोट","flaw, dross"],["अंतर","inside"],["सहार","support"],["दै","gives"],["बाहर","outside"],["बाहै चोट","strikes blows"]],
+  tr:"The guru is the potter, the disciple the pot: shaping and shaping, he beats out the flaws — the hand inside supports, while the outer hand strikes.",
+  note:"The finest image of <strong>severity-with-grace</strong> in the sant tradition: every outer blow (discipline, rebuke, circumstance) is calibrated against an unseen inner support. The disciple who feels only the blows has not yet noticed the hand within." },
+
+/* ─── SUMIRAN ─── */
+{ cat:"smaran", tags:["remembrance","suffering","sukha-dukha"], tier:"B", src:"Standard in all popular collections.",
+  dev:"दुख में सुमिरन सब करैं, सुख में करै न कोय।<br>जो सुख में सुमिरन करै, तो दुख काहे को होय॥",
+  rom:"dukha meṁ sumirana saba karaiṁ, sukha meṁ karai na koya, jo sukha meṁ sumirana karai, to dukha kāhe ko hoya.",
+  words:[["दुख","sorrow"],["सुमिरन","remembrance (smaraṇa)"],["सब करैं","all do"],["सुख","happiness"],["न कोय","no one"],["काहे को","why, for what reason"],["होय","would happen"]],
+  tr:"In sorrow everyone remembers Him; in happiness, no one. If one remembered in happiness, why would sorrow come at all?",
+  note:"Not a bargain ('remember and be spared') but a diagnosis: <strong>dukha is constituted by forgetting</strong>. Where smaraṇa is continuous, events still occur but no longer land as 'my sorrow' — the vismṛti that converts experience into suffering is absent." },
+
+{ cat:"smaran", tags:["rosary","mind","japa"], tier:"B", src:"Standard in popular collections; consistent with Granthāvalī idiom.",
+  dev:"माला फेरत जुग भया, फिरा न मन का फेर।<br>कर का मनका डारि दे, मन का मनका फेर॥",
+  rom:"mālā pherata juga bhayā, phirā na mana kā phera, kara kā manakā ḍāri de, mana kā manakā phera.",
+  words:[["माला","rosary"],["फेरत","turning"],["जुग","an age, aeon"],["भया","has passed"],["फिरा न","did not turn"],["मन का फेर","the mind's turning / delusion"],["कर","hand"],["मनका","bead"],["डारि दे","cast away"],["फेर","turn!"]],
+  tr:"An age has passed turning the rosary, yet the mind's turning has not turned. Drop the bead in the hand — turn the bead of the mind.",
+  note:"Triple śleṣa on <strong>phernā/manakā</strong>: the bead turns, the mind's vṛtti-circuit does not. Kabir does not abolish japa; he relocates it — from kara (hand) to man, from instrument to substrate. Mechanical repetition without citta-parivartana is motion without movement." },
+
+{ cat:"smaran", tags:["remembrance","essence","world-entanglement"], tier:"A", src:"Kabīr Granthāvalī (sumiran ko aṅga), with variants.",
+  dev:"कबीर सुमिरन सार है, और सकल जंजाल।<br>आदि अंत मधि सोधिया, दूजा देखौं काल॥",
+  rom:"kabīra sumirana sāra hai, aura sakala jaṁjāla, ādi anta madhi sodhiyā, dūjā dekhauṁ kāla.",
+  words:[["सुमिरन","remembrance"],["सार","the essence"],["और","all else"],["सकल","entire"],["जंजाल","entanglement, snare"],["आदि","beginning"],["अंत","end"],["मधि","middle"],["सोधिया","I searched, examined"],["दूजा","the second, anything other"],["काल","death / Time"]],
+  tr:"Remembrance alone is the essence, Kabir; all else is entanglement. I searched beginning, middle and end — whatever is 'other' I found to be Death.",
+  note:"The second line is a compressed <strong>anvaya-vyatireka</strong>: examined through all three times, everything dvitīya (second, dual) reveals itself as kāla. An unmistakable vernacular echo of 'dvitīyād vai bhayaṁ bhavati' (Bṛhadāraṇyaka 1.4.2) — from the second comes fear, comes death." },
+
+/* ─── MAN ─── */
+{ cat:"man", tags:["mind","victory","faith"], tier:"B", src:"Universally sung as Kabir's; early attestation uncertain.",
+  dev:"मन के हारे हार है, मन के जीते जीत।<br>कहै कबीर हरि पाइए, मन ही की परतीत॥",
+  rom:"mana ke hāre hāra hai, mana ke jīte jīta, kahai kabīra hari pāie, mana hī kī paratīta.",
+  words:[["मन के हारे","by the mind's defeat"],["हार","defeat"],["जीते","by (its) victory"],["जीत","victory"],["कहै कबीर","says Kabir"],["हरि","Hari"],["पाइए","is attained"],["परतीत","conviction, trust (pratīti)"]],
+  tr:"Defeat lies in the mind's defeat, victory in the mind's victory. Says Kabir: Hari is attained through the mind's own conviction.",
+  note:"<strong>Pratīti</strong> here is stronger than 'faith' — it is the mind's own settled certainty, śraddhā ripened into direct trust. Bondage and mokṣa are both verdicts the mind passes on itself: 'mana eva manuṣyāṇāṁ kāraṇaṁ bandha-mokṣayoḥ'." },
+
+{ cat:"man", tags:["mind","purity","ganga"], tier:"A", src:"Kabīr Granthāvalī (man ko aṅga).",
+  dev:"कबीर मन निर्मल भया, जैसे गंगा नीर।<br>पाछे-पाछे हरि फिरैं, कहत कबीर कबीर॥",
+  rom:"kabīra mana nirmala bhayā, jaise gaṅgā nīra, pāche-pāche hari phiraiṁ, kahata kabīra kabīra.",
+  words:[["मन","mind"],["निर्मल","stainless, pure"],["भया","became"],["जैसे","like"],["गंगा नीर","Ganga water"],["पाछे-पाछे","behind, following after"],["हरि","Hari"],["फिरैं","wanders"],["कहत","calling"],["कबीर कबीर","'Kabir! Kabir!'"]],
+  tr:"When the mind became stainless as Ganga water, Hari himself began wandering behind me, calling 'Kabir, Kabir!'",
+  note:"A deliberate, playful <strong>inversion of the seeker–sought relation</strong>: purity does not earn God; it removes the opacity by which He seemed distant, whereupon the pursuit reverses. Citta-śuddhi is the whole of sādhanā; the 'finding' is not an act at all." },
+
+{ cat:"man", tags:["hypocrisy","crow","heron"], tier:"B", src:"Popular collections.",
+  dev:"मन मैला तन ऊजरा, बगुला कपटी अंग।<br>तासों तो कौआ भला, तन मन एकहि रंग॥",
+  rom:"mana mailā tana ūjarā, bagulā kapaṭī aṅga, tāsoṁ to kauā bhalā, tana mana ekahi raṅga.",
+  words:[["मैला","dirty"],["तन","body"],["ऊजरा","white, clean"],["बगुला","heron"],["कपटी","deceitful"],["अंग","in body / by nature"],["तासों","than that"],["कौआ","crow"],["भला","better"],["एकहि रंग","one single colour"]],
+  tr:"Mind filthy, body white — the heron is deceit embodied. Better than it the crow, whose body and mind are one colour.",
+  note:"The heron stands motionless like a meditating sādhu — to spear fish. Kabir's standard for authenticity is not purity but <strong>congruence</strong>: the transparently dark crow outranks the ostentatiously white hypocrite. Ārjava (straightness) before śaucam." },
+
+/* ─── MĀYĀ ─── */
+{ cat:"maya", tags:["maya","desire","trishna"], tier:"B", src:"Popular collections; idiom consistent with Kabir.",
+  dev:"माया मरी न मन मरा, मर-मर गए शरीर।<br>आशा तृष्णा ना मरी, कह गए दास कबीर॥",
+  rom:"māyā marī na mana marā, mara-mara gae śarīra, āśā tṛṣṇā nā marī, kaha gae dāsa kabīra.",
+  words:[["माया","māyā"],["मरी न","did not die"],["मन","mind"],["मर-मर गए","died and died away"],["शरीर","bodies"],["आशा","hope, expectation"],["तृष्णा","craving, thirst"],["कह गए","said (and departed)"],["दास","servant"]],
+  tr:"Māyā did not die, nor did the mind die — only bodies died, again and again. Hope and craving never died: so spoke and departed the servant Kabir.",
+  note:"A precise vernacular statement of <strong>saṁsāra as vāsanā-continuity</strong>: what transmigrates is not a soul-thing but the undying āśā-tṛṣṇā complex. Death solves nothing, because the dying part was never the problem." },
+
+{ cat:"maya", tags:["maya","snare","liberation"], tier:"A", src:"Kabīr Granthāvalī (māyā ko aṅga).",
+  dev:"कबीर माया पापणी, फंद ले बैठी हाटि।<br>सब जग तौ फंदै पड़्या, गया कबीरा काटि॥",
+  rom:"kabīra māyā pāpaṇī, phanda le baiṭhī hāṭi, saba jaga tau phandai paṛyā, gayā kabīrā kāṭi.",
+  words:[["पापणी","the sinful one, temptress"],["फंद","noose, snare"],["ले","holding"],["बैठी","sits"],["हाटि","in the market"],["सब जग","the whole world"],["फंदै पड़्या","fell into the noose"],["गया काटि","went, having cut (it)"]],
+  tr:"Māyā the temptress sits in the market-place, noose in hand. The whole world fell into the noose — Kabir cut it and walked away.",
+  note:"Māyā trades in the open <strong>bazaar of ordinary life</strong> — not in some metaphysical elsewhere. The noose is offered, not thrown; the world's fall is participation. 'Cutting' (kāṭi) rather than 'escaping' matters: the bond is severed by viveka, not outrun by renunciation of place." },
+
+{ cat:"maya", tags:["maya","moth","lamp"], tier:"A", src:"Granthāvalī tradition, with variants.",
+  dev:"माया दीपक नर पतंग, भ्रमि-भ्रमि इवैं पड़ंत।<br>कहै कबीर गुरु ग्यान तें, एक आध उबरंत॥",
+  rom:"māyā dīpaka nara pataṅga, bhrami-bhrami ivaiṁ paṛanta, kahai kabīra guru gyāna teṁ, eka ādha ubaranta.",
+  words:[["दीपक","lamp"],["नर","man"],["पतंग","moth"],["भ्रमि-भ्रमि","circling in delusion"],["इवैं","thus"],["पड़ंत","falls"],["गुरु ग्यान तें","through the guru's knowledge"],["एक आध","one or maybe half (a rare one)"],["उबरंत","is saved"]],
+  tr:"Māyā is the lamp, man the moth — circling and circling, thus he falls in. Says Kabir: by the guru's knowledge, barely one — or half a one — escapes.",
+  note:"The moth is not pushed into the flame; it is <strong>drawn by what it takes for light</strong> — māyā deceives precisely by resembling the luminous. 'Eka ādha' (one-and-a-half, a scant few) is Kabir's dry census of the liberated: 'manuṣyāṇāṁ sahasreṣu…' in market Hindi." },
+
+/* ─── AHAṄKĀRA ─── */
+{ cat:"aham", tags:["ego","I","love-lane","advaita"], tier:"A", src:"Granthāvalī; a close variant among the Ādi Granth saloks ('jab ham hote tab tū nāhī').",
+  dev:"जब मैं था तब हरि नहीं, अब हरि हैं मैं नाहिं।<br>प्रेम गली अति सांकरी, तामें दो न समाहिं॥",
+  rom:"jaba maiṁ thā taba hari nahīṁ, aba hari haiṁ maiṁ nāhiṁ, prema galī ati sāṁkarī, tāmeṁ do na samāhiṁ.",
+  words:[["जब","when"],["मैं","the 'I'"],["था","existed"],["तब","then"],["हरि नहीं","Hari was not (visible)"],["अब","now"],["मैं नाहिं","the 'I' is not"],["प्रेम गली","the lane of love"],["अति सांकरी","exceedingly narrow"],["तामें","in it"],["दो","two"],["न समाहिं","cannot fit"]],
+  tr:"When 'I' was, Hari was not; now Hari is, and 'I' am not. The lane of love is so very narrow — two cannot pass within it.",
+  note:"The clearest <strong>advaita-sūtra in the entire Kabir corpus</strong>: the I and the Lord are not co-present rivals but mutually exclusive appearances of one fact. Note that neither 'defeats' the other — the alternation is of recognition, not of combat. Bādha, not vadha." },
+
+{ cat:"aham", tags:["pride","greatness","palm-tree"], tier:"B", src:"Popular collections.",
+  dev:"बड़ा हुआ तो क्या हुआ, जैसे पेड़ खजूर।<br>पंथी को छाया नहीं, फल लागे अति दूर॥",
+  rom:"baṛā huā to kyā huā, jaise peṛa khajūra, panthī ko chāyā nahīṁ, phala lāge ati dūra.",
+  words:[["बड़ा हुआ","became great/big"],["तो क्या हुआ","so what of it"],["खजूर","date-palm"],["पंथी","traveller"],["छाया","shade"],["फल","fruit"],["लागे","hangs"],["अति दूर","far out of reach"]],
+  tr:"So you grew great — what of it? Like the date-palm: no shade for the traveller, and its fruit hangs far out of reach.",
+  note:"Greatness is audited by a single measure: <strong>availability</strong>. Height that shelters no one and nourishes no one is mere elevation. The implicit contrast is the low, spreading tree — the sant whose shade is common property." },
+
+{ cat:"aham", tags:["birth","caste","conduct"], tier:"B", src:"Popular collections; theme pervasive in early Kabir.",
+  dev:"ऊंचे कुल का जनमिया, जे करनी ऊंच न होय।<br>सुबरन कलश सुरा भरा, साधू निंदा सोय॥",
+  rom:"ūṁce kula kā janamiyā, je karanī ūṁca na hoya, subarana kalaśa surā bharā, sādhū nindā soya.",
+  words:[["ऊंचे कुल","high family/caste"],["जनमिया","born"],["जे","if"],["करनी","conduct, deeds"],["ऊंच न होय","is not high"],["सुबरन","gold"],["कलश","pitcher"],["सुरा","liquor"],["भरा","filled"],["साधू","the sages"],["निंदा","censure"],["सोय","that (very thing)"]],
+  tr:"Born of a high family — but if the conduct is not high? A golden pitcher filled with liquor: that is what the sages censure.",
+  note:"Kabir's anti-caste polemic in a single figure: <strong>the vessel confers nothing on the content</strong>. Janma is the metal, karaṇī the liquid; only the second is drunk. The golden kalash, ritually auspicious, becomes the very emblem of impurity when filled wrongly." },
+
+{ cat:"aham", tags:["pride","mansion","mortality"], tier:"A", src:"Granthāvalī tradition (garv ko aṅga).",
+  dev:"कबीरा गर्व न कीजिए, ऊंचा देखि आवास।<br>काल्हि परौं भुइं लेटना, ऊपर जमसी घास॥",
+  rom:"kabīrā garva na kījie, ūṁcā dekhi āvāsa, kālhi parauṁ bhuiṁ leṭanā, ūpara jamasī ghāsa.",
+  words:[["गर्व","pride"],["न कीजिए","do not indulge"],["ऊंचा","tall"],["देखि","seeing"],["आवास","mansion, dwelling"],["काल्हि परौं","tomorrow or the day after"],["भुइं","on the ground/earth"],["लेटना","you must lie"],["ऊपर","above"],["जमसी","will sprout"],["घास","grass"]],
+  tr:"Take no pride, Kabir, in the sight of your tall mansion. Tomorrow or the day after you lie in the earth, and grass will sprout above you.",
+  note:"The mansion and the grave are the <strong>same vertical axis read in two tenses</strong>. Kabir's memento mori is spatial: the higher the āvās, the more pointed the coming horizontality. Anitya-bhāvanā as architecture criticism." },
+
+/* ─── KĀL ─── */
+{ cat:"kal", tags:["urgency","now","procrastination"], tier:"B", src:"Universal in popular tradition.",
+  dev:"काल करे सो आज कर, आज करे सो अब।<br>पल में परलय होएगी, बहुरि करेगा कब॥",
+  rom:"kāla kare so āja kara, āja kare so aba, pala meṁ paralaya hoegī, bahuri karegā kaba.",
+  words:[["काल","tomorrow"],["करे","(what you) would do"],["आज","today"],["कर","do"],["अब","now"],["पल में","in a moment"],["परलय","dissolution (pralaya)"],["होएगी","will occur"],["बहुरि","afterwards, again"],["कब","when?"]],
+  tr:"What you would do tomorrow, do today; what today, do now. In a moment comes the dissolution — afterwards, when will you do it?",
+  note:"The pun is severe: <strong>kāl means both 'tomorrow' and 'Death'</strong> — deferring to tomorrow is deferring to Death. Pralaya here is personal, not cosmic: the world genuinely ends 'in a moment' for the one who dies. Sādhanā admits no future tense." },
+
+{ cat:"kal", tags:["death","equality","king-beggar"], tier:"B", src:"Popular collections.",
+  dev:"आए हैं सो जाएंगे, राजा रंक फकीर।<br>इक सिंहासन चढ़ि चले, इक बंधे जंजीर॥",
+  rom:"āe haiṁ so jāeṁge, rājā raṅka phakīra, ika siṁhāsana caṛhi cale, ika baṁdhe jaṁjīra.",
+  words:[["आए हैं","those who have come"],["सो","they"],["जाएंगे","will go"],["राजा","king"],["रंक","pauper"],["फकीर","mendicant"],["इक","one"],["सिंहासन चढ़ि","mounted on a throne"],["चले","departs"],["बंधे जंजीर","bound in chains"]],
+  tr:"All who have come will go — king, pauper, fakir. One departs mounted on a throne, one bound in chains.",
+  note:"Departure is universal; only the <strong>upholstery of the exit differs</strong>. Throne and chain are equally conveyances out. The fakir is listed with king and pauper deliberately: even the renunciant's role is a costume for the same journey." },
+
+{ cat:"kal", tags:["clay","potter","reversal"], tier:"B", src:"Popular collections.",
+  dev:"माटी कहे कुम्हार से, तू क्या रौंदे मोय।<br>एक दिन ऐसा आएगा, मैं रौंदूंगी तोय॥",
+  rom:"māṭī kahe kumhāra se, tū kyā rauṁde moya, eka dina aisā āegā, maiṁ rauṁdūṁgī toya.",
+  words:[["माटी","clay, earth"],["कहे","says"],["कुम्हार","potter"],["तू","you"],["क्या रौंदे","why do you trample"],["मोय","me"],["एक दिन","one day"],["ऐसा आएगा","such will come"],["रौंदूंगी","I shall knead/trample"],["तोय","you"]],
+  tr:"The clay says to the potter: why do you trample me? A day will come when I shall knead you.",
+  note:"Perfect <strong>viparyaya</strong>: agent and material trade places across time. The potter's mastery over earth is a short lease from the earth itself. Beneath the humour lies the pañcabhūta doctrine — the body is borrowed soil, already spoken for." },
+
+{ cat:"kal", tags:["mill","time","grinding"], tier:"B", src:"Popular tradition; paired with a famous Kabir-panthī rejoinder about the axle.",
+  dev:"चलती चक्की देख के, दिया कबीरा रोय।<br>दो पाटन के बीच में, साबुत बचा न कोय॥",
+  rom:"calatī cakkī dekha ke, diyā kabīrā roya, do pāṭana ke bīca meṁ, sābuta bacā na koya.",
+  words:[["चलती","turning, moving"],["चक्की","grindstone, mill"],["देख के","having seen"],["दिया रोय","burst into weeping"],["दो पाटन","the two stones"],["बीच में","between"],["साबुत","whole, intact"],["बचा न कोय","none remained"]],
+  tr:"Seeing the turning mill, Kabir wept: between the two stones, nothing remains whole.",
+  note:"The stones are read as <strong>heaven-and-earth, birth-and-death, the dvandvas</strong> — every pair of opposites grinds what stands between. The tradition's own answer (attributed to Kamāl) completes it: the grain that stays close to the axle-pole (the still centre, the ātman) escapes unground." },
+
+{ cat:"kal", tags:["wasted life","diamond","sleep"], tier:"B", src:"Popular collections.",
+  dev:"रात गंवाई सोय के, दिवस गंवाया खाय।<br>हीरा जनम अमोल था, कौड़ी बदले जाय॥",
+  rom:"rāta gaṁvāī soya ke, divasa gaṁvāyā khāya, hīrā janama amola thā, kauṛī badale jāya.",
+  words:[["रात","night"],["गंवाई","wasted"],["सोय के","in sleeping"],["दिवस","day"],["खाय","in eating"],["हीरा","diamond"],["जनम","birth, life"],["अमोल","priceless"],["कौड़ी","a cowrie-shell (trifle)"],["बदले","in exchange for"],["जाय","goes, is lost"]],
+  tr:"The night squandered in sleep, the day squandered in eating: this birth was a priceless diamond, and it goes for a cowrie.",
+  note:"Not asceticism against food and sleep, but <strong>accounting</strong>: a life spent wholly on body-maintenance is capital consumed as expense. The durlabhaṁ mānuṣaṁ janma of the śāstras, priced in bazaar units — hīrā against kauṛī." },
+
+/* ─── PREM ─── */
+{ cat:"prem", tags:["love","learning","pandit"], tier:"A", src:"Attested across the Kabir traditions with variants; among his most anthologised sākhīs.",
+  dev:"पोथी पढ़ि-पढ़ि जग मुआ, पंडित भया न कोय।<br>ढाई आखर प्रेम का, पढ़े सो पंडित होय॥",
+  rom:"pothī paṛhi-paṛhi jaga muā, paṁḍita bhayā na koya, ḍhāī ākhara prema kā, paṛhe so paṁḍita hoya.",
+  words:[["पोथी","tome, scripture-book"],["पढ़ि-पढ़ि","reading and reading"],["जग","the world"],["मुआ","died"],["पंडित","learned one"],["भया न कोय","none became"],["ढाई आखर","two-and-a-half letters"],["प्रेम","love (pre-ma)"],["पढ़े सो","who reads that"],["होय","becomes"]],
+  tr:"Reading tome upon tome the world died, and none became learned. Who reads the two-and-a-half letters of love — he is the pandit.",
+  note:"'Ḍhāī ākhar': the word प्रेम counts as two full letters and a half (the conjunct). The jibe is epistemological — <strong>parokṣa-jñāna multiplied is still parokṣa</strong>; one syllable-and-a-half of aparokṣa outweighs the library. Kabir does not oppose knowing; he opposes knowing-about." },
+
+{ cat:"prem", tags:["love","price","head"], tier:"A", src:"Granthāvalī tradition.",
+  dev:"प्रेम न बाड़ी ऊपजै, प्रेम न हाट बिकाय।<br>राजा परजा जेहि रुचै, सीस देइ ले जाय॥",
+  rom:"prema na bāṛī ūpajai, prema na hāṭa bikāya, rājā parajā jehi rucai, sīsa dei le jāya.",
+  words:[["बाड़ी","garden, field"],["ऊपजै","grows, is produced"],["हाट","market"],["बिकाय","is sold"],["राजा","king"],["परजा","subject, commoner"],["जेहि रुचै","whoever desires it"],["सीस","head"],["देइ","giving"],["ले जाय","may take it away"]],
+  tr:"Love grows in no garden, love is sold in no market. King or commoner, whoever desires it may carry it away — by giving his head.",
+  note:"Love is outside both <strong>production and exchange</strong> — the two economies by which everything else is obtained. Its sole currency is the ahaṅkāra itself, and the price is flat: king and commoner pay identically. The one radically egalitarian commodity." },
+
+{ cat:"prem", tags:["love","surrender","house"], tier:"B", src:"Popular tradition.",
+  dev:"यह तो घर है प्रेम का, खाला का घर नाहिं।<br>सीस उतारे भुइं धरे, तब पैठे घर माहिं॥",
+  rom:"yaha to ghara hai prema kā, khālā kā ghara nāhiṁ, sīsa utāre bhuiṁ dhare, taba paiṭhe ghara māhiṁ.",
+  words:[["घर","house"],["प्रेम का","of love"],["खाला","maternal aunt"],["नाहिं","it is not"],["सीस","head"],["उतारे","having removed"],["भुइं धरे","placed on the ground"],["तब","then only"],["पैठे","one enters"],["माहिं","within"]],
+  tr:"This is the house of love, not your aunt's house. Take off your head, set it on the ground — then enter within.",
+  note:"'Khālā kā ghar' — the aunt's house where a child strolls in with full familiarity and zero cost. The doorway of prem has a <strong>height restriction of exactly zero egos</strong>. As with the guru-doha, the head is the price at every real threshold in Kabir." },
+
+{ cat:"prem", tags:["viraha","serpent","madness"], tier:"A", src:"Kabīr Granthāvalī (viraha ko aṅga).",
+  dev:"बिरह भुवंगम तन बसै, मंत्र न लागै कोय।<br>राम बियोगी ना जिवै, जिवै तो बौरा होय॥",
+  rom:"biraha bhuvaṅgama tana basai, maṁtra na lāgai koya, rāma biyogī nā jivai, jivai to baurā hoya.",
+  words:[["बिरह","viraha, longing-in-separation"],["भुवंगम","serpent"],["तन","body"],["बसै","dwells"],["मंत्र","charm, snake-mantra"],["न लागै","takes no effect"],["राम बियोगी","one separated from Rām"],["ना जिवै","does not live"],["जिवै तो","and if he lives"],["बौरा","mad"],["होय","becomes"]],
+  tr:"The serpent of longing dwells in the body; no charm can touch it. One severed from Rām does not survive — or surviving, goes mad.",
+  note:"Viraha is the one poison with <strong>no counter-mantra</strong> because the mantra-repertoire belongs to the world, and this wound is the world's insufficiency itself. The 'madness' is honorific: the bāvarā, unfit for saṁsāra, is precisely the one being made fit for the other thing." },
+
+/* ─── ADVAITA ─── */
+{ cat:"advaita", tags:["pot","water","nonduality"], tier:"A", src:"Attested in the sant tradition; quoted as a sākhī of the jñānīs.",
+  dev:"जल में कुंभ, कुंभ में जल है, बाहर भीतर पानी।<br>फूटा कुंभ जल जलहिं समाना, यह तथ कह्यौ गियानी॥",
+  rom:"jala meṁ kumbha, kumbha meṁ jala hai, bāhara bhītara pānī, phūṭā kumbha jala jalahiṁ samānā, yaha tatha kahyau giyānī.",
+  words:[["जल","water"],["कुंभ","pot"],["बाहर","outside"],["भीतर","inside"],["पानी","water"],["फूटा","broke"],["जलहिं","into water itself"],["समाना","merged"],["तथ","truth (tattva)"],["कह्यौ","spoke"],["गियानी","the knower (jñānī)"]],
+  tr:"The pot in water, water in the pot — inside and outside, water. The pot broke: water merged into water. This truth the knower has spoken.",
+  note:"The classical <strong>ghaṭākāśa analogy</strong> in liquid form: the jīva is enclosure, not substance. Crucially, the merger changes nothing about the water — the pot's breaking removes a boundary that never divided the water even while it stood. Mokṣa as subtraction." },
+
+{ cat:"advaita", tags:["musk","deer","indwelling"], tier:"B", src:"Standard in all collections; theme attested early.",
+  dev:"कस्तूरी कुंडल बसै, मृग ढूंढ़े बन माहिं।<br>ऐसे घट-घट राम हैं, दुनिया देखे नाहिं॥",
+  rom:"kastūrī kuṁḍala basai, mṛga ḍhūṁṛhe bana māhiṁ, aise ghaṭa-ghaṭa rāma haiṁ, duniyā dekhe nāhiṁ.",
+  words:[["कस्तूरी","musk"],["कुंडल","in the navel-pod"],["बसै","dwells"],["मृग","the deer"],["ढूंढ़े","searches"],["बन माहिं","through the forest"],["ऐसे","just so"],["घट-घट","in every body-vessel"],["राम","Rām"],["दुनिया","the world"],["देखे नाहिं","does not see"]],
+  tr:"The musk lies in its own navel, yet the deer searches the forest. Just so, Rām dwells in every vessel, and the world does not see.",
+  note:"The deer's tragedy is not distance but <strong>direction</strong>: the fragrance is real, the search sincere, the premise wrong. Every outward sādhanā that treats the goal as an object repeats the deer's circuit. Ghaṭ-ghaṭ (vessel by vessel) keeps this from pantheism: Rām is in each, as each's own centre." },
+
+{ cat:"advaita", tags:["oil","fire","immanence"], tier:"B", src:"Popular collections.",
+  dev:"ज्यों तिल माहीं तेल है, ज्यों चकमक में आग।<br>तेरा साईं तुझमें है, तू जाग सके तो जाग॥",
+  rom:"jyoṁ tila māhīṁ tela hai, jyoṁ cakamaka meṁ āga, terā sāīṁ tujhameṁ hai, tū jāga sake to jāga.",
+  words:[["ज्यों","as"],["तिल","sesame seed"],["तेल","oil"],["चकमक","flint"],["आग","fire"],["तेरा साईं","your Lord"],["तुझमें","within you"],["जाग","awaken"],["सके तो","if you can"]],
+  tr:"As oil is within the sesame seed, as fire within the flint — your Lord is within you: awaken, if you can awaken.",
+  note:"Both analogies are of <strong>latency requiring process</strong>: oil needs pressing, fire needs striking. The indwelling is a fact; the recognition is a work. 'Jāg sake to jāg' carries a sant's shrug — the invitation is total, the compulsion nil." },
+
+{ cat:"advaita", tags:["red","saturation","transformation"], tier:"B", src:"Popular tradition; oral variants abound.",
+  dev:"लाली मेरे लाल की, जित देखूं तित लाल।<br>लाली देखन मैं गई, मैं भी हो गई लाल॥",
+  rom:"lālī mere lāla kī, jita dekhūṁ tita lāla, lālī dekhana maiṁ gaī, maiṁ bhī ho gaī lāla.",
+  words:[["लाली","redness, radiance"],["मेरे लाल की","of my Beloved"],["जित","wherever"],["देखूं","I look"],["तित","there"],["लाल","red"],["देखन","to see"],["मैं गई","I went"],["मैं भी","I too"],["हो गई","became"]],
+  tr:"The redness of my Beloved — wherever I look, there is red. I went to look upon the redness, and I too became red.",
+  note:"The epistemic ladder in two lines: first <strong>sarvaṁ khalv idaṁ</strong> (all is the Beloved's colour), then the collapse of the looker into the looked-upon. The seer sent to verify omnipresence is the last object to be dyed. Knowing brahman is being brahman — jñātā dissolves into jñeya." },
+
+{ cat:"advaita", tags:["drop","ocean","disappearance"], tier:"A", src:"Kabīr Granthāvalī; the celebrated companion verse inverts it — 'samuṁd samānā būṁd meṁ'.",
+  dev:"हेरत-हेरत हे सखी, रह्या कबीर हिराइ।<br>बूंद समानी समुंद में, सो कत हेरी जाइ॥",
+  rom:"herata-herata he sakhī, rahyā kabīra hirāi, būṁda samānī samuṁda meṁ, so kata herī jāi.",
+  words:[["हेरत-हेरत","searching and searching"],["हे सखी","O friend"],["रह्या हिराइ","became lost"],["बूंद","the drop"],["समानी","merged"],["समुंद","ocean"],["सो","that (drop)"],["कत","how, where"],["हेरी जाइ","can it be found"]],
+  tr:"Searching and searching, O friend, Kabir himself got lost. The drop has merged into the ocean — how can it now be found?",
+  note:"The search succeeded by <strong>consuming the searcher</strong>. The tradition preserves the stunning inverse — 'the ocean has merged into the drop' — and the pair together is Kabir's full non-dual statement: neither container nor contained survives the recognition, so both descriptions become equally true and equally impossible." },
+
+/* ─── VĀṆĪ ─── */
+{ cat:"vani", tags:["speech","coolness","ego"], tier:"B", src:"Universal in popular tradition.",
+  dev:"ऐसी वाणी बोलिए, मन का आपा खोय।<br>औरन को शीतल करे, आपहु शीतल होय॥",
+  rom:"aisī vāṇī bolie, mana kā āpā khoya, aurana ko śītala kare, āpahu śītala hoya.",
+  words:[["ऐसी","such"],["वाणी","speech"],["बोलिए","one should speak"],["आपा","self-conceit, 'me-ness'"],["खोय","losing, dissolving"],["औरन को","others"],["शीतल","cool, soothed"],["करे","makes"],["आपहु","oneself too"],["होय","becomes"]],
+  tr:"Speak such speech as dissolves the mind's self-conceit: it cools others, and the speaker himself grows cool.",
+  note:"The sequence matters: <strong>āpā khoy comes first</strong> — right speech is defined by what it costs the speaker's ego, not by rhetorical sweetness. Śītala (coolness) is the tāpa-trayaʼs antonym; speech here is a two-way sādhanā, healing at both ends of the sentence." },
+
+{ cat:"vani", tags:["word","wound","medicine"], tier:"B", src:"Popular collections.",
+  dev:"शब्द सम्हारे बोलिए, शब्द के हाथ न पांव।<br>एक शब्द औषधि करे, एक शब्द करे घाव॥",
+  rom:"śabda samhāre bolie, śabda ke hātha na pāṁva, eka śabda auṣadhi kare, eka śabda kare ghāva.",
+  words:[["शब्द","word"],["सम्हारे","with care, weighed"],["बोलिए","speak"],["हाथ न पांव","neither hands nor feet"],["एक","one"],["औषधि","medicine"],["करे","works as"],["घाव","wound"]],
+  tr:"Weigh the word before you speak it — the word has neither hands nor feet; yet one word works as medicine, and one word inflicts a wound.",
+  note:"The word's <strong>limblessness is its power</strong>: nothing to grasp with, nothing to strike with, and therefore nothing to intercept. It acts directly on the antaḥkaraṇa. Kabir the weaver knew thread-tension; sambhāḷnā (weighing) is the same craft applied to vāk." },
+
+{ cat:"vani", tags:["sweetness","crow","cuckoo"], tier:"B", src:"Popular collections.",
+  dev:"कागा काको धन हरै, कोयल काको देय।<br>मीठे वचन सुनाय के, जग अपनो कर लेय॥",
+  rom:"kāgā kāko dhana harai, koyala kāko deya, mīṭhe vacana sunāya ke, jaga apano kara leya.",
+  words:[["कागा","crow"],["काको","whose"],["धन","wealth"],["हरै","steals"],["कोयल","cuckoo (koel)"],["देय","gives"],["मीठे वचन","sweet words"],["सुनाय के","by uttering"],["जग","the world"],["अपनो कर लेय","makes its own"]],
+  tr:"Whose wealth does the crow steal? What does the cuckoo give anyone? Yet by its sweet voice alone, it makes the whole world its own.",
+  note:"An audit of affection: crow and koel are <strong>economically identical</strong> — neither takes nor gives a thing. The entire difference in how the world receives them is vāṇī. Relationship, Kabir implies, is purchased in a currency that costs nothing to mint." },
+
+/* ─── SĀDHANĀ ─── */
+{ cat:"sadhana", tags:["patience","season","gardener"], tier:"B", src:"Universal in popular tradition.",
+  dev:"धीरे-धीरे रे मना, धीरे सब कुछ होय।<br>माली सींचे सौ घड़ा, ऋतु आए फल होय॥",
+  rom:"dhīre-dhīre re manā, dhīre saba kucha hoya, mālī sīṁce sau ghaṛā, ṛtu āe phala hoya.",
+  words:[["धीरे-धीरे","slowly, gently"],["रे मना","O mind"],["सब कुछ","everything"],["होय","comes to be"],["माली","gardener"],["सींचे","waters"],["सौ घड़ा","a hundred pots"],["ऋतु आए","when the season comes"],["फल","fruit"]],
+  tr:"Slowly, slowly, O mind — everything happens in its own pace. The gardener may pour a hundred pots, but fruit comes only when the season comes.",
+  note:"Effort and ripening run on <strong>different clocks</strong>: the hundred pots are necessary and non-negotiable, yet they do not cause the season. Kabir's answer to spiritual impatience — sādhanā waters; ṛtu (grace, kāla-paripāka) fruits. Neither substitutes for the other." },
+
+{ cat:"sadhana", tags:["practice","rope","stone"], tier:"B", src:"Popular tradition; also circulates under other poets' names — attribution to Kabir is conventional.",
+  dev:"करत-करत अभ्यास के, जड़मति होत सुजान।<br>रसरी आवत जात ते, सिल पर परत निसान॥",
+  rom:"karata-karata abhyāsa ke, jaṛamati hota sujāna, rasarī āvata jāta te, sila para parata nisāna.",
+  words:[["करत-करत","doing and doing"],["अभ्यास","practice"],["जड़मति","dull-witted"],["होत","becomes"],["सुजान","wise, adept"],["रसरी","rope"],["आवत जात","coming and going"],["सिल","stone (well-stone)"],["परत","falls, forms"],["निसान","a groove, mark"]],
+  tr:"By practice done and done again, even the dull-witted becomes wise — as the soft rope, merely coming and going, wears its groove into the stone.",
+  note:"The instrument is <strong>softer than the obstacle</strong> — that is the whole teaching. Abhyāsa defeats jaḍatā not by force but by frequency; each pass is negligible, the sum irreversible. Patañjali's abhyāsa-vairāgya, demonstrated at the village well." },
+
+{ cat:"sadhana", tags:["discernment","winnowing","sadhu"], tier:"A", src:"Granthāvalī tradition (sādh ko aṅga).",
+  dev:"साधु ऐसा चाहिए, जैसा सूप सुभाय।<br>सार-सार को गहि रहै, थोथा देई उड़ाय॥",
+  rom:"sādhu aisā cāhie, jaisā sūpa subhāya, sāra-sāra ko gahi rahai, thothā deī uṛāya.",
+  words:[["साधु","the sādhu, seeker"],["ऐसा चाहिए","should be such"],["सूप","winnowing-fan"],["सुभाय","in nature"],["सार-सार","the essence, the grain"],["गहि रहै","holds, retains"],["थोथा","the husk, chaff"],["देई उड़ाय","blows away"]],
+  tr:"A sādhu should be like the winnowing-fan by nature: holding fast the grain of essence, blowing the husk away.",
+  note:"The sūp's genius is <strong>simultaneity</strong> — one motion both keeps and discards. Sāra-grahaṇa is Kabir's hermeneutic for scripture, company, and experience alike: no wholesale acceptance, no wholesale rejection, only continuous viveka in action." },
+
+{ cat:"sadhana", tags:["seeking","depth","diver"], tier:"A", src:"Kabīr Granthāvalī.",
+  dev:"जिन खोजा तिन पाइया, गहरे पानी पैठ।<br>मैं बपुरा बूडन डरा, रहा किनारे बैठ॥",
+  rom:"jina khojā tina pāiyā, gahare pānī paiṭha, maiṁ bapurā būḍana ḍarā, rahā kināre baiṭha.",
+  words:[["जिन","those who"],["खोजा","sought"],["तिन","they"],["पाइया","found"],["गहरे पानी","in deep water"],["पैठ","diving in"],["बपुरा","wretched, poor"],["बूडन","of drowning"],["डरा","afraid"],["किनारे","on the bank"],["बैठ","sitting"]],
+  tr:"Those who sought, found — diving into deep water. I, poor wretch, feared drowning, and stayed sitting on the bank.",
+  note:"The self-mockery is the method: 'drowning' is exactly what the diver must accept, for <strong>the pearl and the drowned ego are found at the same depth</strong>. The kinārā (bank) is every safe, partial practice. Kabir indicts himself so the hearer cannot deflect the charge." },
+
+/* ─── SAṄGATI ─── */
+{ cat:"sang", tags:["critic","purification","paradox"], tier:"B", src:"Universal in popular tradition.",
+  dev:"निंदक नियरे राखिए, आंगन कुटी छवाय।<br>बिन पानी साबुन बिना, निर्मल करे सुभाय॥",
+  rom:"nindaka niyare rākhie, āṁgana kuṭī chavāya, bina pānī sābuna binā, nirmala kare subhāya.",
+  words:[["निंदक","the critic, fault-finder"],["नियरे","near"],["राखिए","keep"],["आंगन","courtyard"],["कुटी","hut"],["छवाय","having built (thatched)"],["बिन पानी","without water"],["साबुन बिना","without soap"],["निर्मल","spotless"],["सुभाय","by his very nature"]],
+  tr:"Keep the critic near — build him a hut in your own courtyard. Without water, without soap, he cleanses your nature spotless.",
+  note:"The critic works free of charge on precisely the flaws <strong>your friends are too kind to name</strong>. Kabir converts the ego's chief irritant into the sādhaka's chief instrument: where praise fattens the āpā, nindā exfoliates it. Titikṣā institutionalised as town-planning." },
+
+{ cat:"sang", tags:["satsanga","company","affliction"], tier:"A", src:"Ādi Granth preserves a closely related salok on sādh-saṅgat; theme central to early Kabir.",
+  dev:"कबीरा संगत साधु की, हरै और की व्याधि।<br>संगत बुरी असाधु की, आठों पहर उपाधि॥",
+  rom:"kabīrā saṁgata sādhu kī, harai aura kī vyādhi, saṁgata burī asādhu kī, āṭhoṁ pahara upādhi.",
+  words:[["संगत","company"],["साधु","the good, the sage"],["हरै","removes"],["और की","even others'"],["व्याधि","disease, affliction"],["बुरी","evil"],["असाधु","the ungood"],["आठों पहर","all eight watches (round the clock)"],["उपाधि","disturbance, imposed trouble"]],
+  tr:"The company of the sādhu, Kabir, removes even another's disease; the company of the corrupt is disturbance all eight watches of the day.",
+  note:"Note the technical word smuggled into the second line: <strong>upādhi</strong> — in Vedānta, the limiting adjunct that makes the unconditioned appear conditioned. Bad company does not merely annoy; it is a standing upādhi on the self. Satsaṅga is therapy; kusaṅga is superimposition on a schedule." },
+
+/* ─── KHAṆḌANA ─── */
+{ cat:"khandana", tags:["idol","millstone","stone-worship"], tier:"A", src:"Bījak-stream tradition; among Kabir's most cited iconoclastic sākhīs.",
+  dev:"पाहन पूजे हरि मिलें, तो मैं पूजूं पहार।<br>ताते यह चाकी भली, पीस खाय संसार॥",
+  rom:"pāhana pūje hari mileṁ, to maiṁ pūjūṁ pahāra, tāte yaha cākī bhalī, pīsa khāya saṁsāra.",
+  words:[["पाहन","stone"],["पूजे","by worshipping"],["हरि मिलें","if Hari is attained"],["तो","then"],["पूजूं","I would worship"],["पहार","the mountain"],["ताते","than that"],["चाकी","the hand-mill"],["भली","better"],["पीस","grinding (flour)"],["खाय","eats"],["संसार","the world"]],
+  tr:"If worshipping a stone won Hari, I would worship the mountain. Better than that stone is the millstone — grinding grain, it feeds the world.",
+  note:"The logic is <strong>prasaṅga (reductio)</strong>: if stone-ness were the operative property, magnitude should scale the result. Kabir then ranks stones by a different property altogether — usefulness — dethroning sanctity in favour of sevā. The polemic targets the transaction, not the bhakta's heart." },
+
+{ cat:"khandana", tags:["mosque","azan","deafness"], tier:"A", src:"Ādi Granth, saloks of Kabir (with dialectal variants).",
+  dev:"कांकर-पाथर जोरि कै, मस्जिद लई चुनाय।<br>ता चढ़ि मुल्ला बांग दे, क्या बहरा हुआ खुदाय॥",
+  rom:"kāṁkara-pāthara jori kai, masjida laī cunāya, tā caṛhi mullā bāṁga de, kyā baharā huā khudāya.",
+  words:[["कांकर-पाथर","pebbles and stones"],["जोरि कै","joining together"],["मस्जिद","mosque"],["लई चुनाय","got built (masoned)"],["ता चढ़ि","climbing upon it"],["मुल्ला","the mullah"],["बांग दे","gives the call (azān)"],["क्या","what —"],["बहरा","deaf"],["हुआ","has become"],["खुदाय","Khudā, God"]],
+  tr:"Joining pebble to stone they masoned up a mosque; the mullah climbs it and shouts the call — what, has God gone deaf?",
+  note:"Kabir's even-handedness: the same blade that cut the pandit's stone cuts the mullah's minaret. The question is acoustic theology — <strong>a God who needs volume is a God located at a distance</strong>, and distance is precisely the error. The antaryāmī hears the unspoken; shouting presumes His absence." },
+
+{ cat:"khandana", tags:["rosary","tongue","wandering mind"], tier:"B", src:"Popular collections; companion to the mālā-pherat doha.",
+  dev:"माला तो कर में फिरै, जीभ फिरै मुख माहिं।<br>मनुवा तो चहुं दिश फिरै, यह तो सुमिरन नाहिं॥",
+  rom:"mālā to kara meṁ phirai, jībha phirai mukha māhiṁ, manuvā to cahuṁ diśa phirai, yaha to sumirana nāhiṁ.",
+  words:[["माला","rosary"],["कर में","in the hand"],["फिरै","turns"],["जीभ","tongue"],["मुख माहिं","in the mouth"],["मनुवा","the (little) mind"],["चहुं दिश","in all four directions"],["यह तो","this indeed"],["सुमिरन नाहिं","is no remembrance"]],
+  tr:"The rosary turns in the hand, the tongue turns in the mouth, and the mind turns in all four directions — this is no remembrance at all.",
+  note:"A three-tier anatomy of hollow japa: <strong>kara, jihvā, man each spinning in a separate orbit</strong>. Genuine sumiran is defined negatively here — it is whatever remains when these three rotations synchronise. The diminutive 'manuvā' (little mind) drips affectionate contempt." },
+
+{ cat:"khandana", tags:["shaving","sheep","renunciation"], tier:"B", src:"Popular tradition.",
+  dev:"मूंड मुंडाए हरि मिलें, सब कोई लेय मुंडाय।<br>बार-बार के मूंडते, भेड़ न बैकुंठ जाय॥",
+  rom:"mūṁḍa muṁḍāe hari mileṁ, saba koī leya muṁḍāya, bāra-bāra ke mūṁḍate, bheṛa na baikuṁṭha jāya.",
+  words:[["मूंड","head"],["मुंडाए","by shaving"],["हरि मिलें","if Hari were found"],["सब कोई","everyone"],["लेय मुंडाय","would get shaved"],["बार-बार","again and again"],["मूंडते","being shorn"],["भेड़","the sheep"],["बैकुंठ","Vaikuṇṭha"],["न जाय","does not go"]],
+  tr:"If shaving the head won Hari, everyone would get shaved. Shorn again and again, the sheep never yet reached Vaikuṇṭha.",
+  note:"Same prasaṅga engine as the stone-doha, aimed at <strong>the externals of renunciation</strong>: if the sign produced the signified, the sheep would be the siddha. The real muṇḍana Kabir demands elsewhere is of the head itself — the ahaṅkāra, not the hair." },
+
+/* ─── VIVEKA ─── */
+{ cat:"viveka", tags:["self-examination","fault","humility"], tier:"B", src:"Universal in popular tradition.",
+  dev:"बुरा जो देखन मैं चला, बुरा न मिलिया कोय।<br>जो दिल खोजा आपना, मुझसे बुरा न कोय॥",
+  rom:"burā jo dekhana maiṁ calā, burā na miliyā koya, jo dila khojā āpanā, mujhase burā na koya.",
+  words:[["बुरा","the wicked one"],["देखन","to find, to see"],["मैं चला","I set out"],["न मिलिया कोय","found none"],["दिल","heart"],["खोजा","searched"],["आपना","my own"],["मुझसे","than myself"],["बुरा न कोय","none more wicked"]],
+  tr:"I set out to find the wicked; I found no one wicked. When I searched my own heart, none was more wicked than I.",
+  note:"Not self-flagellation but an <strong>epistemological discovery</strong>: 'the wicked' was a projection maintained by the outward search itself. The moment the search turns inward, the category collapses onto its manufacturer. Pratyavekṣaṇa (self-scrutiny) as the end of judgment." },
+
+{ cat:"viveka", tags:["others' faults","laughter","forgetting"], tier:"A", src:"Granthāvalī tradition.",
+  dev:"दोस पराए देखि करि, चला हसंत-हसंत।<br>अपने याद न आवई, जिनका आदि न अंत॥",
+  rom:"dosa parāe dekhi kari, calā hasaṁta-hasaṁta, apane yāda na āvaī, jinakā ādi na aṁta.",
+  words:[["दोस","faults"],["पराए","of others"],["देखि करि","having seen"],["चला","walks along"],["हसंत-हसंत","laughing and laughing"],["अपने","one's own"],["याद न आवई","do not come to mind"],["जिनका","whose"],["आदि न अंत","neither beginning nor end"]],
+  tr:"Seeing others' faults, he strolls along laughing and laughing; his own never come to mind — though they have neither beginning nor end.",
+  note:"The comedy of fault-finding: finite flaws abroad amuse a man carrying an <strong>anādi-ananta inventory at home</strong>. 'Ādi na anta' is deliberately the vocabulary reserved for brahman — Kabir's darkest joke: the one infinite thing about us is our fault-list, and it is the one thing we never behold." },
+
+{ cat:"viveka", tags:["contentment","prayer","enough"], tier:"B", src:"Popular tradition.",
+  dev:"साईं इतना दीजिए, जामें कुटुम समाय।<br>मैं भी भूखा न रहूं, साधु न भूखा जाय॥",
+  rom:"sāīṁ itanā dījie, jāmeṁ kuṭuma samāya, maiṁ bhī bhūkhā na rahūṁ, sādhu na bhūkhā jāya.",
+  words:[["साईं","Lord"],["इतना","this much"],["दीजिए","give"],["जामें","in which"],["कुटुम","the family"],["समाय","is contained, sustained"],["मैं भी","I too"],["भूखा न रहूं","not remain hungry"],["साधु","the guest-sādhu"],["न भूखा जाय","not go hungry"]],
+  tr:"Lord, give just this much: enough to sustain the family — that I not go hungry, nor the sādhu leave my door hungry.",
+  note:"The only prayer of petition Kabir permits himself, and its arithmetic is exact: <strong>need plus hospitality, nothing further</strong>. The upper bound is the radical part — it is a request to be denied surplus. Yātrā-mātra (bare sufficiency) with one plate kept for the stranger." },
+
+{ cat:"viveka", tags:["equanimity","market","goodwill"], tier:"B", src:"Popular tradition; 'khaṛā bāzār meṁ' is a signature Kabir stance.",
+  dev:"कबीरा खड़ा बाज़ार में, मांगे सबकी खैर।<br>ना काहू से दोस्ती, न काहू से बैर॥",
+  rom:"kabīrā khaṛā bāzāra meṁ, māṁge sabakī khaira, nā kāhū se dostī, na kāhū se baira.",
+  words:[["खड़ा","standing"],["बाज़ार में","in the market"],["मांगे","asks, prays for"],["सबकी","everyone's"],["खैर","welfare"],["ना काहू से","with no one"],["दोस्ती","friendship (attachment)"],["बैर","enmity"]],
+  tr:"Kabir stands in the market-place praying for the welfare of all — friendship with none, enmity with none.",
+  note:"Not misanthropy: he wishes <strong>everyone well while needing no one in particular</strong>. Dostī here is preferential attachment, the shadow of which is bair; renouncing the pair, universal maitrī becomes possible. The samadarśī, positioned not in a cave but mid-bazaar." },
+
+{ cat:"viveka", tags:["truth","tapas","heart"], tier:"A", src:"Attested in the Kabir traditions.",
+  dev:"सांच बराबर तप नहीं, झूठ बराबर पाप।<br>जाके हिरदे सांच है, ताके हिरदे आप॥",
+  rom:"sāṁca barābara tapa nahīṁ, jhūṭha barābara pāpa, jāke hirade sāṁca hai, tāke hirade āpa.",
+  words:[["सांच","truth"],["बराबर","equal to"],["तप","austerity"],["नहीं","there is none"],["झूठ","falsehood"],["पाप","sin"],["जाके","in whose"],["हिरदे","heart"],["ताके","in his"],["आप","He Himself"]],
+  tr:"No austerity equals truth, no sin equals falsehood. In whose heart truth dwells — in that heart He Himself dwells.",
+  note:"Truth is not one virtue among others but <strong>the condition of divine residence</strong>: satya and the sat are cognate in fact, not just in grammar. The whole tapas-catalogue is collapsed into non-lying, because the false heart is structurally uninhabitable by the Real." },
+
+{ cat:"viveka", tags:["desirelessness","sovereignty","contentment"], tier:"C", src:"Modern idiom ('beparvāh', 'śahanśāh') suggests a later composition attributed to Kabir; included for its currency, flagged for honesty.",
+  dev:"चाह मिटी, चिंता मिटी, मनुआ बेपरवाह।<br>जिसको कुछ नहीं चाहिए, वह शहनशाह॥",
+  rom:"cāha miṭī, ciṁtā miṭī, manuā beparavāha, jisako kucha nahīṁ cāhie, vaha śahanaśāha.",
+  words:[["चाह","desire"],["मिटी","erased"],["चिंता","anxiety"],["मनुआ","the mind"],["बेपरवाह","carefree"],["जिसको","the one who"],["कुछ नहीं चाहिए","needs nothing"],["वह","he"],["शहनशाह","emperor of emperors"]],
+  tr:"Desire erased, anxiety erased — the mind without a care. He who needs nothing at all is the emperor of emperors.",
+  note:"Whatever its date, the logic is authentically sant: <strong>cintā is the tax levied on cāha</strong>; cancel the desire and its anxiety-revenue stops. Sovereignty is redefined as zero dependencies — the śahanśāh outranks kings because kings still want. Compare āptakāmasya kā spṛhā." }
+];
+
+/* ============================================================
+   Render + interactions
+============================================================ */
+(function(){
+  const root = document.getElementById('dohaRoot');
+  const chipsEl = document.getElementById('catChips');
+  const subnav = document.getElementById('subnavLinks');
+  const countEl = document.getElementById('dohaCount');
+  const noRes = document.getElementById('noResults');
+  const tierLabel = { A:'A · Early textual traditions', B:'B · Oral / anthology tradition', C:'C · Attribution doubtful' };
+
+  let activeCat = 'all';
+
+  /* Build sections */
+  CATEGORIES.forEach(cat => {
+    const items = DOHAS.filter(d => d.cat === cat.id);
+    if (!items.length) return;
+    const sec = document.createElement('div');
+    sec.className = 'doha-section';
+    sec.id = 'cat-' + cat.id;
+    sec.dataset.cat = cat.id;
+    sec.innerHTML =
+      '<div class="doha-section-head"><h2>' + cat.en +
+      ' <span class="dev dev-sub">' + cat.dev + '</span></h2>' +
+      '<span class="sec-count">' + items.length + ' dohas</span></div>' +
+      '<p class="doha-section-intro">' + cat.intro + '</p>';
+    items.forEach((d, i) => {
+      const idx = DOHAS.indexOf(d);
+      const card = document.createElement('article');
+      card.className = 'doha-card';
+      card.id = 'doha-' + cat.id + '-' + (i+1);
+      card.dataset.cat = cat.id;
+      const firstLine = d.dev.split('<br>')[0];
+      card.innerHTML =
+        '<button class="doha-head" aria-expanded="false">' +
+          '<div class="doha-head-main">' +
+            '<div class="doha-first-line dev">' + firstLine + '</div>' +
+            '<div class="doha-head-meta">' +
+              d.tags.map(t => '<span class="doha-tag">' + t + '</span>').join('') +
+              '<span class="doha-tier t' + d.tier + '">' + tierLabel[d.tier] + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<span class="doha-toggle-icon"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>' +
+        '</button>' +
+        '<div class="doha-body">' +
+          '<div class="doha-full">' +
+            '<div class="dev-text dev">' + d.dev + '</div>' +
+            '<div class="roman-text">' + d.rom + '</div>' +
+          '</div>' +
+          '<div class="doha-block-label">Word by word</div>' +
+          '<div class="word-grid">' +
+            d.words.map(w => '<span class="word-pair"><span class="w dev">' + w[0] + '</span><span class="g">' + w[1] + '</span></span>').join('') +
+          '</div>' +
+          '<div class="doha-block-label">Translation</div>' +
+          '<p class="doha-translation">' + d.tr + '</p>' +
+          '<div class="doha-note">' + d.note + '</div>' +
+          '<div class="doha-source"><i class="fas fa-book-open" aria-hidden="true" style="margin-right:6px;"></i>' + d.src + '</div>' +
+        '</div>';
+      card.querySelector('.doha-head').addEventListener('click', () => {
+        const open = card.classList.toggle('open');
+        card.querySelector('.doha-head').setAttribute('aria-expanded', open);
+      });
+      /* searchable text cache */
+      card.dataset.search = (firstLine + ' ' + d.dev + ' ' + d.rom + ' ' + d.tr + ' ' + d.note + ' ' +
+        d.tags.join(' ') + ' ' + cat.en + ' ' + cat.dev + ' ' + d.words.map(w=>w.join(' ')).join(' '))
+        .replace(/<[^>]+>/g,' ').toLowerCase();
+      sec.appendChild(card);
+    });
+    root.appendChild(sec);
+
+    /* chips + subnav */
+    const chip = document.createElement('button');
+    chip.className = 'cat-chip';
+    chip.dataset.cat = cat.id;
+    chip.innerHTML = cat.en + '<span class="chip-count">' + items.length + '</span>';
+    chipsEl.appendChild(chip);
+
+    const a = document.createElement('a');
+    a.href = '#cat-' + cat.id;
+    a.textContent = cat.en;
+    subnav.appendChild(a);
+  });
+
+  /* "All" chip */
+  const allChip = document.createElement('button');
+  allChip.className = 'cat-chip active';
+  allChip.dataset.cat = 'all';
+  allChip.innerHTML = 'All<span class="chip-count">' + DOHAS.length + '</span>';
+  chipsEl.prepend(allChip);
+
+  chipsEl.addEventListener('click', e => {
+    const chip = e.target.closest('.cat-chip');
+    if (!chip) return;
+    activeCat = chip.dataset.cat;
+    chipsEl.querySelectorAll('.cat-chip').forEach(c => c.classList.toggle('active', c === chip));
+    applyFilters();
+  });
+
+  /* Search */
+  const searchEl = document.getElementById('dohaSearch');
+  searchEl.addEventListener('input', applyFilters);
+
+  function applyFilters(){
+    const q = searchEl.value.trim().toLowerCase();
+    let visible = 0;
+    document.querySelectorAll('.doha-card').forEach(card => {
+      const okCat = activeCat === 'all' || card.dataset.cat === activeCat;
+      const okQ = !q || card.dataset.search.includes(q);
+      const show = okCat && okQ;
+      card.style.display = show ? '' : 'none';
+      if (show) visible++;
+      if (show && q) { card.classList.add('open'); }        /* auto-open matches while searching */
+      if (!q && activeCat === 'all') { /* leave state as user set */ }
+    });
+    document.querySelectorAll('.doha-section').forEach(sec => {
+      const any = [...sec.querySelectorAll('.doha-card')].some(c => c.style.display !== 'none');
+      sec.style.display = any ? '' : 'none';
+    });
+    countEl.textContent = visible + ' of ' + DOHAS.length + ' dohas';
+    noRes.style.display = visible ? 'none' : 'block';
+  }
+
+  /* Expand / collapse all */
+  document.getElementById('expandAll').addEventListener('click', () =>
+    document.querySelectorAll('.doha-card').forEach(c => c.classList.add('open')));
+  document.getElementById('collapseAll').addEventListener('click', () =>
+    document.querySelectorAll('.doha-card').forEach(c => c.classList.remove('open')));
+
+  /* Deep link: open card if URL hash targets one */
+  if (location.hash) {
+    const target = document.querySelector(location.hash);
+    if (target && target.classList.contains('doha-card')) {
+      target.classList.add('open');
+      setTimeout(() => target.scrollIntoView({behavior:'smooth', block:'center'}), 200);
+    }
+  }
+
+  /* Mobile menu toggle (standalone, in case main.js absent) */
+  const mt = document.getElementById('menuToggle');
+  if (mt) mt.addEventListener('click', () => {
+    document.getElementById('mainNav').classList.toggle('open');
+  });
+
+  applyFilters();
+})();
+</script>
+<script src="../common/js/cookieconsent.umd.js"></script>
+<script src="../common/js/cookieconsent-init.js"></script>
+<script src="../common/js/main.js"></script>
+<script src="../common/js/formguard.js" defer></script>
+</body>
+</html>

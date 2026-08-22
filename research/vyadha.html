@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A study companion to the Vyādha Gītā, the Song of the Butcher from the Mahābhārata's Vana Parva — background, all eleven sections with the questions and Ganguli's translation quoted directly, and a searchable concept index.">
+  <meta name="keywords" content="Vyadha Gita, Dharma Vyadha, Kausika, Mahabharata, Vana Parva, Markandeya, svadharma, ahimsa, Mithila, Janaka, Vedanta Study, Vivekananda">
+  <meta property="og:title" content="Vyādha Gītā — The Song of the Butcher | Vedanta Study">
+  <meta property="og:description" content="All eleven sections of the Vyādha Gītā with the questions highlighted and Ganguli's public-domain translation quoted directly.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://vedanta.study/research/vyadha.html">
+  <meta property="og:image" content="/common/images/og_image2.jpg">
+
+  <title>Vy&#257;dha G&#299;t&#257; &mdash; The Song of the Butcher | Vedanta Study</title>
+
+  <link rel="stylesheet" href="../common/css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+/* ============================================================
+   Iswara Darshan — page-scoped styles for research/ishwara.html
+   Built on the vedanta.study tokens in common/css/styles.css
+   All selectors namespaced .vy-* to avoid collisions
+============================================================ */
+
+.vy-hero-dev{
+  font-family: var(--font-heading);
+  font-size: clamp(1.15rem, 2.6vw, 1.55rem);
+  color: var(--accent); letter-spacing: .04em; margin-bottom: 12px;
+}
+.page-hero .vy-hero-source{ font-size: .9rem; color: var(--text-light); margin-top: 10px; }
+.vy-stats{
+  display: flex; flex-wrap: wrap; gap: 34px;
+  margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border);
+}
+.vy-stats .num{ font-family: var(--font-heading); font-size: 1.85rem; color: var(--accent); line-height: 1; }
+.vy-stats .lbl{
+  font-size: .74rem; text-transform: uppercase; letter-spacing: .1em;
+  color: var(--text-light); margin-top: 6px;
+}
+
+/* ── Toolbar ─────────────────────────────────────── */
+.vy-toolbar{
+  position: sticky; top: 64px; z-index: 40;
+  background: rgba(250,248,245,.95); backdrop-filter: blur(8px);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+}
+.vy-toolbar-inner{ display: flex; flex-direction: column; gap: 12px; }
+.vy-search-row{ display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.vy-search{ position: relative; flex: 1; min-width: 240px; }
+.vy-search i{
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  color: var(--text-light); font-size: .85rem;
+}
+.vy-search input{
+  width: 100%; padding: 11px 14px 11px 38px;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-card); color: var(--text); font-size: .95rem;
+  transition: var(--transition);
+}
+.vy-search input:focus{ border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+.vy-toolbar .btn{ padding: 9px 18px; font-size: .8rem; }
+
+.vy-chips{
+  display: flex; flex-wrap: nowrap; gap: 6px; align-items: center;
+  overflow-x: auto; padding-bottom: 3px;
+  scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+.vy-chips::-webkit-scrollbar{ height: 5px; }
+.vy-chips::-webkit-scrollbar-thumb{ background: var(--border); border-radius: 3px; }
+.vy-chips-lbl{
+  font-size: .72rem; text-transform: uppercase; letter-spacing: .1em;
+  color: var(--text-light); margin-right: 4px; white-space: nowrap; flex-shrink: 0;
+}
+.vy-chip{
+  font-family: var(--font-body); font-size: .78rem; flex-shrink: 0;
+  padding: 5px 13px; border: 1px solid var(--border);
+  background: var(--bg-card); color: var(--text-muted);
+  border-radius: 100px; transition: var(--transition); white-space: nowrap;
+}
+.vy-chip:hover{ border-color: var(--accent); color: var(--accent); }
+.vy-chip[aria-pressed="true"]{ background: var(--accent); border-color: var(--accent); color: var(--white); }
+.vy-chip .n{ opacity: .65; font-size: .7rem; margin-left: 5px; }
+.vy-count{ font-size: .8rem; color: var(--text-light); }
+
+/* ── Blocks ──────────────────────────────────────── */
+.vy-block{ padding: 56px 0; border-bottom: 1px solid var(--border-light); scroll-margin-top: 190px; }
+.vy-block:last-of-type{ border-bottom: none; }
+.vy-block .section-title{ margin-bottom: 10px; }
+.vy-lede{ color: var(--text-muted); max-width: 720px; margin-bottom: 28px; font-size: 1.02rem; }
+.vy-prose{ max-width: 760px; }
+.vy-prose p{ margin-bottom: 16px; color: var(--text-muted); }
+.vy-prose p b{ color: var(--text); font-weight: 600; }
+.vy-prose ul{ list-style: none; margin-bottom: 16px; }
+.vy-prose ul li{ position: relative; padding-left: 20px; margin-bottom: 9px; color: var(--text-muted); }
+.vy-prose ul li::before{
+  content: ""; position: absolute; left: 0; top: 11px;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--accent-mid);
+}
+.vy-prose h4{ margin: 26px 0 10px; color: var(--text); }
+.vy-prose h4:first-child{ margin-top: 0; }
+
+.vy-pull{
+  border-left: 3px solid var(--accent); background: var(--accent-light);
+  padding: 18px 22px; border-radius: 0 var(--radius) var(--radius) 0; margin: 24px 0;
+}
+.vy-pull .section-label{ display: block; margin-bottom: 6px; }
+.vy-pull p{
+  font-family: var(--font-heading); font-size: 1.12rem; font-style: italic;
+  color: var(--accent-dark); margin: 0; line-height: 1.55;
+}
+.vy-note{
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px 22px; margin: 24px 0;
+  font-size: .92rem; color: var(--text-muted);
+}
+.vy-note b{ color: var(--text); }
+.vy-warn{ border-color: var(--accent-mid); }
+
+/* ── Folds ───────────────────────────────────────── */
+.vy-fold{
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-card); margin-bottom: 10px; overflow: hidden;
+}
+.vy-fold > summary{
+  list-style: none; cursor: pointer; padding: 16px 20px;
+  display: flex; align-items: center; gap: 14px; transition: var(--transition);
+}
+.vy-fold > summary::-webkit-details-marker{ display: none; }
+.vy-fold > summary:hover{ background: var(--bg-surface); }
+.vy-fold > summary:focus-visible{ outline: 2px solid var(--accent); outline-offset: -2px; }
+.vy-fold > summary h3{ flex: 1; font-size: 1.15rem; }
+.vy-fold > summary .vy-chev{ color: var(--accent); font-size: .8rem; transition: transform var(--transition); }
+.vy-fold[open] > summary .vy-chev{ transform: rotate(90deg); }
+.vy-fold[open] > summary{ border-bottom: 1px solid var(--border-light); }
+.vy-fold-body{ padding: 20px 22px 24px; }
+.vy-fold-body p:last-child, .vy-fold-body ul:last-child{ margin-bottom: 0; }
+
+/* ── Chapter ─────────────────────────────────────── */
+.vy-chapter{
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-card); margin-bottom: 14px; overflow: hidden;
+  scroll-margin-top: 190px;
+}
+.vy-chapter > summary{
+  list-style: none; cursor: pointer; padding: 20px 22px;
+  display: flex; align-items: flex-start; gap: 18px; transition: var(--transition);
+}
+.vy-chapter > summary::-webkit-details-marker{ display: none; }
+.vy-chapter > summary:hover{ background: var(--bg-surface); }
+.vy-chapter > summary:focus-visible{ outline: 2px solid var(--accent); outline-offset: -2px; }
+.vy-ch-num{
+  font-family: var(--font-heading); font-size: 1.75rem; color: var(--accent);
+  line-height: 1; min-width: 36px; opacity: .85;
+}
+.vy-ch-head{ flex: 1; }
+.vy-ch-head h3{ font-size: 1.2rem; margin-bottom: 4px; }
+.vy-ch-head p{ font-size: .88rem; color: var(--text-light); line-height: 1.55; }
+.vy-ch-meta{ font-size: .72rem; color: var(--text-light); white-space: nowrap; margin-top: 6px; }
+.vy-chapter > summary .vy-chev{ color: var(--accent); font-size: .82rem; margin-top: 6px; transition: transform var(--transition); }
+.vy-chapter[open] > summary .vy-chev{ transform: rotate(90deg); }
+.vy-chapter[open] > summary{ border-bottom: 1px solid var(--border-light); }
+.vy-ch-body{ padding: 20px 22px 24px; }
+
+.vy-row{ margin-bottom: 16px; max-width: 760px; }
+.vy-row > .section-label{ display: block; margin-bottom: 6px; }
+.vy-idea{ font-size: 1.02rem; color: var(--text); line-height: 1.65; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.vy-detail{ color: var(--text-muted); line-height: 1.78; }
+.vy-msg{
+  background: var(--bg-surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px 18px; max-width: 760px; margin-bottom: 18px;
+}
+.vy-msg .section-label{ display: block; margin-bottom: 5px; }
+.vy-msg p{
+  font-family: var(--font-heading); font-size: 1.12rem; font-style: italic;
+  color: var(--accent-dark); margin: 0; line-height: 1.5;
+}
+.vy-context{
+  background: var(--bg-card); border: 1px solid var(--accent-mid);
+  border-radius: var(--radius); padding: 16px 20px; max-width: 760px; margin-bottom: 18px;
+}
+.vy-context .section-label{ display: block; margin-bottom: 6px; color: var(--accent-dark); }
+.vy-context p{ font-size: .93rem; color: var(--text-muted); line-height: 1.75; margin: 0; }
+
+/* ── Verse ───────────────────────────────────────── */
+.vy-verse{
+  border: 1px solid var(--border); border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--bg); padding: 18px 20px; margin-bottom: 14px; max-width: 760px;
+}
+.vy-verse .section-label{ display: block; margin-bottom: 8px; }
+.vy-dev{
+  font-family: 'Noto Serif Devanagari', var(--font-heading), serif;
+  font-size: 1.06rem; line-height: 2; color: var(--text);
+  margin-bottom: 8px; white-space: pre-line;
+}
+.vy-iast{
+  font-size: .87rem; font-style: italic; color: var(--accent-dark);
+  line-height: 1.75; margin-bottom: 10px; white-space: pre-line;
+}
+.vy-vtr{ font-size: .97rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 8px; }
+.vy-vsrc{ font-size: .82rem; color: var(--text-light); line-height: 1.6; font-style: italic; }
+
+.vy-tags{ display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.vy-tag{
+  font-family: var(--font-body); font-size: .71rem;
+  padding: 4px 11px; border: 1px solid var(--border);
+  background: transparent; color: var(--text-light);
+  border-radius: 100px; transition: var(--transition);
+}
+.vy-tag:hover{ border-color: var(--accent); color: var(--accent); }
+
+.vy-hide{ display: none !important; }
+.vy-empty{
+  padding: 48px 0; text-align: center; color: var(--text-light);
+  font-family: var(--font-heading); font-style: italic; font-size: 1.1rem;
+}
+
+/* ── Cards ───────────────────────────────────────── */
+.vy-cgrid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.vy-card{
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px 22px; transition: var(--transition);
+}
+.vy-card:hover{ box-shadow: var(--shadow-sm); border-color: var(--accent-mid); }
+.vy-card h4{ font-size: 1.05rem; margin-bottom: 4px; }
+.vy-card > p{ font-size: .85rem; color: var(--text-light); margin-bottom: 14px; line-height: 1.55; }
+.vy-refs{ display: flex; flex-wrap: wrap; gap: 5px; }
+.vy-refs button{
+  font-family: var(--font-body); font-size: .71rem;
+  padding: 3px 9px; border: 1px solid var(--border); background: var(--bg);
+  color: var(--text-muted); border-radius: var(--radius-sm); transition: var(--transition);
+}
+.vy-refs button:hover{ background: var(--accent); border-color: var(--accent); color: var(--white); }
+
+.vy-timeline{ max-width: 760px; }
+.vy-tl{
+  display: grid; grid-template-columns: 78px 1fr; gap: 4px 18px;
+  padding: 14px 0; border-bottom: 1px solid var(--border-light);
+}
+.vy-tl:last-child{ border-bottom: none; }
+.vy-tl .yr{ font-size: .8rem; font-weight: 600; color: var(--accent); padding-top: 2px; }
+.vy-tl .ev{ font-size: .95rem; color: var(--text-muted); line-height: 1.65; }
+.vy-tl .ev b{ color: var(--text); font-weight: 600; }
+
+.vy-src cite{ font-style: italic; color: var(--text); }
+
+.vy-top{
+  position: fixed; right: 22px; bottom: 22px; z-index: 50;
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--bg-card); border: 1px solid var(--border);
+  color: var(--accent); display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: var(--transition);
+}
+.vy-top.show{ opacity: 1; pointer-events: auto; }
+.vy-top:hover{ background: var(--accent); color: var(--white); border-color: var(--accent); }
+
+/* ── Responsive ──────────────────────────────────── */
+@media (max-width: 860px){
+  .vy-toolbar{ position: static; backdrop-filter: none; }
+  .vy-block, .vy-chapter{ scroll-margin-top: 90px; }
+  .vy-stats{ gap: 24px; }
+}
+@media (max-width: 560px){
+  .vy-block{ padding: 40px 0; }
+  .vy-chapter > summary{ padding: 16px; gap: 14px; flex-wrap: wrap; }
+  .vy-ch-num{ font-size: 1.4rem; min-width: 26px; }
+  .vy-ch-meta{ flex-basis: 100%; white-space: normal; }
+  .vy-ch-body{ padding: 16px; }
+  .vy-cgrid{ grid-template-columns: 1fr; }
+  .vy-tl{ grid-template-columns: 1fr; gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .vy-chev, .vy-top, .vy-card{ transition: none !important; }
+  html{ scroll-behavior: auto !important; }
+}
+@media print{
+  .header, .header-spacer, .page-subnav, .vy-toolbar, .vy-top, .footer{ display: none !important; }
+  .vy-chapter, .vy-fold, .vy-verse{ break-inside: avoid; }
+  .vy-ch-body, .vy-fold-body{ display: block !important; }
+}
+
+
+/* ── Movement (group) ────────────────────────────── */
+.vy-group{
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-card); margin-bottom: 16px; overflow: hidden;
+  scroll-margin-top: 190px;
+}
+.vy-group > summary{
+  list-style: none; cursor: pointer; padding: 20px 22px;
+  display: flex; align-items: flex-start; gap: 18px; transition: var(--transition);
+}
+.vy-group > summary::-webkit-details-marker{ display: none; }
+.vy-group > summary:hover{ background: var(--bg-surface); }
+.vy-group > summary:focus-visible{ outline: 2px solid var(--accent); outline-offset: -2px; }
+.vy-g-num{
+  font-family: var(--font-heading); font-size: 1.75rem; color: var(--accent);
+  line-height: 1; min-width: 40px; opacity: .8;
+}
+.vy-g-head{ flex: 1; }
+.vy-g-head h3{ font-size: 1.24rem; margin-bottom: 3px; }
+.vy-g-head p{ font-size: .88rem; color: var(--text-light); line-height: 1.55; }
+.vy-g-meta{ font-size: .72rem; color: var(--text-light); white-space: nowrap; margin-top: 6px; }
+.vy-group > summary .vy-chev{ color: var(--accent); font-size: .82rem; margin-top: 6px; transition: transform var(--transition); }
+.vy-group[open] > summary .vy-chev{ transform: rotate(90deg); }
+.vy-group[open] > summary{ border-bottom: 1px solid var(--border-light); }
+.vy-g-body{ padding: 18px 22px 22px; }
+.vy-g-intro{ max-width: 760px; margin-bottom: 18px; }
+.vy-g-intro p{ color: var(--text-muted); line-height: 1.75; margin-bottom: 0; }
+
+/* ── Section ─────────────────────────────────────── */
+.vy-sec{
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg); margin-bottom: 10px; overflow: hidden;
+  scroll-margin-top: 190px;
+}
+.vy-sec > summary{
+  list-style: none; cursor: pointer; padding: 15px 18px;
+  display: flex; align-items: flex-start; gap: 16px; transition: var(--transition);
+}
+.vy-sec > summary::-webkit-details-marker{ display: none; }
+.vy-sec > summary:hover{ background: var(--bg-surface); }
+.vy-sec > summary:focus-visible{ outline: 2px solid var(--accent); outline-offset: -2px; }
+.vy-s-ref{
+  font-size: .74rem; font-weight: 600; color: var(--accent);
+  min-width: 46px; padding-top: 3px; letter-spacing: .04em;
+}
+.vy-s-head{ flex: 1; }
+.vy-s-head h4{ font-size: 1.08rem; margin-bottom: 3px; }
+.vy-s-head p{ font-size: .86rem; color: var(--text-light); line-height: 1.55; }
+.vy-sec > summary .vy-chev{ color: var(--accent); font-size: .74rem; opacity: .6; margin-top: 5px; transition: transform var(--transition); }
+.vy-sec[open] .vy-chev{ transform: rotate(90deg); opacity: 1; }
+.vy-sec[open] > summary{ background: var(--bg-surface); border-bottom: 1px solid var(--border-light); }
+.vy-s-body{ padding: 18px 18px 22px; }
+
+.vy-ask{
+  background: var(--accent-light); border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 14px 18px; margin-bottom: 16px; max-width: 720px;
+}
+.vy-ask .section-label{ display: block; margin-bottom: 4px; }
+.vy-ask p{
+  font-family: var(--font-heading); font-size: 1.08rem; font-style: italic;
+  color: var(--accent-dark); line-height: 1.5; margin: 0;
+}
+
+/* ── Quotations ──────────────────────────────────── */
+.vy-quotes{ margin-bottom: 16px; max-width: 720px; }
+.vy-quotes > .section-label{ display: block; margin-bottom: 8px; }
+.vy-quote{
+  border-left: 3px solid var(--accent-mid); background: var(--bg-card);
+  border: 1px solid var(--border); border-left: 3px solid var(--accent-mid);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 13px 17px; margin-bottom: 9px;
+}
+.vy-quote p{
+  font-family: var(--font-heading); font-size: 1.06rem; font-style: italic;
+  color: var(--text); line-height: 1.6; margin: 0 0 6px;
+}
+.vy-quote .who{
+  font-family: var(--font-body); font-style: normal; font-size: .72rem;
+  text-transform: uppercase; letter-spacing: .09em; color: var(--accent);
+}
+.vy-badge{
+  display: inline-block; font-size: .64rem; letter-spacing: .08em;
+  text-transform: uppercase; padding: 3px 9px; border-radius: 100px;
+  margin-left: 8px; vertical-align: 2px;
+}
+.vy-badge.sum{ background: var(--bg-surface); color: var(--text-light); border: 1px solid var(--border); }
+
+@media (max-width: 560px){
+  .vy-group > summary{ padding: 16px; gap: 13px; flex-wrap: wrap; }
+  .vy-g-num{ font-size: 1.4rem; min-width: 26px; }
+  .vy-g-meta{ flex-basis: 100%; white-space: normal; }
+  .vy-g-body{ padding: 14px 14px 18px; }
+  .vy-sec > summary{ padding: 14px; flex-wrap: wrap; }
+  .vy-s-body{ padding: 14px 14px 18px; }
+}
+@media print{
+  .vy-group, .vy-sec{ break-inside: avoid; }
+  .vy-g-body, .vy-s-body{ display: block !important; }
+}
+
+  </style>
+  <link rel="stylesheet" href="../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+<body>
+
+<!-- ── Header ──────────────────────────────────────── -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="../research.html" class="nav-link active" data-nav="research">Research</a>
+      <a href="../activity.html" class="nav-link" data-nav="activity">Activity</a>
+      <a href="../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="header-spacer" aria-hidden="true"></div>
+
+<div class="page-subnav">
+  <div class="container page-subnav-inner">
+    <span class="page-subnav-crumb"><a href="../research.html">Research</a> / <span>Vy&#257;dha G&#299;t&#257;</span></span>
+    <div class="page-subnav-links">
+      <a href="#background">Background</a>
+      <a href="#text">The Eleven Sections</a>
+      <a href="#concepts">Concept Index</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── Page hero ───────────────────────────────────── -->
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero-inner">
+      <span class="section-label">Research &middot; Mah&#257;bh&#257;rata Studies</span>
+      <div class="vy-hero-dev">&#2357;&#2381;&#2351;&#2366;&#2343;&#2327;&#2368;&#2340;&#2366;</div>
+      <h1>Vy&#257;dha G&#299;t&#257;</h1>
+      <p>The Song of the Butcher &mdash; an arrogant ascetic is corrected by a housewife, sent to a meat-seller in Mithil&#257;, and taught the whole of dharma by a man of the lowest occupation. All eleven sections with their questions highlighted, the arguments traced, and Ganguli&rsquo;s translation quoted directly throughout.</p>
+      <p class="vy-hero-source">Mah&#257;bh&#257;rata, Vana Parva, M&#257;rka&#7751;&#7693;eya-sam&#257;sy&#257; Parva &middot; Sections CCV&ndash;CCXV (Vulgate 3.205&ndash;215; Critical Edition 3.197&ndash;206)</p>
+      <div class="vy-stats">
+        <div><div class="num">11</div><div class="lbl">Sections</div></div>
+        <div><div class="num">3</div><div class="lbl">Movements</div></div>
+        <div><div class="num">16</div><div class="lbl">Concepts</div></div>
+        <div><div class="num">3</div><div class="lbl">Characters</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Toolbar ─────────────────────────────────────── -->
+<div class="vy-toolbar">
+  <div class="container vy-toolbar-inner">
+    <div class="vy-search-row">
+      <div class="vy-search">
+        <i class="fas fa-search" aria-hidden="true"></i>
+        <input id="vySearch" type="search" placeholder="Search a theme &mdash; e.g. ahimsa, chariot, parents, Brahmana, anger" aria-label="Search the sections">
+      </div>
+      <button class="btn btn-outline" id="vyExpand" type="button">Expand all</button>
+      <button class="btn btn-outline" id="vyCollapse" type="button">Collapse all</button>
+      <button class="btn btn-outline" id="vyReset" type="button">Reset</button>
+    </div>
+    <div class="vy-chips" role="group" aria-label="Filter by concept">
+      <span class="vy-chips-lbl">Filter by concept</span>
+      <button class="vy-chip" type="button" data-tag="svadharma" aria-pressed="false">Svadharma &amp; one&#x27;s calling<span class="n">3</span></button>
+      <button class="vy-chip" type="button" data-tag="ahimsa" aria-pressed="false">Ahiṁsā &amp; the problem of harm<span class="n">1</span></button>
+      <button class="vy-chip" type="button" data-tag="karma" aria-pressed="false">Karma &amp; rebirth<span class="n">5</span></button>
+      <button class="vy-chip" type="button" data-tag="daiva" aria-pressed="false">Destiny &amp; effort<span class="n">1</span></button>
+      <button class="vy-chip" type="button" data-tag="moksha" aria-pressed="false">Liberation<span class="n">7</span></button>
+      <button class="vy-chip" type="button" data-tag="guna" aria-pressed="false">The three guṇas<span class="n">2</span></button>
+      <button class="vy-chip" type="button" data-tag="indriya" aria-pressed="false">The senses &amp; self-restraint<span class="n">4</span></button>
+      <button class="vy-chip" type="button" data-tag="bhuta" aria-pressed="false">Elements &amp; cosmology<span class="n">1</span></button>
+      <button class="vy-chip" type="button" data-tag="yoga" aria-pressed="false">Meditation &amp; prāṇa<span class="n">3</span></button>
+      <button class="vy-chip" type="button" data-tag="achara" aria-pressed="false">Truth &amp; virtuous conduct<span class="n">6</span></button>
+      <button class="vy-chip" type="button" data-tag="krodha" aria-pressed="false">Anger &amp; pride<span class="n">1</span></button>
+      <button class="vy-chip" type="button" data-tag="pativrata" aria-pressed="false">The householder&#x27;s dharma<span class="n">1</span></button>
+      <button class="vy-chip" type="button" data-tag="matapitr" aria-pressed="false">Service of parents<span class="n">3</span></button>
+      <button class="vy-chip" type="button" data-tag="jati" aria-pressed="false">Birth versus character<span class="n">3</span></button>
+      <button class="vy-chip" type="button" data-tag="santosha" aria-pressed="false">Grief &amp; contentment<span class="n">1</span></button>
+      <button class="vy-chip" type="button" data-tag="guru" aria-pressed="false">Who may teach<span class="n">3</span></button>
+    </div>
+    <div class="vy-count" id="vyCount" aria-live="polite">Showing all 11 sections (CCV&ndash;CCXV)</div>
+  </div>
+</div>
+
+<main>
+  <div class="container">
+
+    <!-- ── Note on sources ── -->
+    <section class="vy-block" id="scope">
+      <span class="section-label">A note on sources</span>
+      <h2 class="section-title">This one you can read in the original</h2>
+      <div class="vy-prose">
+        <div class="vy-note">
+          <b>Everything here is quotable.</b> Unlike most modern V&#275;d&#257;ntic texts, both the Sanskrit of the Mah&#257;bh&#257;rata and Kisari Mohan Ganguli&rsquo;s English translation (1883&ndash;1896) are in the <b>public domain</b>. This page therefore quotes the text directly and at length rather than paraphrasing it. Every passage in a quotation box is Ganguli&rsquo;s wording, unaltered; the surrounding analysis is editorial.
+        </div>
+        <div class="vy-note">
+          <b>On the numbering, and one correction.</b> The Vy&#257;dha G&#299;t&#257; occupies <b>Sections CCV&ndash;CCXV</b> of the Vana Parva in the Vulgate that Ganguli translated &mdash; that is, 3.205&ndash;215 &mdash; corresponding to roughly 3.197&ndash;206 in the Critical Edition. It is often cited as running to CCXVI, but that is an error: Section CCXV closes the episode with Kau&#347;ika walking home, and CCXVI begins the unrelated story of Agni and A&#7749;giras. Four of the eleven sections &mdash; CCIX, CCXI, CCXII and CCXIII &mdash; are summarised here from their argument rather than quoted, and are marked <span class="vy-badge sum">summarised</span> so you can tell at a glance which is which.
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Introduction ── -->
+    <section class="vy-block" id="introduction">
+      <span class="section-label">Orientation</span>
+      <h2 class="section-title">Introduction</h2>
+      <p class="vy-lede">A learned Brahmin, a married woman who has read nothing, and a butcher who knows everything.</p>
+      <div class="vy-prose">
+        <p>The Vy&#257;dha G&#299;t&#257; is told by M&#257;rka&#7751;&#7693;eya to Yudhi&#7779;&#7789;hira in the forest, and it is constructed as a sequence of humiliations. Kau&#347;ika has every qualification the tradition recognises &mdash; birth, learning, austerity, and a power of will strong enough to kill a bird with a glance. Over eleven sections all of it is shown to be worth nothing, and the people who show him are, in order, a woman occupied with domestic service and a man who sells meat.</p>
+
+        <p>The structure is deliberate and its logic is worth stating plainly. The housewife defeats Kau&#347;ika on <b>conduct</b>: she has done nothing but serve her husband, and this has given her a knowledge of dharma that his Vedic study has not. The vy&#257;dha defeats him on <b>argument</b>: he takes the Brahmin&rsquo;s objection to his trade and turns it into a demonstration that nobody&rsquo;s hands are clean, that agriculture kills, that walking kills, that even the sage who has vowed non-injury inflicts injury. And then, having won the argument, he defeats Kau&#347;ika a third time on the simplest ground of all &mdash; by telling him that his parents have gone blind with grief while he was away acquiring merit.</p>
+
+        <div class="vy-pull">
+          <span class="section-label">The turn of the whole episode &mdash; Section CCXIV</span>
+          <p>Thou art high-minded, of ascetic merit, and always devoted to thy religion but all these have become useless to thee.</p>
+        </div>
+
+        <p>What makes the text philosophically substantial rather than merely edifying is the middle. Sections CCVII to CCXII contain a sustained treatment of <span lang="sa">ahi&#7747;s&#257;</span> and its limits, of karma and rebirth, of destiny against effort, of the five elements, of the senses, of the gu&#7751;as and of yoga &mdash; delivered in a butcher&rsquo;s house by a man who has just been described selling venison in a market. The setting is not incidental. It is the argument.</p>
+
+        <p>The episode has had an outsized modern afterlife. <b>Swami Vivekananda</b> retold it repeatedly in his lectures on Karma-Yoga, treating it as the tradition&rsquo;s clearest statement that work in the world is a complete path, and it is largely through him that the story is widely known outside the epic. The <cite>Bh&#257;gavata Pur&#257;&#7751;a</cite> cites the vy&#257;dha as an example of one who reached perfection through the company of the good.</p>
+      </div>
+    </section>
+
+    <!-- ── Background ── -->
+    <section class="vy-block" id="background">
+      <span class="section-label">Context</span>
+      <h2 class="section-title">Background</h2>
+      <p class="vy-lede">Where the episode sits, who is speaking, and what a vy&#257;dha actually was.</p>
+
+      <details class="vy-fold" open>
+        <summary><h3>The three characters</h3><i class="fas fa-chevron-right vy-chev" aria-hidden="true"></i></summary>
+        <div class="vy-fold-body vy-prose">
+          <ul>
+            <li><b>Kau&#347;ika</b> &mdash; a young Brahmin ascetic, described at the outset as virtuous, rich in the wealth of asceticism, and having studied all the Vedas with the A&#7749;gas and the Upani&#7779;ads. He is not a villain and not a fraud. That is the point: he is the best product of the system, and he still does not know what virtue is.</li>
+            <li><b>The housewife</b> &mdash; unnamed throughout, which is itself worth noticing. She never leaves her house, has no learning ascribed to her, and defeats Kau&#347;ika in a single sentence. Her authority comes from <span lang="sa">pativrat&#257;-dharma</span>, service of her husband, performed with complete attention.</li>
+            <li><b>The dharma-vy&#257;dha</b> &mdash; a seller of meat in Mithil&#257;, of the &#346;&#363;dra class, who supports his aged parents and serves them as his highest gurus. He kills nothing himself, eats no meat, and knows Kau&#347;ika is coming before he arrives.</li>
+          </ul>
+          <p>A fourth figure stands behind the whole scene without appearing in it: <b>King Janaka</b>, in whose Mithil&#257; the vy&#257;dha lives. The choice of city is not accidental &mdash; Janaka is the epic and Upani&#7779;adic type of the ruler who is also a knower, and the vy&#257;dha gives a long account of his just governance in Section CCVI.</p>
+        </div>
+      </details>
+
+      <details class="vy-fold">
+        <summary><h3>Where it sits in the Mah&#257;bh&#257;rata</h3><i class="fas fa-chevron-right vy-chev" aria-hidden="true"></i></summary>
+        <div class="vy-fold-body vy-prose">
+          <p>The Pā&#7751;&#7693;avas are in their twelve-year forest exile. The sage <b>M&#257;rka&#7751;&#7693;eya</b> visits them, and Yudhi&#7779;&#7789;hira asks him a series of questions on dharma. Immediately before this episode Yudhi&#7779;&#7789;hira has asked specifically about <b>the virtue of chaste wives and the duty of sons to their parents</b> &mdash; and the Vy&#257;dha G&#299;t&#257; is M&#257;rka&#7751;&#7693;eya&rsquo;s single answer to both questions at once. That framing explains a great deal about the episode&rsquo;s shape, and in particular why a discourse that rises to cosmology and yoga should end with an instruction about one&rsquo;s mother and father.</p>
+          <p>It belongs to a family of embedded <span lang="sa">g&#299;t&#257;s</span> in the epic &mdash; alongside the Bhagavad-g&#299;t&#257;, the Anu-g&#299;t&#257;, the Ajagara-g&#299;t&#257; and others &mdash; in which a teaching is delivered by an unexpected speaker. Of these, the Vy&#257;dha G&#299;t&#257; is the one that pushes hardest on the question of who is entitled to speak at all.</p>
+        </div>
+      </details>
+
+      <details class="vy-fold">
+        <summary><h3>What a vy&#257;dha was, and why it matters</h3><i class="fas fa-chevron-right vy-chev" aria-hidden="true"></i></summary>
+        <div class="vy-fold-body vy-prose">
+          <p>A <span lang="sa">vy&#257;dha</span> is a hunter, fowler or butcher &mdash; Ganguli renders it variously as ‘fowler&rsquo; and ‘butcher&rsquo;. The occupation was among the most polluting in the classical ordering: it involves killing, handling carcasses and trading in flesh. A Brahmin ascetic being sent to one for instruction in dharma is not a mild reversal but close to the maximum available inversion.</p>
+          <p>The text does not resolve this by making the vy&#257;dha secretly high-born in the present life, and it is careful about this. He is a &#346;&#363;dra now, and he says so. What it does instead is two things. It has him argue, on grounds anyone can check, that the Brahmin&rsquo;s position of ritual purity is not actually occupiable by anyone. And then, in the final section, it has <b>Kau&#347;ika himself</b> &mdash; the Brahmin, the one with something to lose &mdash; state the conclusion about birth and character.</p>
+          <div class="vy-note"><b>A tension the page does not smooth over.</b> The episode is genuinely radical about character over birth, and it is also framed within a defence of <span lang="sa">var&#7751;a</span>-duty: the vy&#257;dha commends sticking to one&rsquo;s inherited occupation, and his own condition is explained as a curse to be worked off before he can be a Brahmin again. Both are in the text. Modern readings, Vivekananda&rsquo;s included, tend to foreground the first; a careful reader should notice the second.</div>
+        </div>
+      </details>
+
+      <details class="vy-fold">
+        <summary><h3>Terms you will meet</h3><i class="fas fa-chevron-right vy-chev" aria-hidden="true"></i></summary>
+        <div class="vy-fold-body vy-prose">
+          <ul>
+            <li><b>Svadharma</b> &mdash; one&rsquo;s own duty, determined by birth and station. The vy&#257;dha&rsquo;s central defence, and the concept the Bhagavad-g&#299;t&#257; also turns on at 3.35 and 18.47.</li>
+            <li><b>Ahi&#7747;s&#257;</b> &mdash; non-injury. Section CCVII is the most sustained interrogation of this principle anywhere in the epic.</li>
+            <li><b>&#256;c&#257;ra</b> / <b>sad&#257;c&#257;ra</b> &mdash; conduct, good conduct. In Section CCVI it is treated as a source of dharma alongside &#347;ruti and the dharma&#347;&#257;stras.</li>
+            <li><b>Vyakta</b> and <b>avyakta</b> &mdash; the manifest, perceptible by the senses, and the unmanifest, beyond their reach. Defined in Section CCX.</li>
+            <li><b>Gu&#7751;a</b> &mdash; sattva, rajas, tamas; the three constituents of nature, treated in Section CCXI.</li>
+            <li><b>Vi&#7779;&#257;da</b> &mdash; rendered ‘discontent&rsquo;, though Ganguli notes in a footnote that it carries more a mixture of discontent, perplexity and confusion.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- ── The text ── -->
+    <section class="vy-block" id="text">
+      <span class="section-label">The Text</span>
+      <h2 class="section-title">The Eleven Sections</h2>
+      <p class="vy-lede">Grouped into three movements. Each section gives the question it turns on, the gist, a close account of the argument, and the passages themselves in Ganguli&rsquo;s translation. Search or filter by concept above; every section has its own deep link, such as <code>#s-207</code>.</p>
+
+      <div id="vyEmpty" class="vy-empty vy-hide">No section matches that. Try a broader word, or reset the filters.</div>
+
+      <details class="vy-group" open id="mv-I">
+        <summary>
+          <span class="vy-g-num">I</span>
+          <div class="vy-g-head">
+            <h3>The frame: a crane, a housewife, and a road to Mithilā</h3>
+            <p>Authority in dharma has nothing to do with status. It is a function of how a person actually lives.</p>
+          </div>
+          <span class="vy-g-meta">Sections 205–206</span>
+          <i class="fas fa-chevron-right vy-chev" aria-hidden="true"></i>
+        </summary>
+        <div class="vy-g-body">
+          <div class="vy-g-intro vy-prose">
+            <p>The narrative setting, and the two humiliations that make the teaching possible. An ascetic who can kill with a glance is corrected first by a married woman and then sent to a butcher. Only after both does the doctrine begin.</p>
+          </div>
+          <details class="vy-sec" id="s-205" data-tags="krodha pativrata guru achara" data-text="The crane, the housewife, and the first reproof Who is qualified to teach what dharma is? An ascetic of great learning burns a bird with an angry glance, and is then rebuked by a housewife who has never left her home. Kauśika is introduced with every credential the tradition can supply — a virtuous ascetic, rich in austerity, who had studied all the Vedas with the Aṅgas and the Upaniṣads. A she-crane befouls him as he recites beneath a tree; he looks at her in anger, and she falls dead. He is immediately stricken with pity and reproaches himself. Then he goes into a village to beg. A housewife tells him to wait, but her husband arrives hungry, and she serves him first. When she finally comes out, Kauśika is blazing. Her reply is the most famous line in the episode, and its force depends entirely on the fact that she could not possibly have known about the bird. CCV 205 I am no she-crane, O regenerate Ṛṣi! O thou that art endued with the wealth of asceticism, cast off this anger of thine. The anger that a person cherishes is the greatest of foes which that person hath. Thou, O holy one, art cognisant of virtue, pure, and devoted to the study of the Vedas. I think, however, O holy one, that thou dost not know what virtue in reality is. Anger &amp; pride The householder&#x27;s dharma Who may teach Truth &amp; virtuous conduct">
+            <summary>
+              <span class="vy-s-ref">CCV</span>
+              <div class="vy-s-head">
+                <h4>The crane, the housewife, and the first reproof</h4>
+                <p>An ascetic of great learning burns a bird with an angry glance, and is then rebuked by a housewife who has never left her home.</p>
+              </div>
+              <i class="fas fa-chevron-right vy-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="vy-s-body">
+              <div class="vy-ask">
+                <span class="section-label">The question this section turns on</span>
+                <p>Who is qualified to teach what dharma is?</p>
+              </div>
+              <div class="vy-row">
+                <span class="section-label">Main idea</span>
+                <p class="vy-idea">An ascetic of great learning burns a bird with an angry glance, and is then rebuked by a housewife who has never left her home.</p>
+              </div>
+              <div class="vy-row">
+                <span class="section-label">In detail</span>
+                <p class="vy-detail">Kauśika is introduced with every credential the tradition can supply — a virtuous ascetic, rich in austerity, who had studied all the Vedas with the Aṅgas and the Upaniṣads. A she-crane befouls him as he recites beneath a tree; he looks at her in anger, and she falls dead. He is immediately stricken with pity and reproaches himself. Then he goes into a village to beg. A housewife tells him to wait, but her husband arrives hungry, and she serves him first. When she finally comes out, Kauśika is blazing. Her reply is the most famous line in the episode, and its force depends entirely on the fact that she could not possibly have known about the bird.</p>
+              </div>
+              <div class="vy-quotes">
+                <span class="section-label">In the text &mdash; Ganguli&rsquo;s translation</span>
+                <div class="vy-quote"><p>I am no she-crane, O regenerate Ṛṣi! O thou that art endued with the wealth of asceticism, cast off this anger of thine.</p><span class="who">The housewife</span></div><div class="vy-quote"><p>The anger that a person cherishes is the greatest of foes which that person hath.</p><span class="who">The housewife</span></div><div class="vy-quote"><p>Thou, O holy one, art cognisant of virtue, pure, and devoted to the study of the Vedas. I think, however, O holy one, that thou dost not know what virtue in reality is.</p><span class="who">The housewife</span></div>
+              </div>
+              <div class="vy-tags"><button class="vy-tag" type="button" data-tag="krodha">Anger &amp; pride</button><button class="vy-tag" type="button" data-tag="pativrata">The householder&#x27;s dharma</button><button class="vy-tag" type="button" data-tag="guru">Who may teach</button><button class="vy-tag" type="button" data-tag="achara">Truth &amp; virtuous conduct</button></div>
+            </div>
+          </details>
+          <details class="vy-sec" id="s-206" data-tags="svadharma achara jati guru" data-text="Mithilā, the butcher&#x27;s yard, and the definition of virtuous conduct How shall I know what virtuous conduct is? Kauśika finds the man he was sent to, selling meat in a market — and the vyādha greets him already knowing why he has come. The second marvel, as Kauśika himself counts it. He arrives in Janaka&#x27;s Mithilā, asks after the virtuous fowler, and finds him seated in a butcher&#x27;s yard selling venison and buffalo meat amid a crowd of buyers. The vyādha rises, comes to him, salutes him, and repeats the housewife&#x27;s instruction back to him before Kauśika has said a word. Taken home and seated, Kauśika opens with the objection the whole text exists to answer: that this profession does not befit him and that he regrets so cruel a trade. The vyādha&#x27;s reply is calm and entirely unapologetic — it is the profession of his family, inherited from his fathers, and he asks not to be grieved over. He then lays out his actual conduct: he kills nothing himself, sells the meat of animals slain by others, eats no meat, and eats only at night. The section closes with a long and precise account of what sadācāra consists in. CCVI 206 This profession is that of my family, myself having inherited it from my sires and grandsires. O regenerate one, grieve not for me owing to my adhering to the duties that belong to me by birth. Even though the behaviour of his order is bad, a person may yet be himself of good behaviour. So also a person may become virtuous, although he may be slayer of animals by profession. The essence of the Vedas is Truth: the essence of Truth is self-control, and the essence of self-control is abstention from the pleasures of the world. Sinful men generally cover themselves with a virtuous exterior, like wells whose mouths are covered by long grass. Svadharma &amp; one&#x27;s calling Truth &amp; virtuous conduct Birth versus character Who may teach">
+            <summary>
+              <span class="vy-s-ref">CCVI</span>
+              <div class="vy-s-head">
+                <h4>Mithilā, the butcher's yard, and the definition of virtuous conduct</h4>
+                <p>Kauśika finds the man he was sent to, selling meat in a market — and the vyādha greets him already knowing why he has come.</p>
+              </div>
+              <i class="fas fa-chevron-right vy-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="vy-s-body">
+              <div class="vy-ask">
+                <span class="section-label">The question this section turns on</span>
+                <p>How shall I know what virtuous conduct is?</p>
+              </div>
+              <div class="vy-row">
+                <span class="section-label">Main idea</span>
+                <p class="vy-idea">Kauśika finds the man he was sent to, selling meat in a market — and the vyādha greets him already knowing why he has come.</p>
+              </div>
+              <div class="vy-row">
+                <span class="section-label">In detail</span>
+                <p class="vy-detail">The second marvel, as Kauśika himself counts it. He arrives in Janaka's Mithilā, asks after the virtuous fowler, and finds him seated in a butcher's yard selling venison and buffalo meat amid a crowd of buyers. The vyādha rises, comes to him, salutes him, and repeats the housewife's instruction back to him before Kauśika has said a word. Taken home and seated, Kauśika opens with the objection the whole text exists to answer: that this profession does not befit him and that he regrets so cruel a trade. The vyādha's reply is calm and entirely unapologetic — it is the profession of his family, inherited from his fathers, and he asks not to be grieved over. He then lays out his actual conduct: he kills nothing himself, sells the meat of animals slain by others, eats no meat, and eats only at night. The section closes with a long and precise account of what sadācāra consists in.</p>
+              </div>
+              <div class="vy-quotes">
+                <span class="section-label">In the text &mdash; Ganguli&rsquo;s translation</span>
+                <div class="vy-quote"><p>This profession is that of my family, myself having inherited it from my sires and grandsires. O regenerate one, grieve not for me owing to my adhering to the duties that belong to me by birth.</p><span class="who">The vyādha</span></div><div class="vy-quote"><p>Even though the behaviour of his order is bad, a person may yet be himself of good behaviour. So also a person may become virtuous, although he may be slayer of animals by profession.</p><span class="who">The vyādha</span></div><div class="vy-quote"><p>The essence of the Vedas is Truth: the essence of Truth is self-control, and the essence of self-control is abstention from the pleasures of the world.</p><span class="who">The vyādha</span></div><div class="vy-quote"><p>Sinful men generally cover themselves with a virtuous exterior, like wells whose mouths are covered by long grass.</p><span class="who">The vyādha</span></div>
+              </div>
+              <div class="vy-tags"><button class="vy-tag" type="button" data-tag="svadharma">Svadharma &amp; one&#x27;s calling</button><button class="vy-tag" type="button" data-tag="achara">Truth &amp; virtuous conduct</button><button class="vy-tag" type="button" data-tag="jati">Birth versus character</button><button class="vy-tag" type="button" data-tag="guru">Who may teach</button></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="vy-group" id="mv-II">
+        <summary>
+          <span class="vy-g-num">II</span>
+          <div class="vy-g-head">
+            <h3>The hard questions: harm, karma, the senses</h3>
+            <p>Nobody&#x27;s hands are clean. What is available is not innocence but the faithful discharge of one&#x27;s own duty.</p>
+          </div>
+          <span class="vy-g-meta">Sections 207–210</span>
+          <i class="fas fa-chevron-right vy-chev" aria-hidden="true"></i>
+        </summary>
+        <div class="vy-g-body">
+          <div class="vy-g-intro vy-prose">
+            <p>The philosophical core. The vyādha defends his trade, dismantles any comfortable notion of non-injury, sets out the doctrine of karma and rebirth, and then turns to the discipline that follows from it.</p>
+          </div>
+          <details class="vy-sec" id="s-207" data-tags="ahimsa svadharma karma achara" data-text="The defence of the trade, and the impossibility of clean hands How can a man who deals in slaughter claim to be virtuous? By showing that the Brahmin&#x27;s own position is unavailable — that there is not a man on earth free of the sin of injuring creatures. This is the argumentative heart of the Vyādha Gītā and the section that has caused most discomfort to later readers. The vyādha opens by conceding everything: his deeds are cruel, and this is the consequence of sin in a former life. He does not defend slaughter as good. What he then does is dismantle the alternative. Agriculture is praised — yet the plough destroys numberless creatures in the ground. Rice and other seeds are living organisms. Trees, fruits and water swarm with life. Men kill by simply walking about, and even the wise destroy life while sleeping. The conclusion is stated flatly and is not softened anywhere in the text. CCVII 207 This whole creation, O Brahmana, is full of animal life, sustaining itself with food derived from living organisms. After full consideration, the conclusion is irresistible that there is not a single man who is free from the sin of doing injury to animal life. Even the sage, O good Brahmana, whose vow is to do harm to no creature, doth inflict injury to animal life. Only, on account of greater needfulness, the harm is less. The forsaking of one&#x27;s own occupation is considered, O Brahmana, to be a sin, and the act of sticking to one&#x27;s own profession is without doubt a meritorious act. Ahiṁsā &amp; the problem of harm Svadharma &amp; one&#x27;s calling Karma &amp; rebirth Truth &amp; virtuous conduct">
+            <summary>
+              <span class="vy-s-ref">CCVII</span>
+              <div class="vy-s-head">
+                <h4>The defence of the trade, and the impossibility of clean hands</h4>
+                <p>By showing that the Brahmin&#x27;s own position is unavailable — that there is not a man on earth free of the sin of injuring creatures.</p>
+              </div>
+              <i class="fas fa-chevron-right vy-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="vy-s-body">
+              <div class="vy-ask">
+                <span class="section-label">The question this section turns on</span>
+                <p>How can a man who deals in slaughter claim to be virtuous?</p>
+              </div>
+              <div class="vy-row">
+                <span class="section-label">Main idea</span>
+                <p class="vy-idea">By showing that the Brahmin's own position is unavailable — that there is not a man on earth free of the sin of injuring creatures.</p>
+              </div>
+              <div class="vy-row">
+                <span class="section-label">In detail</span>
+                <p class="vy-detail">This is the argumentative heart of the Vyādha Gītā and the section that has caused most discomfort to later readers. The vyādha opens by conceding everything: his deeds are cruel, and this is the consequence of sin in a former life. He does not defend slaughter as good. What he then does is dismantle the alternative. Agriculture is praised — yet the plough destroys numberless creatures in the ground. Rice and other seeds are living organisms. Trees, fruits and water swarm with life. Men kill by simply walking about, and even the wise destroy life while sleeping. The conclusion is stated flatly and is not softened anywhere in the text.</p>
+              </div>
+              <div class="vy-quotes">
+                <span class="section-label">In the text &mdash; Ganguli&rsquo;s translation</span>
+                <div class="vy-quote"><p>This whole creation, O Brahmana, is full of animal life, sustaining itself with food derived from living organisms.</p><span class="who">The vyādha</span></div><div class="vy-quote"><p>After full consideration, the conclusion is irresistible that there is not a single man who is free from the sin of doing injury to animal life.</p><span class="who">The vyādha</span></div><div class="vy-quote"><p>Even the sage, O good Brahmana, whose vow is to do harm to no creature, doth inflict injury to animal life. Only, on account of greater needfulness, the harm is less.</p><span class="who">The vyādha</span></div><div class="vy-quote"><p>The forsaking of one&#x27;s own occupation is considered, O Brahmana, to be a sin, and the act of sticking to one&#x27;s own profession is without doubt a meritorious act.</p><span class="who">The vyādha</span></div>
+              </div>
+              <div class="vy-tags"><button class="vy-tag" type="button" data-tag="ahimsa">Ahiṁsā &amp; the problem of harm</button><button class="vy-tag" type="button" data-tag="svadharma">Svadharma &amp; one&#x27;s calling</button><button class="vy-tag" type="button" data-tag="karma">Karma &amp; rebirth</button><button class="vy-tag" type="button" data-tag="achara">Truth &amp; virtuous conduct</button></div>
+            </div>
+          </details>
+          <details class="vy-sec" id="s-208" data-tags="karma daiva moksha achara" data-text="Karma, destiny, and the soul&#x27;s change of tenement If action bears fruit, why do the diligent fail and the wicked prosper? Because the fruit ripening now was sown elsewhere — and the soul that carries it does not die but changes its dwelling. The vyādha begins with a caution about moral rules that is startling in its flexibility: the ways of righteousness are subtle, diverse and infinite, and there are circumstances in which an untruth is proper. He offers a working criterion — whatever conduces most to the good of all creatures is to be considered truth. He then takes up the problem of apparent injustice at length: able and diligent persons are baffled, while those who injure others live happily; some attain prosperity without exertion, others fail despite the utmost effort. His resolution is karma across lives, and he presses it to the point of denying absolute freedom of action outright. Kauśika then asks how the soul can be eternal, and receives the section&#x27;s clearest doctrinal statement. CCVIII 208 Whichever conduces most to the good of all creatures is considered to be truth. Virtue is thus perverted; mark thou its subtle ways. If there were absolute freedom of action, no creature would die, none would be subject to decay, or await his evil doom, and everybody would attain the object of his desire. The spirit dies not, there being simply a change of tenement. They are mistaken, who foolishly say that all creatures die. In the world of men, no man reaps the consequences of another man&#x27;s karma. Karma &amp; rebirth Destiny &amp; effort Liberation Truth &amp; virtuous conduct">
+            <summary>
+              <span class="vy-s-ref">CCVIII</span>
+              <div class="vy-s-head">
+                <h4>Karma, destiny, and the soul's change of tenement</h4>
+                <p>Because the fruit ripening now was sown elsewhere — and the soul that carries it does not die but changes its dwelling.</p>
+              </div>
+              <i class="fas fa-chevron-right vy-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="vy-s-body">
+              <div class="vy-ask">
+                <span class="section-label">The question this section turns on</span>
+                <p>If action bears fruit, why do the diligent fail and the wicked prosper?</p>
+              </div>
+              <div class="vy-row">
+                <span class="section-label">Main idea</span>
+                <p class="vy-idea">Because the fruit ripening now was sown elsewhere — and the soul that carries it does not die but changes its dwelling.</p>
+              </div>
+              <div class="vy-row">
+                <span class="section-label">In detail</span>
+                <p class="vy-detail">The vyādha begins with a caution about moral rules that is startling in its flexibility: the ways of righteousness are subtle, diverse and infinite, and there are circumstances in which an untruth is proper. He offers a working criterion — whatever conduces most to the good of all creatures is to be considered truth. He then takes up the problem of apparent injustice at length: able and diligent persons are baffled, while those who injure others live happily; some attain prosperity without exertion, others fail despite the utmost effort. His resolution is karma across lives, and he presses it to the point of denying absolute freedom of action outright. Kauśika then asks how the soul can be eternal, and receives the section's clearest doctrinal statement.</p>
+              </div>
+              <div class="vy-quotes">
+                <span class="section-label">In the text &mdash; Ganguli&rsquo;s translation</span>
+                <div class="vy-quote"><p>Whichever conduces most to the good of all creatures is considered to be truth. Virtue is thus perverted; mark thou its subtle ways.</p><span class="who">The vyādha</span></div><div class="vy-quote"><p>If there were absolute freedom of action, no creature would die, none would be subject to decay, or await his evil doom, and everybody would attain the object of his desire.</p><span class="who">The vyādha</span></div><div class="vy-quote"><p>The spirit dies not, there being simply a change of tenement. They are mistaken, who foolishly say that all creatures die.</p><span class="who">The vyādha</span></div><div class="vy-quote"><p>In the world of men, no man reaps the consequences of another man&#x27;s karma.</p><span class="who">The vyādha</span></div>
+              </div>
+              <div class="vy-tags"><button class="vy-tag" type="button" data-tag="karma">Karma &amp; rebirth</button><button class="vy-tag" type="button" data-tag="daiva">Destiny &amp; effort</button><button class="vy-tag" type="button" data-tag="moksha">Liberation</button><button class="vy-tag" type="button" data-tag="achara">Truth &amp; virtuous conduct</button></div>
+            </div>
+          </details>
+          <details class="vy-sec" id="s-209" data-tags="indriya karma moksha yoga" data-text="The senses, and the road from karma to release What are the senses, how may they be subdued, and what is gained by it? Kauśika&#x27;s question at the close of the previous section is taken up: self-restraint is set out as the bridge between right action and liberation. Kauśika has just asked directly about the senses — what they are, how they may be subdued, what good subduing them does, and how a person reaps the fruit of it. This section is the vyādha&#x27;s answer, developing the relation between karma rightly performed and the knowledge that ends it. The material continues directly into the fuller treatment of restraint given in the next section, where the chariot image appears. CCIX 209 The senses &amp; self-restraint Karma &amp; rebirth Liberation Meditation &amp; prāṇa">
+            <summary>
+              <span class="vy-s-ref">CCIX</span>
+              <div class="vy-s-head">
+                <h4>The senses, and the road from karma to release<span class="vy-badge sum">summarised</span></h4>
+                <p>Kauśika&#x27;s question at the close of the previous section is taken up: self-restraint is set out as the bridge between right action and liberation.</p>
+              </div>
+              <i class="fas fa-chevron-right vy-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="vy-s-body">
+              <div class="vy-ask">
+                <span class="section-label">The question this section turns on</span>
+                <p>What are the senses, how may they be subdued, and what is gained by it?</p>
+              </div>
+              <div class="vy-row">
+                <span class="section-label">Main idea</span>
+                <p class="vy-idea">Kauśika's question at the close of the previous section is taken up: self-restraint is set out as the bridge between right action and liberation.</p>
+              </div>
+              <div class="vy-row">
+                <span class="section-label">In detail</span>
+                <p class="vy-detail">Kauśika has just asked directly about the senses — what they are, how they may be subdued, what good subduing them does, and how a person reaps the fruit of it. This section is the vyādha's answer, developing the relation between karma rightly performed and the knowledge that ends it. The material continues directly into the fuller treatment of restraint given in the next section, where the chariot image appears.</p>
+              </div>
+              <div class="vy-tags"><button class="vy-tag" type="button" data-tag="indriya">The senses &amp; self-restraint</button><button class="vy-tag" type="button" data-tag="karma">Karma &amp; rebirth</button><button class="vy-tag" type="button" data-tag="moksha">Liberation</button><button class="vy-tag" type="button" data-tag="yoga">Meditation &amp; prāṇa</button></div>
+            </div>
+          </details>
+          <details class="vy-sec" id="s-210" data-tags="bhuta indriya yoga moksha" data-text="The five elements, and the chariot of the senses Describe to me the properties of the five great elements. A precise account of the elements and their overlapping qualities — which then turns, without warning, into the most practical instruction in the text. The vyādha gives the classical scheme with exactness: earth has five qualities, water four, fire three, air and sky together three; sound, touch, form, odour and taste distributed among them, fifteen properties in all, existing in proper combination and not in opposition. He distinguishes vyakta, what is perceptible to the senses, from avyakta, what lies beyond their reach. Then the register shifts. Heaven and hell, he says, are both dependent on our senses — subdued they lead to one, indulged the other — and he gives the chariot image that the Kaṭha Upaniṣad had already made famous. CCX 210 Man&#x27;s corporeal self has been compared to a chariot, his soul to a charioteer and his senses to horses. That man is an excellent driver who knows how to patiently wield the reins of those wild horses,—the six senses inherent in our nature. When a man&#x27;s mind is overpowered by any one of these senses running wild, he loses his reason, and becomes like a ship tossed by storms upon the high ocean. This subjugation of the senses is the highest means of attaining spiritual light. Elements &amp; cosmology The senses &amp; self-restraint Meditation &amp; prāṇa Liberation">
+            <summary>
+              <span class="vy-s-ref">CCX</span>
+              <div class="vy-s-head">
+                <h4>The five elements, and the chariot of the senses</h4>
+                <p>A precise account of the elements and their overlapping qualities — which then turns, without warning, into the most practical instruction in the text.</p>
+              </div>
+              <i class="fas fa-chevron-right vy-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="vy-s-body">
+              <div class="vy-ask">
+                <span class="section-label">The question this section turns on</span>
+                <p>Describe to me the properties of the five great elements.</p>
+              </div>
+              <div class="vy-row">
+                <span class="section-label">Main idea</span>
+                <p class="vy-idea">A precise account of the elements and their overlapping qualities — which then turns, without warning, into the most practical instruction in the text.</p>
+              </div>
+              <div class="vy-row">
+                <span class="section-label">In detail</span>
+                <p class="vy-detail">The vyādha gives the classical scheme with exactness: earth has five qualities, water four, fire three, air and sky together three; sound, touch, form, odour and taste distributed among them, fifteen properties in all, existing in proper combination and not in opposition. He distinguishes <span lang="sa">vyakta</span>, what is perceptible to the senses, from <span lang="sa">avyakta</span>, what lies beyond their reach. Then the register shifts. Heaven and hell, he says, are both dependent on our senses — subdued they lead to one, indulged the other — and he gives the chariot image that the Kaṭha Upaniṣad had already made famous.</p>
+              </div>
+              <div class="vy-quotes">
+                <span class="section-label">In the text &mdash; Ganguli&rsquo;s translation</span>
+                <div class="vy-quote"><p>Man&#x27;s corporeal self has been compared to a chariot, his soul to a charioteer and his senses to horses.</p><span class="who">The vyādha</span></div><div class="vy-quote"><p>That man is an excellent driver who knows how to patiently wield the reins of those wild horses,—the six senses inherent in our nature.</p><span class="who">The vyādha</span></div><div class="vy-quote"><p>When a man&#x27;s mind is overpowered by any one of these senses running wild, he loses his reason, and becomes like a ship tossed by storms upon the high ocean.</p><span class="who">The vyādha</span></div><div class="vy-quote"><p>This subjugation of the senses is the highest means of attaining spiritual light.</p><span class="who">The vyādha</span></div>
+              </div>
+              <div class="vy-tags"><button class="vy-tag" type="button" data-tag="bhuta">Elements &amp; cosmology</button><button class="vy-tag" type="button" data-tag="indriya">The senses &amp; self-restraint</button><button class="vy-tag" type="button" data-tag="yoga">Meditation &amp; prāṇa</button><button class="vy-tag" type="button" data-tag="moksha">Liberation</button></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="vy-group" id="mv-III">
+        <summary>
+          <span class="vy-g-num">III</span>
+          <div class="vy-g-head">
+            <h3>Ascent and return: the guṇas, the parents, the past life</h3>
+            <p>The discourse ends not in samādhi but in a man walking home to his parents.</p>
+          </div>
+          <span class="vy-g-meta">Sections 211–215</span>
+          <i class="fas fa-chevron-right vy-chev" aria-hidden="true"></i>
+        </summary>
+        <div class="vy-g-body">
+          <div class="vy-g-intro vy-prose">
+            <p>The teaching rises to cosmology and yoga, then descends abruptly to the most concrete instruction in the text — go home and look after your mother and father. The vyādha&#x27;s own past is disclosed last.</p>
+          </div>
+          <details class="vy-sec" id="s-211" data-tags="guna indriya moksha achara" data-text="The three guṇas What are sattva, rajas and tamas, and how do they govern a person? The vyādha describes the three constituents of nature and their operation in conduct and disposition. The teaching moves from the elements to the qualities that condition the mind. The account follows the standard Sāṅkhya-derived scheme that the Bhagavad-gītā also uses, and it prepares the ground for the yogic material in the section that follows. The practical upshot is consistent with everything the vyādha has said so far: what determines a person&#x27;s condition is not the outward form of his life but the guṇa that predominates in it. CCXI 211 The three guṇas The senses &amp; self-restraint Liberation Truth &amp; virtuous conduct">
+            <summary>
+              <span class="vy-s-ref">CCXI</span>
+              <div class="vy-s-head">
+                <h4>The three guṇas<span class="vy-badge sum">summarised</span></h4>
+                <p>The vyādha describes the three constituents of nature and their operation in conduct and disposition.</p>
+              </div>
+              <i class="fas fa-chevron-right vy-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="vy-s-body">
+              <div class="vy-ask">
+                <span class="section-label">The question this section turns on</span>
+                <p>What are sattva, rajas and tamas, and how do they govern a person?</p>
+              </div>
+              <div class="vy-row">
+                <span class="section-label">Main idea</span>
+                <p class="vy-idea">The vyādha describes the three constituents of nature and their operation in conduct and disposition.</p>
+              </div>
+              <div class="vy-row">
+                <span class="section-label">In detail</span>
+                <p class="vy-detail">The teaching moves from the elements to the qualities that condition the mind. The account follows the standard Sāṅkhya-derived scheme that the Bhagavad-gītā also uses, and it prepares the ground for the yogic material in the section that follows. The practical upshot is consistent with everything the vyādha has said so far: what determines a person's condition is not the outward form of his life but the guṇa that predominates in it.</p>
+              </div>
+              <div class="vy-tags"><button class="vy-tag" type="button" data-tag="guna">The three guṇas</button><button class="vy-tag" type="button" data-tag="indriya">The senses &amp; self-restraint</button><button class="vy-tag" type="button" data-tag="moksha">Liberation</button><button class="vy-tag" type="button" data-tag="achara">Truth &amp; virtuous conduct</button></div>
+            </div>
+          </details>
+          <details class="vy-sec" id="s-212" data-tags="yoga moksha indriya guna" data-text="Prāṇa, meditation, and the realisation of the Supreme Self By what discipline is the Paramātman actually reached? The vital airs, the disciplined mind, and the inward turn by which the Self is realised. The most explicitly yogic portion of the discourse, treating the vital airs and the practice of meditation as the means by which the Supreme Self is realised. It is worth noting where this material sits: not at the beginning, as a preliminary, but after the long treatment of duty, karma and restraint — and immediately before the instruction to go home and serve one&#x27;s parents. CCXII 212 Meditation &amp; prāṇa Liberation The senses &amp; self-restraint The three guṇas">
+            <summary>
+              <span class="vy-s-ref">CCXII</span>
+              <div class="vy-s-head">
+                <h4>Prāṇa, meditation, and the realisation of the Supreme Self<span class="vy-badge sum">summarised</span></h4>
+                <p>The vital airs, the disciplined mind, and the inward turn by which the Self is realised.</p>
+              </div>
+              <i class="fas fa-chevron-right vy-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="vy-s-body">
+              <div class="vy-ask">
+                <span class="section-label">The question this section turns on</span>
+                <p>By what discipline is the Paramātman actually reached?</p>
+              </div>
+              <div class="vy-row">
+                <span class="section-label">Main idea</span>
+                <p class="vy-idea">The vital airs, the disciplined mind, and the inward turn by which the Self is realised.</p>
+              </div>
+              <div class="vy-row">
+                <span class="section-label">In detail</span>
+                <p class="vy-detail">The most explicitly yogic portion of the discourse, treating the vital airs and the practice of meditation as the means by which the Supreme Self is realised. It is worth noting where this material sits: not at the beginning, as a preliminary, but after the long treatment of duty, karma and restraint — and immediately before the instruction to go home and serve one's parents.</p>
+              </div>
+              <div class="vy-tags"><button class="vy-tag" type="button" data-tag="yoga">Meditation &amp; prāṇa</button><button class="vy-tag" type="button" data-tag="moksha">Liberation</button><button class="vy-tag" type="button" data-tag="indriya">The senses &amp; self-restraint</button><button class="vy-tag" type="button" data-tag="guna">The three guṇas</button></div>
+            </div>
+          </details>
+          <details class="vy-sec" id="s-213" data-tags="matapitr achara svadharma moksha" data-text="The service of mother and father What is the highest of all duties? The vyādha turns from cosmology to the domestic, and begins the teaching on filial service that will close the discourse. Having taken Kauśika through elements, guṇas and meditation, the vyādha now brings him to what he regards as the highest virtue. This section opens the theme that the next two develop and that the whole episode finally rests on. The movement is deliberate: the discourse ascends to metaphysics and then comes down, and it is the descent that carries the moral. CCXIII 213 Service of parents Truth &amp; virtuous conduct Svadharma &amp; one&#x27;s calling Liberation">
+            <summary>
+              <span class="vy-s-ref">CCXIII</span>
+              <div class="vy-s-head">
+                <h4>The service of mother and father<span class="vy-badge sum">summarised</span></h4>
+                <p>The vyādha turns from cosmology to the domestic, and begins the teaching on filial service that will close the discourse.</p>
+              </div>
+              <i class="fas fa-chevron-right vy-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="vy-s-body">
+              <div class="vy-ask">
+                <span class="section-label">The question this section turns on</span>
+                <p>What is the highest of all duties?</p>
+              </div>
+              <div class="vy-row">
+                <span class="section-label">Main idea</span>
+                <p class="vy-idea">The vyādha turns from cosmology to the domestic, and begins the teaching on filial service that will close the discourse.</p>
+              </div>
+              <div class="vy-row">
+                <span class="section-label">In detail</span>
+                <p class="vy-detail">Having taken Kauśika through elements, guṇas and meditation, the vyādha now brings him to what he regards as the highest virtue. This section opens the theme that the next two develop and that the whole episode finally rests on. The movement is deliberate: the discourse ascends to metaphysics and then comes down, and it is the descent that carries the moral.</p>
+              </div>
+              <div class="vy-tags"><button class="vy-tag" type="button" data-tag="matapitr">Service of parents</button><button class="vy-tag" type="button" data-tag="achara">Truth &amp; virtuous conduct</button><button class="vy-tag" type="button" data-tag="svadharma">Svadharma &amp; one&#x27;s calling</button><button class="vy-tag" type="button" data-tag="moksha">Liberation</button></div>
+            </div>
+          </details>
+          <details class="vy-sec" id="s-214" data-tags="matapitr jati karma guru" data-text="‘Thou hast wronged thy father and thy mother’ Why did the woman send me to you? The vyādha shows Kauśika his parents, whom he serves as his highest gurus — and then tells Kauśika, who has never mentioned them, that his own parents have gone blind with grief. The turn of the whole narrative. The vyādha introduces his mother and father to Kauśika as his highest gurus, and says that it is by this virtue that his inner vision has been extended — which is how he knew Kauśika was coming, and why the housewife sent him. Then he tells Kauśika something Kauśika has not disclosed: that he left home without his parents&#x27; permission in order to learn the Vedas, that they are aged and ascetic, and that they have become entirely blind from grief at his loss. All his austerity, the vyādha says, has been rendered useless by this. Kauśika, humbled a third time, asks how a man of such knowledge came to be born in the Śūdra class, and the vyādha begins the story of his previous life: he had been a Brahmin skilled in archery who, hunting with a king, shot a ṛṣi by mistake, taking him for a deer. CCXIV 214 Thou hast wronged thy father and thy mother, for thou hast left home without their permission, for the purpose of learning the Vedas. Thou art high-minded, of ascetic merit, and always devoted to thy religion but all these have become useless to thee. Return to the side of thy father and mother and be quick and diligent in honouring thy parents; for, I do not know if there is any virtue higher than this. I was on the point of falling into hell, but was extricated by thee. Service of parents Birth versus character Karma &amp; rebirth Who may teach">
+            <summary>
+              <span class="vy-s-ref">CCXIV</span>
+              <div class="vy-s-head">
+                <h4>‘Thou hast wronged thy father and thy mother’</h4>
+                <p>The vyādha shows Kauśika his parents, whom he serves as his highest gurus — and then tells Kauśika, who has never mentioned them, that his own parents have gone blind with grief.</p>
+              </div>
+              <i class="fas fa-chevron-right vy-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="vy-s-body">
+              <div class="vy-ask">
+                <span class="section-label">The question this section turns on</span>
+                <p>Why did the woman send me to you?</p>
+              </div>
+              <div class="vy-row">
+                <span class="section-label">Main idea</span>
+                <p class="vy-idea">The vyādha shows Kauśika his parents, whom he serves as his highest gurus — and then tells Kauśika, who has never mentioned them, that his own parents have gone blind with grief.</p>
+              </div>
+              <div class="vy-row">
+                <span class="section-label">In detail</span>
+                <p class="vy-detail">The turn of the whole narrative. The vyādha introduces his mother and father to Kauśika as his highest gurus, and says that it is by this virtue that his inner vision has been extended — which is how he knew Kauśika was coming, and why the housewife sent him. Then he tells Kauśika something Kauśika has not disclosed: that he left home without his parents' permission in order to learn the Vedas, that they are aged and ascetic, and that they have become entirely blind from grief at his loss. All his austerity, the vyādha says, has been rendered useless by this. Kauśika, humbled a third time, asks how a man of such knowledge came to be born in the Śūdra class, and the vyādha begins the story of his previous life: he had been a Brahmin skilled in archery who, hunting with a king, shot a ṛṣi by mistake, taking him for a deer.</p>
+              </div>
+              <div class="vy-quotes">
+                <span class="section-label">In the text &mdash; Ganguli&rsquo;s translation</span>
+                <div class="vy-quote"><p>Thou hast wronged thy father and thy mother, for thou hast left home without their permission, for the purpose of learning the Vedas.</p><span class="who">The vyādha</span></div><div class="vy-quote"><p>Thou art high-minded, of ascetic merit, and always devoted to thy religion but all these have become useless to thee.</p><span class="who">The vyādha</span></div><div class="vy-quote"><p>Return to the side of thy father and mother and be quick and diligent in honouring thy parents; for, I do not know if there is any virtue higher than this.</p><span class="who">The vyādha</span></div><div class="vy-quote"><p>I was on the point of falling into hell, but was extricated by thee.</p><span class="who">Kauśika</span></div>
+              </div>
+              <div class="vy-tags"><button class="vy-tag" type="button" data-tag="matapitr">Service of parents</button><button class="vy-tag" type="button" data-tag="jati">Birth versus character</button><button class="vy-tag" type="button" data-tag="karma">Karma &amp; rebirth</button><button class="vy-tag" type="button" data-tag="guru">Who may teach</button></div>
+            </div>
+          </details>
+          <details class="vy-sec" id="s-215" data-tags="jati santosha matapitr karma moksha" data-text="The curse, the definition of a Brahmin, and the walk home What makes a man a Brahmin? Character, and nothing else — stated by a Brahmin to a butcher, about a butcher. The ṛṣi&#x27;s curse could not be revoked, but it was tempered: born a Śūdra, the vyādha would remain pious, would honour his parents, would remember his former life, and would in time become a Brahmin again. Having heard this, Kauśika delivers the judgement that has made this passage one of the most quoted in the entire epic on the question of birth and worth. The vyādha then declines to be pitied, distinguishing between the two kinds of affliction and their two kinds of medicine. Kauśika takes his leave with the customary circumambulation — and the last sentence of the episode is not a doctrine but an action. CCXV 215 For the Brahmana who is vain and haughty, who is addicted to vices and wedded to evil and degrading practices, is like a Sudra. I consider a Sudra who is always adorned with these virtues,—righteousness, self-restraint, and truthfulness,—as a Brahmana. A man becomes a Brahmana by his character. The bodily afflictions should be cured with medicines, and the mental ones with spiritual wisdom. This is the power of knowledge. There is no end to discontentment, and contentment is the highest happiness. And the Brahmana returning home was duly assiduous in his attention to his old parents. Birth versus character Grief &amp; contentment Service of parents Karma &amp; rebirth Liberation">
+            <summary>
+              <span class="vy-s-ref">CCXV</span>
+              <div class="vy-s-head">
+                <h4>The curse, the definition of a Brahmin, and the walk home</h4>
+                <p>Character, and nothing else — stated by a Brahmin to a butcher, about a butcher.</p>
+              </div>
+              <i class="fas fa-chevron-right vy-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="vy-s-body">
+              <div class="vy-ask">
+                <span class="section-label">The question this section turns on</span>
+                <p>What makes a man a Brahmin?</p>
+              </div>
+              <div class="vy-row">
+                <span class="section-label">Main idea</span>
+                <p class="vy-idea">Character, and nothing else — stated by a Brahmin to a butcher, about a butcher.</p>
+              </div>
+              <div class="vy-row">
+                <span class="section-label">In detail</span>
+                <p class="vy-detail">The ṛṣi's curse could not be revoked, but it was tempered: born a Śūdra, the vyādha would remain pious, would honour his parents, would remember his former life, and would in time become a Brahmin again. Having heard this, Kauśika delivers the judgement that has made this passage one of the most quoted in the entire epic on the question of birth and worth. The vyādha then declines to be pitied, distinguishing between the two kinds of affliction and their two kinds of medicine. Kauśika takes his leave with the customary circumambulation — and the last sentence of the episode is not a doctrine but an action.</p>
+              </div>
+              <div class="vy-quotes">
+                <span class="section-label">In the text &mdash; Ganguli&rsquo;s translation</span>
+                <div class="vy-quote"><p>For the Brahmana who is vain and haughty, who is addicted to vices and wedded to evil and degrading practices, is like a Sudra.</p><span class="who">Kauśika</span></div><div class="vy-quote"><p>I consider a Sudra who is always adorned with these virtues,—righteousness, self-restraint, and truthfulness,—as a Brahmana. A man becomes a Brahmana by his character.</p><span class="who">Kauśika</span></div><div class="vy-quote"><p>The bodily afflictions should be cured with medicines, and the mental ones with spiritual wisdom. This is the power of knowledge.</p><span class="who">The vyādha</span></div><div class="vy-quote"><p>There is no end to discontentment, and contentment is the highest happiness.</p><span class="who">The vyādha</span></div><div class="vy-quote"><p>And the Brahmana returning home was duly assiduous in his attention to his old parents.</p><span class="who">Mārkaṇḍeya</span></div>
+              </div>
+              <div class="vy-tags"><button class="vy-tag" type="button" data-tag="jati">Birth versus character</button><button class="vy-tag" type="button" data-tag="santosha">Grief &amp; contentment</button><button class="vy-tag" type="button" data-tag="matapitr">Service of parents</button><button class="vy-tag" type="button" data-tag="karma">Karma &amp; rebirth</button><button class="vy-tag" type="button" data-tag="moksha">Liberation</button></div>
+            </div>
+          </details>
+        </div>
+      </details>
+    </section>
+
+    <!-- ── Concept index ── -->
+    <section class="vy-block" id="concepts">
+      <span class="section-label">Reference</span>
+      <h2 class="section-title">Index of Concepts</h2>
+      <p class="vy-lede">Sixteen threads running through the episode. Click a section number to open it; use the toolbar chips above to filter.</p>
+      <div class="vy-cgrid">
+        <div class="vy-card">
+          <h4>Svadharma &amp; one&#x27;s calling</h4>
+          <p>No duty is impure; the worth lies in how it is discharged</p>
+          <div class="vy-refs"><button type="button" data-sec="206">206</button><button type="button" data-sec="207">207</button><button type="button" data-sec="213">213</button></div>
+        </div>
+        <div class="vy-card">
+          <h4>Ahiṁsā &amp; the problem of harm</h4>
+          <p>The vyādha&#x27;s argument that no living being is free of injury</p>
+          <div class="vy-refs"><button type="button" data-sec="207">207</button></div>
+        </div>
+        <div class="vy-card">
+          <h4>Karma &amp; rebirth</h4>
+          <p>Action, its fruit, and the soul&#x27;s change of tenement</p>
+          <div class="vy-refs"><button type="button" data-sec="207">207</button><button type="button" data-sec="208">208</button><button type="button" data-sec="209">209</button><button type="button" data-sec="214">214</button><button type="button" data-sec="215">215</button></div>
+        </div>
+        <div class="vy-card">
+          <h4>Destiny &amp; effort</h4>
+          <p>Why the diligent are baffled and the wicked prosper</p>
+          <div class="vy-refs"><button type="button" data-sec="208">208</button></div>
+        </div>
+        <div class="vy-card">
+          <h4>Liberation</h4>
+          <p>Renunciation from insight, not from distaste</p>
+          <div class="vy-refs"><button type="button" data-sec="208">208</button><button type="button" data-sec="209">209</button><button type="button" data-sec="210">210</button><button type="button" data-sec="211">211</button><button type="button" data-sec="212">212</button><button type="button" data-sec="213">213</button><button type="button" data-sec="215">215</button></div>
+        </div>
+        <div class="vy-card">
+          <h4>The three guṇas</h4>
+          <p>Sattva, rajas and tamas as the grain of the mind</p>
+          <div class="vy-refs"><button type="button" data-sec="211">211</button><button type="button" data-sec="212">212</button></div>
+        </div>
+        <div class="vy-card">
+          <h4>The senses &amp; self-restraint</h4>
+          <p>The chariot, the charioteer and the six wild horses</p>
+          <div class="vy-refs"><button type="button" data-sec="209">209</button><button type="button" data-sec="210">210</button><button type="button" data-sec="211">211</button><button type="button" data-sec="212">212</button></div>
+        </div>
+        <div class="vy-card">
+          <h4>Elements &amp; cosmology</h4>
+          <p>The five elements, their properties, vyakta and avyakta</p>
+          <div class="vy-refs"><button type="button" data-sec="210">210</button></div>
+        </div>
+        <div class="vy-card">
+          <h4>Meditation &amp; prāṇa</h4>
+          <p>The disciplined inward turn and the vital airs</p>
+          <div class="vy-refs"><button type="button" data-sec="209">209</button><button type="button" data-sec="210">210</button><button type="button" data-sec="212">212</button></div>
+        </div>
+        <div class="vy-card">
+          <h4>Truth &amp; virtuous conduct</h4>
+          <p>Ācāra — what actually constitutes sadācāra</p>
+          <div class="vy-refs"><button type="button" data-sec="205">205</button><button type="button" data-sec="206">206</button><button type="button" data-sec="207">207</button><button type="button" data-sec="208">208</button><button type="button" data-sec="211">211</button><button type="button" data-sec="213">213</button></div>
+        </div>
+        <div class="vy-card">
+          <h4>Anger &amp; pride</h4>
+          <p>The Brahmin&#x27;s glance, and anger as one&#x27;s greatest foe</p>
+          <div class="vy-refs"><button type="button" data-sec="205">205</button></div>
+        </div>
+        <div class="vy-card">
+          <h4>The householder&#x27;s dharma</h4>
+          <p>The wife who kept a Brahmin waiting, and was right to</p>
+          <div class="vy-refs"><button type="button" data-sec="205">205</button></div>
+        </div>
+        <div class="vy-card">
+          <h4>Service of parents</h4>
+          <p>The vyādha&#x27;s parents as his highest gurus</p>
+          <div class="vy-refs"><button type="button" data-sec="213">213</button><button type="button" data-sec="214">214</button><button type="button" data-sec="215">215</button></div>
+        </div>
+        <div class="vy-card">
+          <h4>Birth versus character</h4>
+          <p>A man becomes a Brahmana by his character</p>
+          <div class="vy-refs"><button type="button" data-sec="206">206</button><button type="button" data-sec="214">214</button><button type="button" data-sec="215">215</button></div>
+        </div>
+        <div class="vy-card">
+          <h4>Grief &amp; contentment</h4>
+          <p>Bodily ills by medicine, mental ills by wisdom</p>
+          <div class="vy-refs"><button type="button" data-sec="215">215</button></div>
+        </div>
+        <div class="vy-card">
+          <h4>Who may teach</h4>
+          <p>Authority in dharma as a function of conduct, not of status</p>
+          <div class="vy-refs"><button type="button" data-sec="205">205</button><button type="button" data-sec="206">206</button><button type="button" data-sec="214">214</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Sources ── -->
+    <section class="vy-block" id="sources" style="padding-bottom:56px">
+      <span class="section-label">Reference</span>
+      <h2 class="section-title">Sources &amp; Further Reading</h2>
+      <div class="vy-prose vy-src">
+        <h4>The text</h4>
+        <ul>
+          <li>Kisari Mohan Ganguli, tr., <cite>The Mahabharata</cite>, Book 3: Vana Parva, Sections CCV&ndash;CCXV (1883&ndash;1896). Public domain, and freely readable at the Internet Sacred Text Archive &mdash; the source of every quotation on this page. The episode begins at <code>m03205.htm</code> and ends at <code>m03215.htm</code>.</li>
+          <li>The Sanskrit of Book 3 is also available in the same archive. Readers wanting the Critical Edition should look to Vana Parva 3.197&ndash;206 in the Bhandarkar Oriental Research Institute text, where the chapter divisions differ slightly from the Vulgate.</li>
+          <li>J. A. B. van Buitenen, tr., <cite>The Mahābhārata, Book 3: The Book of the Forest</cite> (Chicago) &mdash; the standard modern scholarly translation, following the Critical Edition. In copyright, but the one to consult for a precise rendering.</li>
+        </ul>
+
+        <h4>Modern reception</h4>
+        <ul>
+          <li>Swami Vivekananda, <cite>Karma-Yoga</cite> &mdash; especially the chapters on ‘Each is great in his own place&rsquo; and ‘The Secret of Work&rsquo;, where he retells this episode at length and makes it the centrepiece of his argument that work in the world is a complete path.</li>
+          <li><cite>Bh&#257;gavata Pur&#257;&#7751;a</cite> &mdash; cites the vy&#257;dha among those who attained perfection through satsa&#7749;ga.</li>
+          <li>Satya P. Agarwal, <cite>Selections from the Mahābhārata</cite> &mdash; treats the Vy&#257;dha G&#299;t&#257; as one of the epic&rsquo;s central narrations on the ethics of work.</li>
+        </ul>
+
+        <h4>Read alongside</h4>
+        <ul>
+          <li><cite>Bhagavad-g&#299;t&#257;</cite> 3.35 and 18.45&ndash;48 &mdash; on svadharma and on the duty ‘born with one&rsquo;, which the vy&#257;dha&rsquo;s defence assumes throughout.</li>
+          <li>The <cite>Ajagara-g&#299;t&#257;</cite> (Vana Parva 3.175&ndash;178) and the <cite>Yak&#7779;a-pra&#347;na</cite> (3.296&ndash;298) &mdash; two other embedded teachings in the same book, both delivered by unlikely speakers.</li>
+          <li><cite>Ka&#7789;ha Upani&#7779;ad</cite> 1.3.3&ndash;9 &mdash; the chariot of the senses, which Section CCX invokes almost verbatim.</li>
+        </ul>
+
+        <div class="vy-note">
+          <b>On this page.</b> All passages in quotation boxes are Ganguli&rsquo;s public-domain translation, reproduced without alteration; the speaker is identified for each. The section titles, questions, gists, analyses and concept tagging are original editorial work prepared for vedanta.study. Sections CCIX, CCXI, CCXII and CCXIII are summarised from their subject matter rather than quoted, and are marked accordingly &mdash; no wording has been attributed to the text in those four. Where the Vulgate and Critical Edition numbering diverge, the Vulgate (Ganguli) numbering is used throughout.
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<button class="vy-top" type="button" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
+
+<!-- ── Footer (shared site footer) ── -->
+<footer class="footer" id="contact" aria-label="Site footer">
+  <div class="container">
+
+    <!-- Contact Form -->
+    <div class="footer-form-section fade-up">
+      <h3>Get in Touch</h3>
+      <p>
+        Interested in classes, speaking engagements,
+        or just want to connect? Would love to hear from you.
+      </p>
+
+      <form
+        class="contact-form"
+        id="footerContactForm"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+        method="POST"
+        target="hidden_iframe_footer"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="footerName">Name</label>
+          <input type="text" id="footerName" name="entry.1359782157" class="form-input" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMobile">Mobile</label>
+          <input type="tel" id="footerMobile" name="entry.868180908" class="form-input" placeholder="+91 00000 00000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerEmail">Email</label>
+          <input type="email" id="footerEmail" name="entry.1850310232" class="form-input" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMessage">Message</label>
+          <textarea id="footerMessage" name="entry.1412291420" class="form-input" placeholder="Write your message" rows="2" style="resize:vertical;padding-top:12px;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="sr-only" for="footerSubmit">Submit</label>
+          <button type="submit" id="footerSubmit" class="btn btn-accent" style="height:44px;border-radius:8px;white-space:nowrap;">Send Message</button>
+        </div>
+      </form>
+
+      <iframe name="hidden_iframe_footer" style="display:none;"></iframe>
+
+      <div id="footerSuccessMessage" style="display:none;margin-top:16px;">
+        <div style="background:#ecfdf3;color:#027a48;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;">
+          &#10003; Thank you! Your message has been submitted successfully.
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Grid -->
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" aria-label="Vedanta Study">
+          <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+        </a>
+        <p>
+          Bringing the timeless wisdom of Vedanta to modern life. Explore ancient philosophy
+          through writings, lectures, and interactive online classes.
+        </p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="mailto:info.vedanta.study@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../blog.html">Blogs</a></li>
+          <li><a href="../research.html">Research</a></li>
+          <li><a href="../activity.html">Activity</a></li>
+          <li><a href="../about.html">About Sekharendu</a></li>
+          <li><a href="../index.html#classes">Online Classes</a></li>
+          <li><a href="../index.html">Login</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
+          <li><a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer">Instagram Reels</a></li>
+          <li><a href="https://vedantaworld.org" target="_blank" rel="noopener noreferrer">Vedanta World</a></li>
+          <li><a href="mailto:info.vedanta.study@gmail.com">info.vedanta.study@gmail.com</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div style="display:flex;gap:20px;">
+        <a href="../privacy.html">Privacy Policy</a>
+          <a href="../cookies.html">Cookie Policy</a>
+        <a href="../terms.html">Terms of Use</a><a href="../sitemap.html">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var input    = document.getElementById('vySearch');
+  var chips    = [].slice.call(document.querySelectorAll('.vy-chip'));
+  var chapters = [].slice.call(document.querySelectorAll('.vy-sec'));
+  var groups   = [].slice.call(document.querySelectorAll('.vy-group'));
+  var count    = document.getElementById('vyCount');
+  var empty    = document.getElementById('vyEmpty');
+  var active   = {};
+
+  function norm(s){
+    return (s||'').toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+      .replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"');
+  }
+
+  chapters.forEach(function(c){ c.dataset.hay = norm(c.dataset.text || ''); });
+
+  function apply(){
+    var terms = norm(input.value.trim());
+    terms = terms ? terms.split(/\s+/) : [];
+    var keys = Object.keys(active);
+    var filtering = terms.length || keys.length;
+    var shown = 0;
+
+    chapters.forEach(function(c){
+      var tags = (c.dataset.tags || '').split(' ');
+      var tagOk = keys.length === 0 || keys.some(function(k){ return tags.indexOf(k) !== -1; });
+      var textOk = terms.every(function(t){ return c.dataset.hay.indexOf(t) !== -1; });
+      var ok = tagOk && textOk;
+      c.classList.toggle('vy-hide', !ok);
+      if(ok){ shown++; if(filtering) c.open = true; }
+      else { c.open = false; }
+    });
+
+    groups.forEach(function(g){
+      var any = g.querySelectorAll('.vy-sec:not(.vy-hide)').length;
+      g.classList.toggle('vy-hide', filtering && any === 0);
+      if(any && filtering) g.open = true;
+    });
+
+    count.textContent = filtering
+      ? shown + ' of 11 sections match'
+      : 'Showing all 11 sections (CCV–CCXV)';
+    empty.classList.toggle('vy-hide', shown !== 0);
+  }
+
+  var t;
+  input.addEventListener('input', function(){ clearTimeout(t); t = setTimeout(apply, 120); });
+
+  chips.forEach(function(ch){
+    ch.addEventListener('click', function(){
+      var k = ch.dataset.tag;
+      if(active[k]){ delete active[k]; ch.setAttribute('aria-pressed','false'); }
+      else { active[k] = 1; ch.setAttribute('aria-pressed','true'); }
+      apply();
+    });
+  });
+
+  document.getElementById('vyReset').addEventListener('click', function(){
+    input.value = ''; active = {};
+    chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+    chapters.forEach(function(c){ c.open = false; });
+    groups.forEach(function(g,i){ g.open = (i === 0); });
+    apply();
+  });
+  document.getElementById('vyExpand').addEventListener('click', function(){
+    groups.forEach(function(g){ if(!g.classList.contains('vy-hide')) g.open = true; });
+    chapters.forEach(function(c){ if(!c.classList.contains('vy-hide')) c.open = true; });
+  });
+  document.getElementById('vyCollapse').addEventListener('click', function(){
+    chapters.forEach(function(c){ c.open = false; });
+    groups.forEach(function(g){ g.open = false; });
+  });
+
+  function openSec(n){
+    var c = document.getElementById('s-' + n);
+    if(!c) return;
+    input.value = ''; active = {};
+    chips.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+    apply();
+    var g = c.closest('.vy-group'); if(g) g.open = true;
+    c.open = true;
+    setTimeout(function(){ c.scrollIntoView({ block: 'center' }); }, 60);
+  }
+
+  document.addEventListener('click', function(e){
+    if(!e.target.closest) return;
+    var el = e.target.closest('.vy-tag');
+    if(el){
+      var k = el.dataset.tag;
+      input.value = ''; active = {}; active[k] = 1;
+      chips.forEach(function(c){ c.setAttribute('aria-pressed', c.dataset.tag === k ? 'true' : 'false'); });
+      apply();
+      document.getElementById('text').scrollIntoView({ block: 'start' });
+      return;
+    }
+    var b = e.target.closest('[data-sec]');
+    if(b) openSec(b.dataset.sec);
+  });
+
+  function openHash(){
+    var m = /^#s-(\d+)$/.exec(location.hash);
+    if(m) openSec(m[1]);
+  }
+  window.addEventListener('hashchange', openHash);
+
+  var top = document.querySelector('.vy-top');
+  window.addEventListener('scroll', function(){
+    top.classList.toggle('show', window.scrollY > 800);
+  }, { passive: true });
+
+  var header = document.getElementById('header');
+  window.addEventListener('scroll', function(){
+    header.classList.toggle('scrolled', window.scrollY > 10);
+  });
+  var mt = document.getElementById('menuToggle'), nav = document.getElementById('mainNav');
+  if(mt) mt.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    mt.setAttribute('aria-expanded', open);
+  });
+
+  var fades = [].slice.call(document.querySelectorAll('.fade-up'));
+  if(fades.length){
+    if('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){ en.target.classList.add('visible'); io.unobserve(en.target); }
+        });
+      }, { rootMargin: '0px 0px -40px 0px' });
+      fades.forEach(function(el){ io.observe(el); });
+    } else { fades.forEach(function(el){ el.classList.add('visible'); }); }
+  }
+
+  var ff = document.getElementById('footerContactForm');
+  if(ff) ff.addEventListener('submit', function(){
+    setTimeout(function(){
+      ff.reset();
+      var ok = document.getElementById('footerSuccessMessage');
+      if(ok) ok.style.display = 'block';
+    }, 600);
+  });
+
+  apply();
+  openHash();
+})();
+
+</script>
+<script src="../common/js/formguard.js" defer></script>
+<script src="../common/js/cookieconsent.umd.js"></script>
+<script src="../common/js/cookieconsent-init.js"></script>
+<script src="../common/js/main.js"></script>
+</body>
+</html>

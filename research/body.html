@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Body: A Guide for Occupants — Bill Bryson | Study Notes | Vedanta.study</title>
+<meta name="description" content="A detailed, chapter-by-chapter study guide to Bill Bryson's 'The Body: A Guide for Occupants' (2019) — main ideas, key points, concepts, sources, and reflections drawn from Vedanta.">
+<link rel="stylesheet" href="../common/css/styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* ============================================================
+   Page-scoped styles — "The Body" study guide
+   Uses the site's existing tokens only; nothing global here.
+============================================================ */
+
+.study-layout {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 48px;
+  align-items: start;
+  padding-bottom: 72px;
+}
+.study-rail {
+  position: sticky;
+  top: 92px;
+  border-left: 2px solid var(--border-light);
+  padding-left: 18px;
+}
+.study-rail h4 {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 12px;
+}
+.study-rail a {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  padding: 5px 0;
+  transition: var(--transition);
+}
+.study-rail a:hover { color: var(--accent-dark); transform: translateX(2px); }
+
+/* ── Search + filters ── */
+.study-tools {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-bottom: 40px;
+}
+.study-tools .blog-search-bar { margin-top: 0; max-width: 100%; }
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.filter-chip {
+  font-size: 0.78rem;
+  padding: 6px 14px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+.filter-chip:hover { border-color: var(--accent); color: var(--accent-dark); }
+.filter-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--white);
+}
+.tools-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+.tools-meta button {
+  font-size: 0.78rem;
+  color: var(--accent-dark);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ── Accordion ── */
+.acc {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+.acc[open] { box-shadow: var(--shadow-sm); border-color: var(--accent-light); }
+.acc > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 16px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: background var(--transition);
+}
+.acc > summary::-webkit-details-marker { display: none; }
+.acc > summary:hover { background: var(--accent-light); }
+.acc > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.acc-num {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+.acc[open] .acc-num { background: var(--accent); color: var(--white); }
+.acc-heads { flex: 1; }
+.acc-heads h3 {
+  font-size: 1.08rem;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+.acc-heads p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+.acc-caret {
+  flex-shrink: 0;
+  color: var(--text-light);
+  font-size: 0.8rem;
+  margin-top: 6px;
+  transition: transform var(--transition);
+}
+.acc[open] .acc-caret { transform: rotate(90deg); color: var(--accent); }
+.acc-body {
+  padding: 4px 24px 26px 64px;
+  border-top: 1px solid var(--border-light);
+  margin-top: 2px;
+}
+.acc-body p { font-size: 0.94rem; margin: 16px 0; color: var(--text); }
+.acc-body ul { margin: 12px 0 18px; }
+.acc-body ul li {
+  font-size: 0.92rem;
+  color: var(--text);
+  padding-left: 20px;
+  position: relative;
+  margin-bottom: 9px;
+  line-height: 1.65;
+}
+.acc-body ul li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 10px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-mid);
+}
+.acc-label {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  display: block;
+  margin: 24px 0 6px;
+}
+.acc-label:first-child { margin-top: 8px; }
+
+/* nested sub-accordion */
+.subacc {
+  border-left: 2px solid var(--border);
+  margin: 10px 0 10px 0;
+  padding-left: 0;
+}
+.subacc > summary {
+  list-style: none;
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--accent-dark);
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.subacc > summary::-webkit-details-marker { display: none; }
+.subacc > summary::before { content: '+'; font-weight: 600; color: var(--accent); }
+.subacc[open] > summary::before { content: '–'; }
+.subacc > summary:hover { color: var(--accent); }
+.subacc-body { padding: 0 14px 10px 22px; }
+.subacc-body p { font-size: 0.9rem; margin: 10px 0; }
+
+/* message / takeaway callout */
+.takeaway {
+  background: var(--accent-light);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 16px 20px;
+  margin: 20px 0 8px;
+}
+.takeaway span {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+  margin-bottom: 6px;
+}
+.takeaway p { margin: 0 !important; font-size: 0.94rem; line-height: 1.7; }
+
+/* vedanta reflection */
+.reflection {
+  background: var(--bg-surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin: 18px 0 8px;
+}
+.reflection span {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 6px;
+}
+.reflection p { margin: 0 !important; font-size: 0.9rem; color: var(--text-muted); font-style: italic; }
+
+/* concept tags */
+.tagrow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.ctag {
+  font-size: 0.72rem;
+  padding: 4px 11px;
+  border-radius: 100px;
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  border: 1px solid var(--border-light);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.ctag:hover { background: var(--accent); color: var(--white); border-color: var(--accent); }
+
+/* generic prose block */
+.study-block { margin-bottom: 56px; scroll-margin-top: 100px; }
+.study-block > h2 {
+  font-size: 1.65rem;
+  margin-bottom: 8px;
+}
+.study-block > .lede {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  margin-bottom: 24px;
+  max-width: 720px;
+}
+.study-block p { margin-bottom: 18px; line-height: 1.75; }
+.rule { height: 1px; background: var(--border); margin: 0 0 40px; }
+
+/* fact strip */
+.factgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin: 28px 0;
+}
+.factgrid div { background: var(--bg-card); padding: 20px 18px; }
+.factgrid strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--accent-dark);
+  margin-bottom: 4px;
+}
+.factgrid small { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; display: block; }
+
+/* topic map */
+.mapgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+.mapcard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  transition: var(--transition);
+}
+.mapcard:hover { border-color: var(--accent); box-shadow: var(--shadow-sm); }
+.mapcard h4 { font-size: 1rem; margin-bottom: 8px; }
+.mapcard p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px !important; line-height: 1.6; }
+.mapcard .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.mapcard .chips button {
+  font-size: 0.72rem;
+  color: var(--accent-dark);
+  border: 1px solid var(--border-light);
+  background: var(--bg);
+  padding: 3px 9px;
+  border-radius: 100px;
+}
+.mapcard .chips button:hover { background: var(--accent); color: var(--white); }
+
+/* index list */
+.indexgrid {
+  columns: 3 200px;
+  column-gap: 32px;
+}
+.indexgrid p {
+  break-inside: avoid;
+  font-size: 0.85rem;
+  margin-bottom: 8px !important;
+  color: var(--text-muted);
+}
+.indexgrid b { color: var(--text); font-weight: 600; }
+
+/* sources */
+.srclist li {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-light);
+  line-height: 1.65;
+}
+.srclist li a { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 2px; }
+.srclist li b { color: var(--text); font-weight: 600; }
+
+.hit-count { font-weight: 600; color: var(--accent-dark); }
+.acc.hidden, .study-group.hidden { display: none; }
+.study-group > h3 {
+  font-size: 0.78rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin: 34px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-light);
+}
+mark { background: #FBE6C8; color: inherit; padding: 0 2px; border-radius: 2px; }
+
+.critlist { margin-bottom: 24px; }
+.critlist li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 14px;
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: var(--text);
+}
+.critlist li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-mid);
+}
+
+@media (max-width: 900px) {
+  .study-layout { grid-template-columns: 1fr; gap: 0; }
+  .study-rail { display: none; }
+  .acc-body { padding-left: 22px; }
+  .indexgrid { columns: 1; }
+}
+</style>
+  <link rel="stylesheet" href="../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="../research.html" class="nav-link active" data-nav="research">Research</a>
+      <a href="../activity.html" class="nav-link" data-nav="activity">Activity</a>
+      <a href="../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ── Breadcrumb sub-nav ── -->
+<div class="page-subnav">
+  <div class="container">
+    <div class="page-subnav-inner">
+      <div class="page-subnav-crumb">
+        <a href="../index.html">Home</a> / <a href="../research.html">Research</a> / <span>The Body</span>
+      </div>
+      <div class="page-subnav-links">
+        <a href="#introduction">Introduction</a>
+        <a href="#chapters">Chapters</a>
+        <a href="#themes">Themes</a>
+        <a href="#philosophy">Philosophy</a>
+        <a href="#index">Concept Index</a>
+        <a href="#sources">Sources</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Page hero ── -->
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero-inner">
+      <div class="section-label">Research · Book Study</div>
+      <h1>The Body: A Guide for Occupants</h1>
+      <p>Bill Bryson's head-to-toe tour of the human being — twenty-three chapters, unpacked one at a time. What each chapter says, why it matters, the concepts it introduces, and where its questions touch the older enquiry into what we actually are.</p>
+      <div class="post-meta" style="margin-top:18px;">
+        <span>Bill Bryson</span>
+        <span class="post-meta-dot">·</span>
+        <span>Doubleday, 2019</span>
+        <span class="post-meta-dot">·</span>
+        <span>464 pages · 23 chapters</span>
+        <span class="post-meta-dot">·</span>
+        <span>Study notes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+<div class="study-layout">
+
+  <!-- ── Left rail ── -->
+  <aside class="study-rail">
+    <h4>On this page</h4>
+    <a href="#introduction">Introduction</a>
+    <a href="#background">Background &amp; context</a>
+    <a href="#method">How the book is built</a>
+    <a href="#map">Concept map</a>
+    <a href="#chapters">The 23 chapters</a>
+    <a href="#themes">Recurring themes</a>
+    <a href="#philosophy">Philosophical ideas</a>
+    <a href="#vedanta">Vedantic correspondences</a>
+    <a href="#criticism">Criticism &amp; limits</a>
+    <a href="#index">Concept index</a>
+    <a href="#sources">Sources</a>
+  </aside>
+
+  <!-- ── Main column ── -->
+  <main>
+
+  <!-- SEARCH + FILTERS -->
+  <div class="study-tools">
+    <div class="blog-search-bar">
+      <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+      <input type="text" id="conceptSearch" placeholder="Search a concept — microbiome, pain, sleep, homeostasis, mortality…" aria-label="Search concepts">
+    </div>
+    <div class="filter-row" id="filterRow">
+      <button class="filter-chip active" data-topic="all">All</button>
+      <button class="filter-chip" data-topic="structure">Structure &amp; Systems</button>
+      <button class="filter-chip" data-topic="mind">Brain &amp; Senses</button>
+      <button class="filter-chip" data-topic="microbes">Microbes &amp; Immunity</button>
+      <button class="filter-chip" data-topic="fuel">Food &amp; Metabolism</button>
+      <button class="filter-chip" data-topic="lifecycle">Sex, Birth &amp; Sleep</button>
+      <button class="filter-chip" data-topic="illness">Illness &amp; Medicine</button>
+      <button class="filter-chip" data-topic="mortality">Ageing &amp; Death</button>
+      <button class="filter-chip" data-topic="history">History of Science</button>
+    </div>
+    <div class="tools-meta">
+      <span id="hitLine"><span class="hit-count">23</span> chapters shown</span>
+      <span>
+        <button id="expandAll">Expand all</button> &nbsp;·&nbsp;
+        <button id="collapseAll">Collapse all</button>
+      </span>
+    </div>
+  </div>
+
+  <!-- INTRODUCTION -->
+  <section class="study-block" id="introduction">
+    <h2>Introduction</h2>
+    <p class="lede">A book about the one object every reader owns and almost nobody has read the manual for.</p>
+    <p><em>The Body: A Guide for Occupants</em> (2019) is Bill Bryson's second work of popular science, written sixteen years after <em>A Short History of Nearly Everything</em>. Where the earlier book looked outward — atoms, geology, galaxies — this one turns the same method inward. Bryson's premise is deliberately modest and slightly comic: we each live our whole lives inside a body, and most of us have only the haziest idea of how it works, what it is made of, or what it is doing while we are not paying attention.</p>
+    <p>The book is not a textbook and does not pretend to be. It is a guided tour, organised roughly head to toe, in which each chapter takes one part or one process of the body, explains what it does in plain language, tells the story of how we found that out, and then admits — often — how much remains unknown. The tone is comic, the sourcing is serious: Bryson interviewed anatomists, surgeons, immunologists, epidemiologists and pathologists, and the bibliography runs to hundreds of items.</p>
+    <p>Three things distinguish it from a standard anatomy primer. First, the <strong>history of discovery</strong> is treated as part of the subject: you cannot understand the circulatory system without William Harvey, or the microbiome without the accident of penicillin. Second, the book is <strong>candid about ignorance</strong>; it repeatedly stops to say that no one knows why we yawn, why we sleep, why humans have chins, or what consciousness is. Third, it ends not with a triumphal march of medical progress but with a sober chapter on ageing and death — and an argument that the rich world is, in several measurable ways, using its bodies badly.</p>
+
+    <div class="factgrid">
+      <div><strong>37.2 tn</strong><small>Estimated cells in an adult human body — a figure only settled in 2013</small></div>
+      <div><strong>~£0</strong><small>The elements in a body are cheap; the arrangement is what cannot be bought</small></div>
+      <div><strong>23</strong><small>Chapters, from "How to Build a Human" to "The End"</small></div>
+      <div><strong>2019</strong><small>Published months before a pandemic the disease chapter half-predicts</small></div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- BACKGROUND -->
+  <section class="study-block" id="background">
+    <h2>Background &amp; context</h2>
+    <p class="lede">Who wrote it, why, and what tradition it belongs to.</p>
+
+    <details class="acc" open>
+      <summary><span class="acc-num"><i class="fa-solid fa-user"></i></span>
+        <span class="acc-heads"><h3>The author</h3><p>A travel writer who became one of the most successful science explainers alive.</p></span>
+        <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+      </summary>
+      <div class="acc-body">
+        <p>Bill Bryson (b. 1951, Des Moines, Iowa) built his reputation on travel and language books — <em>Notes from a Small Island</em>, <em>A Walk in the Woods</em>, <em>Mother Tongue</em>. He has no scientific training. That is the point of his method: he approaches each field as an intelligent outsider, asks the questions a non-specialist would actually ask, and reports the answers without the professional's instinct to smooth over the gaps.</p>
+        <p><em>A Short History of Nearly Everything</em> (2003) won the Aventis Prize and the Descartes Prize and established the format. Bryson later served as Chancellor of Durham University and as President of the Campaign to Protect Rural England, and was made an honorary OBE. <em>The Body</em> was shortlisted for the Royal Society Science Book Prize in 2020.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="acc-num"><i class="fa-solid fa-lightbulb"></i></span>
+        <span class="acc-heads"><h3>Why the book exists</h3><p>The gap between owning a body and understanding one.</p></span>
+        <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+      </summary>
+      <div class="acc-body">
+        <p>Bryson's stated motivation is the ordinary strangeness of embodiment: we spend an entire existence inside a fragile arrangement of flesh and take it almost completely for granted. The book sets out to cure that indifference — not by moralising, but by making the machinery interesting enough that indifference becomes impossible.</p>
+        <p>There is a second, quieter motive that surfaces in the later chapters. Bryson is writing in his late sixties, and the book's back third — disease, cancer, medicine, death — reads as the work of someone who has begun to take a personal interest in the failure modes. The final chapter is unmistakably a reckoning rather than a summary.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="acc-num"><i class="fa-solid fa-book"></i></span>
+        <span class="acc-heads"><h3>Where it sits in the literature</h3><p>Neighbours on the shelf, and how it differs from them.</p></span>
+        <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+      </summary>
+      <div class="acc-body">
+        <ul>
+          <li><b>Gray's Anatomy</b> and standard physiology texts — comprehensive, systematic, and unreadable for pleasure. Bryson is the opposite trade-off: incomplete, but readable end to end.</li>
+          <li><b>Siddhartha Mukherjee, <em>The Emperor of All Maladies</em></b> — a single disease told with narrative depth. Bryson's cancer chapter compresses that into twenty pages.</li>
+          <li><b>Atul Gawande, <em>Being Mortal</em></b> — where Bryson's last chapter gestures at ageing and dying, Gawande stays there.</li>
+          <li><b>Ed Yong, <em>I Contain Multitudes</em></b> — the microbiome book Bryson's Chapter 3 summarises.</li>
+          <li><b>Gavin Francis, <em>Adventures in Human Being</em></b> — a doctor's version of the same head-to-toe walk; Francis reviewed <em>The Body</em> favourably in <em>The Guardian</em>, calling it a directory of wonders.</li>
+        </ul>
+        <p>The distinguishing feature is <strong>breadth plus anecdote</strong>: Bryson will give you less on any single organ than a specialist book, but he will connect the skin to vitamin D to the history of racial classification to sunscreen policy inside a single chapter.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="acc-num"><i class="fa-solid fa-clock-rotate-left"></i></span>
+        <span class="acc-heads"><h3>Reception</h3><p>Praise for the storytelling, reservations about depth.</p></span>
+        <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+      </summary>
+      <div class="acc-body">
+        <p>Reviews were broadly positive. <em>The Guardian</em> described the book as a directory of wonders; <em>The Times</em> called it jaw-dropping; <em>The Wall Street Journal</em> praised Bryson's command of medical history and his gift for the well-chosen simile. <em>The New York Times Book Review</em> noted his talent for allaying fear and dismantling health myths. It was a number-one bestseller in hardback and paperback in the UK and was shortlisted for the 2020 Royal Society Insight Investment Science Book Prize.</p>
+        <p>The recurring criticism is structural: the book is a chain of astonishing facts, and readers looking for a sustained argument sometimes find the density exhausting. Several reviewers suggested — reasonably — that it works better read a chapter at a time than straight through.</p>
+      </div>
+    </details>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- METHOD -->
+  <section class="study-block" id="method">
+    <h2>How the book is built</h2>
+    <p class="lede">A repeatable four-move pattern runs through nearly every chapter. Recognising it makes the whole book easier to hold in mind.</p>
+
+    <details class="acc">
+      <summary><span class="acc-num">1</span>
+        <span class="acc-heads"><h3>The astonishing statistic</h3><p>Open by making a familiar thing unfamiliar.</p></span>
+        <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+      </summary>
+      <div class="acc-body">
+        <p>Each chapter begins with a number designed to break your assumption of ordinariness — the number of cells you carry, the beats your heart has already made today, the volume of air moved by your lungs since breakfast. The purpose is rhetorical rather than informational: it converts a body part from background furniture into an object of attention.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="acc-num">2</span>
+        <span class="acc-heads"><h3>The mechanism, plainly told</h3><p>What the organ actually does, in kitchen-table language.</p></span>
+        <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+      </summary>
+      <div class="acc-body">
+        <p>Bryson explains function through analogy and comparison rather than terminology. Where a term is unavoidable he defines it once and moves on. He consistently favours the <em>question a layperson would ask</em> — why does the tube for food and the tube for air share a passage? — over the question a curriculum would ask.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="acc-num">3</span>
+        <span class="acc-heads"><h3>The human story of discovery</h3><p>Someone, usually eccentric and often uncredited, worked this out.</p></span>
+        <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+      </summary>
+      <div class="acc-body">
+        <p>Nearly every chapter contains a biographical interlude: the physician who catheterised his own heart, the surgeon who swallowed bacteria to prove a point, the researcher whose name was removed from the discovery she made. This is more than colour. It carries the book's implicit epistemology — that scientific knowledge is contingent, slow, personality-driven and frequently unjust in its distribution of credit.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="acc-num">4</span>
+        <span class="acc-heads"><h3>The admission of ignorance</h3><p>And here is what we still cannot explain.</p></span>
+        <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+      </summary>
+      <div class="acc-body">
+        <p>The most distinctive move. Bryson closes many sections by naming the open question: why we sleep, why we yawn, why we have chins, what consciousness is, why some cancers vanish, what the appendix is for. The cumulative effect is a book about biology that leaves the reader with a heightened sense of mystery rather than a sense of mastery — and that is the intended effect.</p>
+      </div>
+    </details>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- CONCEPT MAP -->
+  <section class="study-block" id="map">
+    <h2>Concept map — search by idea, not by chapter</h2>
+    <p class="lede">The book is organised anatomically, but its ideas cluster differently. Click any concept to filter the chapters below.</p>
+    <div class="mapgrid">
+      <div class="mapcard">
+        <h4>Structure &amp; Systems</h4>
+        <p>What you are made of and how the parts are assembled and maintained.</p>
+        <div class="chips">
+          <button class="ctag">cells</button><button class="ctag">skin</button><button class="ctag">skeleton</button><button class="ctag">heart</button><button class="ctag">lungs</button><button class="ctag">hormones</button>
+        </div>
+      </div>
+      <div class="mapcard">
+        <h4>Brain, Senses &amp; Mind</h4>
+        <p>Perception as construction; the brain as an organ that models rather than records.</p>
+        <div class="chips">
+          <button class="ctag">consciousness</button><button class="ctag">memory</button><button class="ctag">perception</button><button class="ctag">pain</button><button class="ctag">smell</button>
+        </div>
+      </div>
+      <div class="mapcard">
+        <h4>The Microbial Self</h4>
+        <p>You are a habitat. Identity blurs at the level of the cell census.</p>
+        <div class="chips">
+          <button class="ctag">microbiome</button><button class="ctag">bacteria</button><button class="ctag">antibiotics</button><button class="ctag">immunity</button>
+        </div>
+      </div>
+      <div class="mapcard">
+        <h4>Fuel &amp; Balance</h4>
+        <p>Eating, burning, regulating — and the surprising weakness of nutrition science.</p>
+        <div class="chips">
+          <button class="ctag">nutrition</button><button class="ctag">calories</button><button class="ctag">homeostasis</button><button class="ctag">digestion</button><button class="ctag">exercise</button>
+        </div>
+      </div>
+      <div class="mapcard">
+        <h4>Beginnings &amp; Rhythms</h4>
+        <p>Sex, conception, birth and sleep — the processes that make and restore bodies.</p>
+        <div class="chips">
+          <button class="ctag">sleep</button><button class="ctag">reproduction</button><button class="ctag">birth</button><button class="ctag">circadian</button>
+        </div>
+      </div>
+      <div class="mapcard">
+        <h4>Failure &amp; Repair</h4>
+        <p>Disease, cancer, medicine — what breaks, what heals, and what medicine gets wrong.</p>
+        <div class="chips">
+          <button class="ctag">disease</button><button class="ctag">cancer</button><button class="ctag">medicine</button><button class="ctag">overtreatment</button>
+        </div>
+      </div>
+      <div class="mapcard">
+        <h4>Mortality</h4>
+        <p>Ageing as accumulated damage; death as the cost of being a complex organism.</p>
+        <div class="chips">
+          <button class="ctag">ageing</button><button class="ctag">death</button><button class="ctag">longevity</button><button class="ctag">dementia</button>
+        </div>
+      </div>
+      <div class="mapcard">
+        <h4>How We Know</h4>
+        <p>The history of discovery — self-experiment, accident, and unequal credit.</p>
+        <div class="chips">
+          <button class="ctag">history of science</button><button class="ctag">self-experiment</button><button class="ctag">ethics</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- CHAPTERS -->
+  <section class="study-block" id="chapters">
+    <h2>The twenty-three chapters</h2>
+    <p class="lede">Each chapter below opens to give its main idea, key points, a detailed explanation, the message Bryson is driving at, and the concepts it introduces. Use the search box above to jump to any concept.</p>
+
+    <div class="study-group" data-group="I">
+      <h3>Part I · Materials &amp; surfaces (Chapters 1–3)</h3>
+
+      <details class="acc" id="ch1" data-topic="structure history" data-tags="cells atoms elements dna genome chemistry construction emergence life origin how to build a human">
+        <summary><span class="acc-num">1</span>
+          <span class="acc-heads"><h3>How to Build a Human</h3><p>You are made of nothing special, arranged in a way nobody can copy.</p></span>
+          <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+        </summary>
+        <div class="acc-body">
+          <span class="acc-label">Main idea</span>
+          <p>Bryson opens with a thought experiment: buy the ingredients of a human being off the shelf. The elements are ordinary and mostly cheap — oxygen, carbon, hydrogen, nitrogen, calcium, phosphorus account for almost all of you. Purified, the shopping list runs to something like $150,000, but the money is not the point. Even with every atom in the right proportion in a bucket, you could not make a person. <strong>Life is not in the ingredients; it is in the arrangement.</strong></p>
+
+          <span class="acc-label">Key points</span>
+          <ul>
+            <li>About 59 chemical elements are found in the body; roughly two dozen are known to be actively required, and the function of several others is still unclear.</li>
+            <li>Around 61% of the body by mass is oxygen and 10% hydrogen — largely because you are mostly water. Purified carbon is the expensive item on the list.</li>
+            <li>The count of human cells was only pinned down in 2013, at roughly 37.2 trillion, by Eva Bianconi and colleagues. Before that, textbook figures varied by orders of magnitude.</li>
+            <li>Each cell contains a copy of a genome about three billion letters long, and the cell somehow reads, repairs and acts on it continuously without supervision.</li>
+            <li>Everything you are made of is borrowed. The atoms were forged in stars, have belonged to other organisms, and will be recycled after you.</li>
+            <li>Bryson's framing device — that the recipe is public and the dish is impossible — recurs throughout the book as an argument for wonder over reductionism.</li>
+          </ul>
+
+          <span class="acc-label">In detail</span>
+          <p>The chapter's real subject is <em>emergence</em>: the appearance of properties at one level that are not present at the level below. No atom in your body is alive. No individual protein is conscious. Yet assembled in the right order and kept in the right conditions, these unliving parts produce something that reads, worries, and eventually writes books about itself. Bryson does not attempt to resolve this; he uses it to set the tone for the whole tour.</p>
+          <p>A second theme introduced here is <em>scale of ignorance</em>. If a basic census question — how many cells are you made of? — remained open until this decade, then confidence about the harder questions should be provisional. This is the intellectual posture the book will maintain for 460 pages.</p>
+
+          <details class="subacc">
+            <summary>Sub-topic: why the cell count was so hard</summary>
+            <div class="subacc-body">
+              <p>Counting cells is not like counting people. Cell sizes range across several orders of magnitude, densities differ enormously by tissue, and red blood cells (which lack nuclei) vastly outnumber everything else. The 2013 estimate worked organ by organ, summing volumes and densities, rather than extrapolating from any single sample — which is why earlier back-of-envelope figures were so far apart.</p>
+            </div>
+          </details>
+
+          <div class="takeaway"><span>The message</span>
+            <p>The body is not made of rare stuff; it is made of common stuff impossibly well organised. Wonder is the correct response to ordinary matter, not to exotic matter.</p>
+          </div>
+
+          <div class="reflection"><span>Reflection · reading alongside Vedanta</span>
+            <p>The chapter's distinction between ingredients and arrangement runs close to the Sāṅkhya account of the body as an assembly of the pañcabhūtas — earth, water, fire, air, space — that is never itself the assembler. Vedānta calls this layer the <em>annamaya kośa</em>, the sheath made of food: literally borrowed matter, returned on schedule.</p>
+          </div>
+
+          <div class="tagrow"><span class="ctag">cells</span><span class="ctag">emergence</span><span class="ctag">DNA</span><span class="ctag">elements</span><span class="ctag">history of science</span></div>
+        </div>
+      </details>
+
+      <details class="acc" id="ch2" data-topic="structure" data-tags="skin hair epidermis dermis melanin vitamin d touch sweat race pigmentation acne sunburn keratin outside">
+        <summary><span class="acc-num">2</span>
+          <span class="acc-heads"><h3>The Outside: Skin and Hair</h3><p>The largest organ is a boundary, a thermostat, and a very poor guide to human difference.</p></span>
+          <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+        </summary>
+        <div class="acc-body">
+          <span class="acc-label">Main idea</span>
+          <p>Skin is where the body meets the world, and it does far more work than containment: it waterproofs, senses, cools, manufactures vitamin D, and repairs itself continuously. Bryson uses it to demolish one large social idea — that skin colour tells you something meaningful about a person.</p>
+
+          <span class="acc-label">Key points</span>
+          <ul>
+            <li>The visible surface — the epidermis — is entirely dead. You are, at the boundary, a carefully maintained crust. Flakes shed constantly; much of household dust is you.</li>
+            <li>Melanin is a sunscreen, not a marker of type. Pigmentation is a compromise between two competing needs: blocking UV damage to folate, and admitting enough UV to synthesise vitamin D.</li>
+            <li>Skin colour has changed rapidly and repeatedly in human history as populations moved latitudes. It is a shallow, recent, local adaptation — genetically trivial and biologically superficial.</li>
+            <li>In high latitudes, sunlight in winter is too weak to make sufficient vitamin D at any skin tone, which is why diet or supplementation matters there. Getting enough from food alone is impractical for most people.</li>
+            <li>Human sweating is exceptional. Copious eccrine sweat plus near-hairlessness gave our ancestors an endurance advantage in heat that few large mammals can match.</li>
+            <li>Touch is not one sense but several — pressure, vibration, temperature, texture, pain — served by distinct receptor types distributed unevenly across the body.</li>
+            <li>Why we retain hair where we do, and why we lost it elsewhere, remains unresolved.</li>
+          </ul>
+
+          <span class="acc-label">In detail</span>
+          <p>Bryson's treatment of pigmentation is the chapter's argumentative core and one of the book's clearest ethical moments. He walks through the biology — melanocytes, UV, folate, vitamin D — and then draws the conclusion the biology supports: that the visible differences humans have historically organised themselves around are the thinnest possible layer of the organism, an adaptation to sunlight, and carry no information about ability, character, or kinship. The science does the arguing; Bryson mostly gets out of the way.</p>
+          <p>The chapter's second thread is <em>maintenance</em>. Skin is one of the body's great illustrations of dynamic equilibrium: it is destroyed and rebuilt continuously, so that the boundary that seems most solidly "you" is in fact the least permanent thing about you.</p>
+
+          <details class="subacc">
+            <summary>Sub-topic: the vitamin D compromise</summary>
+            <div class="subacc-body">
+              <p>UV radiation destroys folate, which is essential for fetal development — an argument for dark skin near the equator. UV is also required for vitamin D synthesis, which is essential for bone and immune function — an argument for pale skin at high latitudes. Human pigmentation is therefore a latitude-dependent settlement between two forms of harm, adjusted repeatedly as populations migrated.</p>
+            </div>
+          </details>
+
+          <div class="takeaway"><span>The message</span>
+            <p>The most visible thing about a human body is the least important thing about it. Skin is a brilliant piece of engineering and a terrible basis for a taxonomy of people.</p>
+          </div>
+
+          <div class="tagrow"><span class="ctag">skin</span><span class="ctag">melanin</span><span class="ctag">vitamin D</span><span class="ctag">touch</span><span class="ctag">race</span></div>
+        </div>
+      </details>
+
+      <details class="acc" id="ch3" data-topic="microbes" data-tags="microbiome bacteria gut flora antibiotics resistance fleming penicillin viruses fungi symbiosis ecosystem microbial you">
+        <summary><span class="acc-num">3</span>
+          <span class="acc-heads"><h3>Microbial You</h3><p>You are not an individual. You are a well-run habitat.</p></span>
+          <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+        </summary>
+        <div class="acc-body">
+          <span class="acc-label">Main idea</span>
+          <p>Every human carries an enormous population of bacteria, viruses, fungi and archaea — on the skin, in the mouth, and above all in the gut. Most are harmless; many are essential. The chapter reframes the body from a sealed unit into an ecosystem, and then delivers a warning about how carelessly we are managing that ecosystem.</p>
+
+          <span class="acc-label">Key points</span>
+          <ul>
+            <li>The old claim that microbial cells outnumber human cells ten to one has been revised: the ratio is closer to parity, roughly 38 trillion bacterial cells to 30 trillion human ones. By mass, the microbiome is small — a couple of pounds at most.</li>
+            <li>Gut bacteria help digest food we could not otherwise break down, synthesise certain vitamins, train the immune system, and influence signalling that reaches the brain.</li>
+            <li>Pathogens are a tiny minority of microbial species. Making a human ill is, from the microbe's point of view, usually an accident rather than a strategy.</li>
+            <li>Antibiotics were an accident of observation — Alexander Fleming's contaminated plate — and were undervalued for over a decade before Florey and Chain made them usable at scale.</li>
+            <li>Antibiotics are now massively overused, in medicine and far more heavily in agriculture, where they are given to healthy livestock largely for growth. Resistance is the predictable consequence.</li>
+            <li>Antibiotics are indiscriminate: they clear the useful population along with the harmful one, which is how opportunistic infections such as <em>C. difficile</em> get their opening.</li>
+            <li>Drug companies have weak commercial incentives to develop new antibiotics — short courses, low prices, and deliberate restriction of use make them poor investments compared with chronic-disease drugs.</li>
+          </ul>
+
+          <span class="acc-label">In detail</span>
+          <p>This chapter carries one of the book's two explicit public-health arguments (the other is Chapter 22 on medicine). Bryson's case is structural, not moralising: resistance is not caused by bad individuals but by a system in which the cheapest short-term action — dose everything, always — steadily destroys a shared resource. He notes that the era in which a scratch could kill was not long ago, and that it is not guaranteed to stay in the past.</p>
+          <p>Conceptually, the chapter's more interesting move is the dissolution of the individual. If you are constituted in part by organisms with their own genomes, whose activity shapes your digestion, immunity and possibly mood, then the boundary of "you" is a convenience of language rather than a fact of biology.</p>
+
+          <details class="subacc">
+            <summary>Sub-topic: how resistance actually spreads</summary>
+            <div class="subacc-body">
+              <p>Bacteria reproduce fast and can exchange genetic material laterally, including between species. A resistance gene arising in a farm animal's gut bacteria can therefore end up in a human pathogen without any bacterium having travelled a conventional evolutionary path. Time and volume are the two variables that matter, and industrial agriculture supplies both.</p>
+            </div>
+          </details>
+
+          <div class="takeaway"><span>The message</span>
+            <p>Health is ecological, not military. Treating the body as a fortress to be sterilised has already cost us more than treating it as a habitat to be tended would have.</p>
+          </div>
+
+          <div class="reflection"><span>Reflection · reading alongside Vedanta</span>
+            <p>The chapter's quiet conclusion — that the boundary of the self is drawn by convention rather than found in nature — is the biological edge of a much older question. Vedānta locates the sense of a bounded individual in <em>ahaṅkāra</em>, the I-maker, and treats it as a functional construction rather than a discovered fact.</p>
+          </div>
+
+          <div class="tagrow"><span class="ctag">microbiome</span><span class="ctag">antibiotics</span><span class="ctag">bacteria</span><span class="ctag">symbiosis</span><span class="ctag">identity</span></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="study-group" data-group="II">
+      <h3>Part II · The head and its senses (Chapters 4–6)</h3>
+
+      <details class="acc" id="ch4" data-topic="mind history" data-tags="brain neurons consciousness memory cortex amygdala hippocampus phineas gage henry molaison epilepsy penfield dreams energy">
+        <summary><span class="acc-num">4</span>
+          <span class="acc-heads"><h3>The Brain</h3><p>Three pounds of tissue that builds the world you think you are looking at.</p></span>
+          <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+        </summary>
+        <div class="acc-body">
+          <span class="acc-label">Main idea</span>
+          <p>The brain is the most expensive organ you run and the least understood. It consumes a fifth of your energy for about 2% of your weight, contains tens of billions of neurons, feels no pain itself, and generates — by means nobody can explain — the experience of being someone.</p>
+
+          <span class="acc-label">Key points</span>
+          <ul>
+            <li>Roughly 2% of body mass, roughly 20% of energy consumption. Thinking is metabolically costly, which is one reason evolution rations it.</li>
+            <li>The brain is around three-quarters water and has the consistency of soft butter or gelatin — a fact that makes the skull's protective role vivid.</li>
+            <li>Neuron counts were revised downward to about 86 billion by Suzana Herculano-Houzel's method of dissolving brain tissue and counting nuclei, displacing the round "100 billion" that had circulated without a firm source.</li>
+            <li>The brain has no pain receptors. Brain surgery on a conscious patient is possible; headaches originate in surrounding tissue.</li>
+            <li>Perception is constructed, not received. The brain edits, predicts, fills gaps and compensates for its own processing delay, so that what feels like direct experience of the present is a slightly stale, heavily edited model.</li>
+            <li>Memory is distributed rather than filed. It is also reconstructive: recalling an event partly rewrites it, which is why confident memories are frequently wrong.</li>
+            <li>Case histories carry the chapter — Phineas Gage's personality change after an iron rod passed through his frontal lobe; Henry Molaison, who after surgery for epilepsy could form almost no new long-term memories and taught neuroscience most of what it knows about memory systems.</li>
+            <li>Wilder Penfield's stimulation of the exposed cortex in conscious patients produced vivid recollections and helped map function to location.</li>
+          </ul>
+
+          <span class="acc-label">In detail</span>
+          <p>Bryson's emphasis is on the brain as an <em>interpreter</em> rather than a recorder. Colour, for instance, is not in the world; it is assigned. Sound is compressed air until the brain makes music of it. The chapter's cumulative implication is unsettling in a productive way: your experience of reality is a model your brain finds useful, updated fast enough that you never notice the lag.</p>
+          <p>He is careful to say that the hard part remains untouched. We can map which regions light up during which tasks. We cannot say why any of that activity is accompanied by experience. Bryson leaves consciousness explicitly unexplained — not as a failure of the chapter, but as an accurate report on the field.</p>
+
+          <details class="subacc">
+            <summary>Sub-topic: the ethics of the famous cases</summary>
+            <div class="subacc-body">
+              <p>Much of what is known about the brain comes from damage — accidents, tumours, surgeries, strokes. Gage and Molaison became scientific instruments without consenting to it in any modern sense; Molaison was studied for over fifty years. Bryson raises this without resolving it, and it echoes the credit-and-consent questions that recur in the cancer and medicine chapters.</p>
+            </div>
+          </details>
+
+          <div class="takeaway"><span>The message</span>
+            <p>You do not see the world; you see your brain's best guess about the world. Mapping the machinery has not brought us measurably closer to explaining the experience it produces.</p>
+          </div>
+
+          <div class="reflection"><span>Reflection · reading alongside Vedanta</span>
+            <p>That perception is a construction, and that the constructing organ cannot observe itself directly, is the point at which neuroscience runs into the Upaniṣadic problem of the knower: <em>vijñānamaya</em> — the sheath of knowing — can model everything except the awareness in which the modelling appears.</p>
+          </div>
+
+          <div class="tagrow"><span class="ctag">brain</span><span class="ctag">consciousness</span><span class="ctag">memory</span><span class="ctag">perception</span><span class="ctag">neurons</span></div>
+        </div>
+      </details>
+
+      <details class="acc" id="ch5" data-topic="mind" data-tags="head face eyes vision blind spot ears hearing balance smell olfaction taste chin expressions ekman saccades blinking">
+        <summary><span class="acc-num">5</span>
+          <span class="acc-heads"><h3>The Head</h3><p>The senses are not windows. They are instruments, each with known blind spots.</p></span>
+          <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+        </summary>
+        <div class="acc-body">
+          <span class="acc-label">Main idea</span>
+          <p>Having established that the brain constructs reality, Bryson turns to the equipment supplying it. Eyes, ears, nose and mouth are extraordinary but partial: each samples a narrow band of what is there and hands the brain an incomplete draft to finish.</p>
+
+          <span class="acc-label">Key points</span>
+          <ul>
+            <li>The eye has a literal blind spot where the optic nerve exits the retina; you never notice it because the brain paints over the gap with plausible content.</li>
+            <li>The eye moves in rapid jumps called saccades, not smooth sweeps, and vision is suppressed during the jumps. The seamless visual field is stitched together after the fact.</li>
+            <li>Blinking happens thousands of times a day, each blink briefly blanking vision — again edited out of experience.</li>
+            <li>We see only a sliver of the electromagnetic spectrum. Colour is a construction assigned to wavelength, not a property recovered from it.</li>
+            <li>The ear performs two unrelated jobs — hearing and balance — with delicate mechanisms that do not repair themselves. Hearing loss from noise is cumulative and permanent.</li>
+            <li>Humans have hundreds of types of olfactory receptor and can distinguish an enormous range of odours; the receptor family was characterised by Linda Buck and Richard Axel, work recognised with a Nobel Prize in 2004.</li>
+            <li>Smell is unusually direct in its route to memory and emotion, which is why an odour can retrieve a scene that no deliberate effort of recall could reach.</li>
+            <li>Much of taste is smell. Basic tastes are few; flavour is largely an olfactory construction.</li>
+            <li>The human chin is anatomically unique among primates and nobody has a convincing explanation for it — Bryson's favourite example of ordinary, unresolved strangeness.</li>
+          </ul>
+
+          <span class="acc-label">In detail</span>
+          <p>The chapter also covers the face as a signalling device: dozens of muscles capable of expressions that are read cross-culturally at a level no other species approaches. Bryson touches on Paul Ekman's work on universal expressions, and on the difficulty of separating what is innate from what is learned in facial communication.</p>
+          <p>Taken with Chapter 4, the two chapters form a single argument: the senses gather thin, noisy, intermittent data; the brain produces from it a confident, continuous, high-resolution experience. The confidence is manufactured.</p>
+
+          <div class="takeaway"><span>The message</span>
+            <p>Your senses are excellent within their range and silent about everything outside it — and they never tell you where the range ends. Certainty about "how things are" is the sensory system's least reliable output.</p>
+          </div>
+
+          <div class="tagrow"><span class="ctag">vision</span><span class="ctag">hearing</span><span class="ctag">smell</span><span class="ctag">perception</span><span class="ctag">face</span></div>
+        </div>
+      </details>
+
+      <details class="acc" id="ch6" data-topic="structure" data-tags="mouth throat saliva teeth swallowing choking larynx pharynx speech laughter taste buds heimlich down the hatch">
+        <summary><span class="acc-num">6</span>
+          <span class="acc-heads"><h3>Down the Hatch: The Mouth and Throat</h3><p>We can speak because we made our throats dangerous.</p></span>
+          <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+        </summary>
+        <div class="acc-body">
+          <span class="acc-label">Main idea</span>
+          <p>The mouth and throat are where the body's design compromises become most visible. Food and air share a passage, which is an obviously bad arrangement — except that the same anatomy makes complex speech possible. Bryson uses it as the book's cleanest example of an evolutionary trade-off.</p>
+
+          <span class="acc-label">Key points</span>
+          <ul>
+            <li>The human larynx sits lower in the throat than in other primates, enlarging the resonant chamber above it and permitting a far wider range of controlled sound.</li>
+            <li>The price is choking. Humans are unusually vulnerable to obstruction of the airway by food, and thousands die of it each year in a country the size of the United States.</li>
+            <li>Swallowing is a rapid, tightly sequenced reflex involving many muscles and a flap that must close at exactly the right instant. It works thousands of times a day and occasionally does not.</li>
+            <li>Saliva is a complex fluid — lubricant, digestive agent, antibacterial, and pH buffer — produced in large volume over a lifetime.</li>
+            <li>Taste buds are distributed across the tongue rather than segregated into the zones of the old textbook "tongue map", which was a mistranslation-driven myth.</li>
+            <li>Teeth are the hardest substance the body makes and the only part that cannot regenerate — a serious design flaw for a long-lived animal.</li>
+            <li>Laughter and speech both exploit fine control over the same airway that eating puts at risk.</li>
+          </ul>
+
+          <span class="acc-label">In detail</span>
+          <p>Bryson's broader point is that evolution does not design; it modifies. There is no engineer who would route food past the entrance to the lungs. What exists is a series of accumulated alterations to an inherited structure, each of which was survivable and some of which turned out to be enormously advantageous. Language — arguably the single capacity that made human civilisation possible — arrived as a by-product of a dangerous plumbing arrangement.</p>
+
+          <div class="takeaway"><span>The message</span>
+            <p>The body is not optimised; it is negotiated. Its most remarkable capacities usually sit directly on top of its worst design decisions.</p>
+          </div>
+
+          <div class="tagrow"><span class="ctag">speech</span><span class="ctag">swallowing</span><span class="ctag">trade-offs</span><span class="ctag">teeth</span><span class="ctag">evolution</span></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="study-group" data-group="III">
+      <h3>Part III · Engines, chemistry &amp; frame (Chapters 7–11)</h3>
+
+      <details class="acc" id="ch7" data-topic="structure history" data-tags="heart blood circulation harvey blood types landsteiner hypertension cholesterol heart attack cardiac arrest plasma red cells forssmann">
+        <summary><span class="acc-num">7</span>
+          <span class="acc-heads"><h3>The Heart and Blood</h3><p>A fist-sized pump that never gets a day off, and a fluid we still do not fully understand.</p></span>
+          <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+        </summary>
+        <div class="acc-body">
+          <span class="acc-label">Main idea</span>
+          <p>The heart is unglamorous machinery doing an implausible amount of work — around 100,000 beats a day, moving something like 70 gallons of blood an hour, for decades without maintenance. Blood, meanwhile, is not a simple liquid but a tissue with several distinct jobs, whose properties took centuries to understand and cost many lives to learn.</p>
+
+          <span class="acc-label">Key points</span>
+          <ul>
+            <li>Four chambers: two atria receive blood, two ventricles expel it. The muscle contracts in a coordinated sequence driven by the heart's own electrical pacemaker.</li>
+            <li>Blood is plasma plus red cells (oxygen transport), white cells (defence), and platelets (clotting), together with hormones, nutrients and waste in transit.</li>
+            <li>The body manufactures red blood cells at an enormous rate — on the order of a million or more in the time it takes to read a sentence.</li>
+            <li>William Harvey demonstrated in 1628 that blood circulates in a closed loop, overturning a Galenic model that had stood for roughly 1,500 years. He was widely disbelieved at first.</li>
+            <li>Karl Landsteiner's discovery of blood groups in 1901 explained why transfusions had so often killed the patient and made surgery survivable at scale.</li>
+            <li>Werner Forssmann threaded a catheter into his own heart in 1929 to prove it could be done safely, was dismissed for it, and shared a Nobel Prize twenty-seven years later.</li>
+            <li>A heart attack (blocked blood supply to heart muscle) and a cardiac arrest (electrical failure, heart stops) are different events. The distinction matters clinically and is widely confused.</li>
+            <li>Hypertension is common, largely symptomless, and a leading contributor to death worldwide — Bryson's example of a condition whose danger is inversely related to how dramatic it feels.</li>
+            <li>The cholesterol story is more complicated than public messaging suggests; a substantial share of heart attacks occur in people whose risk factors looked unremarkable.</li>
+          </ul>
+
+          <span class="acc-label">In detail</span>
+          <p>Cardiovascular disease remains the leading cause of death in most wealthy countries even after enormous reductions in mortality since the mid-twentieth century. Bryson uses this to make a point he returns to in Chapter 22: medicine has become extraordinarily good at rescuing people from acute events, and much less good at preventing the slow conditions that produce them.</p>
+
+          <details class="subacc">
+            <summary>Sub-topic: self-experiment as method</summary>
+            <div class="subacc-body">
+              <p>Forssmann joins a recurring cast in this book — researchers who used themselves as subjects because no ethics committee would have allowed anything else, and no volunteer was available. Bryson treats these episodes with admiration and unease in equal measure, and the pattern recurs with Barry Marshall in Chapter 15.</p>
+            </div>
+          </details>
+
+          <div class="takeaway"><span>The message</span>
+            <p>The most consequential things about your health are usually silent. Nothing about hypertension feels urgent, which is precisely why it kills so many people.</p>
+          </div>
+
+          <div class="tagrow"><span class="ctag">heart</span><span class="ctag">blood</span><span class="ctag">circulation</span><span class="ctag">hypertension</span><span class="ctag">history of science</span></div>
+        </div>
+      </details>
+
+      <details class="acc" id="ch8" data-topic="structure history" data-tags="hormones endocrine liver pancreas insulin banting best thyroid adrenaline oxytocin spleen glands secretin chemistry department">
+        <summary><span class="acc-num">8</span>
+          <span class="acc-heads"><h3>The Chemistry Department</h3><p>An unmanaged network of glands and organs runs most of what you experience as mood, hunger and drive.</p></span>
+          <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+        </summary>
+        <div class="acc-body">
+          <span class="acc-label">Main idea</span>
+          <p>Hormones are chemical messages that travel through the bloodstream to alter behaviour in distant tissues. They govern growth, metabolism, stress, appetite, sleep, sexual development and mood — and they were only recognised as a category of thing at the very start of the twentieth century.</p>
+
+          <span class="acc-label">Key points</span>
+          <ul>
+            <li>The concept of a hormone dates to 1902, when William Bayliss and Ernest Starling identified secretin — a chemical signal that acted at a distance without a nerve connection, which was not supposed to be possible.</li>
+            <li>The liver is the body's largest internal organ and its most versatile: hundreds of distinct functions, including detoxification, protein synthesis, glucose regulation and bile production. It is also the only major organ that substantially regenerates.</li>
+            <li>The pancreas has two jobs — digestive enzymes and blood-sugar hormones. Insulin's isolation in Toronto in the early 1920s converted type 1 diabetes from a death sentence into a manageable condition.</li>
+            <li>The credit for insulin was distributed unfairly and acrimoniously, with Banting and Macleod receiving the Nobel Prize while Best and Collip were initially left out — another instalment in the book's theme of misallocated recognition.</li>
+            <li>The thyroid regulates metabolic rate; small malfunctions produce large systemic effects, and thyroid disorders are strikingly common and frequently missed.</li>
+            <li>Adrenaline prepares the body for emergency at the cost of everything else — digestion, immunity and repair are all suspended during the stress response, which is fine briefly and damaging chronically.</li>
+            <li>Oxytocin is involved in bonding, birth and lactation but has been considerably oversold in popular accounts as a simple "love hormone".</li>
+            <li>The spleen's functions are still not entirely pinned down — you can live without it, though with reduced defence against certain infections.</li>
+          </ul>
+
+          <span class="acc-label">In detail</span>
+          <p>The chapter makes a subtle point about agency. Much of what feels like personality or decision — hunger, libido, irritability, energy, the urge to sleep — is downstream of chemical concentrations that no one chooses and few people monitor. Bryson does not push this into philosophy, but the material sits uncomfortably close to questions about free will, and readers usually notice.</p>
+
+          <div class="takeaway"><span>The message</span>
+            <p>A great deal of what you experience as "how I feel today" is chemistry with a delivery schedule. The stress response in particular is a short-term rescue system that modern life leaves switched on.</p>
+          </div>
+
+          <div class="reflection"><span>Reflection · reading alongside Vedanta</span>
+            <p>The chapter's implicit challenge to agency — that mood and drive arise from processes the self neither authors nor observes — parallels the Gītā's account of action arising from the <em>guṇas</em> of prakṛti, with the "I am the doer" sense described as a misattribution (III.27).</p>
+          </div>
+
+          <div class="tagrow"><span class="ctag">hormones</span><span class="ctag">liver</span><span class="ctag">insulin</span><span class="ctag">stress</span><span class="ctag">agency</span></div>
+        </div>
+      </details>
+
+      <details class="acc" id="ch9" data-topic="structure history" data-tags="skeleton bones osteoblast osteoclast collagen cartilage hand precision grip dissection anatomy body snatching osteocalcin marrow">
+        <summary><span class="acc-num">9</span>
+          <span class="acc-heads"><h3>In the Dissecting Room: The Skeleton</h3><p>Bone is not scaffolding. It is living, adapting, chemically active tissue.</p></span>
+          <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+        </summary>
+          <div class="acc-body">
+          <span class="acc-label">Main idea</span>
+          <p>The skeleton is usually imagined as inert structure — the thing left over when everything interesting has gone. Bryson's argument is that bone is one of the most dynamic tissues in the body: constantly demolished and rebuilt, immensely strong for its weight, a factory for blood cells, and, it now appears, an endocrine organ in its own right.</p>
+
+          <span class="acc-label">Key points</span>
+          <ul>
+            <li>An adult has around 206 bones; infants have more, which fuse during development.</li>
+            <li>Bone is continuously remodelled — osteoclasts break down old tissue, osteoblasts lay down new — so that the skeleton is replaced over a period of years while retaining its shape.</li>
+            <li>Bone is exceptionally strong for its weight, exceeding steel and concrete in strength-to-weight terms, because of the composite of mineral hardness and collagen flexibility.</li>
+            <li>Marrow inside bones produces blood cells at an enormous daily rate.</li>
+            <li>Bone secretes osteocalcin, a hormone implicated in glucose regulation, memory and other functions — evidence that the skeleton participates in metabolism rather than merely supporting it.</li>
+            <li>The human hand's opposable thumb and precision grip made tool use possible; the anatomical arrangement is subtle and hard to reproduce mechanically.</li>
+            <li>Cartilage has no blood supply, which is why it heals poorly and why joint damage tends to be permanent.</li>
+            <li>The chapter's title points to the history: anatomical knowledge in Britain depended for a long period on a grim supply chain of executed criminals, exhumed corpses and outright murder, until legislation regularised dissection.</li>
+          </ul>
+
+          <span class="acc-label">In detail</span>
+          <p>The dissecting-room framing is deliberate. Bryson opens in an anatomy lab and uses the setting to underline how recently, and how unpleasantly, this knowledge was acquired. Every clean diagram in a modern textbook rests on centuries of work done on bodies whose owners never agreed to it — a point he returns to with Henrietta Lacks in the cancer chapter.</p>
+
+          <div class="takeaway"><span>The message</span>
+            <p>Nothing in the body is passive. Even the part we use as a symbol of death is, while you are alive, being taken apart and rebuilt continuously.</p>
+          </div>
+
+          <div class="tagrow"><span class="ctag">skeleton</span><span class="ctag">bone</span><span class="ctag">hands</span><span class="ctag">dissection</span><span class="ctag">ethics</span></div>
+        </div>
+      </details>
+
+      <details class="acc" id="ch10" data-topic="fuel history" data-tags="bipedalism walking upright lucy laetoli exercise hadza sedentary back pain obesity movement fitness on the move">
+        <summary><span class="acc-num">10</span>
+          <span class="acc-heads"><h3>On the Move: Bipedalism and Exercise</h3><p>Standing up cost us a great deal and bought us everything.</p></span>
+          <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+        </summary>
+        <div class="acc-body">
+          <span class="acc-label">Main idea</span>
+          <p>Walking upright is the defining human adaptation, and it came with a bill: bad backs, painful feet, difficult childbirth and vulnerable knees. The chapter then pivots to the modern consequence of a body built for constant movement being used for almost none.</p>
+
+          <span class="acc-label">Key points</span>
+          <ul>
+            <li>Bipedalism came early in hominin evolution, well before large brains — the fossil evidence, including the Laetoli footprints preserved in volcanic ash, shows upright walking millions of years ago.</li>
+            <li>Upright walking is highly energy-efficient over distance and frees the hands, but re-purposed a spine and pelvis that were designed for four-legged use.</li>
+            <li>The costs are structural and permanent: lower back pain, hernias, varicose veins, foot and knee problems, and a birth canal narrowed by the demands of upright posture.</li>
+            <li>Humans are outstanding endurance movers rather than fast ones — the combination of sweating, hairlessness and efficient gait supports persistence over distance.</li>
+            <li>Studies of hunter-gatherer groups such as the Hadza found that their daily energy expenditure is not dramatically higher than that of sedentary Westerners — a result that shifts explanatory weight for obesity onto diet rather than exercise alone.</li>
+            <li>Exercise nevertheless has powerful benefits that are not about weight: cardiovascular health, glucose regulation, bone density, mood, cognition and mortality risk.</li>
+            <li>Prolonged sitting carries risks that are not fully offset by a single daily workout; the pattern of movement across the day matters.</li>
+            <li>Standard guidance of roughly 150 minutes of moderate activity a week is met by only a minority of adults in wealthy countries.</li>
+          </ul>
+
+          <span class="acc-label">In detail</span>
+          <p>The Hadza finding is the chapter's most important nuance, and it is easy to misread. It does not mean exercise is useless; it means the body appears to adjust its total energy budget, so exercise is a poor primary tool for weight loss while remaining an excellent tool for almost everything else. Bryson's conclusion is that we should move because it maintains the machine, not because it burns a specific number of calories.</p>
+
+          <div class="takeaway"><span>The message</span>
+            <p>You are running an endurance animal's body on a sedentary schedule. Movement is not an optional enhancement; it is a maintenance requirement written into the design.</p>
+          </div>
+
+          <div class="tagrow"><span class="ctag">bipedalism</span><span class="ctag">exercise</span><span class="ctag">evolution</span><span class="ctag">sedentary</span><span class="ctag">trade-offs</span></div>
+        </div>
+      </details>
+
+      <details class="acc" id="ch11" data-topic="fuel history" data-tags="equilibrium homeostasis temperature 37 degrees wunderlich hypothermia heatstroke sweating hydration water altitude survival extremes">
+        <summary><span class="acc-num">11</span>
+          <span class="acc-heads"><h3>Equilibrium</h3><p>Staying alive is the continuous, invisible work of not drifting.</p></span>
+          <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+        </summary>
+        <div class="acc-body">
+          <span class="acc-label">Main idea</span>
+          <p>The body holds temperature, water balance, blood chemistry, pressure and pH within extremely narrow limits, and dies fairly quickly outside them. Bryson's subject here is homeostasis: the unglamorous regulatory work that consumes much of your energy and never once asks for your attention.</p>
+
+          <span class="acc-label">Key points</span>
+          <ul>
+            <li>The familiar 37°C / 98.6°F normal was derived from a nineteenth-century German study by Carl Wunderlich; modern measurements put average human temperature slightly lower, and it varies by person, site and time of day.</li>
+            <li>The survivable core temperature range is narrow. A few degrees in either direction produces confusion, organ failure and death.</li>
+            <li>Humans cool primarily by evaporating sweat, which works well in dry heat and poorly in humidity — the reason wet-bulb conditions are lethal at temperatures that sound survivable.</li>
+            <li>We are far better at handling cold than heat, because we can add insulation and generate heat by shivering, but we have no way of adding cooling capacity.</li>
+            <li>Hypothermia produces paradoxical undressing and impaired judgement, which is why cold kills people who could otherwise have saved themselves.</li>
+            <li>The "eight glasses of water a day" rule has no solid scientific basis; thirst and diet handle most requirements for most people.</li>
+            <li>Altitude illustrates the same principle — the body can acclimatise slowly within a range and fails abruptly beyond it.</li>
+          </ul>
+
+          <span class="acc-label">In detail</span>
+          <p>Bryson uses stories of extreme survival and extreme failure to make the boundaries visible. The underlying point is that health is not a state but a process: a constant expenditure of energy to hold a set of variables still against physics that would otherwise equalise them. When that work stops, equilibrium with the environment is exactly what death consists of.</p>
+
+          <div class="takeaway"><span>The message</span>
+            <p>Being alive is an active refusal to reach equilibrium with your surroundings. The body's most important labour is entirely invisible and never stops.</p>
+          </div>
+
+          <div class="reflection"><span>Reflection · reading alongside Vedanta</span>
+            <p>Homeostasis gives a physiological face to <em>sthiti</em> — maintenance — as one of the three movements of manifestation alongside origination and dissolution. The body's balance is not a resting state but a continuous act, held only as long as the effort is supplied.</p>
+          </div>
+
+          <div class="tagrow"><span class="ctag">homeostasis</span><span class="ctag">temperature</span><span class="ctag">hydration</span><span class="ctag">survival</span><span class="ctag">regulation</span></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="study-group" data-group="IV">
+      <h3>Part IV · Defence &amp; air (Chapters 12–13)</h3>
+
+      <details class="acc" id="ch12" data-topic="microbes illness" data-tags="immune system lymphocytes t cells b cells inflammation autoimmune allergy hygiene hypothesis vaccination transplant medawar antibodies">
+        <summary><span class="acc-num">12</span>
+          <span class="acc-heads"><h3>The Immune System</h3><p>The second most complicated thing you own, and the one most likely to turn on you.</p></span>
+          <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+        </summary>
+        <div class="acc-body">
+          <span class="acc-label">Main idea</span>
+          <p>The immune system is not an organ but a distributed network that must perform an almost impossible task: identify anything foreign, destroy it, remember it, and never mistake you for a threat. It usually succeeds. Its failures — allergy, autoimmunity, and immune overreaction — are increasingly common and poorly understood.</p>
+
+          <span class="acc-label">Key points</span>
+          <ul>
+            <li>Two layers work together: a fast, general innate response, and a slower adaptive response that learns specific threats and retains the memory for years.</li>
+            <li>Adaptive immunity relies on lymphocytes — B cells producing antibodies, T cells directing and killing — trained to distinguish self from non-self during development.</li>
+            <li>Inflammation is a deliberate tactic, not a malfunction: heat, swelling and pain are the visible signs of resources being delivered to a site. Chronic inflammation, however, is destructive.</li>
+            <li>Autoimmune conditions — where the system attacks the body's own tissue — number in the dozens and have risen sharply in wealthy countries over recent decades.</li>
+            <li>Allergies are immune responses to harmless substances. Peanut allergy prevalence has risen dramatically, and advice to avoid early exposure appears in retrospect to have made matters worse.</li>
+            <li>The hygiene hypothesis proposes that immune systems calibrated by early exposure to a range of microbes are less prone to misfire; the evidence is suggestive rather than settled.</li>
+            <li>Vaccination works by presenting the adaptive system with a harmless preview, and is among the highest-return interventions in medical history.</li>
+            <li>Transplantation was impossible until immune rejection was understood; Peter Medawar's work on acquired tolerance opened the field.</li>
+            <li>The immune system can kill you outright — anaphylaxis, cytokine storms and sepsis are cases where the response, not the pathogen, does the fatal damage.</li>
+          </ul>
+
+          <span class="acc-label">In detail</span>
+          <p>Bryson emphasises that immunity involves a genuinely hard computational problem — recognising an unbounded set of possible invaders while never attacking the trillions of cells that constitute you, in a body that also hosts trillions of foreign organisms it must tolerate. The wonder is not that this occasionally goes wrong. It is that it works at all, continuously, for decades.</p>
+          <p>The chapter also connects back to Chapter 3: an immune system evolved in a world of constant microbial exposure is now being raised in unusually clean conditions, and the rise in allergic and autoimmune disease may be one result of a training regime that no longer resembles the one it was designed for.</p>
+
+          <div class="takeaway"><span>The message</span>
+            <p>Defence is not the same as safety. A system powerful enough to protect you from everything is also powerful enough to destroy you, and increasingly it does.</p>
+          </div>
+
+          <div class="tagrow"><span class="ctag">immunity</span><span class="ctag">allergy</span><span class="ctag">autoimmune</span><span class="ctag">inflammation</span><span class="ctag">vaccination</span></div>
+        </div>
+      </details>
+
+      <details class="acc" id="ch13" data-topic="structure illness" data-tags="lungs breathing alveoli oxygen coughing sneezing hiccups yawning smoking lung cancer asbestos asthma deep breath">
+        <summary><span class="acc-num">13</span>
+          <span class="acc-heads"><h3>Deep Breath: The Lungs and Breathing</h3><p>Twenty thousand times a day, without a single deliberate decision.</p></span>
+          <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+        </summary>
+        <div class="acc-body">
+          <span class="acc-label">Main idea</span>
+          <p>Breathing is the body's most relentless activity and the one most easily forgotten. The lungs pack an enormous exchange surface into a small volume, run on autopilot, and are also the organ most directly exposed to whatever we choose to put into the air.</p>
+
+          <span class="acc-label">Key points</span>
+          <ul>
+            <li>An adult breathes on the order of 20,000 times a day, moving several thousand litres of air.</li>
+            <li>Hundreds of millions of alveoli give the lungs an internal surface area vastly larger than the body's exterior — commonly compared to a tennis court, though estimates vary.</li>
+            <li>Human lungs are inefficient compared with bird lungs: we never fully empty them, so each breath mixes fresh air with residual air.</li>
+            <li>Coughing and sneezing are protective expulsions. Research using high-speed imaging, notably by Lydia Bourouiba, showed that a sneeze produces a turbulent gas cloud carrying droplets much further than the classic short-range models assumed.</li>
+            <li>Nobody knows why we yawn. The oxygen explanation has not held up, and the contagion of yawning is stranger still.</li>
+            <li>Hiccups are similarly unexplained; the leading suggestions involve evolutionary leftovers from amphibian ancestry.</li>
+            <li>Smoking is the clearest single case in the book of a voluntary, avoidable, catastrophic cause of death — and the delay between clear evidence and effective public action was measured in decades.</li>
+            <li>Asbestos-related disease illustrates latency: exposure and consequence can be separated by forty years, which is why the danger was denied for so long.</li>
+            <li>Asthma has risen substantially in the developed world without a fully agreed explanation.</li>
+          </ul>
+
+          <span class="acc-label">In detail</span>
+          <p>The chapter carries one of the book's public-health arguments through a specific case. Bryson traces the decades between mounting evidence on tobacco and meaningful regulation, and the industry's strategy of manufacturing doubt. His interest is less in blaming than in the general pattern: where harm is delayed and profit is immediate, the evidence has to be overwhelming before anything changes.</p>
+          <p>Written in 2019, the discussion of aerosolised droplets and respiratory transmission reads very differently now than it did on publication.</p>
+
+          <div class="takeaway"><span>The message</span>
+            <p>The involuntary systems are the ones we are most able to damage voluntarily. Breathing asks nothing of you except that you not poison the air.</p>
+          </div>
+
+          <div class="reflection"><span>Reflection · reading alongside Vedanta</span>
+            <p>Breath is where the Vedāntic scheme places its second sheath, the <em>prāṇamaya kośa</em> — the layer of vital function that operates whether or not attention is present, and which prāṇāyāma engages precisely because it is the one autonomic process the will can also reach.</p>
+          </div>
+
+          <div class="tagrow"><span class="ctag">lungs</span><span class="ctag">breathing</span><span class="ctag">smoking</span><span class="ctag">unexplained</span><span class="ctag">public health</span></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="study-group" data-group="V">
+      <h3>Part V · Fuel &amp; processing (Chapters 14–15)</h3>
+
+      <details class="acc" id="ch14" data-topic="fuel history" data-tags="food nutrition vitamins scurvy lind funk calories sugar fat yudkin keys ultra-processed fibre obesity diet guidelines">
+        <summary><span class="acc-num">14</span>
+          <span class="acc-heads"><h3>Food, Glorious Food</h3><p>The science of what to eat is far weaker than the confidence with which it is announced.</p></span>
+          <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+        </summary>
+        <div class="acc-body">
+          <span class="acc-label">Main idea</span>
+          <p>Humans need a startling range of substances they cannot make themselves, discovered that fact painfully and late, and now live in an environment engineered to oversupply exactly the wrong ones. Bryson's target here is the gap between how certain nutritional advice sounds and how thin the evidence beneath it usually is.</p>
+
+          <span class="acc-label">Key points</span>
+          <ul>
+            <li>Vitamins are substances essential in small quantities that the body cannot synthesise. The category was only named in the twentieth century, by Casimir Funk, following work by Frederick Gowland Hopkins and others.</li>
+            <li>Scurvy killed enormous numbers of sailors; James Lind's shipboard comparison in 1747 is a landmark early controlled trial, and it took the Royal Navy roughly four decades to act on it — and the knowledge was subsequently mislaid more than once.</li>
+            <li>Calorie counts on labels are approximations. The energy the body actually extracts depends on food structure, processing and the gut microbiome.</li>
+            <li>The mid-century argument over whether fat or sugar drives heart disease — John Yudkin against Ancel Keys — was won politically as much as scientifically, and the resulting low-fat orthodoxy encouraged a large increase in dietary sugar.</li>
+            <li>Ultra-processed foods are engineered for palatability and consumed in quantities whole foods do not invite. Portion sizes have grown substantially over a few decades.</li>
+            <li>Fibre is consistently associated with better outcomes and consistently under-consumed in wealthy countries.</li>
+            <li>Nutritional epidemiology relies heavily on self-reported dietary recall over long periods, which is a notoriously unreliable instrument — one reason headline findings reverse so often.</li>
+            <li>Salt, cholesterol, red meat and supplements each get a similar treatment: real effects, exaggerated certainty, contested magnitudes.</li>
+          </ul>
+
+          <span class="acc-label">In detail</span>
+          <p>The chapter is best read as an exercise in epistemic humility applied to a field everyone has opinions about. Bryson's practical position at the end is unfashionably boring: eat a varied diet of largely unprocessed food, not too much of it. He arrives there not by claiming to know the mechanism but by noting that this is the only advice that has survived every reversal of the last century.</p>
+
+          <div class="takeaway"><span>The message</span>
+            <p>Nutrition science is young, methodologically weak, and commercially pressured. The confident diet claim is usually the least trustworthy one.</p>
+          </div>
+
+          <div class="tagrow"><span class="ctag">nutrition</span><span class="ctag">vitamins</span><span class="ctag">sugar</span><span class="ctag">evidence</span><span class="ctag">obesity</span></div>
+        </div>
+      </details>
+
+      <details class="acc" id="ch15" data-topic="fuel microbes history" data-tags="guts digestion stomach intestine appendix flatulence beaumont st martin barry marshall helicobacter ulcers colon microbiome absorption">
+        <summary><span class="acc-num">15</span>
+          <span class="acc-heads"><h3>The Guts</h3><p>Forty feet of tube doing chemistry that no laboratory can match.</p></span>
+          <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+        </summary>
+        <div class="acc-body">
+          <span class="acc-label">Main idea</span>
+          <p>Digestion is a long, staged, largely bacterial process, and most of the interesting work happens further down than people assume. The chapter also delivers the book's best example of how medical orthodoxy is overturned — by someone willing to be his own experiment.</p>
+
+          <span class="acc-label">Key points</span>
+          <ul>
+            <li>The alimentary canal runs roughly forty feet from mouth to exit; food takes many hours to a couple of days to complete the journey.</li>
+            <li>The stomach is less central to digestion than folk understanding suggests — it is largely a mixing and acid-treatment chamber. The small intestine does most of the absorption.</li>
+            <li>The small intestine's surface is vastly enlarged by folds, villi and microvilli, producing an absorptive area out of all proportion to its volume.</li>
+            <li>The appendix, long dismissed as vestigial, is now thought to serve as a refuge for beneficial gut bacteria that can repopulate the intestine after severe illness.</li>
+            <li>Intestinal gas is mostly the product of bacterial fermentation; Michael Levitt's studies quantified composition and volume with a seriousness the subject rarely receives.</li>
+            <li>William Beaumont's observations in the 1820s on Alexis St Martin — a patient left with a permanent opening into his stomach after a gunshot wound — produced foundational knowledge of digestion under ethically indefensible conditions.</li>
+            <li>Barry Marshall drank a culture of <em>Helicobacter pylori</em> in 1984 to demonstrate that ulcers are caused by bacteria rather than stress and acid. He duly became ill, was proved right, and shared a Nobel Prize in 2005.</li>
+            <li>Colorectal cancer is common and highly treatable when caught early, which is the argument for unpleasant screening.</li>
+          </ul>
+
+          <span class="acc-label">In detail</span>
+          <p>The Marshall episode is the chapter's centrepiece and one of the book's key illustrations of how science actually changes. The bacterial theory of ulcers was not rejected because the evidence was weak but because it contradicted a well-established framework, a large treatment industry, and the professional judgement of senior figures. It took a self-inflicted infection to make the data impossible to ignore.</p>
+          <p>The appendix's rehabilitation makes a smaller version of the same point: "vestigial" often means "we have not yet worked out what this does".</p>
+
+          <details class="subacc">
+            <summary>Sub-topic: the ethics of Beaumont and St Martin</summary>
+            <div class="subacc-body">
+              <p>Beaumont employed St Martin, controlled his living conditions, and conducted hundreds of experiments through the fistula in his abdomen over years. The knowledge gained was real and the power imbalance total. Bryson presents both facts without attempting to net them off — the same posture he takes with Molaison and with Henrietta Lacks.</p>
+            </div>
+          </details>
+
+          <div class="takeaway"><span>The message</span>
+            <p>Scientific consensus is a snapshot of current belief, not a verdict. The cost of overturning a wrong one is usually borne by whoever is stubborn enough to insist.</p>
+          </div>
+
+          <div class="tagrow"><span class="ctag">digestion</span><span class="ctag">gut</span><span class="ctag">appendix</span><span class="ctag">self-experiment</span><span class="ctag">consensus</span></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="study-group" data-group="VI">
+      <h3>Part VI · Rest, sex &amp; origins (Chapters 16–18)</h3>
+
+      <details class="acc" id="ch16" data-topic="lifecycle mind" data-tags="sleep rem dreams circadian rhythm insomnia apnoea memory consolidation glymphatic aserinsky kleitman shift work teenagers">
+        <summary><span class="acc-num">16</span>
+          <span class="acc-heads"><h3>Sleep</h3><p>A third of your life spent doing something essential that nobody can fully explain.</p></span>
+          <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+        </summary>
+        <div class="acc-body">
+          <span class="acc-label">Main idea</span>
+          <p>Sleep is universal among animals, absolutely required, dangerous in the wild, and metabolically costly — which means it must do something important. What that something is remains partly open, even though the consequences of going without are catastrophic and well documented.</p>
+
+          <span class="acc-label">Key points</span>
+          <ul>
+            <li>REM sleep was identified in the early 1950s by Eugene Aserinsky and Nathaniel Kleitman, who noticed rapid eye movements during sleep and connected them to dreaming — sleep science barely predates that.</li>
+            <li>Sleep cycles through distinct stages several times a night, each with different brain activity and apparently different functions.</li>
+            <li>Leading candidate functions include memory consolidation, synaptic pruning, tissue repair, immune regulation, and clearance of metabolic waste from the brain via the glymphatic system.</li>
+            <li>Circadian rhythm is driven by an internal clock entrained by light. Artificial light and screens shift it; shift work fights it, with measurable long-term health costs.</li>
+            <li>Adolescent clocks run genuinely later, which means early school start times ask teenagers to learn during a period their biology has designated for sleep.</li>
+            <li>Sleep deprivation impairs judgement, mood, immunity, glucose handling and reaction time, and the impairment is systematically underestimated by the sleep-deprived person.</li>
+            <li>Microsleeps occur without awareness — studies of long-haul pilots found many falling briefly asleep at the controls without realising it.</li>
+            <li>Fatal familial insomnia, a rare prion disease, demonstrates the endpoint: an inability to sleep that is uniformly fatal.</li>
+            <li>Dreams remain unexplained. The main theories — consolidation, threat rehearsal, random activation given narrative form afterwards — are not decisively distinguishable.</li>
+          </ul>
+
+          <span class="acc-label">In detail</span>
+          <p>Bryson notes the peculiarity of the arrangement: evolution has made every animal spend a large share of its life immobilised, unaware and defenceless. Such a costly arrangement survives only if the benefit is very large. Yet we still discuss sleep's purpose in the plural — a set of plausible functions rather than one settled answer.</p>
+
+          <div class="takeaway"><span>The message</span>
+            <p>Sleep is not time subtracted from living; it is a condition of it. A culture that treats it as negotiable is running an experiment on itself with known bad results.</p>
+          </div>
+
+          <div class="reflection"><span>Reflection · reading alongside Vedanta</span>
+            <p>The Māṇḍūkya Upaniṣad treats waking, dreaming and dreamless sleep as three states of experience to be examined equally, rather than one real state and two interruptions. Its interest in <em>suṣupti</em> — deep sleep, where the sense of a separate self is absent yet something remains that later reports having rested well — is a philosophical question the physiology of this chapter frames rather than answers.</p>
+          </div>
+
+          <div class="tagrow"><span class="ctag">sleep</span><span class="ctag">dreams</span><span class="ctag">circadian</span><span class="ctag">memory</span><span class="ctag">unexplained</span></div>
+        </div>
+      </details>
+
+      <details class="acc" id="ch17" data-topic="lifecycle" data-tags="sex reproduction genitals testicles sperm orgasm clitoris o'connell g-spot menstruation menopause grandmother hypothesis contraception sti nether regions">
+        <summary><span class="acc-num">17</span>
+          <span class="acc-heads"><h3>Into the Nether Regions</h3><p>The most studied animals on earth, and the least studied part of them.</p></span>
+          <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+        </summary>
+        <div class="acc-body">
+          <span class="acc-label">Main idea</span>
+          <p>Human reproductive biology is full of unexplained arrangements and, more pointedly, of unexamined ones. Bryson's underlying argument is that squeamishness has functioned as a research policy, leaving basic anatomical and physiological questions open far longer than any comparable area of medicine.</p>
+
+          <span class="acc-label">Key points</span>
+          <ul>
+            <li>Testicles sit outside the body because sperm production requires a temperature below core — an exposed arrangement that no engineer would choose.</li>
+            <li>Sperm counts in Western populations appear to have declined substantially over recent decades; the causes are debated and the finding contested in its magnitude.</li>
+            <li>The full internal anatomy of the clitoris was not properly described and imaged until the late 1990s, in work by the Australian urologist Helen O'Connell — a striking omission in a field with centuries of dissection behind it.</li>
+            <li>The G-spot remains scientifically contested, and Bryson treats the dispute as evidence of how thin the underlying research base is.</li>
+            <li>Menstruation is unusual among mammals, and its evolutionary rationale is still argued over.</li>
+            <li>Menopause is rarer still — most animals reproduce until they die. The grandmother hypothesis proposes that post-reproductive women contributed enough to descendants' survival to make longevity beyond fertility adaptive.</li>
+            <li>Human sexual behaviour is unusual in frequency, privacy and its detachment from fertility windows.</li>
+            <li>Sexually transmitted infections and contraception are covered with an emphasis on how much of the burden of both has historically fallen on women.</li>
+          </ul>
+
+          <span class="acc-label">In detail</span>
+          <p>The chapter functions as a case study in how social attitudes shape scientific knowledge. Areas considered embarrassing get less funding, fewer researchers and less rigorous attention, and the resulting gaps get mistaken for the natural limits of knowledge rather than the artefacts of taboo that they are. Bryson makes the point lightly but does not let it go.</p>
+
+          <div class="takeaway"><span>The message</span>
+            <p>What science does not know is partly a record of what a society did not want to discuss. Ignorance can be a cultural product as much as a technical limitation.</p>
+          </div>
+
+          <div class="tagrow"><span class="ctag">reproduction</span><span class="ctag">menopause</span><span class="ctag">taboo</span><span class="ctag">research bias</span><span class="ctag">evolution</span></div>
+        </div>
+      </details>
+
+      <details class="acc" id="ch18" data-topic="lifecycle history" data-tags="conception birth pregnancy placenta obstetrical dilemma semmelweis handwashing forceps chamberlen caesarean breast milk infant mortality childbirth">
+        <summary><span class="acc-num">18</span>
+          <span class="acc-heads"><h3>In the Beginning: Conception and Birth</h3><p>Making a human is routine, miraculous, and — until very recently — extremely likely to kill someone.</p></span>
+          <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+        </summary>
+        <div class="acc-body">
+          <span class="acc-label">Main idea</span>
+          <p>Human birth is unusually difficult, because a large-headed infant must pass through a pelvis narrowed by upright walking. The chapter traces both the biology of that compromise and the long, often disgraceful history of the medicine built around it.</p>
+
+          <span class="acc-label">Key points</span>
+          <ul>
+            <li>The obstetrical dilemma: bipedalism narrowed the birth canal while encephalisation enlarged the infant head. Human babies are born relatively underdeveloped, and remain helpless far longer than other primates.</li>
+            <li>The placenta is a temporary organ built for the occasion, mediating nutrition, waste, hormones and immune negotiation between two genetically distinct individuals.</li>
+            <li>A fetus is immunologically half foreign, and the mother's immune system must be persuaded not to reject it — a mechanism still not fully understood.</li>
+            <li>Ignaz Semmelweis demonstrated in the 1840s that handwashing dramatically cut deaths from puerperal fever, was rejected and ridiculed by the profession, and died in an asylum. Germ theory arrived after him.</li>
+            <li>The Chamberlen family kept the obstetric forceps a commercial secret for roughly a century, withholding a device that would have saved a great many lives.</li>
+            <li>Caesarean rates in many countries now far exceed clinical estimates of need, reflecting convenience, liability and scheduling as much as medical necessity.</li>
+            <li>Breast milk is chemically complex and includes oligosaccharides that infants cannot digest at all — they are there to feed the infant's gut bacteria.</li>
+            <li>The United States has notably poor maternal and infant mortality figures for its wealth and spending, a comparison Bryson returns to in Chapter 22.</li>
+          </ul>
+
+          <span class="acc-label">In detail</span>
+          <p>Semmelweis is the chapter's moral centre. The story is not simply that a genius was ignored; it is that a correct, cheap, immediately actionable finding was rejected because it implied that respected physicians were carrying death from the dissecting room to the delivery bed. Bryson uses it to show that institutional resistance to unwelcome evidence is not a historical curiosity but a permanent feature of professions.</p>
+
+          <div class="takeaway"><span>The message</span>
+            <p>Birth is where evolutionary compromise becomes most dangerous, and where medicine's capacity for both rescue and stubbornness is most visible.</p>
+          </div>
+
+          <div class="tagrow"><span class="ctag">birth</span><span class="ctag">placenta</span><span class="ctag">Semmelweis</span><span class="ctag">evidence</span><span class="ctag">trade-offs</span></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="study-group" data-group="VII">
+      <h3>Part VII · Pain, disease &amp; medicine (Chapters 19–22)</h3>
+
+      <details class="acc" id="ch19" data-topic="mind illness" data-tags="nerves pain nociceptors phantom limb chronic pain placebo opioids itch referred pain beecher congenital insensitivity substance p">
+        <summary><span class="acc-num">19</span>
+          <span class="acc-heads"><h3>Nerves and Pain</h3><p>Pain is not a message from the injury. It is a decision made by the brain.</p></span>
+          <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+        </summary>
+        <div class="acc-body">
+          <span class="acc-label">Main idea</span>
+          <p>Damage and pain are different things. Nerves report; the brain interprets, weighs context and produces the experience. This explains phenomena that a simple signalling model cannot: phantom limbs, chronic pain without injury, injury without pain, and the reliable power of placebo.</p>
+
+          <span class="acc-label">Key points</span>
+          <ul>
+            <li>There are no "pain receptors" delivering pain. Nociceptors detect potentially damaging stimuli; pain is constructed centrally from that input plus context, expectation and emotional state.</li>
+            <li>Phantom limb pain — sensation, often severe, in a limb that no longer exists — is decisive evidence that pain is generated in the brain rather than at the site.</li>
+            <li>Chronic pain frequently persists after tissue has healed, or arises without identifiable damage, and is best understood as a malfunctioning alarm rather than an ongoing injury report.</li>
+            <li>Henry Beecher's observations of wounded soldiers at Anzio found that many with severe injuries requested little or no pain relief — context (removal from the battlefield) altered the experience itself.</li>
+            <li>Congenital insensitivity to pain is not a gift. Those who have it accumulate unnoticed injuries and typically die young — pain is protective.</li>
+            <li>Referred pain — cardiac events felt in the arm or jaw — reflects shared neural pathways and shows how imprecise the body's localisation can be.</li>
+            <li>Itch has its own dedicated pathways and is nearly as poorly understood as pain.</li>
+            <li>The placebo effect produces real, measurable physiological change, and is a serious scientific problem as well as a clinical tool.</li>
+            <li>The opioid crisis is treated as an iatrogenic disaster: aggressive marketing, understated addiction risk, and prescribing at a scale unmatched elsewhere in the world.</li>
+          </ul>
+
+          <span class="acc-label">In detail</span>
+          <p>The philosophical weight of this chapter is easy to miss. If pain — the most undeniably real thing in anyone's experience — is a construction shaped by expectation and context, then the boundary between "physical" and "psychological" that medicine has organised itself around is not a real boundary at all. That has direct consequences for how chronic pain patients are treated, and Bryson is pointed about the failure.</p>
+
+          <div class="takeaway"><span>The message</span>
+            <p>Pain is real and pain is constructed; both at once. Treating those as alternatives has caused enormous avoidable suffering.</p>
+          </div>
+
+          <div class="reflection"><span>Reflection · reading alongside Vedanta</span>
+            <p>That sensation and suffering are separable — that the same stimulus yields different experience depending on the interpreting mind — is the empirical form of a claim Vedānta makes about all experience: what is undergone is not the object, but the mind's modification (<em>vṛtti</em>) shaped around it.</p>
+          </div>
+
+          <div class="tagrow"><span class="ctag">pain</span><span class="ctag">placebo</span><span class="ctag">chronic illness</span><span class="ctag">opioids</span><span class="ctag">mind-body</span></div>
+        </div>
+      </details>
+
+      <details class="acc" id="ch20" data-topic="illness history" data-tags="disease infection plague smallpox influenza 1918 typhoid mary zoonosis tuberculosis malaria pandemic antibiotic resistance neglected diseases">
+        <summary><span class="acc-num">20</span>
+          <span class="acc-heads"><h3>When Things Go Wrong: Diseases</h3><p>A survey of what has killed us, and a warning about what will.</p></span>
+          <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+        </summary>
+        <div class="acc-body">
+          <span class="acc-label">Main idea</span>
+          <p>Infectious disease has shaped human history more decisively than almost anything else, and the conditions that produce new epidemics — dense populations, animal contact, rapid travel — are all currently increasing. Bryson's tone here is uncharacteristically grim.</p>
+
+          <span class="acc-label">Key points</span>
+          <ul>
+            <li>Plague, smallpox and influenza each killed on a scale that reorganised societies. The 1918 influenza pandemic killed tens of millions in months.</li>
+            <li>Most new human diseases are zoonotic — they cross from animals. Increased contact between humans, livestock and wildlife is the main driver of emergence.</li>
+            <li>Mary Mallon, "Typhoid Mary", was an asymptomatic carrier who continued working as a cook after being told not to, infecting many. Her case raises still-unresolved questions about liberty and public health.</li>
+            <li>Diseases can vanish as mysteriously as they arrive — English sweating sickness appeared, killed rapidly across several outbreaks, and disappeared without ever being identified.</li>
+            <li>Tuberculosis and malaria continue to kill in enormous numbers, largely among the poor, and receive research funding wildly disproportionate to their burden.</li>
+            <li>Neglected tropical diseases persist mainly because there is no market for the cure, not because the science is impossible.</li>
+            <li>Antibiotic resistance threatens to reopen the era in which routine infections and minor surgery were lethal.</li>
+            <li>Bryson concludes that another serious pandemic is a question of timing rather than possibility, and that the world's preparedness is poor. The book was published in October 2019.</li>
+          </ul>
+
+          <span class="acc-label">In detail</span>
+          <p>The chapter draws a distinction worth holding onto: the diseases that kill the most people are not the ones that receive the most attention, and the gap is economic. Drug development follows purchasing power, which is why there is far more investment in chronic conditions of the wealthy than in infections of the poor. Bryson presents this as a structural failure rather than a conspiracy — the market is working exactly as designed, and the design is the problem.</p>
+
+          <div class="takeaway"><span>The message</span>
+            <p>We have not defeated infectious disease; we have enjoyed an unusually quiet interval, largely by chance, and we have spent it badly.</p>
+          </div>
+
+          <div class="tagrow"><span class="ctag">disease</span><span class="ctag">pandemic</span><span class="ctag">zoonosis</span><span class="ctag">inequality</span><span class="ctag">resistance</span></div>
+        </div>
+      </details>
+
+      <details class="acc" id="ch21" data-topic="illness mortality history" data-tags="cancer tumour metastasis chemotherapy henrietta lacks hela sidney farber screening overdiagnosis smoking mutation multicellularity">
+        <summary><span class="acc-num">21</span>
+          <span class="acc-heads"><h3>When Things Go Very Wrong: Cancer</h3><p>Not an invader. Your own cells, following their own instructions, too well.</p></span>
+          <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+        </summary>
+        <div class="acc-body">
+          <span class="acc-label">Main idea</span>
+          <p>Cancer is not one disease but a large family of diseases sharing a mechanism: cells that stop obeying the signals limiting their division. Because the cells are yours, everything that kills them tends to kill you a little too — which is why treatment has advanced far more slowly than for infection.</p>
+
+          <span class="acc-label">Key points</span>
+          <ul>
+            <li>Cancer arises from accumulated genetic damage that disables the controls on cell division and death. Every division is a chance for error, so risk rises steeply with age.</li>
+            <li>Roughly 40% of people in wealthy countries will receive a cancer diagnosis at some point.</li>
+            <li>Metastasis, not the primary tumour, causes most cancer deaths.</li>
+            <li>Because cancer cells are the patient's own, treatments lack a clean target. Chemotherapy works by poisoning fast-dividing cells generally — effective and brutal in equal measure.</li>
+            <li>Sidney Farber's mid-century work on childhood leukaemia established that chemotherapy could produce remission, transforming a uniformly fatal diagnosis.</li>
+            <li>Henrietta Lacks's cells were taken without her knowledge or consent in 1951, became the immortal HeLa line, and underpinned decades of research and considerable profit that her family did not share in.</li>
+            <li>Smoking remains the single largest avoidable cause. Environmental and lifestyle factors matter enormously, but a substantial share of cases reflect ordinary bad luck in cell division.</li>
+            <li>Screening involves genuine trade-offs: some cancers found early are cancers that would never have caused harm, and treating them causes real damage. Prostate cancer is the standard example.</li>
+            <li>Spontaneous remission occurs, rarely and inexplicably, and remains largely unstudied.</li>
+          </ul>
+
+          <span class="acc-label">In detail</span>
+          <p>Bryson frames cancer as the structural price of being multicellular. An organism built from trillions of cooperating cells depends on each cell suppressing its own interest in unlimited replication. Over a long enough life, some cells stop cooperating. In this reading, cancer is not a flaw introduced from outside but a possibility written into the design of complex life.</p>
+          <p>The Lacks story reprises the book's ethical refrain — that much of what medicine knows was taken from people who were never asked.</p>
+
+          <div class="takeaway"><span>The message</span>
+            <p>Cancer is the cost of complexity and the cost of longevity. Some of it is preventable; a great deal of it is simply what happens when cells divide long enough.</p>
+          </div>
+
+          <div class="tagrow"><span class="ctag">cancer</span><span class="ctag">mutation</span><span class="ctag">screening</span><span class="ctag">consent</span><span class="ctag">HeLa</span></div>
+        </div>
+      </details>
+
+      <details class="acc" id="ch22" data-topic="illness history" data-tags="medicine overtreatment healthcare spending life expectancy medical error anaesthesia surgery inequality unnecessary procedures good and bad">
+        <summary><span class="acc-num">22</span>
+          <span class="acc-heads"><h3>Medicine Good and Bad</h3><p>Spectacular at rescue, unreliable at judgement, and expensive out of all proportion to results.</p></span>
+          <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+        </summary>
+        <div class="acc-body">
+          <span class="acc-label">Main idea</span>
+          <p>Modern medicine achieves things that would have seemed magical a century ago, and simultaneously performs enormous quantities of treatment that does no good and some that does harm. Bryson's argument is that these are not separate stories — the incentives producing the first also produce the second.</p>
+
+          <span class="acc-label">Key points</span>
+          <ul>
+            <li>The gains are real and vast: anaesthesia, antisepsis, antibiotics, transfusion, imaging, transplantation and vaccination together added decades to average life.</li>
+            <li>A significant proportion of procedures performed in wealthy healthcare systems provide little or no benefit — some common orthopaedic and cardiac interventions have performed no better than placebo or conservative management in trials.</li>
+            <li>The United States spends far more per head than any comparable country while ranking poorly on life expectancy, infant mortality and other basic outcomes.</li>
+            <li>Systems that reward volume of treatment generate volume of treatment; where doctors also own the facilities, procedure rates rise.</li>
+            <li>Medical error is a substantial cause of death, and systems that punish disclosure make it harder to reduce.</li>
+            <li>Overdiagnosis is a real harm, not merely a waste — finding conditions that would never have caused symptoms leads to treatment that causes symptoms.</li>
+            <li>Health outcomes track wealth, education and postcode more strongly than they track access to advanced technology.</li>
+            <li>Anaesthesia's own history — its early years of showmanship, disputed credit and unregulated experiment — sets the pattern for the chapter's ambivalence.</li>
+          </ul>
+
+          <span class="acc-label">In detail</span>
+          <p>This is the book's most argumentative chapter and its clearest statement of position. Bryson is not anti-medicine; he is precise about where its value actually sits. Medicine excels at acute rescue — trauma, infection, emergency surgery. It performs far less well at chronic conditions, at knowing when to stop, and at resisting the pull of intervention. The most cost-effective health measures of the last two centuries were sanitation, clean water, vaccination and tobacco control, none of which are glamorous and none of which happen in a hospital.</p>
+
+          <div class="takeaway"><span>The message</span>
+            <p>More medicine is not more health. Knowing when not to intervene is the hardest and least rewarded skill in the profession.</p>
+          </div>
+
+          <div class="tagrow"><span class="ctag">medicine</span><span class="ctag">overtreatment</span><span class="ctag">incentives</span><span class="ctag">inequality</span><span class="ctag">public health</span></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="study-group" data-group="VIII">
+      <h3>Part VIII · The end (Chapter 23)</h3>
+
+      <details class="acc" id="ch23" data-topic="mortality" data-tags="ageing death senescence telomeres oxidative damage longevity jeanne calment dementia alzheimer's dying mortality the end">
+        <summary><span class="acc-num">23</span>
+          <span class="acc-heads"><h3>The End</h3><p>Why we wear out, why we die, and why that is not entirely a problem to be solved.</p></span>
+          <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+        </summary>
+        <div class="acc-body">
+          <span class="acc-label">Main idea</span>
+          <p>The final chapter asks why bodies age at all, surveys the competing explanations, and concludes without a triumphant note. Ageing is not one process but many failing at once, and death is not a defect to be engineered away but the shape of the arrangement we are.</p>
+
+          <span class="acc-label">Key points</span>
+          <ul>
+            <li>The main theories are complementary rather than competing: accumulated DNA damage, oxidative stress, shortening telomeres, cellular senescence, declining repair capacity, and immune decline.</li>
+            <li>Everything degrades roughly together, which is why fixing one system rarely extends life much — there is no single failing part to replace.</li>
+            <li>Maximum human lifespan appears bounded in a way average lifespan is not. Jeanne Calment's 122 years remains an extreme outlier, and average life expectancy has risen mainly by removing early deaths rather than by extending old age.</li>
+            <li>Dementia, and Alzheimer's in particular, is one of the few major causes of death for which treatment has advanced very little, and its incidence rises with the age structure of populations.</li>
+            <li>Many of the diseases of old age are diseases of having survived long enough to get them — cancer being the clearest example.</li>
+            <li>Modern death is typically slow and institutional rather than sudden and domestic, a historically recent change that has altered how societies encounter dying.</li>
+            <li>Bryson's practical conclusion is unglamorous: the interventions that reliably improve later life are movement, diet, sleep, not smoking, and social connection. None of them promise escape.</li>
+            <li>The chapter's epigraph — anonymous, and mordant — sets the tone: exercise regularly, eat sensibly, die anyway.</li>
+          </ul>
+
+          <span class="acc-label">In detail</span>
+          <p>The book ends where it began, with the improbability of the arrangement. The same complexity that makes a body possible makes it temporary: a system of trillions of cooperating parts, each individually replaceable and collectively unrepeatable, held in order by continuous work that must eventually stop. Bryson does not offer consolation and does not offer despair. He offers attention — the argument that a body understood is harder to waste than a body ignored.</p>
+
+          <div class="takeaway"><span>The message</span>
+            <p>You get one of these, on loan, with no extension available. The correct response is neither denial nor dread but care — and a certain amount of astonishment while it lasts.</p>
+          </div>
+
+          <div class="reflection"><span>Reflection · reading alongside Vedanta</span>
+            <p>Bryson's closing image — matter borrowed and returned, an arrangement rather than a possession — arrives at the doorstep of the Kaṭha Upaniṣad's chariot, where the body is the vehicle and the question is who, if anyone, is riding. The science can describe the vehicle exhaustively; it deliberately leaves the passenger unaddressed.</p>
+          </div>
+
+          <div class="tagrow"><span class="ctag">ageing</span><span class="ctag">death</span><span class="ctag">longevity</span><span class="ctag">dementia</span><span class="ctag">mortality</span></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="no-results" id="noResults">
+      <p>No chapter matches that term. Try a broader concept — <b>sleep</b>, <b>pain</b>, <b>microbiome</b>, <b>evolution</b>, <b>medicine</b>.</p>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- THEMES -->
+  <section class="study-block" id="themes">
+    <h2>Recurring themes</h2>
+    <p class="lede">Seven arguments run beneath the anatomy. Recognising them turns a collection of facts into a book with a position.</p>
+
+    <details class="acc">
+      <summary><span class="acc-num"><i class="fa-solid fa-1"></i></span>
+        <span class="acc-heads"><h3>Wonder as the correct default</h3><p>Familiarity, not complexity, is the obstacle to understanding the body.</p></span>
+        <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+      </summary>
+      <div class="acc-body">
+        <p>Bryson's central rhetorical project is to make the familiar strange again. Every chapter opens by defamiliarising something you have carried around your whole life. The implicit claim is that indifference to the body is not a reasonable response to its ordinariness — it is a failure of attention that better information can correct.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="acc-num"><i class="fa-solid fa-2"></i></span>
+        <span class="acc-heads"><h3>Compromise, not design</h3><p>The body is a modified inheritance, not an engineered product.</p></span>
+        <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+      </summary>
+      <div class="acc-body">
+        <p>Bad backs from bipedalism, choking from a lowered larynx, difficult birth from a narrowed pelvis, cancer from unlimited cell division, external testicles for temperature: the recurring shape is a capacity purchased with a permanent vulnerability. Evolution cannot start over; it can only alter what already exists, and the alterations show.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="acc-num"><i class="fa-solid fa-3"></i></span>
+        <span class="acc-heads"><h3>The scale of what remains unknown</h3><p>An honest inventory of ignorance.</p></span>
+        <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+      </summary>
+      <div class="acc-body">
+        <p>Why we sleep. Why we dream. Why we yawn. Why we hiccup. Why humans have chins. What consciousness is. What the spleen fully does. Why some cancers regress. Why allergies are rising. Bryson names these openly and often, and the accumulation is deliberate — it inoculates the reader against the confident health claim.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="acc-num"><i class="fa-solid fa-4"></i></span>
+        <span class="acc-heads"><h3>Science is made by people, and credit is distributed badly</h3><p>Discovery as a human, political, often unjust process.</p></span>
+        <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+      </summary>
+      <div class="acc-body">
+        <p>Semmelweis ridiculed and institutionalised; Forssmann dismissed then honoured decades later; Best and Collip excluded from the insulin Nobel; Rosalind Franklin's shadow over structural biology; Henrietta Lacks's cells taken without consent; the Chamberlens hoarding forceps for a century. Bryson's version of the history of medicine is not a relay of geniuses but a record of resistance, luck and unequal reward.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="acc-num"><i class="fa-solid fa-5"></i></span>
+        <span class="acc-heads"><h3>The boundary of the self is porous</h3><p>Where does the organism end?</p></span>
+        <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+      </summary>
+      <div class="acc-body">
+        <p>Trillions of resident microbes with their own genomes participate in digestion, immunity and possibly mood. Atoms are borrowed and returned. Cells are replaced continuously. Even memory is reconstructed rather than stored. The book never states the conclusion, but it assembles all the materials for it: "you" names a process, not a bounded object.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="acc-num"><i class="fa-solid fa-6"></i></span>
+        <span class="acc-heads"><h3>Modern life against an old design</h3><p>The mismatch argument.</p></span>
+        <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+      </summary>
+      <div class="acc-body">
+        <p>A body shaped for constant movement, intermittent food, natural light, dirt and social density now lives with chairs, abundance, screens, sterility and isolation. Bryson traces obesity, sleep disorders, allergy, chronic inflammation and several cancers to this mismatch — not as a single explanatory key, but as a pattern too consistent to ignore.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="acc-num"><i class="fa-solid fa-7"></i></span>
+        <span class="acc-heads"><h3>Health is social before it is medical</h3><p>The determinants that matter most sit outside the hospital.</p></span>
+        <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+      </summary>
+      <div class="acc-body">
+        <p>Clean water, sanitation, vaccination, tobacco control, income and education have done more for life expectancy than any technology in a hospital. Bryson's comparisons of spending and outcomes across wealthy nations make the point sharply: the marginal dollar in an advanced healthcare system buys very little health, while the same dollar spent on prevention or poverty buys a great deal.</p>
+      </div>
+    </details>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- PHILOSOPHY -->
+  <section class="study-block" id="philosophy">
+    <h2>Philosophical ideas in the book</h2>
+    <p class="lede">Bryson is not a philosopher and does not argue philosophically. But the material repeatedly deposits the reader at the edge of questions that biology cannot settle.</p>
+
+    <details class="acc">
+      <summary><span class="acc-num"><i class="fa-solid fa-atom"></i></span>
+        <span class="acc-heads"><h3>Emergence — how does non-living matter become alive?</h3><p>Chapter 1's question, never resolved and never dropped.</p></span>
+        <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+      </summary>
+      <div class="acc-body">
+        <p>The book's opening move — a complete inventory of ingredients that still cannot be assembled into a person — is a statement of the emergence problem. Reductionism explains each component and leaves the whole unexplained. Bryson's position is neither mystical nor dismissive: he takes the gap seriously and declines to fill it with a story.</p>
+        <p><b>The open question:</b> is emergence merely a name for complexity we cannot yet compute, or does organisation genuinely produce properties not present in the parts?</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="acc-num"><i class="fa-solid fa-eye"></i></span>
+        <span class="acc-heads"><h3>The hard problem of consciousness</h3><p>Function is mapped; experience is untouched.</p></span>
+        <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+      </summary>
+      <div class="acc-body">
+        <p>Chapters 4 and 5 establish that the brain constructs a model and that the model is what we experience. Neither chapter can say why there is experience at all rather than processing in the dark. Bryson reports this honestly as the state of the field, which is more than many popular accounts manage.</p>
+        <p><b>The open question:</b> can a complete physical description of the brain ever include the fact that something is being undergone?</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="acc-num"><i class="fa-solid fa-fingerprint"></i></span>
+        <span class="acc-heads"><h3>Personal identity — what makes you the same person?</h3><p>Continuity without constancy.</p></span>
+        <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+      </summary>
+      <div class="acc-body">
+        <p>Cells are replaced, atoms turn over, bone is rebuilt, skin is shed, memories are rewritten on recall, and a large share of your cell count is not human. Almost nothing material persists across a life. The book supplies an unusually complete version of the ship-of-Theseus problem and then leaves it standing.</p>
+        <p><b>The open question:</b> if neither matter nor memory is stable, what is the continuity we are pointing at when we say "I"?</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="acc-num"><i class="fa-solid fa-hand"></i></span>
+        <span class="acc-heads"><h3>Agency and the chemistry of mood</h3><p>How much of "deciding" is reporting?</p></span>
+        <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+      </summary>
+      <div class="acc-body">
+        <p>Chapter 8 shows hunger, drive, stress and mood arising from hormonal concentrations no one chooses. Chapter 19 shows pain — apparently the most direct of experiences — being modulated by expectation. Together they compress the space in which a straightforward notion of free choice can operate.</p>
+        <p><b>The open question:</b> is the sense of authorship a cause of action or a commentary appended afterwards?</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="acc-num"><i class="fa-solid fa-scale-balanced"></i></span>
+        <span class="acc-heads"><h3>The ethics of knowledge</h3><p>What was it acceptable to do to get here?</p></span>
+        <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+      </summary>
+      <div class="acc-body">
+        <p>Body-snatching for dissection, Beaumont's experiments on St Martin, fifty years of study on Henry Molaison, Henrietta Lacks's cells, self-experimenters risking their own lives. Bryson raises each without netting benefit against harm — a refusal that is itself a position.</p>
+        <p><b>The open question:</b> does knowledge that saves millions retroactively justify the treatment of the person it was taken from? Bryson declines to say yes.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="acc-num"><i class="fa-solid fa-hourglass-end"></i></span>
+        <span class="acc-heads"><h3>Mortality — problem or condition?</h3><p>The disagreement the last chapter quietly picks.</p></span>
+        <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+      </summary>
+      <div class="acc-body">
+        <p>A strand of contemporary thinking treats ageing as a disease to be cured. Bryson's survey suggests otherwise: ageing is many systems failing together, and death is structurally entailed by the kind of thing a complex organism is. His conclusion is closer to the classical position — that a finite life is the frame within which meaning is possible, not an obstacle to it.</p>
+        <p><b>The open question:</b> if indefinite life were achievable, would it be desirable — and would it still be a human life?</p>
+      </div>
+    </details>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- VEDANTA -->
+  <section class="study-block" id="vedanta">
+    <h2>Vedantic correspondences</h2>
+    <p class="lede">Editorial note: this section is our own reading, not Bryson's. He makes no reference to Indian philosophy anywhere in the book. What follows is offered as a bridge for readers of this site — a set of places where a modern physiology and an old enquiry are asking adjacent questions.</p>
+
+    <details class="acc">
+      <summary><span class="acc-num"><i class="fa-solid fa-layer-group"></i></span>
+        <span class="acc-heads"><h3>The five sheaths and the book's structure</h3><p>Pañca-kośa read against twenty-three chapters.</p></span>
+        <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+      </summary>
+      <div class="acc-body">
+        <p>The Taittirīya Upaniṣad describes the person in five layers, each subtler than the last. Bryson's chapters, arranged anatomically, happen to fall across the first four of them.</p>
+        <ul>
+          <li><b>Annamaya kośa</b> — the sheath of food. Chapters 1, 2, 9, 14 and 15: matter taken in, arranged, maintained and returned.</li>
+          <li><b>Prāṇamaya kośa</b> — the sheath of vital function. Chapters 7, 11 and 13: circulation, breath, and the regulation that runs without instruction.</li>
+          <li><b>Manomaya kośa</b> — the sheath of mind and sense. Chapters 4, 5, 16 and 19: perception, emotion, sensation, dream.</li>
+          <li><b>Vijñānamaya kośa</b> — the sheath of discernment. The book's own activity: the knowing that models the other layers.</li>
+          <li><b>Ānandamaya kośa</b> — the sheath of joy. Outside the book's scope entirely, and worth noticing that it is.</li>
+        </ul>
+        <p>The correspondence is loose and should not be pressed. It is useful mainly for one reason: the kośa scheme is a method for noticing that each layer, examined closely, turns out not to be the examiner. Bryson's chapters do the noticing without naming it.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="acc-num"><i class="fa-solid fa-moon"></i></span>
+        <span class="acc-heads"><h3>The three states and the sleep chapter</h3><p>Jāgrat, svapna, suṣupti.</p></span>
+        <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+      </summary>
+      <div class="acc-body">
+        <p>The Māṇḍūkya Upaniṣad's method is to give waking, dreaming and dreamless sleep equal analytical weight, on the grounds that any account of a person that only covers one-third of their existence is incomplete. Chapter 16 arrives at the same structural observation empirically: we spend a third of life in a state whose purpose we cannot fully state, and a further portion in another state whose content we cannot explain.</p>
+        <p>The interesting point of contact is deep sleep. Physiologically it is a period of restoration with no reportable content; philosophically it is the state in which the sense of a separate self is absent and yet something is present enough to report, on waking, that rest occurred. Neither tradition has resolved it. They are, unusually, stuck at the same place.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="acc-num"><i class="fa-solid fa-arrows-rotate"></i></span>
+        <span class="acc-heads"><h3>Constant replacement and the question of the self</h3><p>Anātman meets cell turnover.</p></span>
+        <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+      </summary>
+      <div class="acc-body">
+        <p>Bryson's material — replaced cells, rebuilt bone, shed skin, reconstructed memories, borrowed atoms, resident microbes — establishes that nothing physical about a person persists. Vedānta's response to this is not to deny the self but to relocate it: what changes is not what one is. The Gītā's image of worn garments exchanged for new (II.22) is making a metaphysical claim, but it rests on an observation the biology now supports in detail.</p>
+        <p>Where the two part company is precisely at the interesting point. Bryson's chapters demonstrate impermanence and stop. Vedānta treats impermanence as a premise and asks what, if anything, remains when everything impermanent has been subtracted. That question is not scientific and the book is right not to attempt it.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="acc-num"><i class="fa-solid fa-horse"></i></span>
+        <span class="acc-heads"><h3>The chariot and the final chapter</h3><p>Kaṭha Upaniṣad I.3.3–4.</p></span>
+        <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+      </summary>
+      <div class="acc-body">
+        <p>The Kaṭha's image: the body is the chariot, the senses are horses, the mind the reins, the intellect the charioteer, and the self the passenger. Bryson's book is an exhaustive, affectionate and accurate description of the chariot — its materials, maintenance, failure modes and eventual disposal. It says a good deal about the horses and something about the reins. It is silent about the passenger, and honest about being silent.</p>
+        <p>That silence is not a criticism. It marks the boundary of method. A book that described the vehicle this well and then claimed to have located the rider would have overstepped what its evidence permits.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="acc-num"><i class="fa-solid fa-heart"></i></span>
+        <span class="acc-heads"><h3>Care without identification</h3><p>The practical convergence.</p></span>
+        <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+      </summary>
+      <div class="acc-body">
+        <p>Bryson's closing advice is temperate: move, sleep, eat sensibly, do not smoke, keep company, expect to die anyway. This is close to what a classical Indian text would call <em>mitāhāra</em> and <em>brahmacarya</em> in their ordinary senses — moderation as maintenance of the instrument.</p>
+        <p>The shared structure is care without identification: the body is worth tending precisely because it is temporary and borrowed, not because it is what one ultimately is. Neglect and obsession are both errors, and they are the same error — mistaking the vehicle for the journey.</p>
+      </div>
+    </details>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- CRITICISM -->
+  <section class="study-block" id="criticism">
+    <h2>Limits &amp; criticisms</h2>
+    <p class="lede">Reading well means knowing what a book cannot do.</p>
+    <ul class="critlist">
+      <li><b>Density over argument.</b> The book is a chain of remarkable facts. Readers wanting a sustained thesis will find one only in Chapters 20 and 22; elsewhere the structure is accumulative.</li>
+      <li><b>Breadth costs depth.</b> Any chapter here is a book elsewhere. Use it as a map, not a destination.</li>
+      <li><b>Statistics age.</b> Published 2019; figures on cancer survival, microbiome research, sperm counts and pandemic preparedness have all moved since. Check current sources before citing numbers.</li>
+      <li><b>Anglo-American frame.</b> Health system comparisons are largely US and UK. Health outcomes in South Asia, Africa and Latin America appear mainly as statistics rather than as contexts.</li>
+      <li><b>No mind-body philosophy.</b> Bryson raises the questions and moves on. That is the correct scope for the book but leaves the most interesting material unworked.</li>
+      <li><b>Secondary sourcing.</b> Bryson is a synthesiser, not a researcher. Where a claim matters to you, go to the study, not to the anecdote.</li>
+    </ul>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- CONCEPT INDEX -->
+  <section class="study-block" id="index">
+    <h2>Concept index</h2>
+    <p class="lede">Where each idea lives. Type any of these into the search box above to filter the chapters.</p>
+    <div class="indexgrid">
+      <p><b>Ageing</b> — Ch 23</p>
+      <p><b>Agency &amp; hormones</b> — Ch 8, 19</p>
+      <p><b>Allergy</b> — Ch 12</p>
+      <p><b>Antibiotics &amp; resistance</b> — Ch 3, 20</p>
+      <p><b>Appendix</b> — Ch 15</p>
+      <p><b>Bipedalism</b> — Ch 10, 18</p>
+      <p><b>Blood &amp; blood types</b> — Ch 7</p>
+      <p><b>Bone remodelling</b> — Ch 9</p>
+      <p><b>Brain energy use</b> — Ch 4</p>
+      <p><b>Cancer</b> — Ch 21</p>
+      <p><b>Cell count</b> — Ch 1</p>
+      <p><b>Chin (unexplained)</b> — Ch 5</p>
+      <p><b>Circadian rhythm</b> — Ch 16</p>
+      <p><b>Consciousness</b> — Ch 4</p>
+      <p><b>Consent &amp; ethics</b> — Ch 9, 15, 21</p>
+      <p><b>Dementia</b> — Ch 23</p>
+      <p><b>Digestion</b> — Ch 15</p>
+      <p><b>Dissection history</b> — Ch 9</p>
+      <p><b>Dreams</b> — Ch 16</p>
+      <p><b>Emergence</b> — Ch 1</p>
+      <p><b>Exercise</b> — Ch 10</p>
+      <p><b>Forceps secrecy</b> — Ch 18</p>
+      <p><b>Gut bacteria</b> — Ch 3, 15</p>
+      <p><b>Hands &amp; grip</b> — Ch 9</p>
+      <p><b>Heart</b> — Ch 7</p>
+      <p><b>Homeostasis</b> — Ch 11</p>
+      <p><b>Hygiene hypothesis</b> — Ch 12</p>
+      <p><b>Immunity</b> — Ch 12</p>
+      <p><b>Inflammation</b> — Ch 12</p>
+      <p><b>Insulin</b> — Ch 8</p>
+      <p><b>Liver</b> — Ch 8</p>
+      <p><b>Lungs &amp; alveoli</b> — Ch 13</p>
+      <p><b>Melanin &amp; race</b> — Ch 2</p>
+      <p><b>Memory</b> — Ch 4, 16</p>
+      <p><b>Menopause</b> — Ch 17</p>
+      <p><b>Microbiome</b> — Ch 3</p>
+      <p><b>Nutrition evidence</b> — Ch 14</p>
+      <p><b>Obstetrical dilemma</b> — Ch 18</p>
+      <p><b>Opioid crisis</b> — Ch 19</p>
+      <p><b>Overtreatment</b> — Ch 22</p>
+      <p><b>Pain</b> — Ch 19</p>
+      <p><b>Pandemics</b> — Ch 20</p>
+      <p><b>Perception</b> — Ch 4, 5</p>
+      <p><b>Placebo</b> — Ch 19</p>
+      <p><b>Placenta</b> — Ch 18</p>
+      <p><b>Salivation &amp; taste</b> — Ch 6</p>
+      <p><b>Screening trade-offs</b> — Ch 21, 22</p>
+      <p><b>Self-experiment</b> — Ch 7, 15</p>
+      <p><b>Semmelweis</b> — Ch 18</p>
+      <p><b>Skin</b> — Ch 2</p>
+      <p><b>Sleep</b> — Ch 16</p>
+      <p><b>Smell</b> — Ch 5</p>
+      <p><b>Smoking</b> — Ch 13, 21</p>
+      <p><b>Speech &amp; larynx</b> — Ch 6</p>
+      <p><b>Stress response</b> — Ch 8</p>
+      <p><b>Temperature regulation</b> — Ch 11</p>
+      <p><b>Vaccination</b> — Ch 12</p>
+      <p><b>Vitamins &amp; scurvy</b> — Ch 14</p>
+      <p><b>Vitamin D</b> — Ch 2</p>
+      <p><b>Yawning (unexplained)</b> — Ch 13</p>
+      <p><b>Zoonosis</b> — Ch 20</p>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- SOURCES -->
+  <section class="study-block" id="sources">
+    <h2>Sources &amp; further reading</h2>
+    <p class="lede">The primary text, the reference works behind these notes, and where to go next on each theme.</p>
+
+    <details class="acc" open>
+      <summary><span class="acc-num"><i class="fa-solid fa-book-open"></i></span>
+        <span class="acc-heads"><h3>Primary text</h3><p>The book these notes summarise.</p></span>
+        <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+      </summary>
+      <div class="acc-body">
+        <ul class="srclist" style="list-style:none;padding:0;">
+          <li><b>Bryson, Bill.</b> <i>The Body: A Guide for Occupants.</i> New York: Doubleday, 2019 (UK: Doubleday/Transworld, 3 October 2019). 464 pp. ISBN 9780385539302 (US hardcover); 9780857522405 (UK). Includes bibliographical references and index.</li>
+          <li><b>Note on quotation.</b> These notes paraphrase throughout and do not reproduce Bryson's text. Page-level citation should be taken from your own edition, as UK and US paginations differ.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="acc-num"><i class="fa-solid fa-newspaper"></i></span>
+        <span class="acc-heads"><h3>Reviews &amp; reception</h3><p>How the book was read on publication.</p></span>
+        <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+      </summary>
+      <div class="acc-body">
+        <ul class="srclist" style="list-style:none;padding:0;">
+          <li><b>Francis, Gavin.</b> "The Body by Bill Bryson review — a directory of wonders." <i>The Guardian</i>, 26 September 2019. <a href="https://www.theguardian.com/books/2019/sep/26/the-body-guide-for-occupants-bill-bryson-review" target="_blank" rel="noopener">theguardian.com</a></li>
+          <li><b>Radford, Ceri.</b> Review of <i>The Body</i>. <i>The Independent</i>, 11 October 2019.</li>
+          <li><b>Royal Society Insight Investment Science Book Prize</b> — 2020 shortlist. <a href="https://royalsociety.org/medals-and-prizes/science-book-prize/" target="_blank" rel="noopener">royalsociety.org</a></li>
+          <li><b>Wikipedia.</b> "The Body: A Guide for Occupants" — publication details and reception summary. <a href="https://en.wikipedia.org/wiki/The_Body:_A_Guide_for_Occupants" target="_blank" rel="noopener">en.wikipedia.org</a></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="acc-num"><i class="fa-solid fa-flask"></i></span>
+        <span class="acc-heads"><h3>Underlying research referenced in these notes</h3><p>Where the key figures and findings come from.</p></span>
+        <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+      </summary>
+      <div class="acc-body">
+        <ul class="srclist" style="list-style:none;padding:0;">
+          <li><b>Bianconi, E. et al.</b> "An estimation of the number of cells in the human body." <i>Annals of Human Biology</i> 40(6), 2013 — the 37.2 trillion figure.</li>
+          <li><b>Sender, R., Fuchs, S. &amp; Milo, R.</b> "Revised estimates for the number of human and bacteria cells in the body." <i>PLOS Biology</i> 14(8), 2016 — retires the 10:1 microbe ratio.</li>
+          <li><b>Herculano-Houzel, S.</b> "The human brain in numbers." <i>Frontiers in Human Neuroscience</i> 3:31, 2009 — the ~86 billion neuron count.</li>
+          <li><b>Buck, L. &amp; Axel, R.</b> "A novel multigene family may encode odorant receptors." <i>Cell</i> 65, 1991 — Nobel Prize in Physiology or Medicine, 2004.</li>
+          <li><b>Marshall, B. &amp; Warren, R.</b> Work on <i>Helicobacter pylori</i> and peptic ulcer, <i>The Lancet</i>, 1984 — Nobel Prize, 2005.</li>
+          <li><b>Pontzer, H. et al.</b> "Hunter-gatherer energetics and human obesity." <i>PLOS ONE</i> 7(7), 2012 — the Hadza energy-expenditure finding.</li>
+          <li><b>O'Connell, H. et al.</b> "Anatomical relationship between urethra and clitoris." <i>Journal of Urology</i> 159, 1998.</li>
+          <li><b>Aserinsky, E. &amp; Kleitman, N.</b> "Regularly occurring periods of eye motility…" <i>Science</i> 118, 1953 — discovery of REM sleep.</li>
+          <li><b>Bourouiba, L.</b> Work on multiphase turbulent gas clouds in coughs and sneezes, MIT — droplet dispersal.</li>
+          <li><b>Skloot, Rebecca.</b> <i>The Immortal Life of Henrietta Lacks.</i> Crown, 2010 — the HeLa story in full.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="acc-num"><i class="fa-solid fa-arrow-right"></i></span>
+        <span class="acc-heads"><h3>If you want to go deeper on one theme</h3><p>One book per chapter cluster.</p></span>
+        <span class="acc-caret"><i class="fa-solid fa-chevron-right"></i></span>
+      </summary>
+      <div class="acc-body">
+        <ul class="srclist" style="list-style:none;padding:0;">
+          <li><b>Microbiome (Ch 3, 15)</b> — Ed Yong, <i>I Contain Multitudes</i> (2016).</li>
+          <li><b>Brain &amp; perception (Ch 4, 5)</b> — David Eagleman, <i>The Brain</i> (2015); Anil Seth, <i>Being You</i> (2021).</li>
+          <li><b>Immunity (Ch 12)</b> — Matt Richtel, <i>An Elegant Defense</i> (2019).</li>
+          <li><b>Nutrition evidence (Ch 14)</b> — Tim Spector, <i>Spoon-Fed</i> (2020).</li>
+          <li><b>Sleep (Ch 16)</b> — Matthew Walker, <i>Why We Sleep</i> (2017) — powerful and contested; read the critiques alongside.</li>
+          <li><b>Pain (Ch 19)</b> — Lorimer Moseley &amp; David Butler, <i>Explain Pain</i> (2003).</li>
+          <li><b>Disease (Ch 20)</b> — David Quammen, <i>Spillover</i> (2012).</li>
+          <li><b>Cancer (Ch 21)</b> — Siddhartha Mukherjee, <i>The Emperor of All Maladies</i> (2010).</li>
+          <li><b>Medicine's limits (Ch 22)</b> — Ben Goldacre, <i>Bad Science</i> (2008); Atul Gawande, <i>Being Mortal</i> (2014).</li>
+          <li><b>Anatomy as narrative (all)</b> — Gavin Francis, <i>Adventures in Human Being</i> (2015).</li>
+          <li><b>Vedantic counterpoint</b> — <i>Taittirīya</i>, <i>Kaṭha</i> and <i>Māṇḍūkya Upaniṣads</i>; Śaṅkara's <i>Vivekacūḍāmaṇi</i> on the sheaths.</li>
+        </ul>
+      </div>
+    </details>
+
+    <p style="margin-top:32px;font-size:0.85rem;color:var(--text-light);">Study notes prepared for Vedanta.study. Summaries and interpretation are our own; all facts are attributable to the sources listed above. Where these notes and the book disagree, the book is the authority on what Bryson said — and the primary literature is the authority on what is true.</p>
+  </section>
+
+  </main>
+</div>
+</div>
+
+<!-- ── Footer ── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-text">Vedanta<span class="logo-accent">.study</span></span>
+        <p>Study notes, research and reflections at the meeting point of classical Indian philosophy and contemporary enquiry.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../research.html">Research</a></li>
+          <li><a href="../blog.html">Blogs</a></li>
+          <li><a href="../research.html">Books</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>This page</h4>
+        <ul>
+          <li><a href="#chapters">Chapter summaries</a></li>
+          <li><a href="#themes">Themes</a></li>
+          <li><a href="#philosophy">Philosophy</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-legal" style="display:flex;gap:20px;flex-wrap:wrap;"><a href="../privacy.html">Privacy Policy</a>
+          <a href="../cookies.html">Cookie Policy</a><a href="../terms.html">Terms of Use</a><a href="../sitemap.html">Sitemap</a></div>
+      <p>&copy; <span id="year"></span> Vedanta.study — All rights reserved.</p>
+      <p><a href="../about.html">About</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  var header = document.getElementById('header');
+  window.addEventListener('scroll', function () {
+    header.classList.toggle('scrolled', window.scrollY > 10);
+  });
+
+  var menuToggle = document.getElementById('menuToggle');
+  var nav = document.getElementById('nav');
+  if (menuToggle) {
+    menuToggle.addEventListener('click', function () {
+      nav.classList.toggle('open');
+    });
+  }
+
+  // ── Chapter search + filter ──────────────────────────────
+  var chapterSection = document.getElementById('chapters');
+  var chapters = Array.prototype.slice.call(chapterSection.querySelectorAll('.acc'));
+  var groups = Array.prototype.slice.call(chapterSection.querySelectorAll('.study-group'));
+  var input = document.getElementById('conceptSearch');
+  var hitLine = document.getElementById('hitLine');
+  var noResults = document.getElementById('noResults');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#filterRow .filter-chip'));
+  var activeTopic = 'all';
+
+  function haystack(el) {
+    return (el.getAttribute('data-tags') || '') + ' ' + el.textContent.toLowerCase();
+  }
+
+  function apply() {
+    var q = input.value.trim().toLowerCase();
+    var shown = 0;
+
+    chapters.forEach(function (ch) {
+      var topics = ch.getAttribute('data-topic') || '';
+      var topicOk = activeTopic === 'all' || topics.indexOf(activeTopic) !== -1;
+      var textOk = q === '' || haystack(ch).indexOf(q) !== -1;
+      var visible = topicOk && textOk;
+
+      ch.classList.toggle('hidden', !visible);
+      if (visible) {
+        shown++;
+        if (q !== '') { ch.open = true; }
+      } else {
+        ch.open = false;
+      }
+    });
+
+    groups.forEach(function (g) {
+      var any = g.querySelector('.acc:not(.hidden)');
+      g.classList.toggle('hidden', !any);
+    });
+
+    noResults.classList.toggle('show', shown === 0);
+    hitLine.innerHTML = '<span class="hit-count">' + shown + '</span> ' +
+      (shown === 1 ? 'chapter shown' : 'chapters shown');
+  }
+
+  var timer;
+  input.addEventListener('input', function () {
+    clearTimeout(timer);
+    timer = setTimeout(apply, 140);
+  });
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) { c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeTopic = chip.getAttribute('data-topic');
+      apply();
+    });
+  });
+
+  // Concept tags act as search shortcuts
+  document.addEventListener('click', function (e) {
+    var tag = e.target.closest ? e.target.closest('.ctag') : null;
+    if (!tag) { return; }
+    input.value = tag.textContent.trim();
+    chips.forEach(function (c) { c.classList.toggle('active', c.getAttribute('data-topic') === 'all'); });
+    activeTopic = 'all';
+    apply();
+    chapterSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // ── Expand / collapse all ────────────────────────────────
+  document.getElementById('expandAll').addEventListener('click', function () {
+    chapters.forEach(function (ch) { if (!ch.classList.contains('hidden')) { ch.open = true; } });
+  });
+  document.getElementById('collapseAll').addEventListener('click', function () {
+    document.querySelectorAll('.acc[open], .subacc[open]').forEach(function (d) { d.open = false; });
+  });
+
+  // ── Open a chapter when linked directly ──────────────────
+  function openFromHash() {
+    if (!location.hash) { return; }
+    var target = document.querySelector(location.hash);
+    if (!target) { return; }
+    var acc = target.closest ? target.closest('.acc') : null;
+    if (acc) { acc.open = true; }
+  }
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+})();
+</script>
+<script src="../common/js/cookieconsent.umd.js"></script>
+<script src="../common/js/cookieconsent-init.js"></script>
+<script src="../common/js/main.js"></script>
+</body>
+</html>

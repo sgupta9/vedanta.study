@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--Meta Tags for seo and whatsapp-->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Group Discussion study companion — every question raised across years of Vedanta Academy group discussions, with brief answers organised by philosophical theme, searchable in one place.">
+  <meta property="og:title" content="Group Discussion — Study Companion | Vedanta Study">
+  <meta property="og:description" content="Every question from the Group Discussion archive, answered briefly and organised by philosophical theme — searchable.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/common/images/og_image2.jpg">
+  <meta name="twitter:card" content="/common/images/og_image2.jpg">
+
+  <title>Group Discussion — Study Companion | Vedanta Study</title>
+  <link rel="stylesheet" href="../common/css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* ── Group Discussion companion — page-scoped styles ── */
+    .gd-hero .page-hero-inner {
+      margin: 0 auto;
+      text-align: center;
+    }
+    .gd-hero .blog-search-bar {
+      margin: 22px auto 0;
+    }
+    .gd-stats {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--text-light);
+      letter-spacing: 0.01em;
+    }
+    .gd-note {
+      margin: 18px auto 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      max-width: 640px;
+      text-align: left;
+    }
+
+    .gd-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .gd-toolbar button {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--accent-dark);
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      padding: 8px 18px;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .gd-toolbar button:hover {
+      border-color: var(--accent);
+      background: var(--accent-light);
+    }
+
+    .gd-concepts {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+    .gd-concept {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .gd-concept-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 22px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+    }
+    .gd-concept-title {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+    .gd-concept-icon {
+      flex-shrink: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--accent-light);
+      color: var(--accent-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .gd-concept-title h2 {
+      font-size: 1.12rem;
+      margin-bottom: 3px;
+      line-height: 1.3;
+    }
+    .gd-concept-desc {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-weight: 400;
+      max-width: 560px;
+    }
+    .gd-concept-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    .gd-concept-count {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      background: var(--accent-light);
+      padding: 4px 11px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+    .chevron {
+      width: 9px;
+      height: 9px;
+      border-right: 2px solid var(--text-light);
+      border-bottom: 2px solid var(--text-light);
+      transform: rotate(45deg);
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+      margin-right: 2px;
+    }
+    .gd-concept.open > .gd-concept-header .chevron,
+    .gd-question.open > .gd-question-header .chevron {
+      transform: rotate(-135deg);
+    }
+
+    .gd-concept-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s ease;
+    }
+    .gd-concept.open > .gd-concept-body {
+      grid-template-rows: 1fr;
+    }
+    .gd-concept-inner {
+      min-height: 0;
+      overflow: hidden;
+      padding: 0 22px 8px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .gd-question {
+      border-bottom: none;
+    }
+    .gd-question-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 16px;
+      margin: 10px 0;
+      background: #FFF6D6;
+      border: 1px solid #F5E7A8;
+      border-radius: var(--radius);
+      text-align: left;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .gd-question-header:hover {
+      background: #FDF8E1;
+      border-color: #EBD87E;
+    }
+    .gd-question.open > .gd-question-header {
+      background: #FDF8E1;
+      border-color: #E9D573;
+    }
+    .gd-q-text {
+      font-family: var(--font-heading);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .gd-question-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease;
+    }
+    .gd-question.open > .gd-question-body {
+      grid-template-rows: 1fr;
+    }
+    .gd-question-inner {
+      min-height: 0;
+      overflow: hidden;
+      padding: 4px 16px 20px;
+    }
+    .gd-answer {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 14px;
+    }
+    .gd-answer .eg {
+      background: var(--sattva-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .gd-answer .story {
+      background: #FCE4EC;
+      padding: 1px 5px;
+      border-radius: 4px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .gd-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .gd-ref {
+      font-size: 0.76rem;
+      font-style: italic;
+      color: var(--accent-dark);
+    }
+    .gd-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .gd-tags .tag {
+      font-size: 0.72rem;
+      padding: 3px 11px;
+    }
+
+    .gd-keywords-block {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-light);
+    }
+    .gd-keywords-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .gd-keywords {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .gd-kw {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 6px 13px;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .gd-kw:hover {
+      color: var(--white);
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .gd-kw:hover .gd-kw-count { color: var(--white); }
+    .gd-kw-count {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      font-weight: 600;
+    }
+    .gd-kw-toggle {
+      margin-top: 12px;
+      background: none;
+      border: none;
+      color: var(--accent-dark);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 4px 0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .gd-kw-toggle[hidden] { display: none; }
+    .gd-kw-rest {
+      display: contents;
+    }
+    .gd-kw-rest.gd-kw-rest-hidden {
+      display: none;
+    }
+
+    .gd-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .gd-legend span.swatch {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      margin-right: 6px;
+      vertical-align: -1px;
+    }
+    .gd-legend .sw-eg { background: var(--sattva-bg); }
+    .gd-legend .sw-story { background: #FCE4EC; }
+
+    @media (max-width: 768px) {
+      .gd-concept-desc { display: none; }
+      .gd-concept-header { padding: 16px; }
+      .gd-concept-icon { width: 36px; height: 36px; font-size: 0.82rem; }
+    }
+  </style>
+  <link rel="stylesheet" href="../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+<body>
+
+  <!-- ── Header ──────────────────────────────────────── -->
+  <!-- ── Announcement Bar ─────────────────────────────── -->
+<div class="announcement-bar" id="announcementBar">
+  <span>&#x1F514; Online Vedanta Classes Now Enrolling &mdash;
+    <a href="#" onclick="openModal(); return false;">Know More &rarr;</a>
+  </span>
+  <button class="announcement-close" onclick="closeAnnouncement()" aria-label="Close announcement">&#x2715;</button>
+</div>
+
+<!-- ── Header ──────────────────────────────────────── -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="../research.html" class="nav-link active" data-nav="research">Research</a>
+      <a href="../activity.html" class="nav-link" data-nav="activity">Activity</a>
+      <a href="../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Breathing room below the sticky header before page content begins -->
+<div class="header-spacer" aria-hidden="true"></div>
+
+<div class="page-subnav">
+  <div class="container page-subnav-inner">
+    <span class="page-subnav-crumb"><a href="../research.html">Research</a> / <span>Group Discussion</span></span>
+  </div>
+</div>
+<main>
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+
+        <div class="page-hero gd-hero">
+          <div class="page-hero-inner" style="max-width: 800px;">
+            <div class="section-label">Study Companion</div>
+            <h1>Group Discussion — Question &amp; Answer Companion</h1>
+            <p>
+              Group Discussions Questions distilled into brief answers and organised by the philosophical theme each one
+              belongs to. Search across all questions, or browse by theme below.
+            </p>
+
+            <div class="blog-search-bar">
+              <span class="search-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+              <input type="text" id="gdSearch" placeholder="Search questions, answers, or terms like vāsanā, ego, svadharma…">
+            </div>
+
+            <div class="gd-stats" id="gdStats">Loading…</div>
+
+            <div class="gd-legend">
+              <span><span class="swatch sw-eg"></span>Illustrative example</span>
+              <span><span class="swatch sw-story"></span>Named story or anecdote</span>
+            </div>
+
+            <div class="gd-keywords-block">
+              <div class="gd-keywords-label">Browse by keyword</div>
+              <div class="gd-keywords" id="gdKeywords"></div>
+              <button type="button" class="gd-kw-toggle" id="gdKeywordToggle" hidden></button>
+            </div>
+
+            <div class="gd-keywords-block">
+              <div class="gd-keywords-label">Browse by source text</div>
+              <div class="gd-keywords" id="gdSources"></div>
+              <button type="button" class="gd-kw-toggle" id="gdSourceToggle" hidden></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="gd-toolbar">
+          <button id="expandAll" type="button">Expand all</button>
+          <button id="collapseAll" type="button">Collapse all</button>
+        </div>
+
+        <div id="gdConcepts" class="gd-concepts"></div>
+        <div class="no-results" id="gdNoResults">No questions match your search. Try a different term.</div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ── Footer ───────────────────────────────────────── -->
+  <!-- ── Footer ───────────────────────────────────────── -->
+<footer class="footer" id="contact" aria-label="Site footer">
+  <div class="container">
+
+    <!-- Contact Form -->
+    <div class="footer-form-section fade-up">
+      <h3>Get in Touch</h3>
+      <p>
+        Interested in classes, speaking engagements,
+        or just want to connect? Would love to hear from you.
+      </p>
+
+      <form
+        class="contact-form"
+        id="footerContactForm"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+        method="POST"
+        target="hidden_iframe_footer"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="footerName">Name</label>
+          <input type="text" id="footerName" name="entry.1359782157" class="form-input" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMobile">Mobile</label>
+          <input type="tel" id="footerMobile" name="entry.868180908" class="form-input" placeholder="+91 00000 00000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerEmail">Email</label>
+          <input type="email" id="footerEmail" name="entry.1850310232" class="form-input" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMessage">Message</label>
+          <textarea id="footerMessage" name="entry.1412291420" class="form-input" placeholder="Write your message" rows="2" style="resize:vertical;padding-top:12px;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="sr-only" for="footerSubmit">Submit</label>
+          <button type="submit" id="footerSubmit" class="btn btn-accent" style="height:44px;border-radius:8px;white-space:nowrap;">Send Message</button>
+        </div>
+      </form>
+
+      <iframe name="hidden_iframe_footer" style="display:none;"></iframe>
+
+      <div id="footerSuccessMessage" style="display:none;margin-top:16px;">
+        <div style="background:#ecfdf3;color:#027a48;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;">
+          &#10003; Thank you! Your message has been submitted successfully.
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Grid -->
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" aria-label="Vedanta Study">
+          <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+        </a>
+        <p>
+          Bringing the timeless wisdom of Vedanta to modern life. Explore ancient philosophy
+          through writings, lectures, and interactive online classes.
+        </p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="mailto:info.vedanta.study@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../blog.html">Blogs</a></li>
+          <li><a href="../research.html">Research</a></li>
+          <li><a href="../activity.html">Activity</a></li>
+          <li><a href="../about.html">About Sekharendu</a></li>
+          <li><a href="../index.html#classes" onclick="openModal(); return false;">Online Classes</a></li>
+          <li><a href="#" onclick="openLoginModal(); return false;">Login</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
+          <li><a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer">Instagram Reels</a></li>
+          <li><a href="https://vedantaworld.org" target="_blank" rel="noopener noreferrer">Vedanta World</a></li>
+          <li><a href="mailto:info.vedanta.study@gmail.com">info.vedanta.study@gmail.com</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div style="display:flex;gap:20px;">
+        <a href="../privacy.html">Privacy Policy</a>
+          <a href="../cookies.html">Cookie Policy</a>
+        <a href="../terms.html">Terms of Use</a><a href="../sitemap.html">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Modal: Online Class Enquiry ──────────────── -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div class="modal-badge">Online Classes</div>
+    <h3 id="modalTitle">Know More About Classes</h3>
+    <p>Fill in your details and we&rsquo;ll reach out with class schedule, fees, and more.</p>
+
+    <form
+      class="modal-form"
+      id="enquiryForm"
+      action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+      method="POST"
+      target="hidden_iframe"
+    >
+      <input type="text" name="entry.1359782157" placeholder="Your Full Name *" required autocomplete="name">
+      <input type="email" name="entry.1850310232" placeholder="Email Address *" required autocomplete="email">
+      <input type="tel" name="entry.868180908" placeholder="Phone Number *" required autocomplete="tel">
+      <select name="entry.318502905" required aria-label="How did you come to know about us?">
+        <option value="" disabled selected>How did you come to know about us?</option>
+        <option value="Google Ads / Search">Google Ads / Search</option>
+        <option value="Social Media">Social Media</option>
+        <option value="Word-of-mouth">Word-of-mouth</option>
+      </select>
+      <button type="submit" class="btn btn-accent">Submit Enquiry</button>
+    </form>
+
+    <iframe name="hidden_iframe" style="display:none;"></iframe>
+
+    <div class="modal-success" id="successMessage" style="display:none;">
+      <div class="modal-success-icon">&#10003;</div>
+      <h4>Thank you!</h4>
+      <p>We&rsquo;ve received your enquiry and will get back to you within 24 hours.</p>
+    </div>
+  </div>
+</div>
+<script src="../common/js/cookieconsent.umd.js"></script>
+<script src="../common/js/cookieconsent-init.js"></script>
+<script src="../common/js/main.js"></script>
+  <script src="../common/js/gd-data.js"></script>
+  <script src="../common/js/gd-app.js"></script>
+  <script src="../common/js/upanishad.js"></script>
+<script src="../common/js/formguard.js" defer></script>
+</body>
+</html>

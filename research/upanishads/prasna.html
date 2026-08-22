@@ -1,0 +1,2828 @@
+**File 2 of 3 — `prasna.html`**
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Praśna Upaniṣad: complete verse-by-verse study — Sanskrit, Devanāgarī, word-to-word, translation, and commentary, organized around its six questions.">
+  <title>Praśna Upaniṣad — Study Companion — Vedanta Study</title>
+  <link rel="stylesheet" href="../../common/css/styles.css">
+  <link rel="stylesheet" href="../../common/css/upanishad.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+
+<body>
+  <!-- ── Announcement Bar ─────────────────────────────── -->
+<div class="announcement-bar" id="announcementBar">
+  <span>&#x1F514; Online Vedanta Classes Now Enrolling &mdash;
+    <a href="#" onclick="openModal(); return false;">Know More &rarr;</a>
+  </span>
+  <button class="announcement-close" onclick="closeAnnouncement()" aria-label="Close announcement">&#x2715;</button>
+</div>
+
+<!-- ── Header ──────────────────────────────────────── -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="../../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="../../research.html" class="nav-link active" data-nav="research">Research</a>
+      <a href="../../activity.html" class="nav-link" data-nav="activity">Activity</a>
+      <a href="../../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Breathing room below the sticky header before page content begins -->
+<div class="header-spacer" aria-hidden="true"></div>
+
+<div class="page-subnav">
+  <div class="container page-subnav-inner">
+    <span class="page-subnav-crumb"><a href="../../research.html">Research</a> / <a href="../upanishad.html">The Upaniṣads</a> / <span>Praśna Upaniṣad</span></span>
+  </div>
+</div>
+<div class="header-spacer" aria-hidden="true"></div>
+  <main>
+    <div class="container">
+      <nav class="upd-breadcrumb"><a href="../../research.html">Research</a> &rsaquo; <a
+          href="../upanishad.html">Upaniṣads</a> &rsaquo; Praśna Upaniṣad</nav>
+
+      <section class="upd-hero">
+        <div class="upd-hero-inner">
+          <span class="upd-hero-icon"><svg viewBox="0 0 48 48" stroke="currentColor" stroke-width="1.6" fill="none"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 34a10 10 0 1 1 10-10c0 6-5 8-10 8" />
+              <circle cx="24" cy="42" r="1.6" fill="currentColor" stroke="none" />
+              <circle cx="8" cy="10" r="1.8" fill="currentColor" stroke="none" />
+              <circle cx="40" cy="10" r="1.8" fill="currentColor" stroke="none" />
+              <circle cx="5" cy="26" r="1.8" fill="currentColor" stroke="none" />
+              <circle cx="43" cy="26" r="1.8" fill="currentColor" stroke="none" />
+              <circle cx="12" cy="41" r="1.8" fill="currentColor" stroke="none" />
+              <circle cx="36" cy="41" r="1.8" fill="currentColor" stroke="none" />
+            </svg></span>
+          <div>
+            <h1>Praśna Upaniṣad</h1>
+            <div class="upd-dev-title">प्रश्नोपनिषत्</div>
+          </div>
+        </div>
+        <div class="upd-chips">
+          <span class="upd-chip"><b>Veda:</b> Atharvaveda</span>
+          <span class="upd-chip"><b>Structure:</b> 6 questions</span>
+          <span class="upd-chip"><b>Mantras:</b> 67</span>
+          <span class="upd-chip"><b>Key topics:</b> creation, prāṇa, Om, sleep, rebirth</span>
+        </div>
+      </section>
+
+      <div class="upd-about">
+        Six seekers — Sukeśā, Śaibya Satyakāma, Sauryāyaṇī Gārgya, Kauśalya Āśvalāyana, Bhārgava Vaidarbhi, and
+        Kabandhī Kātyāyana — approach the sage Pippalāda with fuel in hand, asking to be taught. He tells them to
+        spend a further year in tapas, brahmacarya and śraddhā before a single question is answered. Each sage then
+        asks one question, in ascending order of subtlety: whence are creatures born; which powers sustain the body;
+        whence comes prāṇa and how is it distributed; who sleeps and who dreams; what is won by meditating on Om;
+        and who is the Person of sixteen parts. The text reads almost as a physiology of spirit — treating
+        cosmology, embodiment, altered states, meditation technique, and metaphysics as one continuous subject.
+        <div class="upd-keymsg"><i class="fas fa-om"></i> Truth is gained through discipline, faith, and inquiry.</div>
+      </div>
+
+      <div class="upd-toolbar">
+        <div class="up-search-wrap">
+          <input type="search" id="updSearch" class="up-search" placeholder="Search within this Upaniṣad…">
+          <i class="fas fa-magnifying-glass"></i>
+        </div>
+        <button class="btn btn-ghost" id="expandAll">Expand all</button>
+        <button class="btn btn-ghost" id="collapseAll">Collapse all</button>
+      </div>
+
+      <h2 class="upd-section-head">Question 1 — Kabandhī Kātyāyana <span class="sec-sub">whence are creatures born? — 16
+          mantras</span></h2>
+
+      <div class="mantra" id="mantra-prasna-1-1">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">1.1</span><span
+            class="mantra-key">Six seekers, devoted to Brahman, approach Pippalāda with fuel in hand.</span><i
+            class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">ॐ सुकेशा च भारद्वाजः शैब्यश्च सत्यकामः सौर्यायणी च गार्ग्यः कौसल्यश्चाश्वलायनो भार्गवो
+            वैदर्भिः कबन्धी कात्यायनस्ते हैते ब्रह्मपरा ब्रह्मनिष्ठाः परं ब्रह्मान्वेषमाणा एष ह वै तत्सर्वं वक्ष्यतीति
+            ते ह समित्पाणयो भगवन्तं पिप्पलादमुपसन्नाः ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">om sukeśā ca bhāradvājaḥ śaibyaś ca satyakāmaḥ sauryāyaṇī ca gārgyaḥ kausalyaś cāśvalāyano
+            bhārgavo vaidarbhiḥ kabandhī kātyāyanas te haite brahmaparā brahmaniṣṭhāḥ paraṁ brahmānveṣamāṇā eṣa ha vai
+            tatsarvaṁ vakṣyatīti te ha samitpāṇayo bhagavantaṁ pippalādam upasannāḥ ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>brahma-parāḥ brahma-niṣṭhāḥ</td>
+              <td>devoted to Brahman, established in Brahman</td>
+            </tr>
+            <tr>
+              <td>param brahma anveṣamāṇāḥ</td>
+              <td>seeking the supreme Brahman</td>
+            </tr>
+            <tr>
+              <td>samit-pāṇayaḥ upasannāḥ</td>
+              <td>approached, fuel in hand</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">Om. Sukeśā Bhāradvāja, Śaibya Satyakāma, Sauryāyaṇī Gārgya, Kauśalya Āśvalāyana, Bhārgava
+            Vaidarbhi, and Kabandhī Kātyāyana — these, devoted to Brahman, established in Brahman, seeking the supreme
+            Brahman, thinking "he indeed will tell us all this" — approached the venerable Pippalāda, fuel in hand.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> Six seekers, devoted to Brahman, approach Pippalāda
+            with fuel in hand.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The frame that names all six questioners at once — each will ask exactly one question, in an
+            order that moves from the coarse to the subtle across the whole text.<span class="comm-src">Source:
+              traditional bhāṣya on Praśna 1.1 (tr. Gambhirananda, Eight Upaniṣads Vol. 2)</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-1-2">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">1.2</span><span
+            class="mantra-key">Pippalāda tells them to spend a further year in discipline before asking.</span><i
+            class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">तान्ह स ऋषिरुवाच भूय एव तपसा ब्रह्मचर्येण श्रद्धया संवत्सरं संवत्स्यथ यथाकामं प्रश्नान्पृच्छत
+            यदि विज्ञास्यामः सर्वं ह वो वक्ष्याम इति ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">tān ha sa ṛṣir uvāca bhūya eva tapasā brahmacaryeṇa śraddhayā saṁvatsaraṁ saṁvatsyatha
+            yathākāmaṁ praśnān pṛcchata yadi vijñāsyāmaḥ sarvaṁ ha vo vakṣyāma iti ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>tapasā brahmacaryeṇa śraddhayā</td>
+              <td>by austerity, chastity, and faith</td>
+            </tr>
+            <tr>
+              <td>saṁvatsaram saṁvatsyatha</td>
+              <td>you shall dwell (with me) a year</td>
+            </tr>
+            <tr>
+              <td>yathā-kāmam praśnān pṛcchata</td>
+              <td>then ask your questions as you wish</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">The sage said to them: "Live with me a further year, in austerity, chastity, and faith.
+            Then ask your questions as you wish; if we can answer them, we shall tell you everything."</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> Pippalāda tells them to spend a further year in
+            discipline before asking.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The entrance requirement for the whole teaching is moral and disciplinary, not merely a
+            matter of curiosity — echoed by the closing verse of this very question (1.16).<span
+              class="comm-src">Source: traditional bhāṣya on Praśna 1.2</span></p>
+        </div>
+      </div>
+
+      <div class="mantra highlight" id="mantra-prasna-1-3">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">1.3</span><span
+            class="mantra-key">Kabandhī asks: from where indeed are these creatures born?</span><i
+            class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">अथ कबन्धी कात्यायन उपेत्य पप्रच्छ । भगवन्कुतो ह वा इमाः प्रजाः प्रजायन्त इति ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">atha kabandhī kātyāyana upetya papraccha | bhagavan kuto ha vā imāḥ prajāḥ prajāyanta iti ||
+          </p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>bhagavan kutaḥ ha vā</td>
+              <td>venerable one, from where indeed</td>
+            </tr>
+            <tr>
+              <td>imāḥ prajāḥ prajāyante</td>
+              <td>are these creatures born</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">Then Kabandhī Kātyāyana approached and asked: "Venerable one, from where indeed are these
+            creatures born?"</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> First question: from where indeed are these creatures
+            born?</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The first and most fundamental of the six questions — creation itself — answered through the
+            pairing of rayi and prāṇa in the verses that follow.<span class="comm-src">Source: traditional bhāṣya on
+              Praśna 1.3</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-1-4">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">1.4</span><span
+            class="mantra-key">Prajāpati, desiring offspring, performed austerity and produced matter and
+            life-energy.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">तस्मै स होवाच । प्रजाकामो वै प्रजापतिः स तपोऽतप्यत स तपस्तप्त्वा स मिथुनमुत्पादयते रयिं च
+            प्राणं चेत्येतौ मे बहुधा प्रजाः करिष्यत इति ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">tasmai sa hovāca | prajākāmo vai prajāpatiḥ sa tapo'tapyata sa tapas taptvā sa mithunam
+            utpādayate rayiṁ ca prāṇaṁ cety etau me bahudhā prajāḥ kariṣyata iti ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>prajā-kāmaḥ prajāpatiḥ tapaḥ atapyata</td>
+              <td>Prajāpati, desiring offspring, performed austerity</td>
+            </tr>
+            <tr>
+              <td>mithunam utpādayate rayim ca prāṇam ca</td>
+              <td>produced a pair — matter (rayi) and life-energy (prāṇa)</td>
+            </tr>
+            <tr>
+              <td>etau me bahudhā prajāḥ kariṣyataḥ</td>
+              <td>these two will make creatures manifold for me</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">He said to him: "Prajāpati, desiring offspring, performed austerity. Having done so, he
+            produced a pair — matter (rayi) and life-energy (prāṇa) — thinking, 'These two will make creatures manifold
+            for me.'"</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> Prajāpati produced a pair — matter (rayi) and
+            life-energy (prāṇa) — to make creatures manifold.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The Praśna's founding duality: everything that exists is woven from rayi (the moon, the
+            material, the passive) and prāṇa (the sun, the vital, the active).<span class="comm-src">Source: traditional
+              bhāṣya on Praśna 1.4</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-1-5">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">1.5</span><span
+            class="mantra-key">The sun is prāṇa, the moon is rayi; all form is rayi.</span><i
+            class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">आदित्यो ह वै प्राणो रयिरेव चन्द्रमाः । रयिर्वा एतत्सर्वं यन्मूर्तं चामूर्तं च
+            तस्मान्मूर्तिरेव रयिः ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">āditya ha vai prāṇo rayir eva candramāḥ | rayir vā etat sarvaṁ yan mūrtaṁ cāmūrtaṁ ca tasmān
+            mūrtir eva rayiḥ ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>ādityaḥ ha vai prāṇaḥ</td>
+              <td>the sun is verily prāṇa</td>
+            </tr>
+            <tr>
+              <td>rayiḥ eva candramāḥ</td>
+              <td>rayi is verily the moon</td>
+            </tr>
+            <tr>
+              <td>yat mūrtam ca amūrtam ca, mūrtiḥ eva rayiḥ</td>
+              <td>whatever has form and is formless — form itself is rayi</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">The sun, verily, is prāṇa; the moon is rayi. All this — whatever has form and whatever is
+            formless — is rayi; hence form itself is rayi.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> The sun is prāṇa, the moon is rayi; all form is rayi.
+          </div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">Assigns the cosmic pair concrete astronomical bodies, preparing the sun/moon-path teaching
+            of verses 9–10.<span class="comm-src">Source: traditional bhāṣya on Praśna 1.5</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-1-6">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">1.6</span><span
+            class="mantra-key">The rising sun settles all life-breaths in its rays, in every direction.</span><i
+            class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">अथादित्य उदयन्यत्प्राचीं दिशं प्रविशति तेन प्राच्यान्प्राणान्रश्मिषु सन्निधत्ते । यद्दक्षिणां
+            यत्प्रतीचीं यदुदीचीं यदधो यदूर्ध्वं यदन्तरा दिशो यत्सर्वं प्रकाशयति तेन सर्वान्प्राणान्रश्मिषु सन्निधत्ते ॥
+          </p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">athāditya udayan yat prācīṁ diśaṁ praviśati tena prācyān prāṇān raśmiṣu sannidhatte | yad
+            dakṣiṇāṁ yat pratīcīṁ yad udīcīṁ yad adho yad ūrdhvaṁ yad antarā diśo yat sarvaṁ prakāśayati tena sarvān
+            prāṇān raśmiṣu sannidhatte ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>ādityaḥ udayan prācīm diśam praviśati</td>
+              <td>the sun, rising, enters the eastern quarter</td>
+            </tr>
+            <tr>
+              <td>tena prācyān prāṇān raśmiṣu sannidhatte</td>
+              <td>by that it settles the eastern life-breaths in its rays</td>
+            </tr>
+            <tr>
+              <td>yat sarvam prakāśayati, sarvān prāṇān raśmiṣu sannidhatte</td>
+              <td>whatever it illumines, it settles all life-breaths in its rays</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">Now, the sun, in rising, enters the eastern quarter and thereby settles the eastern
+            life-breaths in its rays. As it illumines the south, the west, the north, below, above, and the intermediate
+            quarters — all of it — it thereby settles all the life-breaths in its rays.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> The rising sun settles all life-breaths in its rays, in
+            every direction.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">Describes the sun's rising as a cosmic act of gathering and distributing vitality itself,
+            not merely light.<span class="comm-src">Source: traditional bhāṣya on Praśna 1.6</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-1-7">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">1.7</span><span
+            class="mantra-key">This is vaiśvānara, the all-formed fire, the prāṇa that rises.</span><i
+            class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">स एष वैश्वानरो विश्वरूपः प्राणोऽग्निरुदयते । तदेतदृचाभ्युक्तम् ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">sa eṣa vaiśvānaro viśvarūpaḥ prāṇo 'gnir udayate | tad etad ṛcābhyuktam ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>vaiśvānaraḥ viśva-rūpaḥ prāṇaḥ agniḥ udayate</td>
+              <td>this vaiśvānara, all-formed, prāṇa, fire, rises</td>
+            </tr>
+            <tr>
+              <td>tat etat ṛcā abhyuktam</td>
+              <td>this is declared by a Ṛgvedic verse</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">This one — vaiśvānara, all-formed, the prāṇa, the fire — thus rises. This is declared by a
+            Ṛg verse.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> The rising sun is vaiśvānara, the one fire common to
+            all, taking many forms.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">Introduces the Ṛgvedic citation of the next verse, sealing the teaching with scriptural
+            authority, as the Upaniṣads often do.<span class="comm-src">Source: traditional bhāṣya on Praśna 1.7</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-1-8">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">1.8</span><span
+            class="mantra-key">All-formed, golden, all-knowing, the final refuge, the one light that burns.</span><i
+            class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">विश्वरूपं हरिणं जातवेदसं परायणं ज्योतिरेकं तपन्तम् । सहस्ररश्मिः शतधा वर्तमानः प्राणः
+            प्रजानामुदयत्येष सूर्यः ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">viśvarūpaṁ hariṇaṁ jātavedasaṁ parāyaṇaṁ jyotir ekaṁ tapantam | sahasraraśmiḥ śatadhā
+            vartamānaḥ prāṇaḥ prajānām udayaty eṣa sūryaḥ ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>viśva-rūpam hariṇam jāta-vedasam</td>
+              <td>all-formed, golden, all-knowing</td>
+            </tr>
+            <tr>
+              <td>parāyaṇam jyotiḥ ekam tapantam</td>
+              <td>the final refuge, the one light that burns</td>
+            </tr>
+            <tr>
+              <td>sahasra-raśmiḥ, prāṇaḥ prajānām udayati eṣa sūryaḥ</td>
+              <td>of a thousand rays — this sun, the prāṇa of creatures, rises</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">All-formed, golden, all-knowing, the final refuge, the one light that burns — of a thousand
+            rays, existing a hundredfold — this sun, the prāṇa of creatures, rises.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> All-formed, golden, of a thousand rays — this sun, the
+            prāṇa of creatures, rises.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">A Ṛgvedic verse quoted to seal the teaching that the sun's physical rising is itself the
+            visible face of prāṇa.<span class="comm-src">Source: traditional bhāṣya on Praśna 1.8; cf. Ṛgveda</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-1-9">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">1.9</span><span
+            class="mantra-key">Those who worship rites and merit as ends in themselves win only the moon-world, and
+            return.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">संवत्सरो वै प्रजापतिस्तस्यायने दक्षिणं चोत्तरं च । तद्ये ह वै तदिष्टापूर्ते कृतमित्युपासते ते
+            चान्द्रमसमेव लोकमभिजयन्ते त एव पुनरावर्तन्ते । तस्मादेत ऋषयः प्रजाकामा दक्षिणं प्रतिपद्यन्ते । एष ह वै
+            रयिर्यः पितृयाणः ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">saṁvatsaro vai prajāpatis tasyāyane dakṣiṇaṁ cottaraṁ ca | tad ye ha vai tad iṣṭāpūrte kṛtam
+            ity upāsate te cāndramasam eva lokam abhijayante ta eva punar āvartante | tasmād eta ṛṣayaḥ prajākāmā
+            dakṣiṇaṁ pratipadyante | eṣa ha vai rayir yaḥ pitṛyāṇaḥ ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>saṁvatsaraḥ vai prajāpatiḥ, tasya ayane dakṣiṇam ca uttaram ca</td>
+              <td>the year is Prajāpati; its two paths, southern and northern</td>
+            </tr>
+            <tr>
+              <td>ye iṣṭā-pūrte kṛtam iti upāsate</td>
+              <td>those who worship rites and merit as an end in themselves</td>
+            </tr>
+            <tr>
+              <td>cāndramasam lokam abhijayante, punaḥ āvartante</td>
+              <td>win the moon-world, and return</td>
+            </tr>
+            <tr>
+              <td>eṣaḥ rayiḥ yaḥ pitṛ-yāṇaḥ</td>
+              <td>this is rayi, the path of the ancestors</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">The year, verily, is Prajāpati; its two paths are the southern and the northern. Those who
+            worship rites and charitable works as ends in themselves win only the world of the moon, and they alone
+            return again. Hence seekers of offspring take to the southern path. This, verily, is rayi — the path of the
+            fathers.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> Those who worship rites as ends in themselves win only
+            the moon-world, and return.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The "southern path" (pitṛ-yāna) is by nature a place of coming and going — ritual merit
+            alone yields a temporary, cyclical result rather than a final one.<span class="comm-src">Source: traditional
+              bhāṣya on Praśna 1.9; cf. Bṛhadāraṇyaka 6.2, Chāndogya 5.10</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-1-10">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">1.10</span><span
+            class="mantra-key">Those who seek the Self through austerity, faith, and knowledge win the sun and do not
+            return.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">अथोत्तरेण तपसा ब्रह्मचर्येण श्रद्धया विद्ययाऽऽत्मानमन्विष्यादित्यमभिजयन्ते । एतद्वै
+            प्राणानामायतनमेतदमृतमभयमेतत्परायणमेतस्मान्न पुनरावर्तन्त इत्येष निरोधस्तदेष श्लोकः ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">athottareṇa tapasā brahmacaryeṇa śraddhayā vidyayā''tmānam anviṣyādityam abhijayante | etad
+            vai prāṇānām āyatanam etad amṛtam abhayam etat parāyaṇam etasmān na punar āvartanta ity eṣa nirodhas tad eṣa
+            ślokaḥ ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>uttareṇa tapasā brahmacaryeṇa śraddhayā vidyayā ātmānam anviṣya</td>
+              <td>by the northern path, through austerity, chastity, faith, and knowledge, seeking the Self</td>
+            </tr>
+            <tr>
+              <td>ādityam abhijayante</td>
+              <td>they win the sun</td>
+            </tr>
+            <tr>
+              <td>etat prāṇānām āyatanam etat amṛtam abhayam, na punaḥ āvartante</td>
+              <td>this is the abode of the life-breaths, deathless, fearless; thence they do not return</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">But by the northern path, through austerity, chastity, faith and knowledge, seeking the
+            Self, they win the sun. This, verily, is the abode of the life-breaths, deathless, fearless, the final goal;
+            from this they do not return — this is the state of cessation (of transmigration). On this there is a verse.
+          </p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> Through austerity, chastity, faith, and knowledge, one
+            wins the sun and does not return.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">This is nivṛtti, the northern path (deva-yāna), and prāṇa's true nature: not returning — the
+            direct contrast with rayi's cyclical path in the previous verse.<span class="comm-src">Source: traditional
+              bhāṣya on Praśna 1.10</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-1-11">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">1.11</span><span
+            class="mantra-key">A riddling verse: the year as father, five seasons, twelve months, seven wheels, six
+            spokes.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">पञ्चपादं पितरं द्वादशाकृतिं दिव आहुः परे अर्धे पुरीषिणम् । अथेमे अन्य उ परे विचक्षणं
+            सप्तचक्रे षडर आहुरर्पितमिति ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">pañcapādaṁ pitaraṁ dvādaśākṛtiṁ diva āhuḥ pare ardhe purīṣiṇam | atheme anya u pare
+            vicakṣaṇaṁ saptacakre ṣaḍara āhur arpitam iti ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>pañca-pādam pitaram dvādaśa-ākṛtim</td>
+              <td>five-footed (seasoned) father, twelve-formed (months)</td>
+            </tr>
+            <tr>
+              <td>divaḥ pare ardhe purīṣiṇam</td>
+              <td>full of waters, in the far half of the sky</td>
+            </tr>
+            <tr>
+              <td>sapta-cakre ṣaṭ-are arpitam</td>
+              <td>fixed in a seven-wheeled, six-spoked (chariot)</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">The father of five feet (seasons), of twelve forms (months), they call full of waters, in
+            the far half of the sky. Others, again, call him the all-seeing, fixed in a seven-wheeled, six-spoked
+            (chariot).</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> A riddling Ṛgvedic verse on the year as father —
+            cosmology described as calendrical machinery.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">A Ṛgvedic verse (1.164.12) whose riddle-form is characteristic of the earliest layers of
+            Vedic cosmological speculation, here used to close the first, most cosmic portion of the answer.<span
+              class="comm-src">Source: traditional bhāṣya on Praśna 1.11; Ṛgveda 1.164.12</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-1-12">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">1.12</span><span
+            class="mantra-key">The dark fortnight is rayi, the bright fortnight prāṇa.</span><i
+            class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">मासो वै प्रजापतिस्तस्य कृष्णपक्ष एव रयिः शुक्लः प्राणः । तस्मादेत ऋषयः शुक्ल इष्टं
+            कुर्वन्तीतर इतरस्मिन् ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">māso vai prajāpatis tasya kṛṣṇapakṣa eva rayiḥ śuklaḥ prāṇaḥ | tasmād eta ṛṣayaḥ śukla iṣṭaṁ
+            kurvantītara itarasmin ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>māsaḥ vai prajāpatiḥ</td>
+              <td>the month, verily, is Prajāpati</td>
+            </tr>
+            <tr>
+              <td>kṛṣṇa-pakṣaḥ eva rayiḥ, śuklaḥ prāṇaḥ</td>
+              <td>the dark fortnight is rayi, the bright fortnight prāṇa</td>
+            </tr>
+            <tr>
+              <td>ṛṣayaḥ śukle iṣṭam kurvanti, itare itarasmin</td>
+              <td>seers perform rites in the bright fortnight, others in the other</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">The month, verily, is Prajāpati; its dark fortnight is rayi, its bright fortnight prāṇa.
+            Hence some seers perform sacrifice in the bright fortnight, others in the other.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> The dark fortnight is rayi, the bright fortnight prāṇa.
+          </div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">Extends the rayi-prāṇa duality to the lunar month, one further layer of the calendrical
+            cosmology.<span class="comm-src">Source: traditional bhāṣya on Praśna 1.12</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-1-13">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">1.13</span><span
+            class="mantra-key">Day is prāṇa, night is rayi; union by day squanders vital energy.</span><i
+            class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">अहोरात्रो वै प्रजापतिस्तस्याहरेव प्राणो रात्रिरेव रयिः प्राणं वा एते प्रस्कन्दन्ति ये दिवा
+            रत्या संयुज्यन्ते ब्रह्मचर्यमेव तद्यद्रात्रौ रत्या संयुज्यन्ते ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">ahorātro vai prajāpatis tasyāhar eva prāṇo rātrir eva rayiḥ prāṇaṁ vā ete praskandanti ye
+            divā ratyā saṁyujyante brahmacaryam eva tad yad rātrau ratyā saṁyujyante ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>ahaḥ-rātraḥ vai prajāpatiḥ</td>
+              <td>day-and-night, verily, is Prajāpati</td>
+            </tr>
+            <tr>
+              <td>ahaḥ eva prāṇaḥ, rātriḥ eva rayiḥ</td>
+              <td>day is prāṇa, night is rayi</td>
+            </tr>
+            <tr>
+              <td>ye divā ratyā saṁyujyante prāṇam praskandanti</td>
+              <td>those who unite in sexual union by day squander prāṇa</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">Day-and-night, verily, is Prajāpati; its day is prāṇa, its night rayi. Those who unite in
+            sexual union by day squander their prāṇa; it is (equivalent to) chastity when such union occurs by night.
+          </p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> Day is prāṇa, night is rayi — squandering energy by
+            day, compatible chastity by night.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">An unusually frank physiological aside embedded in cosmology — a reminder that these texts
+            address ordinary embodied life directly, not only abstract metaphysics.<span class="comm-src">Source:
+              traditional bhāṣya on Praśna 1.13</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-1-14">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">1.14</span><span
+            class="mantra-key">Food is Prajāpati; from food comes seed, from seed these creatures.</span><i
+            class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">अन्नं वै प्रजापतिस्ततो ह वै तद्रेतस्तस्मादिमाः प्रजाः प्रजायन्त इति ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">annaṁ vai prajāpatis tato ha vai tad retas tasmād imāḥ prajāḥ prajāyanta iti ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>annam vai prajāpatiḥ</td>
+              <td>food, verily, is Prajāpati</td>
+            </tr>
+            <tr>
+              <td>tataḥ tat retaḥ</td>
+              <td>from that comes seed</td>
+            </tr>
+            <tr>
+              <td>tasmāt imāḥ prajāḥ prajāyante</td>
+              <td>from that these creatures are born</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">Food, verily, is Prajāpati; from that comes seed; from that these creatures are born.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> Food, verily, is Prajāpati; from it, seed; from seed,
+            these creatures.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">Traces creation's chain down to its most concrete, individual level — the answer terminates
+            in food, matter, exactly where rayi began.<span class="comm-src">Source: traditional bhāṣya on Praśna
+              1.14</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-1-15">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">1.15</span><span
+            class="mantra-key">Those who follow Prajāpati's vow produce offspring and attain the world of
+            Brahman.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">तद्ये ह वै तत्प्रजापतिव्रतं चरन्ति ते मिथुनमुत्पादयन्ते । तेषामेवैष ब्रह्मलोको येषां तपो
+            ब्रह्मचर्यं येषु सत्यं प्रतिष्ठितम् ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">tad ye ha vai tat prajāpativrataṁ caranti te mithunam utpādayante | teṣām evaiṣa brahmaloko
+            yeṣāṁ tapo brahmacaryaṁ yeṣu satyaṁ pratiṣṭhitam ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>ye prajāpati-vratam caranti</td>
+              <td>those who follow Prajāpati's vow</td>
+            </tr>
+            <tr>
+              <td>te mithunam utpādayante</td>
+              <td>they produce offspring</td>
+            </tr>
+            <tr>
+              <td>teṣām eṣa brahma-lokaḥ yeṣām tapaḥ brahmacaryam, yeṣu satyam pratiṣṭhitam</td>
+              <td>theirs is this world of Brahman, in whom austerity, chastity, and truth are established</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">Those who follow this vow of Prajāpati produce offspring. Theirs alone is this world of
+            Brahman, in whom austerity, chastity, and truth are established.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> Those who follow Prajāpati's vow, established in truth
+            and austerity, attain Brahman's world.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">Married life rightly performed is not opposed to the highest attainment — but only
+            conditional on the ethical prerequisites named here, which the closing verse (1.16) makes explicit.<span
+              class="comm-src">Source: traditional bhāṣya on Praśna 1.15</span></p>
+        </div>
+      </div>
+
+      <div class="mantra highlight" id="mantra-prasna-1-16">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">1.16</span><span
+            class="mantra-key">For them is that stainless world of Brahman, in whom there is no crookedness, falsehood,
+            or deceit.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">तेषामसौ विरजो ब्रह्मलोको न येषु जिह्ममनृतं न माया चेति ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">teṣām asau virajo brahma-loko na yeṣu jihmam anṛtaṁ na māyā ceti ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>teṣām asau virajaḥ brahma-lokaḥ</td>
+              <td>for them is that stainless world of Brahman</td>
+            </tr>
+            <tr>
+              <td>na yeṣu jihmam anṛtam</td>
+              <td>in whom there is no crookedness, no falsehood</td>
+            </tr>
+            <tr>
+              <td>na māyā ca iti</td>
+              <td>and no deceit</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">For them is that stainless world of Brahman — in whom there is no crookedness, no
+            falsehood, and no deceit.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> For them is that stainless world — in whom there is no
+            crookedness, falsehood, or deceit.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">Pippalāda's year-long probation (1.2) is not pedagogical delay but the teaching itself:
+            truth admits only the prepared. This verse gives the entrance requirement for the whole text in moral, not
+            intellectual, terms — the source of the site's landing-page key message that truth is gained through
+            discipline, faith, and inquiry.<span class="comm-src">Source: traditional bhāṣya on Praśna 1.2,
+              1.15–16</span></p>
+        </div>
+      </div>
+
+      <h2 class="upd-section-head">Question 2 — Bhārgava Vaidarbhi <span class="sec-sub">which powers sustain the body?
+          — 13 mantras</span></h2>
+
+      <div class="mantra highlight" id="mantra-prasna-2-1">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">2.1</span><span
+            class="mantra-key">How many gods sustain a creature? Which display the body? Who is chief among
+            them?</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">अथ हैनं भार्गवो वैदर्भिः पप्रच्छ । भगवन्कत्येव देवाः प्रजां विधारयन्ते कतर एतत्प्रकाशयन्ते कः
+            पुनरेषां वरिष्ठ इति ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">atha hainaṁ bhārgavo vaidarbhiḥ papraccha | bhagavan katyeva devāḥ prajāṁ vidhārayante
+            katara etat prakāśayante kaḥ punar eṣāṁ variṣṭha iti ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>kati eva devāḥ prajām vidhārayante</td>
+              <td>how many gods sustain a creature</td>
+            </tr>
+            <tr>
+              <td>katare etat prakāśayante</td>
+              <td>which of them display this (body)</td>
+            </tr>
+            <tr>
+              <td>kaḥ punaḥ eṣām variṣṭhaḥ</td>
+              <td>and who indeed is chief among them</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">Then Bhārgava Vaidarbhi asked him: "Venerable one, how many gods sustain a creature? Which
+            of them display this (body)? And who indeed is chief among them?"</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> Second question: how many gods sustain a creature, and
+            who is chief among them?</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">A question with three parts, answered through the contest of the faculties in the verses
+            that follow, resolved decisively by the bee-parable of verse 4.<span class="comm-src">Source: traditional
+              bhāṣya on Praśna 2.1</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-2-2">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">2.2</span><span
+            class="mantra-key">Space, wind, fire, water, earth, speech, mind, eye, and ear each claim to sustain the
+            body.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">तस्मै स होवाचाकाशो ह वा एष देवो वायुरग्निरापः पृथिवी वाङ्मनश्चक्षुःश्रोत्रं च । ते
+            प्रकाश्याभिवदन्ति वयमेतद्बाणमवष्टभ्य विधारयामः ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">tasmai sa hovācākāśo ha vā eṣa devo vāyur agnir āpaḥ pṛthivī vāṅ manaś cakṣuḥ śrotraṁ ca |
+            te prakāśyābhivadanti vayam etad bāṇam avaṣṭabhya vidhārayāmaḥ ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>ākāśaḥ vāyuḥ agniḥ āpaḥ pṛthivī</td>
+              <td>space, wind, fire, water, earth</td>
+            </tr>
+            <tr>
+              <td>vāk manaḥ cakṣuḥ śrotram ca</td>
+              <td>speech, mind, eye, and ear</td>
+            </tr>
+            <tr>
+              <td>vayam etat bāṇam avaṣṭabhya vidhārayāmaḥ</td>
+              <td>we, holding up this frame, sustain it</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">He said to him: "Space, verily, is a deity, and wind, fire, water, earth, speech, mind,
+            eye, and ear." These, displaying themselves, declared: "We, holding up this frame, sustain it."</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> Space, wind, fire, water, earth, speech, mind, eye, and
+            ear each claim to sustain the body.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The candidates present themselves in turn, setting the stage for prāṇa's decisive
+            intervention.<span class="comm-src">Source: traditional bhāṣya on Praśna 2.2</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-2-3">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">2.3</span><span
+            class="mantra-key">Prāṇa alone claims to sustain the body, dividing itself fivefold; the others,
+            unconvinced, do not believe him.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">तान्वरिष्ठः प्राण उवाच । मा मोहमापद्यथाहमेवैतत्पञ्चधाऽऽत्मानं प्रविभज्यैतद्बाणमवष्टभ्य
+            विधारयामीति तेऽश्रद्दधाना बभूवुः ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">tān variṣṭhaḥ prāṇa uvāca | mā moham āpadyathāham evaitat pañcadhā''tmānaṁ pravibhajyaitad
+            bāṇam avaṣṭabhya vidhārayāmīti te'śraddadhānā babhūvuḥ ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>tān variṣṭhaḥ prāṇaḥ uvāca</td>
+              <td>the chief among them, prāṇa, said to them</td>
+            </tr>
+            <tr>
+              <td>mā moham āpadyata</td>
+              <td>do not fall into confusion</td>
+            </tr>
+            <tr>
+              <td>aham eva pañcadhā ātmānam pravibhajya vidhārayāmi</td>
+              <td>I alone, dividing myself fivefold, hold this up</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">Prāṇa, the chief among them, said to them: "Do not fall into confusion — I alone, dividing
+            myself fivefold, hold up this frame and sustain it." They did not believe him.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> Prāṇa alone claims to sustain the body, dividing itself
+            fivefold; the others do not believe him.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">Prāṇa's claim is initially met with disbelief — the demonstration that follows in verse 4
+            (the bee parable) settles the matter without further argument.<span class="comm-src">Source: traditional
+              bhāṣya on Praśna 2.3</span></p>
+        </div>
+      </div>
+
+      <div class="mantra highlight" id="mantra-prasna-2-4">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">2.4</span><span
+            class="mantra-key">When prāṇa merely rises to depart, all the other faculties rise with it — as bees rise
+            when their queen rises.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">सोऽभिमानादूर्ध्वमुत्क्रामत इव तस्मिन्नुत्क्रामत्यथेतरे सर्व एवोत्क्रामन्ते तस्मिंश्च
+            प्रतिष्ठमाने सर्व एव प्रातिष्ठन्ते । तद्यथा मक्षिका मधुकरराजानमुत्क्रामन्तं सर्वा एवोत्क्रामन्ते तस्मिंश्च
+            प्रतिष्ठमाने सर्वा एव प्रातिष्ठन्त एवं वाङ्मनश्चक्षुःश्रोत्रं च ते प्रीताः प्राणं स्तुन्वन्ति ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">so'bhimānād ūrdhvam utkrāmata iva tasminn utkrāmaty athetare sarva evotkrāmante tasmiṁś ca
+            pratiṣṭhamāne sarva eva prātiṣṭhante | tad yathā makṣikā madhukararājānam utkrāmantaṁ sarvā evotkrāmante
+            tasmiṁś ca pratiṣṭhamāne sarvā eva prātiṣṭhanta evaṁ vāṅ manaś cakṣuḥ śrotraṁ ca te prītāḥ prāṇaṁ stunvanti
+            ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>tasmin utkrāmati itare sarve eva utkrāmante</td>
+              <td>when it (prāṇa) departs, all the others depart</td>
+            </tr>
+            <tr>
+              <td>tasmin pratiṣṭhamāne sarve eva prātiṣṭhante</td>
+              <td>when it settles, all settle</td>
+            </tr>
+            <tr>
+              <td>yathā makṣikāḥ madhukara-rājānam</td>
+              <td>as bees follow the king (queen) bee</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">He, out of pride, seemingly rose upward (to depart); when he departs, all the others
+            depart, and when he settles, all settle — as when the king-bee rises all the bees rise, and when he settles
+            all settle: so speech, mind, eye, and ear. They, pleased, then praised prāṇa.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> When prāṇa merely rises to depart, all the other
+            faculties rise with it — like bees with their queen.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The contest of the deities (a story shared with Chāndogya 5.1 and Bṛhadāraṇyaka 6.1) ends
+            without prāṇa even needing to leave — its mere stirring to depart drags all faculties loose. Vitality, not
+            any single sense, is the integrating principle of embodied life.<span class="comm-src">Source: traditional
+              bhāṣya on Praśna 2.4; cf. Chāndogya 5.1, Bṛhadāraṇyaka 6.1</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-2-5">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">2.5</span><span
+            class="mantra-key">Prāṇa is fire, sun, rain, Indra, wind, earth — the whole moving and unmoving
+            universe.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">अयमग्निस्तपत्येष सूर्य एष पर्जन्यो मघवानेष वायुरेष पृथिवी रयिर्देवः सदसच्चामृतं च यत् ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">ayam agnis tapaty eṣa sūrya eṣa parjanyo maghavān eṣa vāyur eṣa pṛthivī rayir devaḥ sad asac
+            cāmṛtaṁ ca yat ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>ayam agniḥ tapati, eṣaḥ sūryaḥ</td>
+              <td>you (prāṇa) are this burning fire, this sun</td>
+            </tr>
+            <tr>
+              <td>eṣaḥ parjanyaḥ maghavān, eṣaḥ vāyuḥ eṣaḥ pṛthivī</td>
+              <td>this rain-god, this wind, this earth</td>
+            </tr>
+            <tr>
+              <td>sat asat ca amṛtam ca yat</td>
+              <td>whatever is being, non-being, and immortal</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">You are this burning fire; this sun; this rain-god (Indra); this wind; this earth; matter
+            (rayi) and the deity; and whatever is being and non-being, and the immortal.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> Prāṇa is fire, sun, rain, wind, earth — the whole
+            moving and unmoving universe.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The chastened faculties now identify prāṇa with the entire range of cosmic phenomena, the
+            opening line of a sustained hymn of praise that runs to verse 13.<span class="comm-src">Source: traditional
+              bhāṣya on Praśna 2.5</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-2-6">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">2.6</span><span
+            class="mantra-key">As spokes are fixed in a chariot's hub, so all — hymns, sacrifice, ruling and priestly
+            powers — are fixed in prāṇa.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">अरा इव रथनाभौ प्राणे सर्वं प्रतिष्ठितम् । ऋचो यजूँषि सामानि यज्ञः क्षत्रं ब्रह्म च ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">arā iva rathanābhau prāṇe sarvaṁ pratiṣṭhitam | ṛco yajūṁṣi sāmāni yajñaḥ kṣatraṁ brahma ca
+            ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>arāḥ iva ratha-nābhau</td>
+              <td>as spokes in a chariot's hub</td>
+            </tr>
+            <tr>
+              <td>prāṇe sarvam pratiṣṭhitam</td>
+              <td>in prāṇa all is established</td>
+            </tr>
+            <tr>
+              <td>ṛcaḥ yajūṁṣi sāmāni yajñaḥ kṣatram brahma ca</td>
+              <td>the Ṛg, Yajus, and Sāma verses, sacrifice, the warrior and priestly orders</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">As spokes are fixed in a chariot's hub, so in prāṇa all is established — the Ṛg, Yajus, and
+            Sāma verses, sacrifice, the warrior class, and the priestly class.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> As spokes in a chariot's hub, all the Vedas, sacrifice,
+            and social orders turn on prāṇa.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">Prāṇa is here declared the axle on which the entire Vedic and social order turns — an image
+            echoed in the Praśna's own chart-summary elsewhere in the corpus.<span class="comm-src">Source: traditional
+              bhāṣya on Praśna 2.6</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-2-7">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">2.7</span><span
+            class="mantra-key">You move as Prajāpati in the womb, and are born again as the child; all creatures bring
+            offerings to you.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">प्रजापतिश्चरसि गर्भे त्वमेव प्रतिजायसे । तुभ्यं प्राण प्रजास्त्विमा बलिं हरन्ति यः प्राणैः
+            प्रतितिष्ठसि ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">prajāpatiś carasi garbhe tvam eva pratijāyase | tubhyaṁ prāṇa prajās tvimā baliṁ haranti yaḥ
+            prāṇaiḥ pratitiṣṭhasi ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>prajāpatiḥ carasi garbhe</td>
+              <td>you move as Prajāpati in the womb</td>
+            </tr>
+            <tr>
+              <td>tvam eva pratijāyase</td>
+              <td>you yourself are born again</td>
+            </tr>
+            <tr>
+              <td>tubhyam prāṇa prajāḥ balim haranti</td>
+              <td>to you, O prāṇa, creatures bring offering</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">You move as Prajāpati in the womb; you yourself are born again (as the child). To you, O
+            prāṇa, these creatures bring their offering — you who abide in (all) the vital breaths.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> You move as Prajāpati in the womb, and are born again;
+            all creatures bring offerings to you.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">A direct address of praise (stuti) begins here, continuing through verse 13, marking the
+            shift from metaphysical description to devotional worship.<span class="comm-src">Source: traditional bhāṣya
+              on Praśna 2.7</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-2-8">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">2.8</span><span
+            class="mantra-key">You are the chief oblation-bearer of the gods, the first offering of the ancestors, the
+            very conduct of the seers.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">देवानामसि वह्नितमः पितॄणां प्रथमा स्वधा । ऋषीणां चरितं सत्यमथर्वाङ्गिरसामसि ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">devānām asi vahnitamaḥ pitṝṇāṁ prathamā svadhā | ṛṣīṇāṁ caritaṁ satyam atharvāṅgirasām asi
+            ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>devānām vahni-tamaḥ</td>
+              <td>chief oblation-bearer of the gods</td>
+            </tr>
+            <tr>
+              <td>pitṝṇām prathamā svadhā</td>
+              <td>the first offering of the ancestors</td>
+            </tr>
+            <tr>
+              <td>ṛṣīṇām caritam satyam atharva-aṅgirasām asi</td>
+              <td>the true conduct of the seers, of the Atharvāṅgirasas you are</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">You are the chief oblation-bearer of the gods, the first offering of the ancestors, the
+            true conduct of the seers — you are kin to the Atharvāṅgirasas.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> You are the chief bearer of oblations to gods, the
+            first offering to ancestors, kin to the ancient seers.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">Continues the hymn of praise, connecting prāṇa to the sacrificial and sagely traditions
+            specifically associated with the Atharvaveda, to which this Upaniṣad itself belongs.<span
+              class="comm-src">Source: traditional bhāṣya on Praśna 2.8</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-2-9">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">2.9</span><span
+            class="mantra-key">You are Indra by valour, Rudra as protector; you move in mid-air, you are the sun, lord
+            of lights.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">इन्द्रस्त्वं प्राण तेजसा रुद्रोऽसि परिरक्षिता । अन्तरिक्षे चरस्यादित्यस्त्वं ज्योतिषां पतिः ॥
+          </p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">indras tvaṁ prāṇa tejasā rudro'si parirakṣitā | antarikṣe carasy ādityas tvaṁ jyotiṣāṁ patiḥ
+            ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>indraḥ tvam prāṇa tejasā</td>
+              <td>you, O prāṇa, are Indra by valour</td>
+            </tr>
+            <tr>
+              <td>rudraḥ asi parirakṣitā</td>
+              <td>you are Rudra, the protector</td>
+            </tr>
+            <tr>
+              <td>antarikṣe carasi, ādityaḥ tvam jyotiṣām patiḥ</td>
+              <td>you move in mid-air; you are the sun, lord of lights</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">You, O prāṇa, are Indra by your valour; you are Rudra, the protector. You move in mid-air;
+            you are the sun, the lord of all lights.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> You are Indra by valour, Rudra the protector, the sun,
+            lord of lights.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">Continues identifying prāṇa with the great deities by their characteristic functions —
+            power, protection, illumination.<span class="comm-src">Source: traditional bhāṣya on Praśna 2.9</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-2-10">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">2.10</span><span
+            class="mantra-key">When you rain down, creatures stand in bliss, thinking there will be food as they
+            wish.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">यदा त्वमभिवर्षस्यथेमाः प्राण ते प्रजाः । आनन्दरूपास्तिष्ठन्ति कामायान्नं भविष्यतीति ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">yadā tvam abhivarṣasyathemāḥ prāṇa te prajāḥ | ānandarūpās tiṣṭhanti kāmāyānnaṁ bhaviṣyatīti
+            ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>yadā tvam abhivarṣasi</td>
+              <td>when you rain down</td>
+            </tr>
+            <tr>
+              <td>imāḥ prāṇa te prajāḥ ānanda-rūpāḥ tiṣṭhanti</td>
+              <td>then these your creatures, O prāṇa, stand in bliss</td>
+            </tr>
+            <tr>
+              <td>kāmāya annam bhaviṣyati iti</td>
+              <td>thinking there will be food as desired</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">When you rain down, then these your creatures, O prāṇa, stand in bliss, thinking, "there
+            will be food as we wish."</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> When you rain down, creatures stand in bliss, thinking
+            there will be food as they wish.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">Prāṇa's identification with rain connects cosmic nourishment directly to the bliss of
+            ordinary creatures — sustenance and joy from a single source.<span class="comm-src">Source: traditional
+              bhāṣya on Praśna 2.10</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-2-11">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">2.11</span><span
+            class="mantra-key">You are the wandering ascetic, sole seer, devourer of all, true lord; we are givers of
+            what is eaten, you our father.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">व्रात्यस्त्वं प्राणैकर्षिरत्ता विश्वस्य सत्पतिः । वयमादस्य दातारः पिता त्वं मातरिश्व नः ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">vrātyas tvaṁ prāṇaikarṣir attā viśvasya satpatiḥ | vayam ādasya dātāraḥ pitā tvaṁ mātariśva
+            naḥ ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>vrātyaḥ tvam prāṇa ekarṣiḥ</td>
+              <td>you, O prāṇa, are the wandering ascetic, the one seer</td>
+            </tr>
+            <tr>
+              <td>attā viśvasya sat-patiḥ</td>
+              <td>the devourer of all, the true lord</td>
+            </tr>
+            <tr>
+              <td>vayam ādasya dātāraḥ, pitā tvam mātariśva naḥ</td>
+              <td>we are givers of what is eaten; you, O cosmic wind, are our father</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">You, O prāṇa, are the wandering ascetic, the sole seer, the devourer of all, the true lord.
+            We are the givers of what is eaten; you, O cosmic breath, are our father.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> You are the wandering ascetic, sole seer, devourer of
+            all; you are our father.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The hymn's imagery reaches its most intimate here — a filial address, "you are our father,"
+            redirecting the whole contest of verses 2–4 into pure devotion.<span class="comm-src">Source: traditional
+              bhāṣya on Praśna 2.11</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-2-12">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">2.12</span><span
+            class="mantra-key">Make gracious the form of yours established in speech, ear, eye, and mind — do not depart
+            from us.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">या ते तनूर्वाचि प्रतिष्ठिता या श्रोत्रे या च चक्षुषि । या च मनसि सन्ततोच्छ्रयेतां कुरुष्व मा
+            प्रापो अत्रैव ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">yā te tanūr vāci pratiṣṭhitā yā śrotre yā ca cakṣuṣi | yā ca manasi santatocchrayetāṁ
+            kuruṣva mā prāpo atraiva ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>yā te tanūḥ vāci pratiṣṭhitā</td>
+              <td>that form of yours established in speech</td>
+            </tr>
+            <tr>
+              <td>yā śrotre yā ca cakṣuṣi yā ca manasi</td>
+              <td>in the ear, and in the eye, and in the mind</td>
+            </tr>
+            <tr>
+              <td>tām kuruṣva, mā prāpaḥ atra eva</td>
+              <td>make that gracious; do not depart from here</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">That form of yours which is established in speech, which is in the ear, and in the eye, and
+            pervading the mind — make that gracious; do not depart from us.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> Make gracious your form in speech, ear, eye, and mind —
+            do not depart from us.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The prayer becomes personal and immediate, addressing prāṇa's presence in each specific
+            faculty and pleading for its continued residence.<span class="comm-src">Source: traditional bhāṣya on Praśna
+              2.12</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-2-13">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">2.13</span><span
+            class="mantra-key">All this in the three worlds is under prāṇa's control — protect us as a mother protects
+            her children.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">प्राणस्येदं वशे सर्वं त्रिदिवे यत्प्रतिष्ठितम् । मातेव पुत्रान्रक्षस्व श्रीश्च प्रज्ञां च
+            विधेहि न इति ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">prāṇasyedaṁ vaśe sarvaṁ tridive yat pratiṣṭhitam | māteva putrān rakṣasva śrīś ca prajñāṁ ca
+            vidhehi na iti ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>prāṇasya idam vaśe sarvam</td>
+              <td>all this is under prāṇa's control</td>
+            </tr>
+            <tr>
+              <td>tridive yat pratiṣṭhitam</td>
+              <td>established in the three worlds</td>
+            </tr>
+            <tr>
+              <td>mātā iva putrān rakṣasva</td>
+              <td>protect us as a mother protects her children</td>
+            </tr>
+            <tr>
+              <td>śrīḥ ca prajñām ca vidhehi naḥ</td>
+              <td>grant us prosperity and wisdom</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">All this, established in the three worlds, is under prāṇa's control. Protect us as a mother
+            protects her children, and grant us prosperity and wisdom.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> All this, in the three worlds, is under prāṇa's control
+            — protect us as a mother protects her children.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The closing prayer of the whole hymn — what began as a contest for supremacy (verses 2–4)
+            ends in worship, the fitting response to knowing prāṇa's true nature.<span class="comm-src">Source:
+              traditional bhāṣya on Praśna 2.13</span></p>
+        </div>
+      </div>
+
+      <h2 class="upd-section-head">Question 3 — Kauśalya Āśvalāyana <span class="sec-sub">whence prāṇa, how distributed?
+          — 12 mantras</span></h2>
+
+      <div class="mantra highlight" id="mantra-prasna-3-1">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">3.1</span><span
+            class="mantra-key">Kauśalya asks six questions in one breath: whence prāṇa, how it enters, how it departs,
+            its relation to inner and outer.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">अथ हैनं कौसल्यश्चाश्वलायनः पप्रच्छ । भगवन्कुत एष प्राणो जायते कथमायात्यस्मिञ्शरीर आत्मानं वा
+            प्रविभज्य कथं प्रतिष्ठते केनोत्क्रमते कथं बाह्यमभिधत्ते कथमध्यात्ममिति ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">atha hainaṁ kausalyaś cāśvalāyanaḥ papraccha | bhagavan kuta eṣa prāṇo jāyate katham āyāty
+            asmiñ śarīra ātmānaṁ vā pravibhajya kathaṁ pratiṣṭhate kenotkramate kathaṁ bāhyam abhidhatte katham
+            adhyātmam iti ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>kutaḥ eṣaḥ prāṇaḥ jāyate</td>
+              <td>whence is this prāṇa born</td>
+            </tr>
+            <tr>
+              <td>katham āyāti asmin śarīre</td>
+              <td>how does it come into this body</td>
+            </tr>
+            <tr>
+              <td>ātmānam pravibhajya katham pratiṣṭhate, kena utkramate</td>
+              <td>how, having divided itself, does it take its stations, by what does it depart</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">Then Kauśalya Āśvalāyana asked him: "Venerable one, whence is this prāṇa born? How does it
+            come into this body? How, having divided itself, does it take its stations? By what does it depart? How does
+            it relate to the outer (world), how to the inner (self)?"</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> Six sub-questions on prāṇa: its origin, entry,
+            distribution, departure, and relation to inner and outer.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The most technically detailed of all six questions, prompting Pippalāda's remark in the next
+            verse that the questioner has proven himself devoted to Brahman by the very sophistication of the
+            inquiry.<span class="comm-src">Source: traditional bhāṣya on Praśna 3.1</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-3-2">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">3.2</span><span
+            class="mantra-key">Pippalāda: you ask questions transcendent to their subject; you are surely devoted to
+            Brahman.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">तस्मै स होवातिप्रश्नान्पृच्छसि ब्रह्मिष्ठोऽसीति तस्मात्तेऽहं ब्रवीमि ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">tasmai sa hovātipraśnān pṛcchasi brahmiṣṭho'sīti tasmāt te'haṁ bravīmi ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>ati-praśnān pṛcchasi</td>
+              <td>you ask questions transcendent (to their apparent subject)</td>
+            </tr>
+            <tr>
+              <td>brahmiṣṭhaḥ asi</td>
+              <td>you are surely devoted to Brahman</td>
+            </tr>
+            <tr>
+              <td>tasmāt te aham bravīmi</td>
+              <td>therefore I shall tell you</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">He said to him: "You ask questions transcendent (to their subject); you are surely devoted
+            to Brahman — therefore I shall tell you."</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> "You ask transcendent questions; you are surely devoted
+            to Brahman — therefore I shall tell you."</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">A rare moment where the teacher explicitly praises a student's question before answering it
+            — signalling the exceptional depth of what follows.<span class="comm-src">Source: traditional bhāṣya on
+              Praśna 3.2</span></p>
+        </div>
+      </div>
+
+      <div class="mantra highlight" id="mantra-prasna-3-3">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">3.3</span><span
+            class="mantra-key">From the Self this prāṇa is born, as a shadow is cast by a body.</span><i
+            class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">आत्मन एष प्राणो जायते । यथैषा पुरुषे छायैतस्मिन्नेतदाततं मनोकृतेनायात्यस्मिञ्शरीरे ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">ātmana eṣa prāṇo jāyate | yathaiṣā puruṣe chāyaitasminn etad ātataṁ manokṛtenāyāty asmiñ
+            śarīre ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>ātmanaḥ eṣaḥ prāṇaḥ jāyate</td>
+              <td>from the Self this prāṇa is born</td>
+            </tr>
+            <tr>
+              <td>yathā eṣā puruṣe chāyā</td>
+              <td>as this shadow in relation to a person</td>
+            </tr>
+            <tr>
+              <td>manaḥ-kṛtena āyāti asmin śarīre</td>
+              <td>by the mind's (past) action it comes into this body</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">From the Self this prāṇa is born. As a shadow is cast by a body, so is this spread out upon
+            that Self; and by the mind's past action (karma) it enters this body.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> Prāṇa is born of the Self, as a shadow spreads from a
+            body, steered into the body by karma.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">Kausalya's question — whence prāṇa? — receives a strictly Vedāntic answer: life-energy is
+            not self-existent but a shadow of consciousness, and its embodiment is steered by karma (manokṛta), the
+            mind's own past willing.<span class="comm-src">Source: traditional bhāṣya on Praśna 3.3</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-3-4">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">3.4</span><span
+            class="mantra-key">As an emperor stations officers over villages, prāṇa stations the other vital breaths to
+            their own places.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">यथा सम्राडेवाधिकृतान्विनियुङ्क्ते एतान्ग्रामानेतान्ग्रामानधितिष्ठस्वेत्येवमेवैष प्राण
+            इतरान्प्राणान्पृथक्पृथगेव सन्निधत्ते ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">yathā samrāḍ evādhikṛtān viniyuṅkte etān grāmān etān grāmān adhitiṣṭhasvety evam evaiṣa
+            prāṇa itarān prāṇān pṛthak pṛthag eva sannidhatte ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>yathā samrāṭ adhikṛtān viniyuṅkte</td>
+              <td>as an emperor appoints his officers</td>
+            </tr>
+            <tr>
+              <td>etān grāmān adhitiṣṭhasva iti</td>
+              <td>saying "govern these villages"</td>
+            </tr>
+            <tr>
+              <td>eṣaḥ prāṇaḥ itarān prāṇān pṛthak pṛthak sannidhatte</td>
+              <td>so this prāṇa stations the other vital breaths, each to its own place</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">As an emperor appoints his officers, saying "govern these villages, these," so this prāṇa
+            stations the other vital breaths, each to its own place.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> As an emperor appoints officers over villages, prāṇa
+            stations the other vital breaths to their places.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">A governance metaphor for prāṇa's relationship to the subsidiary breaths (apāna, samāna,
+            udāna, vyāna), whose distinct functions are then detailed in verse 5.<span class="comm-src">Source:
+              traditional bhāṣya on Praśna 3.4</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-3-5">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">3.5</span><span
+            class="mantra-key">Apāna in excretion and generation; prāṇa in eye, ear, mouth, nostrils; samāna carries
+            food evenly to all limbs.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">पायूपस्थेऽपानं चक्षुःश्रोत्रे मुखनासिकाभ्यां प्राणः स्वयं प्रातिष्ठते मध्ये तु समानः । एष
+            ह्येतद्धुतमन्नं समं नयति तस्मादेताः सप्तार्चिषो भवन्ति ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">pāyūpasthe'pānaṁ cakṣuḥ śrotre mukhanāsikābhyāṁ prāṇaḥ svayaṁ prātiṣṭhate madhye tu samānaḥ
+            | eṣa hy etad dhutam annaṁ samaṁ nayati tasmād etāḥ saptārciṣo bhavanti ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>pāyu-upasthe apānam</td>
+              <td>apāna stations itself in excretion and generation</td>
+            </tr>
+            <tr>
+              <td>cakṣuḥ-śrotre mukha-nāsikābhyām prāṇaḥ svayam prātiṣṭhate</td>
+              <td>prāṇa itself, in eye, ear, mouth, and nostrils</td>
+            </tr>
+            <tr>
+              <td>madhye tu samānaḥ, etat hutam annam samam nayati</td>
+              <td>samāna in the middle, carries the offered food evenly</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">Apāna stations itself in the organs of excretion and generation; prāṇa itself in the eye,
+            ear, mouth, and nostrils; samāna in the middle, for it carries the offered food evenly (to all limbs) —
+            hence come the seven flames (of the digestive fire).</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> The five prāṇas take their functional stations: apāna,
+            prāṇa, samāna, each with its own domain.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">Gives the functional map of the five prāṇas that later yoga and Āyurveda both inherit,
+            comparing digestive fire to seven flames rising from evenly-distributed nourishment.<span
+              class="comm-src">Source: traditional bhāṣya on Praśna 3.5</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-3-6">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">3.6</span><span
+            class="mantra-key">The Self is in the heart, where a hundred and one channels branch into seventy-two
+            thousand each, through which vyāna moves.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">हृदि ह्येष आत्मा । अत्रैतदेकशतं नाडीनां तासां शतं शतमेकैकस्या द्वासप्ततिर्द्वासप्ततिः
+            प्रतिशाखानाडीसहस्राणि भवन्त्यासु व्यानश्चरति ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">hṛdi hy eṣa ātmā | atraitad ekaśataṁ nāḍīnāṁ tāsāṁ śataṁ śatam ekaikasyā dvāsaptatir
+            dvāsaptatiḥ pratiśākhā nāḍīsahasrāṇi bhavanty āsu vyānaś carati ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>hṛdi hi eṣaḥ ātmā</td>
+              <td>the Self, verily, is in the heart</td>
+            </tr>
+            <tr>
+              <td>atra ekaśatam nāḍīnām</td>
+              <td>here are a hundred and one channels</td>
+            </tr>
+            <tr>
+              <td>tāsām ekaikasyāḥ dvāsaptatiḥ pratiśākhā-nāḍī-sahasrāṇi, āsu vyānaḥ carati</td>
+              <td>of each of these, seventy-two thousand branch channels; in these vyāna moves</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">The Self, verily, is in the heart. Here are a hundred and one channels (nāḍī); of each of
+            these, a hundred branch further, and of each of those, seventy-two thousand smaller ones — in these vyāna
+            moves.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> The Self is in the heart, its hundred and one channels
+            branching into seventy-two thousand each.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The physiological map that later yoga and Āyurveda both inherit, locating the Self at the
+            heart's centre with vyāna moving through the vast network of channels.<span class="comm-src">Source:
+              traditional bhāṣya on Praśna 3.6</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-3-7">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">3.7</span><span
+            class="mantra-key">Through one (channel) upward, udāna leads by merit to a good world, by demerit to an evil
+            one, or by both to the human world.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">अथैकयोर्ध्व उदानः पुण्येन पुण्यं लोकं नयति पापेन पापमुभाभ्यामेव मनुष्यलोकम् ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">athaikayordhva udānaḥ puṇyena puṇyaṁ lokaṁ nayati pāpena pāpam ubhābhyām eva manuṣyalokam ||
+          </p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>ekayā ūrdhve udānaḥ</td>
+              <td>through the one (channel) upward, udāna</td>
+            </tr>
+            <tr>
+              <td>puṇyena puṇyam lokam nayati</td>
+              <td>by merit leads to a meritorious world</td>
+            </tr>
+            <tr>
+              <td>pāpena pāpam, ubhābhyām manuṣya-lokam</td>
+              <td>by demerit to an evil world; by both, to the human world</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">Then, through one (channel) upward, udāna leads, by merit, to a meritorious world; by
+            demerit, to an evil world; and by a mixture of both, to the human world.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> At death, udāna leads according to merit, demerit, or a
+            mix of both, to different worlds.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">Describes udāna's role at death directly — the destination after death is determined by the
+            accumulated character of one's actions.<span class="comm-src">Source: traditional bhāṣya on Praśna
+              3.7</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-3-8">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">3.8</span><span
+            class="mantra-key">The outer sun sustains the inner prāṇa of the eye; earth sustains apāna; space is samāna,
+            wind is vyāna.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">आदित्यो ह वै बाह्यः प्राण उदयत्येष ह्येनं चाक्षुषं प्राणमनुगृह्णानः । पृथिव्यां या देवता सैषा
+            पुरुषस्यापानमवष्टभ्यान्तरा यदाकाशः स समानो वायुर्व्यानः ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">āditya ha vai bāhyaḥ prāṇa udayaty eṣa hy enaṁ cākṣuṣaṁ prāṇam anugṛhṇānaḥ | pṛthivyāṁ yā
+            devatā saiṣā puruṣasyāpānam avaṣṭabhyāntarā yad ākāśaḥ sa samāno vāyur vyānaḥ ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>ādityaḥ ha vai bāhyaḥ prāṇaḥ udayati</td>
+              <td>the outer sun, verily, rises as prāṇa</td>
+            </tr>
+            <tr>
+              <td>cākṣuṣam prāṇam anugṛhṇānaḥ</td>
+              <td>favouring the eye's inner prāṇa</td>
+            </tr>
+            <tr>
+              <td>pṛthivyām devatā puruṣasya apānam avaṣṭabhya, ākāśaḥ samānaḥ, vāyuḥ vyānaḥ</td>
+              <td>the earth-deity sustains apāna, space is samāna, wind is vyāna</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">The outer sun, verily, rises as prāṇa, thereby favouring this (inner) prāṇa of the eye. The
+            deity that is in the earth sustains a person's apāna; space, which is between, is samāna; wind is vyāna.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> The outer sun sustains the eye's prāṇa; earth sustains
+            apāna; space is samāna, wind is vyāna.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">Correlates each of the five inner prāṇas with a corresponding cosmic principle — a
+            microcosm-macrocosm mapping typical of Upaniṣadic physiology.<span class="comm-src">Source: traditional
+              bhāṣya on Praśna 3.8</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-3-9">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">3.9</span><span
+            class="mantra-key">Light is udāna; hence one whose vital heat has subsided is reborn, senses merging into
+            mind.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">तेजो ह वा उदानस्तस्मादुपशान्ततेजाः पुनर्भवमिन्द्रियैर्मनसि सम्पद्यमानैः ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">tejo ha vā udānas tasmād upaśāntatejāḥ punarbhavam indriyair manasi sampadyamānaiḥ ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>tejaḥ ha vai udānaḥ</td>
+              <td>light (heat), verily, is udāna</td>
+            </tr>
+            <tr>
+              <td>upaśānta-tejāḥ punaḥ-bhavam</td>
+              <td>one whose vital heat has subsided, (goes to) rebirth</td>
+            </tr>
+            <tr>
+              <td>indriyaiḥ manasi sampadyamānaiḥ</td>
+              <td>the senses merging into the mind</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">Light (heat), verily, is udāna. Hence one whose vital heat has subsided goes to rebirth,
+            the senses merging into the mind.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> Udāna is light; when vital heat subsides, the senses
+            merge into mind at death, leading to rebirth.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">Describes the physiological mechanism of death directly — the withdrawal of vital heat and
+            the merging of the senses into mind, prior to the soul's onward journey.<span class="comm-src">Source:
+              traditional bhāṣya on Praśna 3.9</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-3-10">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">3.10</span><span
+            class="mantra-key">By whatever the mind dwells on, joined with udāna, prāṇa leads the soul, together with
+            the self, to the world resolved upon.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">यच्चित्तस्तेनैष प्राणमायाति प्राणस्तेजसा युक्तः सहात्मना यथासङ्कल्पितं लोकं नयति ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">yaccittas tenaiṣa prāṇam āyāti prāṇas tejasā yuktaḥ sahātmanā yathāsaṅkalpitaṁ lokaṁ nayati
+            ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>yat-cittaḥ tena eṣaḥ prāṇam āyāti</td>
+              <td>whatever one's mind (dwells on), by that one comes to prāṇa</td>
+            </tr>
+            <tr>
+              <td>prāṇaḥ tejasā yuktaḥ saha ātmanā</td>
+              <td>prāṇa, joined with udāna, together with the (individual) self</td>
+            </tr>
+            <tr>
+              <td>yathā-saṅkalpitam lokam nayati</td>
+              <td>leads to the world as one has resolved (in mind)</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">By whatever the mind dwells on, by that one comes to prāṇa (at death); prāṇa, joined with
+            udāna (heat), together with the individual self, leads one to the world one has resolved upon in mind.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> Prāṇa, joined with udāna and the self, leads one to the
+            world one has resolved upon in mind.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">One's dying thought and lifelong mental resolve directly shapes the destination after death
+            — a teaching echoed at Bhagavad Gītā 8.6.<span class="comm-src">Source: traditional bhāṣya on Praśna 3.10;
+              cf. Bhagavad Gītā 8.6</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-3-11">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">3.11</span><span
+            class="mantra-key">Whoever knows prāṇa thus does not lose his lineage, and becomes immortal.</span><i
+            class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">य एवं विद्वान्प्राणं वेद न हास्य प्रजा हीयतेऽमृतो भवति तदेष श्लोकः ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">ya evaṁ vidvān prāṇaṁ veda na hāsya prajā hīyate'mṛto bhavati tad eṣa ślokaḥ ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>yaḥ evam vidvān prāṇam veda</td>
+              <td>whoever, thus knowing, knows prāṇa</td>
+            </tr>
+            <tr>
+              <td>na hi asya prajā hīyate</td>
+              <td>his line of descendants does not fail</td>
+            </tr>
+            <tr>
+              <td>amṛtaḥ bhavati</td>
+              <td>he becomes immortal</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">Whoever, knowing thus, knows prāṇa — his line of descendants does not fail, and he becomes
+            immortal. On this there is a verse.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> Whoever knows prāṇa thus does not lose his lineage, and
+            becomes immortal.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">States the fruit of this knowledge before the closing summary verse names precisely what was
+            taught.<span class="comm-src">Source: traditional bhāṣya on Praśna 3.11</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-3-12">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">3.12</span><span
+            class="mantra-key">Knowing the origin, coming, station, distribution, and relation of prāṇa to the Self —
+            one attains immortality.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">उत्पत्तिमायतिं स्थानं विभुत्वं चैव पञ्चधा । अध्यात्मं चैव प्राणस्य विज्ञायामृतमश्नुत इति
+            विज्ञायामृतमश्नुत इति ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">utpattim āyatiṁ sthānaṁ vibhutvaṁ caiva pañcadhā | adhyātmaṁ caiva prāṇasya vijñāyāmṛtam
+            aśnuta iti vijñāyāmṛtam aśnuta iti ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>utpattim āyatim sthānam vibhutvam ca pañcadhā</td>
+              <td>origin, coming, station, the fivefold distribution</td>
+            </tr>
+            <tr>
+              <td>adhyātmam ca eva prāṇasya vijñāya</td>
+              <td>and the relation of prāṇa to the inner Self, knowing (all this)</td>
+            </tr>
+            <tr>
+              <td>amṛtam aśnute</td>
+              <td>one attains immortality</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">The origin, the coming, the station, the fivefold distribution, and the relation of prāṇa
+            to the inner Self — knowing this, one attains immortality; knowing this, one attains immortality.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> Knowing the origin, coming, station, and distribution
+            of prāṇa, one attains immortality.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The doubled closing phrase names, point by point, every element of Kauśalya's original
+            six-fold question (3.1), confirming each has now been fully answered.<span class="comm-src">Source:
+              traditional bhāṣya on Praśna 3.12</span></p>
+        </div>
+      </div>
+
+      <h2 class="upd-section-head">Question 4 — Sauryāyaṇī Gārgya <span class="sec-sub">who sleeps, who dreams? — 9
+          mantras</span></h2>
+
+      <div class="mantra highlight" id="mantra-prasna-4-1">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">4.1</span><span
+            class="mantra-key">Who sleeps, who wakes? Which deity dreams? Whose is this bliss? In whom are all
+            established?</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">अथ हैनं सौर्यायणी गार्ग्यः पप्रच्छ । भगवन्नेतस्मिन्पुरुषे के स्वपन्ति क एतस्मिञ्जाग्रति कतर
+            एष देवः स्वप्नान्पश्यति कस्यैतत्सुखं भवति कस्मिन्नु सर्वे संप्रतिष्ठिता भवन्तीति ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">atha hainaṁ sauryāyaṇī gārgyaḥ papraccha | bhagavann etasmin puruṣe ke svapanti ka etasmiñ
+            jāgrati katara eṣa devaḥ svapnān paśyati kasyaitat sukhaṁ bhavati kasminn u sarve sampratiṣṭhitā bhavantīti
+            ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>ke svapanti, kaḥ jāgrati</td>
+              <td>who sleeps, who wakes</td>
+            </tr>
+            <tr>
+              <td>kataraḥ deva svapnān paśyati</td>
+              <td>which deity sees dreams</td>
+            </tr>
+            <tr>
+              <td>kasya etat sukham, kasmin sarve sampratiṣṭhitāḥ</td>
+              <td>whose is this happiness; in whom are all established</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">Then Sauryāyaṇī Gārgya asked him: "Venerable one, in this person, who sleeps, who wakes?
+            Which deity sees dreams? Whose is this happiness (of deep sleep)? In whom are all these established?"</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> Fourth question: who sleeps, who wakes, who dreams, and
+            in whom do all rest?</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">A four-part question on the philosophy of mind, answered through the sunset-rays image and
+            culminating in the "seer, toucher, hearer" definition of verse 9.<span class="comm-src">Source: traditional
+              bhāṣya on Praśna 4.1</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-4-2">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">4.2</span><span
+            class="mantra-key">As the sun's rays gather into its disc at sunset and stream out at dawn, all the senses
+            become one in the mind during sleep.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">तस्मै स होवाच । यथा गार्ग्य मरीचयोऽर्कस्यास्तं गच्छतः सर्वाः एतस्मिन्तेजोमण्डल एकीभवन्ति ताः
+            पुनः पुनरुदयतः प्रचरन्त्येवं ह वै तत्सर्वं परे देवे मनस्येकीभवति तेन तर्ह्येष पुरुषो न शृणोति न पश्यति न
+            जिघ्रति न रसयते न स्पृशते नाभिवदते नादत्ते नानन्दयते न विसृजते नेयायते स्वपितीत्याचक्षते ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">tasmai sa hovāca | yathā gārgya marīcayo'rkasyāstaṁ gacchataḥ sarvāḥ etasmin tejomaṇḍala
+            ekībhavanti tāḥ punaḥ punar udayataḥ pracarantyevaṁ ha vai tat sarvaṁ pare deve manasy ekībhavati tena
+            tarhyeṣa puruṣo na śṛṇoti na paśyati na jighrati na rasayate na spṛśate nābhivadate nādatte nānandayate na
+            visṛjate neyāyate svapitītyācakṣate ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>marīcayaḥ arkasya astam gacchataḥ tejo-maṇḍale ekī-bhavanti</td>
+              <td>the sun's rays, at his setting, become one in that orb of light</td>
+            </tr>
+            <tr>
+              <td>udayataḥ pracaranti</td>
+              <td>and stream out again at his rising</td>
+            </tr>
+            <tr>
+              <td>tat sarvam pare deve manasi ekī-bhavati</td>
+              <td>so all this becomes one in the highest deity, mind</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">He said to him: "As, Gārgya, the sun's rays, at his setting, all become one in that orb of
+            light, and stream out again as he rises — so all this (the senses) becomes one in the highest deity, mind.
+            Hence at that time this person neither hears, sees, smells, tastes, touches, speaks, grasps, enjoys,
+            excretes, nor moves. 'One sleeps,' they say."</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> As the sun's rays gather at sunset and stream out at
+            dawn, so all the senses become one in mind during sleep.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">One of the most vivid images in the Upaniṣads for the physiology of sleep — the senses do
+            not vanish but withdraw into their source, exactly as light withdraws into the solar disc.<span
+              class="comm-src">Source: traditional bhāṣya on Praśna 4.2</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-4-3">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">4.3</span><span
+            class="mantra-key">The fires of prāṇa keep watch even in sleep — apāna as the household fire, vyāna as the
+            southern fire, prāṇa as the offering fire.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">प्राणाग्नय एवैतस्मिन्पुरे जाग्रति । गार्हपत्यो ह वा एषोऽपानो व्यानोऽन्वाहार्यपचनो
+            यद्गार्हपत्यात्प्रणीयते प्रणयनादाहवनीयः प्राणः ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">prāṇāgnaya evaitasmin pure jāgrati | gārhapatyo ha vā eṣo'pāno vyāno'nvāhāryapacano yad
+            gārhapatyāt praṇīyate praṇayanād āhavanīyaḥ prāṇaḥ ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>prāṇa-agnayaḥ eva etasmin pure jāgrati</td>
+              <td>the fires of prāṇa alone keep watch in this city (the body)</td>
+            </tr>
+            <tr>
+              <td>gārhapatyaḥ eṣaḥ apānaḥ</td>
+              <td>apāna is the household fire</td>
+            </tr>
+            <tr>
+              <td>vyānaḥ anvāhārya-pacanaḥ, praṇīyate āhavanīyaḥ prāṇaḥ</td>
+              <td>vyāna is the southern fire; prāṇa, led forth, is the offering fire</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">The fires of prāṇa alone keep watch in this city (the body), even in sleep: apāna is verily
+            the household fire (gārhapatya); vyāna, the southern fire (anvāhārya-pacana); and prāṇa — being led forth
+            from the household fire — is the offering-fire (āhavanīya).</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> The fires of prāṇa keep watch even in sleep — the body
+            as a living Vedic altar.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">Even in unconsciousness, the sacrificial fires of embodiment never actually go out — one
+            more instance of the Upaniṣads reading the body as a Vedic altar in continuous, if unwitnessed,
+            operation.<span class="comm-src">Source: traditional bhāṣya on Praśna 4.3</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-4-4">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">4.4</span><span
+            class="mantra-key">Samāna is so named because it carries the in-breath and out-breath evenly, like
+            oblations; the mind is the sacrificer.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">यदुच्छ्वासनिःश्वासावेतावाहुतीसमौ नयतीत्युदानस्तस्मादुदानश्चेदग्निहोत्रस्य नेता
+            प्रत्यहमहरहर्यजते चापि विशेषेण चतुर्थमग्निहोत्रम् ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">yad ucchvāsa-niḥśvāsāv etāv āhutī-samau nayatīty udānas tasmād udānaś ced agnihotrasya netā
+            pratyaham ahar-ahar yajate cāpi viśeṣeṇa caturtham agnihotram ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>ucchvāsa-niḥśvāsau āhutī-samau nayati iti udānaḥ</td>
+              <td>udāna is so named because it carries the in- and out-breaths evenly, like paired oblations</td>
+            </tr>
+            <tr>
+              <td>agnihotrasya netā</td>
+              <td>the leader of the fire-oblation</td>
+            </tr>
+            <tr>
+              <td>caturtham agnihotram</td>
+              <td>the fourth (subtle) fire-oblation</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">Because it carries the in-breath and out-breath evenly, like paired oblations, (this
+            breath) is called udāna. Udāna, verily, is the leader of the (inner) fire-oblation, performed day after day;
+            this is, in a special sense, the fourth fire-oblation.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> Breath itself is described as a continuous, unseen
+            fire-oblation performed day after day.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">This verse is among the most technical in the Upaniṣad, correlating the mechanics of
+            breathing directly with the structure of the agnihotra fire-ritual; commentators note some variation in how
+            its clauses are parsed across manuscript traditions.<span class="comm-src">Source: traditional bhāṣya on
+              Praśna 4.4; text and division vary slightly across recensions</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-4-5">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">4.5</span><span
+            class="mantra-key">The deity of mind is the enjoyer, prāṇa presents the food; the fruit of this sacrifice is
+            dream.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">यो वैतां देवतां जागरयति स ऋत्विक् स यजमानः स फलेन योजयति ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">yo vaitāṁ devatāṁ jāgarayati sa ṛtvik sa yajamānaḥ sa phalena yojayati ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>yaḥ etām devatām jāgarayati</td>
+              <td>whoever keeps this deity (mind) wakeful</td>
+            </tr>
+            <tr>
+              <td>saḥ ṛtvik saḥ yajamānaḥ</td>
+              <td>he is the officiating priest, he the sacrificer</td>
+            </tr>
+            <tr>
+              <td>saḥ phalena yojayati</td>
+              <td>he joins (the rite) with its fruit</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">Whoever keeps this deity (the mind) wakeful (even in sleep, as dream) is himself the
+            officiating priest and the sacrificer; he joins the rite with its (dream-)fruit.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> The mind, kept wakeful in sleep, is both priest and
+            sacrificer; its fruit is dream.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">Extends the sacrificial imagery of 4.3–4 to dream itself, describing the dreaming mind as
+            simultaneously performer and recipient of its own nightly rite.<span class="comm-src">Source: traditional
+              bhāṣya on Praśna 4.5</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-4-6">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">4.6</span><span
+            class="mantra-key">Where the sleeper desires no desire and sees no dream, that is deep sleep; there prāṇa
+            alone, with its fires, protects the greater city of the body.</span><i
+            class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">यत्र स सुप्तो न कञ्चन कामं कामयते न कञ्चन स्वप्नं पश्यति तदस्मिञ्शरीरे भवति । तदेतद्देव
+            प्राणएव सर्वं तद्रक्षति सम्पन्नो भवति ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">yatra sa supto na kañcana kāmaṁ kāmayate na kañcana svapnaṁ paśyati tad asmiñ śarīre bhavati
+            | tad etad deva prāṇa eva sarvaṁ tad rakṣati sampanno bhavati ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>yatra saḥ suptaḥ na kañcana kāmam kāmayate</td>
+              <td>where the sleeper desires no desire whatever</td>
+            </tr>
+            <tr>
+              <td>na kañcana svapnam paśyati</td>
+              <td>and sees no dream whatever</td>
+            </tr>
+            <tr>
+              <td>prāṇaḥ eva sarvam tat rakṣati</td>
+              <td>prāṇa alone protects all of this</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">Where the sleeper desires no desire whatever and sees no dream whatever — that occurs in
+            this body. There, this deity, prāṇa alone, protects all; one becomes fully composed.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> Where the sleeper desires and dreams nothing, prāṇa
+            alone protects the whole city of the body.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The phenomenology of deep sleep described here matches Māṇḍūkya 1.5 almost verbatim — a
+            shared vocabulary for suṣupti across independent Upaniṣadic texts, both texts describing the same state
+            through nearly identical language.<span class="comm-src">Source: traditional bhāṣya on Praśna 4.6; cf.
+              Māṇḍūkya 5</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-4-7">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">4.7</span><span
+            class="mantra-key">As birds return to their tree at night, all these return to the supreme Self.</span><i
+            class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">तद्यथा सोम्येमा वयांसि वासोवृक्षं संप्रतिष्ठन्ते । एवꣳ ह वै तत्सर्वं पर आत्मनि संप्रतिष्ठते ॥
+          </p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">tad yathā somyemā vayāṁsi vāsovṛkṣaṁ sampratiṣṭhante | evaṁ ha vai tat sarvaṁ para ātmani
+            sampratiṣṭhate ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>yathā imāḥ vayāṁsi vāso-vṛkṣam sampratiṣṭhante</td>
+              <td>as these birds settle upon their roosting-tree</td>
+            </tr>
+            <tr>
+              <td>evam tat sarvam pare ātmani sampratiṣṭhate</td>
+              <td>so all this rests in the supreme Self</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">As, dear one, these birds resort to a tree for roosting, so, verily, all this rests in the
+            supreme Self.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> As birds return to their roosting-tree, all the senses
+            return to rest in the supreme Self.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">A gentle, natural image for the nightly return of all faculties to their source — echoing
+            the bird-imagery found in the Muṇḍaka's "two birds" teaching, here applied to sleep rather than
+            jīva/Ātman.<span class="comm-src">Source: traditional bhāṣya on Praśna 4.7</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-4-8">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">4.8</span><span
+            class="mantra-key">Earth and its subtle essence, water and its essence, all the way to mind and its essence
+            — all rest in the intelligent Self.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">पृथिवी च पृथिवीमात्रा चापश्चापोमात्रा च तेजश्च तेजोमात्रा च वायुश्च वायुमात्रा
+            चाकाशश्चाकाशमात्रा च चक्षुश्च द्रष्टव्यं च श्रोत्रं च श्रोतव्यं च घ्राणं च घ्रातव्यं च रसश्च रसयितव्यं च
+            त्वक् च स्पर्शयितव्यं च वाक्च वक्तव्यं च हस्तौ चादातव्यं चोपस्थश्चानन्दयितव्यं च पायुश्च विसर्जयितव्यं च
+            पादौ च गन्तव्यं च मनश्च मन्तव्यं च बुद्धिश्च बोद्धव्यं चाहङ्कारश्चाहङ्कर्तव्यं च चित्तं च चेतयितव्यं च
+            तेजश्च विद्योतयितव्यं च प्राणश्च विधारयितव्यं च ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">pṛthivī ca pṛthivīmātrā cāpaś cāpomātrā ca tejaś ca tejomātrā ca vāyuś ca vāyumātrā cākāśaś
+            cākāśamātrā ca cakṣuś ca draṣṭavyaṁ ca śrotraṁ ca śrotavyaṁ ca ghrāṇaṁ ca ghrātavyaṁ ca rasaś ca
+            rasayitavyaṁ ca tvak ca sparśayitavyaṁ ca vāk ca vaktavyaṁ ca hastau cādātavyaṁ copasthaś cānandayitavyaṁ ca
+            pāyuś ca visarjayitavyaṁ ca pādau ca gantavyaṁ ca manaś ca mantavyaṁ ca buddhiś ca boddhavyaṁ cāhaṅkāraś
+            cāhaṅkartavyaṁ ca cittaṁ ca cetayitavyaṁ ca tejaś ca vidyotayitavyaṁ ca prāṇaś ca vidhārayitavyaṁ ca ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>pṛthivī ca pṛthivī-mātrā ca</td>
+              <td>earth and its subtle essence</td>
+            </tr>
+            <tr>
+              <td>cakṣuḥ ca draṣṭavyam ca, śrotram ca śrotavyam ca</td>
+              <td>the eye and what is to be seen, the ear and what is to be heard</td>
+            </tr>
+            <tr>
+              <td>manaḥ ca mantavyam ca, buddhiḥ ca boddhavyam ca</td>
+              <td>mind and what is to be thought, intellect and what is to be understood</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">Earth and the subtle essence of earth, water and its essence, light and its essence, wind
+            and its essence, space and its essence; the eye and what is to be seen, the ear and what is to be heard, the
+            nose and what is to be smelled, taste and what is to be tasted, skin and what is to be touched, speech and
+            what is to be spoken, the hands and what is to be grasped, the organ of generation and what is to be
+            enjoyed, the organ of excretion and what is to be excreted, the feet and where they are to go, mind and what
+            is to be thought, intellect and what is to be understood, egoism and what is to be egoistically claimed, the
+            mind-stuff (citta) and what is to be minded, light and what is to be illumined, prāṇa and what is to be
+            sustained by it.</td>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> Every element and organ, together with its
+            corresponding object, is enumerated as resting in the Self.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">An exhaustive inventory-verse, cataloguing the entire instrument of experience — the five
+            elements with their subtle essences, the ten organs with their objects, and the four inner faculties (manas,
+            buddhi, ahaṅkāra, citta) — as a single preparation for the concluding definition of verse 9.<span
+              class="comm-src">Source: traditional bhāṣya on Praśna 4.8</span></p>
+        </div>
+      </div>
+
+      <div class="mantra highlight" id="mantra-prasna-4-9">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">4.9</span><span
+            class="mantra-key">This Person — seer, toucher, hearer, smeller, taster, thinker, understander, doer, the
+            intelligent self — rests in the supreme, imperishable Self.</span><i
+            class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">एष हि द्रष्टा स्प्रष्टा श्रोता घ्राता रसयिता मन्ता बोद्धा कर्ता विज्ञानात्मा पुरुषः स
+            परेऽक्षर आत्मनि सम्प्रतिष्ठते ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">eṣa hi draṣṭā spraṣṭā śrotā ghrātā rasayitā mantā boddhā kartā vijñānātmā puruṣaḥ sa pare
+            'kṣara ātmani sampratiṣṭhate ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>eṣaḥ draṣṭā spraṣṭā śrotā ghrātā rasayitā</td>
+              <td>this (Person is) the seer, toucher, hearer, smeller, taster</td>
+            </tr>
+            <tr>
+              <td>mantā boddhā kartā vijñāna-ātmā puruṣaḥ</td>
+              <td>the thinker, understander, doer, the intelligent self, the Person</td>
+            </tr>
+            <tr>
+              <td>saḥ pare akṣare ātmani sampratiṣṭhate</td>
+              <td>rests in the supreme, imperishable Self</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">This Person — the seer, toucher, hearer, smeller, taster, thinker, understander, doer, the
+            intelligent self — rests finally in the supreme, imperishable Self.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> The Person who sees, touches, hears, thinks, and acts
+            rests, finally, in the supreme, imperishable Self.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The mirror-image of Kena's "ear of the ear": here the same point is made by listing every
+            act of knowing (seeing, touching, hearing…) and declaring their single common agent, then showing that agent
+            itself has a further resting place — the akṣara, the imperishable, beyond even the knower-function. A
+            textbook example of an indicative (rather than direct) definition of the Self.<span class="comm-src">Source:
+              traditional bhāṣya on Praśna 4.9; cf. Kena 1.2</span></p>
+        </div>
+      </div>
+
+      <h2 class="upd-section-head">Question 5 — Śaibya Satyakāma <span class="sec-sub">what does meditation on Om win? —
+          7 mantras</span></h2>
+
+      <div class="mantra highlight" id="mantra-prasna-5-1">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">5.1</span><span
+            class="mantra-key">Satyakāma asks: what world does one win who meditates on Om until the moment of
+            death?</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">अथ हैनꣳ शैब्यः सत्यकामः पप्रच्छ । स यो ह वै तद्भगवन्मनुष्येषु प्रायणान्तमोंकारमभिध्यायीत कतमं
+            वाव स तेन लोकं जयतीति ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">atha hainaṁ śaibyaḥ satyakāmaḥ papraccha | sa yo ha vai tad bhagavan manuṣyeṣu prāyaṇāntam
+            oṁkāram abhidhyāyīta katamaṁ vāva sa tena lokaṁ jayatīti ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>yaḥ manuṣyeṣu prāyaṇa-antam oṁkāram abhidhyāyīta</td>
+              <td>whoever among men meditates on Om until the moment of death</td>
+            </tr>
+            <tr>
+              <td>katamam vāva saḥ tena lokam jayati</td>
+              <td>what world indeed does he win by that</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">Then Śaibya Satyakāma asked him: "He, venerable one, who among men should meditate on the
+            syllable Om until the moment of death — what world indeed does he win by that?"</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> Fifth question: what world does one win by meditating
+            on Om until death?</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">Sets up the graded answer of verses 3–5, corresponding directly to the Māṇḍūkya's own
+            three-mātrā scheme for Om.<span class="comm-src">Source: traditional bhāṣya on Praśna 5.1</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-5-2">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">5.2</span><span
+            class="mantra-key">Om is both the higher and the lower Brahman; the knower, by this very support, attains to
+            one or the other.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">तस्मै स होवाच । एतद्वै सत्यकाम परं चापरं च ब्रह्म
+            यदोंकारस्तस्माद्विद्वानेतेनैवायतनेनैकतरमन्वेति ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">tasmai sa hovāca | etad vai satyakāma paraṁ cāparaṁ ca brahma yad oṁkāras tasmād vidvān
+            etenaivāyatanenaikataram anveti ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>etat vai param ca aparam ca brahma</td>
+              <td>this is verily both the higher and the lower Brahman</td>
+            </tr>
+            <tr>
+              <td>yat oṁkāraḥ</td>
+              <td>namely Om</td>
+            </tr>
+            <tr>
+              <td>vidvān etena āyatanena ekataram anveti</td>
+              <td>the knower, by this very support, attains to one or the other</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">He said to him: "This, Satyakāma, is verily both the higher and the lower Brahman — namely
+            Om. Hence the knower, by this very support, attains to one or the other."</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> Om is both the higher and lower Brahman; through it,
+            one attains one or the other.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">States the general principle before the specific fruits of one, two, and three-mātra
+            meditation are detailed in the following verses.<span class="comm-src">Source: traditional bhāṣya on Praśna
+              5.2</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-5-3">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">5.3</span><span
+            class="mantra-key">Meditating on Om as one mātra, one is quickly born again into a human birth, experiencing
+            greatness through austerity and faith.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">स यदेकमात्रमभिध्यायीत स तेनैव संवेदितस्तूर्णमेव जगत्यामभिसंपद्यते तमृचो मनुष्यलोकमुपनयन्ते स
+            तत्र तपसा ब्रह्मचर्येण श्रद्धया संपन्नो महिमानमनुभवति ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">sa yad ekamātram abhidhyāyīta sa tenaiva saṁveditas tūrṇam eva jagatyām abhisaṁpadyate tam
+            ṛco manuṣyalokam upanayante sa tatra tapasā brahmacaryeṇa śraddhayā saṁpanno mahimānam anubhavati ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>ekamātram abhidhyāyīta</td>
+              <td>meditates on the one-mātra (letter a)</td>
+            </tr>
+            <tr>
+              <td>tūrṇam eva jagatyām abhisaṁpadyate</td>
+              <td>quickly comes to be born again in this world</td>
+            </tr>
+            <tr>
+              <td>ṛcaḥ manuṣya-lokam upanayante</td>
+              <td>the Ṛg-verses lead him to the human world</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">If he meditates on the one mātra (alone), being instructed by that alone, he quickly comes
+            to be born again in this world. The Ṛg-verses lead him to the human world; there, endowed with austerity,
+            chastity, and faith, he experiences greatness.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> Meditating on Om's single mātra brings quick rebirth as
+            a human, experiencing greatness — but returning.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The first, most limited grade of the three-fold meditation, corresponding to the letter "a"
+            of Om, and the waking state of Vaiśvānara in the Māṇḍūkya's own scheme.<span class="comm-src">Source:
+              traditional bhāṣya on Praśna 5.3; cf. Māṇḍūkya 9</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-5-4">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">5.4</span><span
+            class="mantra-key">Meditating with two mātras, one attains the mind, is led by the Yajus to the lunar world,
+            and returns.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">अथ यदि द्विमात्रेण मनसि संपद्यते सोऽन्तरिक्षं यजुर्भिरुन्नीयते सोमलोकम् । स सोमलोके
+            विभूतिमनुभूय पुनरावर्तते ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">atha yadi dvimātreṇa manasi saṁpadyate so'ntarikṣaṁ yajurbhir unnīyate somalokam | sa
+            somaloke vibhūtim anubhūya punarāvartate ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>dvi-mātreṇa manasi saṁpadyate</td>
+              <td>with two mātras (a-u), one attains the mind</td>
+            </tr>
+            <tr>
+              <td>antarikṣam yajurbhiḥ unnīyate soma-lokam</td>
+              <td>is led by the Yajus-verses to mid-air, the world of the moon</td>
+            </tr>
+            <tr>
+              <td>punaḥ āvartate</td>
+              <td>returns again</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">But if he attains to the mind by the two mātras (a-u), he is led by the Yajus-verses to
+            mid-air, to the world of the moon. Having experienced glory in the lunar world, he returns again.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> Meditating with two mātras leads to the moon-world,
+            glory experienced, but return follows.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The second, intermediate grade, corresponding to Taijasa, the dream-state, in the Māṇḍūkya's
+            scheme — subtler than the first, still temporary.<span class="comm-src">Source: traditional bhāṣya on Praśna
+              5.4; cf. Māṇḍūkya 10</span></p>
+        </div>
+      </div>
+
+      <div class="mantra highlight" id="mantra-prasna-5-5">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">5.5</span><span
+            class="mantra-key">Meditating on Om's three mātras complete, one becomes one with the light in the sun,
+            freed from evil, and is led to the world of Brahman.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">यः पुनरेतं त्रिमात्रेणोमित्येतेनैवाक्षरेण परं पुरुषमभिध्यायीत स तेजसि सूर्ये सम्पन्नः । यथा
+            पादोदरस्त्वचा विनिर्मुच्यत एवꣳ ह वै स पाप्मना विनिर्मुक्तः स सामभिरुन्नीयते ब्रह्मलोकम् । स
+            एतस्माज्जीवघनात्परात्परं पुरिशयं पुरुषमीक्षते । तदेतौ श्लोकौ भवतः ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">yaḥ punar etaṁ trimātreṇom ity etenaivākṣareṇa paraṁ puruṣam abhidhyāyīta sa tejasi sūrye
+            sampannaḥ | yathā pādodaras tvacā vinirmucyata evaṁ ha vai sa pāpmanā vinirmuktaḥ sa sāmabhir unnīyate
+            brahmalokam | sa etasmāj jīvaghanāt parāt paraṁ puriśayaṁ puruṣam īkṣate | tad etau ślokau bhavataḥ ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>tri-mātreṇa om ity etena akṣareṇa param puruṣam abhidhyāyīta</td>
+              <td>meditates on the supreme Person with the three-mātra syllable Om</td>
+            </tr>
+            <tr>
+              <td>tejasi sūrye sampannaḥ</td>
+              <td>becomes one with the light in the sun</td>
+            </tr>
+            <tr>
+              <td>yathā pāda-udaraḥ tvacā vinirmucyate, pāpmanā vinirmuktaḥ</td>
+              <td>as a snake is freed from its slough, freed from evil</td>
+            </tr>
+            <tr>
+              <td>sāmabhiḥ unnīyate brahma-lokam</td>
+              <td>led by the Sāma-verses to the world of Brahman</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">But whoever meditates on the supreme Person with this very syllable Om, as three complete
+            mātras, becomes one with the light, in the sun. As a snake is freed from its slough, so he is freed from
+            evil; he is led up by the Sāma-verses to the world of Brahman. From there, higher than the aggregate of
+            life, he beholds the Person dwelling in the city (of the heart). On this there are two verses.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> Meditating on Om's three complete mātras leads, freed
+            from evil, to the world of Brahman itself.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The teaching mirrors the Māṇḍūkya's own three-mātra scheme exactly: partial meditation on Om
+            (one or two of its sounds) yields correspondingly partial, temporary results; only the complete three-mātra
+            meditation reaches Brahmaloka. The image of shedding a snake's slough for freedom from evil is unique to
+            this passage among the principal Upaniṣads.<span class="comm-src">Source: traditional bhāṣya on Praśna 5.5;
+              cf. Māṇḍūkya 11–12</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-5-6">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">5.6</span><span
+            class="mantra-key">The three mātras, joined separately, are bound up with death — but rightly used together,
+            the knower is not shaken.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">तिस्रो मात्रा मृत्युमत्यः प्रयुक्ता अन्योन्यसक्ताः अनविप्रयुक्ताः । क्रियासु
+            बाह्याभ्यन्तरमध्यमासु सम्यक्प्रयुक्तासु न कम्पते ज्ञः ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">tisro mātrā mṛtyumatyaḥ prayuktā anyonyasaktāḥ anaviprayuktāḥ | kriyāsu
+            bāhyābhyantaramadhyamāsu samyakprayuktāsu na kampate jñaḥ ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>tisraḥ mātrāḥ mṛtyu-matyaḥ prayuktāḥ</td>
+              <td>the three mātras, used separately, are bound up with death</td>
+            </tr>
+            <tr>
+              <td>anyonya-saktāḥ anaviprayuktāḥ</td>
+              <td>mutually connected, not disjoined</td>
+            </tr>
+            <tr>
+              <td>kriyāsu samyak-prayuktāsu na kampate jñaḥ</td>
+              <td>rightly applied in outer, inner, and middle rites, the knower is not shaken</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">The three mātras, used separately, are bound up with death; but mutually connected, not
+            disjoined, and rightly applied in the outer, inner, and middle activities, the knower is not shaken.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> The three mātras used separately are bound up with
+            death; united and rightly applied, the knower is unshaken.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">Clarifies why partial meditations (verses 3–4) return, while the complete meditation (verse
+            5) does not — completeness of practice, not mere effort, determines the outcome.<span
+              class="comm-src">Source: traditional bhāṣya on Praśna 5.6</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-5-7">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">5.7</span><span
+            class="mantra-key">By the Ṛg one attains this world, by the Yajus the middle region, by the Sāman what the
+            seers know — through Om alone one attains the tranquil, deathless, fearless, supreme.</span><i
+            class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">ऋग्भिरेतं यजुर्भिरन्तरिक्षꣳ सामभिर्यत्तत्कवयो वेदयन्ते । तमोंकारेणैवायतनेनान्वेति
+            विद्वान्यत्तच्छान्तमजरममृतमभयं परं चेति ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">ṛgbhir etaṁ yajurbhir antarikṣaṁ sāmabhir yat tat kavayo vedayante | tam
+            oṁkāreṇaivāyatanenānveti vidvān yat tac chāntam ajaram amṛtam abhayaṁ paraṁ ceti ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>ṛgbhiḥ etam, yajurbhiḥ antarikṣam, sāmabhiḥ yat kavayaḥ vedayante</td>
+              <td>by the Ṛg this (world), by the Yajus mid-air, by the Sāma what the seers know</td>
+            </tr>
+            <tr>
+              <td>oṁkāreṇa eva āyatanena anveti vidvān</td>
+              <td>by the support of Om alone the knower attains</td>
+            </tr>
+            <tr>
+              <td>śāntam ajaram amṛtam abhayam param</td>
+              <td>the tranquil, unaging, deathless, fearless, supreme</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">By the Ṛg-verses one attains this (human) world; by the Yajus, the mid-region; by the
+            Sāma-verses, that which the seers know. The knower attains through the very support of Om that which is
+            tranquil, unaging, deathless, fearless, and supreme.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> Through Om alone the knower attains the tranquil,
+            deathless, fearless, supreme.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">Closes the fifth question by mapping each of the three Vedas onto one of the three grades of
+            attainment, with Om as the single unifying support running through all of them.<span
+              class="comm-src">Source: traditional bhāṣya on Praśna 5.7</span></p>
+        </div>
+      </div>
+
+      <h2 class="upd-section-head">Question 6 — Sukeśā Bhāradvāja <span class="sec-sub">who is the sixteen-part Person?
+          — 9 mantras</span></h2>
+
+      <div class="mantra highlight" id="mantra-prasna-6-1">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">6.1</span><span
+            class="mantra-key">Prince Hiraṇyanābha once asked Sukeśā this very question; unable to answer, he brings it
+            to Pippalāda.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">अथ हैनं सुकेशा भारद्वाजः पप्रच्छ । भगवन्हिरण्यनाभः कौसल्यो राजपुत्रो मामुपेत्यैतं
+            प्रश्नमपृच्छत षोडशकलं भारद्वाज पुरुषं वेत्थ तमहं कुमारमब्रुवं नाहमिमं वेद यद्यहमिमामविद्यां कथं ते वक्ष्यामि
+            सर्वं ह ते तद्वक्ष्यत इति ; स तूष्णीं रथमारुहय प्रयातस्तं त्वा पृच्छामि कतमः स पुरुष इति ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">atha hainaṁ sukeśā bhāradvājaḥ papraccha | bhagavan hiraṇyanābhaḥ kausalyo rājaputro mām
+            upetyaitaṁ praśnam apṛcchata ṣoḍaśakalaṁ bhāradvāja puruṣaṁ vettha tam aham kumāram abruvaṁ nāham imaṁ veda
+            yady aham imām avidyāṁ kathaṁ te vakṣyāmi sarvaṁ ha te tad vakṣyata iti; sa tūṣṇīṁ ratham āruhya prayātas
+            taṁ tvā pṛcchāmi katamaḥ sa puruṣa iti ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>ṣoḍaśa-kalam puruṣam vettha</td>
+              <td>do you know the sixteen-part Person?</td>
+            </tr>
+            <tr>
+              <td>na aham imam veda</td>
+              <td>I do not know this</td>
+            </tr>
+            <tr>
+              <td>katamaḥ saḥ puruṣaḥ iti</td>
+              <td>I ask you: who indeed is that Person?</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">Then Sukeśā Bhāradvāja asked him: "Venerable one, Prince Hiraṇyanābha of Kosala once came
+            to me and asked this question: 'Bhāradvāja, do you know the sixteen-part Person?' I said to that youth: 'I
+            do not know this. If I knew it, how should I not tell you? Whoever speaks falsely withers at the root.' He
+            then silently mounted his chariot and departed. I now ask you: who indeed is that Person?"</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> Sixth question, brought secondhand: who is the
+            sixteen-part Person?</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">Uniquely among the six questions, this one arrives already once refused — Sukeśā's honest
+            admission of not knowing, rather than a false answer, is itself presented as praiseworthy conduct.<span
+              class="comm-src">Source: traditional bhāṣya on Praśna 6.1</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-6-2">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">6.2</span><span
+            class="mantra-key">Right here, within the body, is that Person in whom these sixteen parts arise.</span><i
+            class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">तस्मै स होवाचेहैवान्तः शरीरे सोम्य स पुरुषो यस्मिन्नेताः षोडश कलाः प्रभवन्तीति ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">tasmai sa hovācehaivāntaḥ śarīre somya sa puruṣo yasminn etāḥ ṣoḍaśa kalāḥ prabhavantīti ||
+          </p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>iha eva antaḥ śarīre</td>
+              <td>right here, within the body</td>
+            </tr>
+            <tr>
+              <td>saḥ puruṣaḥ yasmin etāḥ ṣoḍaśa kalāḥ prabhavanti</td>
+              <td>is that Person in whom these sixteen parts arise</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">He said to him: "Right here, within the body, dear one, is that Person in whom these
+            sixteen parts arise."</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> Right here, within the body, is the Person in whom the
+            sixteen parts arise.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The direct answer given first, before the account of how the sixteen kalās arose in the
+            beginning (verses 3–4).<span class="comm-src">Source: traditional bhāṣya on Praśna 6.2</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-6-3">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">6.3</span><span
+            class="mantra-key">He reflected: on whose departure shall I be said to have departed? On whose remaining
+            shall I remain?</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">स ईक्षां चक्रे । कस्मिन्नहमुत्क्रान्त उत्क्रान्तो भविष्यामि कस्मिन्वा प्रतिष्ठिते
+            प्रतिष्ठास्यामीति ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">sa īkṣāṁ cakre | kasminn aham utkrānta utkrānto bhaviṣyāmi kasmin vā pratiṣṭhite
+            pratiṣṭhāsyāmīti ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>saḥ īkṣām cakre</td>
+              <td>he (the primordial Person) reflected</td>
+            </tr>
+            <tr>
+              <td>kasmin aham utkrānte utkrāntaḥ bhaviṣyāmi</td>
+              <td>on whose departure shall I be said to have departed</td>
+            </tr>
+            <tr>
+              <td>kasmin vā pratiṣṭhite pratiṣṭhāsyāmi</td>
+              <td>on whose remaining shall I remain</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">He reflected: "On whose departure shall I be said to have departed? On whose remaining
+            shall I be said to remain?"</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> The primordial Person reflects on which principle's
+            departure or remaining defines his own.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">A striking act of self-inquiry attributed to the primordial Person himself, prior even to
+            creation — the answer, prāṇa, is created first in the very next verse.<span class="comm-src">Source:
+              traditional bhāṣya on Praśna 6.3</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-6-4">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">6.4</span><span
+            class="mantra-key">He created prāṇa; from prāṇa, faith, the elements, senses, mind, food, and, in due
+            course, name.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">स प्राणमसृजत प्राणाच्छ्रद्धां खं वायुर्ज्योतिरापः पृथिवीन्द्रियं मनोऽन्नमन्नाद्वीर्यं तपो
+            मन्त्राः कर्मलोका लोकेषु च नाम च ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">sa prāṇam asṛjata prāṇāc chraddhāṁ khaṁ vāyur jyotir āpaḥ pṛthivīndriyaṁ mano'nnam annād
+            vīryaṁ tapo mantrāḥ karmalokā lokeṣu ca nāma ca ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>saḥ prāṇam asṛjata</td>
+              <td>he created prāṇa</td>
+            </tr>
+            <tr>
+              <td>prāṇāt śraddhām, kham, vāyuḥ, jyotiḥ, āpaḥ, pṛthivī</td>
+              <td>from prāṇa, faith, space, wind, light, water, earth</td>
+            </tr>
+            <tr>
+              <td>indriyam manaḥ annam, annāt vīryam tapaḥ mantrāḥ karma lokāḥ, lokeṣu nāma ca</td>
+              <td>the senses, mind, food; from food, vigour, austerity, hymns, action, the worlds; and in the worlds,
+                name</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">He created prāṇa; from prāṇa, faith; then space, wind, light, water, earth, the senses,
+            mind, food; from food, vigour, austerity, the sacred hymns, ritual action, the worlds; and, in the worlds,
+            name.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> The sixteen kalās arise in sequence — from prāṇa to
+            faith, the elements, senses, mind, food, and finally name.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">An inventory that runs from the subtlest principle to the most concrete social fact — a
+            person's name — encompassing nearly the whole of ordinary human existence in sixteen items.<span
+              class="comm-src">Source: traditional bhāṣya on Praśna 6.4</span></p>
+        </div>
+      </div>
+
+      <div class="mantra highlight" id="mantra-prasna-6-5">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">6.5</span><span
+            class="mantra-key">As rivers flowing to the sea lose name and form, becoming simply "sea," so the sixteen
+            parts, reaching the Person, become simply "Person" — partless, immortal.</span><i
+            class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">स यथेमा नद्यः स्यन्दमानाः समुद्रायणाः समुद्रं प्राप्यास्तं गच्छन्ति भिद्येते तासां नामरूपे
+            समुद्र इत्येवं प्रोच्यते । एवमेवास्य परिद्रष्टुरिमाः षोडश कलाः पुरुषायणाः पुरुषं प्राप्यास्तं गच्छन्ति
+            भिद्येते चासां नामरूपे पुरुष इत्येवं प्रोच्यते स एषोऽकलोऽमृतो भवति तदेष श्लोकः ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">sa yathemā nadyaḥ syandamānāḥ samudrāyaṇāḥ samudraṁ prāpyāstaṁ gacchanti bhidyete tāsāṁ
+            nāmarūpe samudra ity evaṁ procyate | evam evāsya paridraṣṭur imāḥ ṣoḍaśa kalāḥ puruṣāyaṇāḥ puruṣaṁ
+            prāpyāstaṁ gacchanti bhidyete cāsāṁ nāmarūpe puruṣa ity evaṁ procyate sa eṣo'kalo'mṛto bhavati tad eṣa
+            ślokaḥ ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>yathā nadyaḥ syandamānāḥ samudrāyaṇāḥ samudram prāpya astam gacchanti</td>
+              <td>as rivers flowing to the sea disappear on reaching it</td>
+            </tr>
+            <tr>
+              <td>bhidyete tāsām nāma-rūpe</td>
+              <td>their name and form dissolve</td>
+            </tr>
+            <tr>
+              <td>ṣoḍaśa kalāḥ puruṣāyaṇāḥ puruṣam prāpya astam gacchanti, akalaḥ amṛtaḥ bhavati</td>
+              <td>the sixteen parts, reaching the Person, disappear; he becomes partless, immortal</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">As these flowing rivers, tending toward the sea, disappear on reaching the sea — their name
+            and form dissolved, and all called simply "sea" — even so these sixteen parts of this witness, tending
+            toward the Person, disappear on reaching the Person; their name and form dissolve, and all is called simply
+            "Person." He becomes partless and immortal. On this there is a verse.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> As rivers lose name and form in the sea, the sixteen
+            parts dissolve in the Person, who becomes partless, immortal.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The answer to the sixth and final question. The sixteen kalās constitute empirical
+            personhood; they are not destroyed but de-differentiated, as river-water is not destroyed in the sea. The
+            image recurs at Muṇḍaka 3.2.8 — one of the tightest intertextual links between the two Atharvan
+            Upaniṣads.<span class="comm-src">Source: traditional bhāṣya on Praśna 6.5; cf. Muṇḍaka 3.2.8</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-6-6">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">6.6</span><span
+            class="mantra-key">As spokes are fixed in a chariot's hub, so are the parts fixed in the Person; know that
+            Person, so that death may not afflict you.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">अरा इव रथनाभौ कला यस्मिन्प्रतिष्ठिताः । तं वेद्यं पुरुषं वेद यथा मा वो मृत्युः परिव्यथा इति ॥
+          </p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">arā iva rathanābhau kalā yasmin pratiṣṭhitāḥ | taṁ vedyaṁ puruṣaṁ veda yathā mā vo mṛtyuḥ
+            parivyathā iti ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>arāḥ iva ratha-nābhau kalāḥ yasmin pratiṣṭhitāḥ</td>
+              <td>as spokes in a chariot's hub, in whom the parts are fixed</td>
+            </tr>
+            <tr>
+              <td>tam vedyam puruṣam veda</td>
+              <td>know that Person, the one to be known</td>
+            </tr>
+            <tr>
+              <td>yathā mā vaḥ mṛtyuḥ parivyathāḥ</td>
+              <td>so that death may not afflict you</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">As spokes are fixed in a chariot's hub, so are these parts fixed in him. Know that Person
+            as the one to be known, so that death may not afflict you.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> As spokes in a hub, the parts are fixed in the Person —
+            know him, so death may not afflict you.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The chariot-hub image recurs from Question 2's teaching on prāṇa (2.6), now applied to the
+            sixteen kalās as a whole, unifying the text's central metaphor across two of its six answers.<span
+              class="comm-src">Source: traditional bhāṣya on Praśna 6.6; cf. Praśna 2.6</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-6-7">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">6.7</span><span
+            class="mantra-key">Pippalāda declares: this much indeed I know of the supreme Brahman; there is nothing
+            higher than this.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">तान्होवाचैतावदेव खल्विहं परं ब्रह्म वेद नातः परमस्तीति ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">tān hovācaitāvad eva khalv ahaṁ paraṁ brahma veda nātaḥ param astīti ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>etāvat eva khalu aham param brahma veda</td>
+              <td>this much indeed I know of the supreme Brahman</td>
+            </tr>
+            <tr>
+              <td>na ataḥ param asti</td>
+              <td>there is nothing higher than this</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">He said to them: "This much indeed I know of the supreme Brahman; there is nothing higher
+            than this."</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> "This much indeed I know of the supreme Brahman; there
+            is nothing higher than this."</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">A striking act of teacherly humility closing the doctrinal portion of the text — Pippalāda
+            does not claim omniscience, only complete confidence in what he has taught.<span class="comm-src">Source:
+              traditional bhāṣya on Praśna 6.7</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-6-8">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">6.8</span><span
+            class="mantra-key">The six sages worship him: you indeed are our father, who has carried us across our
+            ignorance.</span><i class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">ते तमर्चयन्तस्त्वं हि नः पिता योऽस्माकमविद्यायाः परं तारयसीति ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">te tam arcayantas tvaṁ hi naḥ pitā yo'smākam avidyāyāḥ paraṁ tārayasīti ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>te tam arcayantaḥ</td>
+              <td>they, worshipping him</td>
+            </tr>
+            <tr>
+              <td>tvam hi naḥ pitā</td>
+              <td>you indeed are our father</td>
+            </tr>
+            <tr>
+              <td>yaḥ asmākam avidyāyāḥ param tārayasi</td>
+              <td>who carries us across our ignorance</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">They, worshipping him, (said): "You indeed are our father, who has carried us across (the
+            ocean of) our ignorance."</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> "You indeed are our father, who has carried us across
+            our ignorance."</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The six seekers' collective response, closing the frame narrative that opened the whole text
+            in verse 1.1, with the teacher now addressed as a father who has fulfilled their year-long quest.<span
+              class="comm-src">Source: traditional bhāṣya on Praśna 6.8</span></p>
+        </div>
+      </div>
+
+      <div class="mantra" id="mantra-prasna-6-9">
+        <button class="mantra-toggle" aria-expanded="false"><span class="mantra-no">6.9</span><span
+            class="mantra-key">Salutation to the great seers, salutation to the great seers.</span><i
+            class="fas fa-chevron-down chev"></i></button>
+        <div class="mantra-body">
+          <div class="m-label">Devanāgarī</div>
+          <p class="m-dev">नमः परमऋषिभ्यो नमः परमऋषिभ्यः ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">namaḥ paramaṛṣibhyo namaḥ paramaṛṣibhyaḥ ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+            <tr>
+              <td>namaḥ parama-ṛṣibhyaḥ</td>
+              <td>salutation to the great seers</td>
+            </tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">Salutation to the great seers; salutation to the great seers.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb"></i> Salutation to the great seers — the traditional closing
+            benediction.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The doubled closing benediction, marking the formal end of the Upaniṣad, traditionally
+            followed by the śānti-pāṭha shared across the Atharvavedic Upaniṣads: "bhadraṁ karṇebhiḥ śṛṇuyāma devāḥ… oṁ
+            śāntiḥ śāntiḥ śāntiḥ" — "may we hear what is auspicious with our ears, O gods… Om, peace, peace,
+            peace."<span class="comm-src">Source: traditional bhāṣya on Praśna 6.9; Śānti-pāṭha of the Atharvavedic
+              Upaniṣads</span></p>
+        </div>
+      </div>
+
+      <div class="upd-sources">
+        <b>Sources &amp; authentication.</b> Mantra texts are the received public-domain Sanskrit of the Praśna Upaniṣad
+        (Atharvaveda). Translations are original renderings prepared against the traditional bhāṣya as translated by
+        Swami Gambhirananda (<i>Eight Upaniṣads with the Commentary of Śaṅkarācārya</i>, Vol. 2, Advaita Ashrama).
+        Commentary notes are summaries of this bhāṣya, not verbatim extracts. Question 4's technical verses on the inner
+        sacrificial fires (4.3–4.8) are among the most syntactically dense in the Upaniṣad; verse divisions and precise
+        phrasing vary somewhat across printed editions, and readers working closely with these passages are encouraged
+        to cross-check against a printed critical edition.
+      </div>
+    </div>
+  </main>
+  <!-- ── Footer ───────────────────────────────────────── -->
+<footer class="footer" id="contact" aria-label="Site footer">
+  <div class="container">
+
+    <!-- Contact Form -->
+    <div class="footer-form-section fade-up">
+      <h3>Get in Touch</h3>
+      <p>
+        Interested in classes, speaking engagements,
+        or just want to connect? Would love to hear from you.
+      </p>
+
+      <form
+        class="contact-form"
+        id="footerContactForm"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+        method="POST"
+        target="hidden_iframe_footer"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="footerName">Name</label>
+          <input type="text" id="footerName" name="entry.1359782157" class="form-input" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMobile">Mobile</label>
+          <input type="tel" id="footerMobile" name="entry.868180908" class="form-input" placeholder="+91 00000 00000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerEmail">Email</label>
+          <input type="email" id="footerEmail" name="entry.1850310232" class="form-input" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMessage">Message</label>
+          <textarea id="footerMessage" name="entry.1412291420" class="form-input" placeholder="Write your message" rows="2" style="resize:vertical;padding-top:12px;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="sr-only" for="footerSubmit">Submit</label>
+          <button type="submit" id="footerSubmit" class="btn btn-accent" style="height:44px;border-radius:8px;white-space:nowrap;">Send Message</button>
+        </div>
+      </form>
+
+      <iframe name="hidden_iframe_footer" style="display:none;"></iframe>
+
+      <div id="footerSuccessMessage" style="display:none;margin-top:16px;">
+        <div style="background:#ecfdf3;color:#027a48;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;">
+          &#10003; Thank you! Your message has been submitted successfully.
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Grid -->
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../../index.html" class="logo" aria-label="Vedanta Study">
+          <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+        </a>
+        <p>
+          Bringing the timeless wisdom of Vedanta to modern life. Explore ancient philosophy
+          through writings, lectures, and interactive online classes.
+        </p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="mailto:info.vedanta.study@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="../../index.html">Home</a></li>
+          <li><a href="../../blog.html">Blogs</a></li>
+          <li><a href="../../research.html">Research</a></li>
+          <li><a href="../../activity.html">Activity</a></li>
+          <li><a href="../../about.html">About Sekharendu</a></li>
+          <li><a href="../../index.html#classes" onclick="openModal(); return false;">Online Classes</a></li>
+          <li><a href="#" onclick="openLoginModal(); return false;">Login</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
+          <li><a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer">Instagram Reels</a></li>
+          <li><a href="https://vedantaworld.org" target="_blank" rel="noopener noreferrer">Vedanta World</a></li>
+          <li><a href="mailto:info.vedanta.study@gmail.com">info.vedanta.study@gmail.com</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div style="display:flex;gap:20px;">
+        <a href="../../privacy.html">Privacy Policy</a>
+          <a href="../../cookies.html">Cookie Policy</a>
+        <a href="../../terms.html">Terms of Use</a><a href="../../sitemap.html">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Modal: Online Class Enquiry ──────────────── -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div class="modal-badge">Online Classes</div>
+    <h3 id="modalTitle">Know More About Classes</h3>
+    <p>Fill in your details and we&rsquo;ll reach out with class schedule, fees, and more.</p>
+
+    <form
+      class="modal-form"
+      id="enquiryForm"
+      action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+      method="POST"
+      target="hidden_iframe"
+    >
+      <input type="text" name="entry.1359782157" placeholder="Your Full Name *" required autocomplete="name">
+      <input type="email" name="entry.1850310232" placeholder="Email Address *" required autocomplete="email">
+      <input type="tel" name="entry.868180908" placeholder="Phone Number *" required autocomplete="tel">
+      <select name="entry.318502905" required aria-label="How did you come to know about us?">
+        <option value="" disabled selected>How did you come to know about us?</option>
+        <option value="Google Ads / Search">Google Ads / Search</option>
+        <option value="Social Media">Social Media</option>
+        <option value="Word-of-mouth">Word-of-mouth</option>
+      </select>
+      <button type="submit" class="btn btn-accent">Submit Enquiry</button>
+    </form>
+
+    <iframe name="hidden_iframe" style="display:none;"></iframe>
+
+    <div class="modal-success" id="successMessage" style="display:none;">
+      <div class="modal-success-icon">&#10003;</div>
+      <h4>Thank you!</h4>
+      <p>We&rsquo;ve received your enquiry and will get back to you within 24 hours.</p>
+    </div>
+  </div>
+</div>
+<script src="../../common/js/cookieconsent.umd.js"></script>
+<script src="../../common/js/cookieconsent-init.js"></script>
+<script src="../../common/js/main.js"></script>
+<script src="../../common/js/upanishad.js"></script>
+<script src="../../common/js/formguard.js" defer></script>
+</body>
+
+</html>

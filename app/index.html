@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function (w, d, s, l, i) {
+      w[l] = w[l] || []; w[l].push({
+        'gtm.start':
+          new Date().getTime(), event: 'gtm.js'
+      }); var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-KHBZDJGS');</script>
+  <!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Sopānam Web App — Daily Sādhana Tracker, Three Guṇas Analysis, Disciplines, and Self-Management Tools on Vedanta Study. Save as Web App on iPhone, iPad, Android, and Desktop.">
+  <meta name="theme-color" content="#7D562D">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Vedanta Study">
+  <link rel="icon" type="image/png" href="../common/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="shortcut icon" href="../common/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../common/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../common/favicon/app.webmanifest">
+
+  <title>Sopānam Web App — Vedanta Study</title>
+  <link rel="stylesheet" href="../common/css/styles.css?v=19.1.4">
+  <link rel="stylesheet" href="../common/css/cookieconsent.css?v=19.1.4">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* Bring this gateway page onto the same "Serene Path" accent colors as
+       the rest of the app (index.php etc. via app.css) — scoped to this
+       page only, since styles.css is shared by the whole marketing site
+       and shouldn't be re-themed wholesale here. Fonts are NOT overridden:
+       styles.css already imports and sets Playfair Display / Inter, which
+       is also what the rest of the app uses. */
+    :root {
+      --accent: #7D562D;
+      --accent-dark: #623F18;
+      --accent-light: #FFCA98;
+      --accent-mid: #7D562De3;
+      --radius-btn: 9999px;
+    }
+
+    html.dark-mode {
+      --accent: #D4A373 !important;
+      --accent-dark: #E8BF94 !important;
+      --accent-light: #4A3520 !important;
+      --accent-mid: #D4A373e3 !important;
+    }
+  </style>
+  <script>
+    /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+    function getPreferredTheme() {
+      const saved = localStorage.getItem('spTheme');
+      if (saved === 'light' || saved === 'dark' || saved === 'system') return saved;
+      if (localStorage.getItem('spDark') === '1') return 'dark';
+      if (localStorage.getItem('spDark') === '0') return 'light';
+      return 'system';
+    }
+
+    function applyTheme(theme) {
+      const t = theme || getPreferredTheme();
+      let isDark = false;
+      if (t === 'dark') {
+        isDark = true;
+      } else if (t === 'light') {
+        isDark = false;
+      } else {
+        isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      }
+      document.documentElement.classList.toggle('dark-mode', isDark);
+      document.documentElement.classList.toggle('cc--darkmode', isDark);
+      const sel = document.getElementById('themeModeSelect');
+      if (sel && sel.value !== t) sel.value = t;
+    }
+
+    function setTheme(theme) {
+      localStorage.setItem('spTheme', theme);
+      localStorage.setItem('spDark', theme === 'dark' ? '1' : theme === 'light' ? '0' : '');
+      applyTheme(theme);
+    }
+
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.contains('dark-mode');
+      const next = isDark ? 'light' : 'dark';
+      setTheme(next);
+    }
+
+    (function () {
+      applyTheme();
+      if (window.matchMedia) {
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+          if (getPreferredTheme() === 'system') applyTheme('system');
+        });
+      }
+    })();
+  </script>
+  <style>
+    .install-tab-btn {
+      padding: 10px 18px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .install-tab-btn:hover {
+      color: var(--accent-dark);
+      border-color: var(--accent);
+    }
+
+    .install-tab-btn.active {
+      background: var(--accent);
+      color: #FFFFFF !important;
+      border-color: var(--accent);
+      box-shadow: 0 4px 14px rgba(125, 86, 45, 0.3);
+    }
+
+    .install-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .install-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .install-step:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent-light);
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 0.84rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    html.dark-mode .step-num {
+      background: rgba(217, 119, 54, 0.25);
+      color: #FFFFFF;
+    }
+
+    .install-step-body h4 {
+      font-size: 0.96rem;
+      margin: 0 0 4px;
+      color: var(--text);
+    }
+
+    .install-step-body p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .install-icon-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KHBZDJGS" height="0" width="0"
+      style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <!-- ── Header ──────────────────────────────────────── -->
+  <header class="header" id="header">
+    <div class="container">
+      <a href="../index.html" class="logo" aria-label="Vedanta Study Home">
+        <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+      </a>
+      <nav class="nav" id="mainNav" aria-label="Main navigation">
+        <a href="../index.html" class="nav-link" data-nav="home">Home</a>
+        <a href="../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+        <a href="../research.html" class="nav-link" data-nav="research">Research</a>
+        <a href="../activity.html" class="nav-link" data-nav="activity">Activity</a>
+        <a href="../about.html" class="nav-link" data-nav="about">About</a>
+        <a href="../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+        <a href="index.html" class="nav-link nav-login active" data-nav="login"><i class="fas fa-user"
+            aria-hidden="true"></i> App</a>
+        <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span
+            class="icon-sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4" />
+              <line x1="12" y1="2" x2="12" y2="6" />
+              <line x1="12" y1="18" x2="12" y2="22" />
+              <line x1="4.93" y1="4.93" x2="7.76" y2="7.76" />
+              <line x1="16.24" y1="16.24" x2="19.07" y2="19.07" />
+              <line x1="2" y1="12" x2="6" y2="12" />
+              <line x1="18" y1="12" x2="22" y2="12" />
+              <line x1="4.93" y1="19.07" x2="7.76" y2="16.24" />
+              <line x1="16.24" y1="7.76" x2="19.07" y2="4.93" />
+            </svg></span><span class="icon-moon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg></span></button>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Breathing room below sticky header -->
+  <div class="header-spacer" aria-hidden="true"></div>
+
+  <main>
+    <!-- ── Hero Section ────────────────────────────────── -->
+    <section class="hero" id="appHero" aria-label="Sopānam Web App Gateway">
+      <div class="container hero-inner" style="align-items:stretch;padding-top:40px;padding-bottom:48px">
+
+        <!-- Left Column: App Overview & Quick Launch -->
+        <div class="hero-content" style="display:flex;flex-direction:column;justify-content:center">
+          <button type="button" class="hero-label" id="versionBadgeBtn" onclick="openVersionHistory()"
+            style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;border:none;font:inherit">
+            <i class="fas fa-sparkles"></i> Sopānam Web App (v19.1.4)
+            <i class="fas fa-circle-info" style="font-size:0.75em;opacity:0.7"></i>
+          </button>
+          <h1 class="hero-title" style="font-size:clamp(1.9rem, 3.5vw, 2.6rem);line-height:1.2;margin-bottom:14px">
+            Sopānam — The Daily Sādhana &amp; Self-Management System
+          </h1>
+          <p class="hero-meta">
+            <span>Vedānta Practical Living</span>
+            <span aria-hidden="true">&bull;</span>
+            <span>Mobile &amp; Desktop Web App</span>
+          </p>
+          <p class="hero-excerpt" style="margin-bottom:20px;font-size:0.98rem;line-height:1.7">
+            A structured self-inquiry companion based on the teachings of the ancient scriptures. Track daily
+            disciplines, observe the Three Guṇas (Sattva, Rajas, Tamas) through the personality chart, witness the
+            Ladder of Fall, and cultivate lasting clarity. Keep progressing towards human perfection.
+          </p>
+
+          <!--
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px">
+            <a href="index.php" class="btn btn-accent" style="padding:14px 28px;border-radius:100px;font-weight:700;font-size:1rem;display:inline-flex;align-items:center;gap:8px">
+              <i class="fas fa-rocket"></i> Launch Web App
+            </a>
+            <a href="#installGuide" class="btn btn-ghost" style="padding:14px 24px;border-radius:100px;font-weight:600;font-size:0.95rem;display:inline-flex;align-items:center;gap:8px">
+              <i class="fas fa-mobile-screen-button"></i> Save as Web App Guide
+            </a>
+          </div>
+          -->
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+            <div
+              style="background:var(--bg-surface);padding:12px 14px;border-radius:12px;border:1px solid var(--border-light)">
+              <div style="font-weight:700;font-size:0.88rem;color:var(--text);margin-bottom:3px">🌿 Daily Disciplines
+              </div>
+              <div style="font-size:0.8rem;color:var(--text-muted);line-height:1.4">Sleep, Study, Mind &amp; Intellect
+                alignment</div>
+            </div>
+            <div
+              style="background:var(--bg-surface);padding:12px 14px;border-radius:12px;border:1px solid var(--border-light)">
+              <div style="font-weight:700;font-size:0.88rem;color:var(--text);margin-bottom:3px">⚖️ Personality Chart
+              </div>
+              <div style="font-size:0.8rem;color:var(--text-muted);line-height:1.4">Graphs on the Three Guṇas - Sattva,
+                Rajas &amp; Tamas</div>
+            </div>
+            <div
+              style="background:var(--bg-surface);padding:12px 14px;border-radius:12px;border:1px solid var(--border-light)">
+              <div style="font-weight:700;font-size:0.88rem;color:var(--text);margin-bottom:3px">📈 Trend Analytics
+              </div>
+              <div style="font-size:0.8rem;color:var(--text-muted);line-height:1.4">7-day, monthly &amp; quarterly,
+                half-yearly and yearly reviews</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Direct Sign In Box -->
+        <div style="display:flex;align-items:center;justify-content:center">
+          <div class="card"
+            style="width:100%;max-width:420px;padding:30px 26px;background:var(--bg-card);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow-md)">
+            <div
+              style="display:inline-block;padding:3px 12px;border-radius:100px;background:var(--accent-light);color:var(--accent-dark);font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px">
+              Seekers Login
+            </div>
+            <h2 style="font-family:var(--font-heading);font-size:1.55rem;margin:0 0 4px;color:var(--text)">Sign In to
+              Sopānam</h2>
+            <p style="font-size:0.85rem;color:var(--text-muted);margin:0 0 18px;line-height:1.5">
+              Enter your credentials to access your daily tracker &amp; progress dashboard.
+            </p>
+
+            <div id="loginAlertBox"
+              style="display:none;margin-bottom:14px;padding:10px 14px;border-radius:10px;background:#fef3f2;color:#b42318;font-size:0.86rem;line-height:1.4">
+            </div>
+            <script>
+              (function () {
+                var q = new URLSearchParams(location.search).get('login');
+                if (q) {
+                  var box = document.getElementById('loginAlertBox');
+                  var msg = { failed: 'Incorrect username or password. Please try again.', locked: 'Account temporarily locked due to multiple attempts. Please try again in 15 minutes.', expired: 'Your session has expired. Please log in again.' }[q];
+                  if (box && msg) {
+                    box.textContent = msg;
+                    box.style.display = 'block';
+                  }
+                }
+              })();
+            </script>
+
+            <form class="modal-form" method="POST" action="auth/login.php"
+              style="display:flex;flex-direction:column;gap:12px">
+              <div>
+                <label
+                  style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:5px;color:var(--text)">Username
+                  or Email</label>
+                <input type="text" name="username" placeholder="e.g. seeker108" required autocomplete="username"
+                  autofocus
+                  style="width:100%;box-sizing:border-box;border-radius:10px;padding:11px 14px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:0.92rem">
+              </div>
+
+              <div>
+                <label
+                  style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:5px;color:var(--text)">Password</label>
+                <div class="pwd-input-wrap" style="position:relative;display:flex;align-items:center">
+                  <input type="password" name="password" placeholder="••••••••" required autocomplete="current-password"
+                    style="width:100%;box-sizing:border-box;border-radius:10px;padding:11px 40px 11px 14px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:0.92rem">
+                  <button type="button" class="pwd-toggle-btn" onclick="togglePasswordVisibility(this)"
+                    aria-label="Show password"
+                    style="position:absolute;right:6px;background:none;border:none;color:var(--text-light,#7A7268);cursor:pointer;padding:8px;display:flex;align-items:center;justify-content:center;z-index:2">
+                    <i class="far fa-eye" style="font-size:0.95rem"></i>
+                  </button>
+                </div>
+              </div>
+
+              <label
+                style="display:flex;align-items:center;gap:8px;font-size:0.84rem;color:var(--text-muted);cursor:pointer;user-select:none">
+                <input type="checkbox" name="remember_me" id="rememberMe" checked
+                  style="width:16px;height:16px;accent-color:var(--accent);cursor:pointer">
+                Stay logged in
+              </label>
+
+              <button type="submit" class="btn btn-accent"
+                style="width:100%;padding:12px;border-radius:10px;font-weight:700;font-size:0.95rem;margin-top:4px;cursor:pointer">
+                Sign In &rarr;
+              </button>
+            </form>
+
+            <div
+              style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--border-light);font-size:0.82rem;flex-wrap:wrap;gap:6px">
+              <a href="auth/forgot.php" style="color:var(--text-muted);text-decoration:none">Forgot password?</a>
+              <a href="auth/register.php" style="color:var(--accent);font-weight:600;text-decoration:none">New seeker?
+                Register &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── Why the App! ────────────────────── -->
+    <section class="section" id="installGuide"
+      style="background:var(--bg-surface);padding:56px 0;border-top:1px solid var(--border-light);border-bottom:1px solid var(--border-light)">
+      <div class="container">
+        <div style="text-align:center;max-width:680px;margin:0 auto 36px">
+          <span
+            style="font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent-dark)">Purpose
+            of the App</span>
+          <h2 style="font-family:var(--font-heading);font-size:2rem;margin:6px 0 10px;color:var(--text)">
+            Why the App</h2>
+          <p style="font-size:0.94rem;color:var(--text-muted);line-height:1.6">
+            A thought came from a sample of blood, gave it for test and the person asked what are the different
+            parameters would you like to know! Wondered! one drop of blood can give detailed analysis of our physical
+            personality. </br></br>
+            Is there anything in the ancient scriptures which can provide the sekeer, the same detailed understanding of
+            ones inner-personality, the state of our mental-health and intellectual clarity, without creating
+            result-orientation, but giving a general guideline, to assess oneself and aiding one to work on the areas
+            which requires attention.
+            </br></br>
+            App can be used as a personal spiritual journal, to keep a track of ones inner-personality. </br></br>
+          </p>
+          <p
+            style="color:var(--accent);font-weight:600;text-decoration:none , font-size:clamp(1.4rem, 4vw, 1rem);line-height:1.2;margin-bottom:5px">
+            उद्धरेदात्मनात्मानं नात्मानमवसादयेत्, </br>
+            आत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मनः</br></br>
+            <i>uddharedātmanātmānaṁ nātmānamavasādayet</br>
+              ātmaiva hyātmano bandhurātmaiva ripurātmanaḥ</br></br></i>
+            Let man lift himself by himself, let him not lower himself; </br> his self alone is his friend, his self
+            alone is his enemy.
+          </p><i><a href="https://www.vedantaworld.org/bgita" target="_blank" rel="noopener noreferrer">Bhagavad Gita
+              Chapter 6, Verse 5, Commentary by Swami A.Parthasarathy</a></i>
+          </br> </br>
+          <p style="font-size:0.94rem;color:var(--text-muted);line-height:1.6">
+            Let's keep evolving! </br>
+            Upgrade ourself and keep becoming the better version of ourself!!</p>
+          <i class="fa-solid fa-hands-praying"></i>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ── Web App Installation Hub ────────────────────── -->
+    <section class="section" id="installGuide" ">
+      <div class=" container">
+      <div style="text-align:center;max-width:680px;margin:0 auto 36px">
+        <span
+          style="font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent-dark)">Progressive
+          Web App</span>
+        <h2 style="font-family:var(--font-heading);font-size:2rem;margin:6px 0 10px;color:var(--text)">How to Save &amp;
+          Install as a Web App</h2>
+        <p style="font-size:0.94rem;color:var(--text-muted);line-height:1.6">
+          Add Sopānam to your phone, tablet, or desktop home screen to launch it anytime in a standalone full-screen
+          window with fast loading and offline support.
+        </p>
+
+        <!-- Browser Selector Tabs -->
+        <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:20px" id="browserTabs">
+          <button class="install-tab-btn active" onclick="showInstallGuide('safari', this)"><i class="fab fa-apple"></i>
+            Apple Safari (iOS / iPad / Mac)</button>
+          <button class="install-tab-btn" onclick="showInstallGuide('chrome', this)"><i class="fab fa-chrome"></i>
+            Google Chrome (Android / PC)</button>
+          <button class="install-tab-btn" onclick="showInstallGuide('samsung', this)"><i
+              class="fas fa-mobile-screen"></i> Samsung Internet</button>
+          <button class="install-tab-btn" onclick="showInstallGuide('desktop', this)"><i class="fas fa-desktop"></i>
+            Desktop (Edge / Brave / Mac)</button>
+        </div>
+      </div>
+
+      <div style="max-width:760px;margin:0 auto">
+        <!-- Safari Guide -->
+        <div class="install-card guide-pane" id="guideSafari">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">
+            <i class="fab fa-apple" style="font-size:1.5rem;color:var(--accent)"></i>
+            <div>
+              <h3 style="margin:0;font-size:1.15rem;color:var(--text)">Apple Safari on iPhone, iPad &amp; Mac</h3>
+              <span style="font-size:0.8rem;color:var(--text-muted)">Built-in iOS &amp; iPadOS Add to Home Screen</span>
+            </div>
+          </div>
+          <div class="install-step">
+            <span class="step-num">1</span>
+            <div class="install-step-body">
+              <h4>Open in Safari Browser</h4>
+              <p>Navigate to <code>https://vedanta.study/app/</code> in Safari.</p>
+            </div>
+          </div>
+          <div class="install-step">
+            <span class="step-num">2</span>
+            <div class="install-step-body">
+              <h4>Tap the Share Button</h4>
+              <p>Tap the <span class="install-icon-badge"><i class="fas fa-arrow-up-from-bracket"></i> Share</span> icon
+                at the bottom of the screen (on iPhone) or the top toolbar (on iPad and Mac).</p>
+            </div>
+          </div>
+          <div class="install-step">
+            <span class="step-num">3</span>
+            <div class="install-step-body">
+              <h4>Select "Add to Home Screen"</h4>
+              <p>Scroll down the share sheet and tap <span class="install-icon-badge"><i class="fas fa-plus-square"></i>
+                  Add to Home Screen</span>.</p>
+            </div>
+          </div>
+          <div class="install-step">
+            <span class="step-num">4</span>
+            <div class="install-step-body">
+              <h4>Tap "Add"</h4>
+              <p>Confirm by tapping <strong>Add</strong> in the top-right corner. The Sopānam icon will now appear on
+                your home screen for instant 1-tap access!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chrome Guide -->
+        <div class="install-card guide-pane" id="guideChrome" style="display:none">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">
+            <i class="fab fa-chrome" style="font-size:1.5rem;color:var(--accent)"></i>
+            <div>
+              <h3 style="margin:0;font-size:1.15rem;color:var(--text)">Google Chrome on Android &amp; Desktop</h3>
+              <span style="font-size:0.8rem;color:var(--text-muted)">Native PWA Installation</span>
+            </div>
+          </div>
+          <div class="install-step">
+            <span class="step-num">1</span>
+            <div class="install-step-body">
+              <h4>Open the Chrome Menu</h4>
+              <p>Tap or click the <span class="install-icon-badge"><i class="fas fa-ellipsis-vertical"></i> 3 dots
+                  menu</span> in the top-right corner of Chrome.</p>
+            </div>
+          </div>
+          <div class="install-step">
+            <span class="step-num">2</span>
+            <div class="install-step-body">
+              <h4>Click "Install App" or "Add to Home screen"</h4>
+              <p>Select <span class="install-icon-badge"><i class="fas fa-download"></i> Install Sopānam</span> or
+                <strong>"Add to Home screen"</strong> from the dropdown list.</p>
+            </div>
+          </div>
+          <div class="install-step">
+            <span class="step-num">3</span>
+            <div class="install-step-body">
+              <h4>Confirm Installation</h4>
+              <p>Click <strong>Install</strong>. Sopānam will be added to your app drawer, desktop, or home screen and
+                run as a standalone application.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Samsung Guide -->
+        <div class="install-card guide-pane" id="guideSamsung" style="display:none">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">
+            <i class="fas fa-mobile-screen" style="font-size:1.5rem;color:var(--accent)"></i>
+            <div>
+              <h3 style="margin:0;font-size:1.15rem;color:var(--text)">Samsung Internet Browser</h3>
+              <span style="font-size:0.8rem;color:var(--text-muted)">Samsung Galaxy Phones &amp; Tablets</span>
+            </div>
+          </div>
+          <div class="install-step">
+            <span class="step-num">1</span>
+            <div class="install-step-body">
+              <h4>Open Samsung Internet Menu</h4>
+              <p>Tap the <span class="install-icon-badge"><i class="fas fa-bars"></i> Tools menu</span> at the bottom
+                right corner of your screen (or the download icon in the URL bar).</p>
+            </div>
+          </div>
+          <div class="install-step">
+            <span class="step-num">2</span>
+            <div class="install-step-body">
+              <h4>Select "Add page to"</h4>
+              <p>Tap <span class="install-icon-badge"><i class="fas fa-plus"></i> Add page to</span> from the menu
+                options.</p>
+            </div>
+          </div>
+          <div class="install-step">
+            <span class="step-num">3</span>
+            <div class="install-step-body">
+              <h4>Choose "Home screen"</h4>
+              <p>Select <strong>Home screen</strong> and tap <strong>Add</strong>. Sopānam will now launch directly from
+                your Galaxy home screen.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desktop Guide -->
+        <div class="install-card guide-pane" id="guideDesktop" style="display:none">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">
+            <i class="fas fa-desktop" style="font-size:1.5rem;color:var(--accent)"></i>
+            <div>
+              <h3 style="margin:0;font-size:1.15rem;color:var(--text)">Desktop Browsers (Microsoft Edge / Brave / Safari
+                Mac)</h3>
+              <span style="font-size:0.8rem;color:var(--text-muted)">Windows, macOS, and Linux</span>
+            </div>
+          </div>
+          <div class="install-step">
+            <span class="step-num">1</span>
+            <div class="install-step-body">
+              <h4>Check the Address Bar</h4>
+              <p>Look at the right end of your browser's URL address bar for the <span class="install-icon-badge"><i
+                    class="fas fa-circle-down"></i> App Available</span> or <strong>Install</strong> icon.</p>
+            </div>
+          </div>
+          <div class="install-step">
+            <span class="step-num">2</span>
+            <div class="install-step-body">
+              <h4>Click Install</h4>
+              <p>Click the install icon and confirm. Sopānam will open in its own clean window and can be pinned to your
+                Taskbar or macOS Dock.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:28px">
+          <a href="index.php" class="btn btn-accent"
+            style="padding:12px 32px;border-radius:100px;font-weight:700;font-size:0.95rem;display:inline-flex;align-items:center;gap:8px">
+            Open Sopānam Dashboard &rarr;
+          </a>
+        </div>
+      </div>
+      </div>
+    </section>
+  </main>
+  <!-- ── Footer ───────────────────────────────────────── -->
+  <footer class="footer" id="contact" aria-label="Site footer">
+    <div class="container">
+
+      <!-- Contact Form -->
+      <div class="footer-form-section fade-up">
+        <h3>Get in Touch</h3>
+        <p>
+          Interested in classes, speaking engagements,
+          or just want to connect? Would love to hear from you.
+        </p>
+
+        <form class="contact-form" id="footerContactForm"
+          action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+          method="POST" target="hidden_iframe_footer" novalidate>
+          <div class="form-group">
+            <label for="footerName">Name</label>
+            <input type="text" id="footerName" name="entry.1359782157" class="form-input" placeholder="Your name"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="footerMobile">Mobile</label>
+            <input type="tel" id="footerMobile" name="entry.868180908" class="form-input" placeholder="+91 00000 00000"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="footerEmail">Email</label>
+            <input type="email" id="footerEmail" name="entry.1850310232" class="form-input" placeholder="your@email.com"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="footerMessage">Message</label>
+            <textarea id="footerMessage" name="entry.1412291420" class="form-input" placeholder="Write your message"
+              rows="2" style="resize:vertical;padding-top:12px;"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="sr-only" for="footerSubmit">Submit</label>
+            <button type="submit" id="footerSubmit" class="btn btn-accent"
+              style="height:44px;border-radius:8px;white-space:nowrap;">Send Message</button>
+          </div>
+        </form>
+
+        <iframe name="hidden_iframe_footer" style="display:none;"></iframe>
+
+        <div id="footerSuccessMessage" style="display:none;margin-top:16px;">
+          <div
+            style="background:#ecfdf3;color:#027a48;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;">
+            &#10003; Thank you! Your message has been submitted successfully.
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Grid -->
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" aria-label="Vedanta Study">
+            <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+          </a>
+          <p>
+            Bringing the timeless wisdom of Vedanta to modern life. Explore ancient philosophy
+            through writings, lectures, and interactive online classes.
+          </p>
+          <div class="footer-social" aria-label="Social media links">
+            <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer"
+              aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+            <a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer"
+              aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            <a href="mailto:info.vedanta.study@gmail.com" aria-label="Email"><i class="fas fa-envelope"
+                aria-hidden="true"></i></a>
+          </div>
+        </div>
+
+        <nav class="footer-col" aria-label="Quick links">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="blog.html">Blogs</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="activity.html">Activity</a></li>
+
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Resources">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer">YouTube
+                Channel</a>
+            </li>
+            <li><a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer">Instagram
+                Reels</a></li>
+            <li><a href="index.html#classes" onclick="openModal(); return false;">Online Classes</a></li>
+            <li><a href="about.html">About Sekharendu</a></li>
+            <!--
+                  <li><a href="#" onclick="openLoginModal(); return false;">Login</a></li>
+                  <li><a href="mailto:info.vedanta.study@gmail.com">info.vedanta.study@gmail.com</a></li>-->
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <div style="display:flex;gap:20px;">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="cookies.html">Cookie Policy</a>
+          <a href="terms.html">Terms of Use</a>
+          <!--<a href="sitemap.html">Sitemap</a>-->
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../common/js/cookieconsent.umd.js?v=19.1.4"></script>
+  <script src="../common/js/cookieconsent-init.js?v=19.1.4"></script>
+  <script src="../common/js/main.js?v=19.1.4"></script>
+  <script>
+    function showInstallGuide(platform, btn) {
+      document.querySelectorAll('.guide-pane').forEach(p => p.style.display = 'none');
+      document.querySelectorAll('.install-tab-btn').forEach(b => b.classList.remove('active'));
+      const pane = document.getElementById('guide' + platform.charAt(0).toUpperCase() + platform.slice(1));
+      if (pane) pane.style.display = 'block';
+      if (btn) btn.classList.add('active');
+    }
+
+    function togglePasswordVisibility(btn) {
+      const input = btn.closest('.pwd-input-wrap').querySelector('input');
+      const icon = btn.querySelector('i');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'far fa-eye-slash';
+      } else {
+        input.type = 'password';
+        icon.className = 'far fa-eye';
+      }
+    }
+
+    // Automatic platform detection
+    (function () {
+      const ua = navigator.userAgent || navigator.vendor || window.opera;
+      const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isSamsung = /SamsungBrowser/i.test(ua);
+      const isAndroid = /Android/i.test(ua);
+
+      if (isIOS) {
+        showInstallGuide('safari', document.querySelectorAll('.install-tab-btn')[0]);
+      } else if (isSamsung) {
+        showInstallGuide('samsung', document.querySelectorAll('.install-tab-btn')[2]);
+      } else if (isAndroid) {
+        showInstallGuide('chrome', document.querySelectorAll('.install-tab-btn')[1]);
+      } else {
+        showInstallGuide('desktop', document.querySelectorAll('.install-tab-btn')[3]);
+      }
+    })();
+
+    function openVersionHistory() {
+      document.getElementById('versionHistoryOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeVersionHistory() {
+      document.getElementById('versionHistoryOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeVersionHistory(); });
+  </script>
+
+  <!-- Version History pop-up -->
+  <style>
+    .version-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100000;
+      background: rgba(20, 15, 8, 0.55);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .version-modal-overlay.open {
+      display: flex;
+    }
+
+    .version-modal-card {
+      background: var(--bg-card, #fff);
+      color: var(--text, #1B1C1A);
+      border-radius: 18px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border-light, #eee);
+    }
+
+    .version-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border-light, #eee);
+    }
+
+    .version-modal-head h3 {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      color: var(--text, #1B1C1A);
+    }
+
+    .version-modal-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--text-light, #888);
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .version-modal-close:hover {
+      background: var(--bg-surface, #f4f4f0);
+      color: var(--text, #1B1C1A);
+    }
+
+    .version-modal-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      font-family: var(--font-body);
+    }
+
+    .version-entry {
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-light, #eee);
+    }
+
+    .version-entry:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .version-entry .v-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 100px;
+      background: var(--accent-light, #ffca98);
+      color: var(--accent-dark, #623F18);
+      margin-bottom: 6px;
+    }
+
+    .version-entry h4 {
+      margin: 2px 0 4px;
+      font-size: 0.98rem;
+      font-family: var(--font-heading);
+      font-weight: 600;
+    }
+
+    .version-entry p {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: var(--text-muted, #555);
+    }
+
+    .version-modal-foot {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border-light, #eee);
+      text-align: center;
+      font-size: 0.84rem;
+    }
+
+    .version-modal-foot a {
+      color: var(--accent-dark, #623F18);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .version-modal-foot a:hover {
+      text-decoration: underline;
+    }
+
+    html.dark-mode .version-modal-overlay {
+      background: rgba(0, 0, 0, 0.65);
+    }
+  </style>
+  <div class="version-modal-overlay" id="versionHistoryOverlay" onclick="if(event.target===this)closeVersionHistory()">
+    <div class="version-modal-card" role="dialog" aria-modal="true" aria-labelledby="versionHistoryTitle">
+      <div class="version-modal-head">
+        <h3 id="versionHistoryTitle">Version History</h3>
+        <button class="version-modal-close" onclick="closeVersionHistory()" aria-label="Close">&times;</button>
+      </div>
+      <div class="version-modal-body">
+        <div class="version-entry">
+          <span class="v-tag">v19.1.4 — current</span>
+          <h4>Fixed: New Accounts Could Not Be Created</h4>
+          <p>Registration was throwing "Something went wrong creating the account" for anyone on a database that
+            predates v18 and never had its one-time email-verification migration run manually — those 3 columns simply
+            didn't exist, so every sign-up's database insert failed. Every other database column that changed around the
+            same time already self-heals on its own; these three didn't. Now they do too, automatically, the first time
+            the app touches the database — no manual migration step needed anymore.</p>
+        </div>
+        <div class="version-entry">
+          <span class="v-tag">v19.1.3</span>
+          <h4>Fonts Reverted, Watermark &amp; Auth-Page Fixes, Sleep/Study Sub-Tabs</h4>
+          <p>Reverted the app's typeface back to Playfair Display / Inter (from v15/v17). Fixed the "Thought for the
+            Day" watermark being invisible and a dashboard widget icon that had drifted out of position. Auth pages
+            (register/login/forgot/reset) were missing a stylesheet, leaving an unstyled icon box and unstyled buttons —
+            fixed. Sleep and Study are now sub-tabs within day-entry's Overall step.</p>
+        </div>
+        <div class="version-entry">
+          <span class="v-tag">v19.1.2</span>
+          <h4>Webapp Install, Favicon &amp; Cookie-Consent Fixes</h4>
+          <p>Fixed "Save as Web App" not picking up the right icon or name (a broken manifest path and a name mismatch);
+            corrected the oversized site favicon; found and removed a second leftover cookie-consent bug silently
+            overriding the real "Manage Preferences" button.</p>
+        </div>
+        <div class="version-entry">
+          <span class="v-tag">v19.1.1</span>
+          <h4>First Design-Feedback Pass on the Serene Path Redesign</h4>
+          <p>Bottom nav restyled; Personality Chart radar-overflow bug found and fixed app-wide; day-entry Body step
+            re-labeled; Reviews hub icon/text markup bug fixed.</p>
+        </div>
+        <div class="version-entry">
+          <span class="v-tag">v19.1</span>
+          <h4>"Serene Path" Redesign</h4>
+          <p>New warm-alabaster palette; day entry rebuilt as a step-wizard; Chart.js-powered charts re-themed; cookie
+            consent popup re-themed.</p>
+        </div>
+      </div>
+      <div class="version-modal-foot">
+        <a href="version.php">View the full changelog →</a>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

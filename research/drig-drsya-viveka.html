@@ -1,0 +1,2138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dṛg-Dṛśya Vivekaḥ — a verse-by-verse study companion on the distinction of the Seer and the Seen, with collapsible commentary, concept index, and cross-references.">
+  <meta property="og:title" content="Dṛg-Dṛśya Vivekaḥ — Study Companion | vedanta.study">
+  <meta property="og:description" content="Verse-by-verse study of the Seer/Seen inquiry, Māyā's two powers, Samādhi, Jīvanmukti, and the three theories of Jīva.">
+  <title>Dṛg-Dṛśya Vivekaḥ — Study Companion | vedanta.study</title>
+  <link rel="stylesheet" href="../common/css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* ============================================================
+       Dṛg-Dṛśya Viveka page — scoped additions on top of styles.css
+    ============================================================ */
+    .ddv-page { background: var(--bg); }
+
+    .ddv-hero {
+      padding: 56px 0 40px;
+      background: linear-gradient(180deg, var(--accent-light) 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border-light);
+    }
+    .ddv-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      background: var(--accent-light);
+      border: 1px solid var(--accent-mid);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .ddv-hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .ddv-hero .ddv-skt-title {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      color: var(--accent-dark);
+      font-style: italic;
+      margin-bottom: 18px;
+      display: block;
+    }
+    .ddv-hero p.lead {
+      max-width: 780px;
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 24px;
+    }
+    .ddv-facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      max-width: 900px;
+      margin-bottom: 28px;
+    }
+    .ddv-fact {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .ddv-fact .k { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-light); }
+    .ddv-fact .v { font-family: var(--font-heading); font-size: 1rem; color: var(--text); margin-top: 2px; }
+
+    /* Sticky mini table-of-contents */
+    .ddv-toc-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250,248,245,0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border-light);
+      overflow-x: auto;
+      white-space: nowrap;
+      padding: 10px 0;
+    }
+    .ddv-toc-bar .container { display: flex; gap: 8px; align-items: center; }
+    .ddv-toc-link {
+      flex: 0 0 auto;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 999px;
+      padding: 6px 13px;
+      transition: var(--transition);
+    }
+    .ddv-toc-link:hover, .ddv-toc-link.active {
+      color: var(--white);
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Quick verse jump grid */
+    .ddv-jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-width: 900px;
+    }
+    .ddv-jump-btn {
+      width: 34px; height: 34px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+    .ddv-jump-btn:hover { background: var(--accent); color: var(--white); border-color: var(--accent); }
+
+    /* Section shell */
+    .ddv-section { padding: 56px 0; border-bottom: 1px solid var(--border-light); }
+    .ddv-section:nth-child(even) { background: var(--bg-surface); }
+    .ddv-section-tag {
+      font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent); font-weight: 600; margin-bottom: 6px;
+    }
+    .ddv-section h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .ddv-section .ddv-framing {
+      max-width: 820px;
+      color: var(--text-muted);
+      font-size: 0.97rem;
+      margin-bottom: 22px;
+    }
+    .ddv-framing em { color: var(--text); font-style: italic; }
+    .ddv-subhead {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      color: var(--accent-dark);
+      margin: 26px 0 12px;
+      padding-left: 10px;
+      border-left: 3px solid var(--accent);
+    }
+
+    /* Section toolbar (expand/collapse all) */
+    .ddv-toolbar {
+      display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap;
+    }
+    .ddv-toolbar button {
+      font-size: 0.8rem; font-weight: 500;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent);
+      color: var(--accent-dark);
+      background: var(--accent-light);
+      transition: var(--transition);
+    }
+    .ddv-toolbar button:hover { background: var(--accent); color: var(--white); }
+
+    /* Verse accordion */
+    .ddv-accordion { display: flex; flex-direction: column; gap: 10px; }
+    .verse-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 90px;
+    }
+    .verse-item.is-target { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+    .verse-toggle {
+      width: 100%;
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 16px;
+      text-align: left;
+      background: transparent;
+      cursor: pointer;
+      font-family: var(--font-body);
+    }
+    .verse-toggle:hover { background: var(--accent-light); }
+    .verse-tag {
+      flex: 0 0 auto;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--white);
+      background: var(--accent);
+      border-radius: 6px;
+      padding: 4px 9px;
+      min-width: 42px;
+      text-align: center;
+    }
+    .verse-heading {
+      flex: 1 1 auto;
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .verse-chevron {
+      flex: 0 0 auto;
+      width: 20px; height: 20px;
+      position: relative;
+    }
+    .verse-chevron::before, .verse-chevron::after {
+      content: '';
+      position: absolute;
+      background: var(--accent-dark);
+      border-radius: 2px;
+    }
+    .verse-chevron::before { width: 12px; height: 2px; top: 9px; left: 4px; }
+    .verse-chevron::after  { width: 2px; height: 12px; top: 4px; left: 9px; transition: transform 0.2s ease; }
+    .verse-toggle[aria-expanded="true"] .verse-chevron::after { transform: rotate(90deg); opacity: 0; }
+
+    .verse-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      background: var(--bg);
+      border-top: 1px solid transparent;
+    }
+    .verse-panel.is-open { border-top: 1px solid var(--border-light); }
+    .verse-panel-inner { padding: 18px 20px 20px; }
+
+    .sanskrit-quote {
+      background: var(--accent-light);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .sanskrit-quote .skt {
+      display: block;
+      font-family: var(--font-heading);
+      font-style: italic;
+      color: var(--accent-dark);
+      font-size: 0.95rem;
+      line-height: 1.55;
+      margin-bottom: 6px;
+    }
+    .sanskrit-quote .trans {
+      display: block;
+      color: var(--text);
+      font-size: 0.93rem;
+      line-height: 1.55;
+    }
+    .verse-commentary p { margin-bottom: 10px; font-size: 0.93rem; color: var(--text); line-height: 1.65; }
+    .verse-commentary ul { list-style: disc; padding-left: 20px; margin-bottom: 10px; }
+    .verse-commentary li { font-size: 0.93rem; color: var(--text); line-height: 1.6; margin-bottom: 6px; }
+    .verse-commentary strong { color: var(--accent-dark); }
+    .verse-commentary blockquote {
+      border-left: 3px solid var(--border);
+      padding-left: 12px;
+      color: var(--text-muted);
+      font-style: italic;
+      margin: 10px 0;
+      font-size: 0.9rem;
+    }
+
+    .concept-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .concept-tag {
+      font-size: 0.72rem;
+      color: var(--accent-dark);
+      background: var(--accent-light);
+      border: 1px solid var(--accent-mid);
+      border-radius: 999px;
+      padding: 3px 10px;
+    }
+
+    /* Simple two-col fact tables inside panels */
+    .mini-table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 0.88rem; }
+    .mini-table th, .mini-table td {
+      border: 1px solid var(--border-light);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .mini-table th { background: var(--bg-surface); color: var(--accent-dark); font-weight: 600; }
+
+    /* Master concept table + analogy table (collapsible section) */
+    .ddv-table-wrap { overflow-x: auto; border: 1px solid var(--border-light); border-radius: var(--radius); background: var(--bg-card); }
+    table.ddv-table { width: 100%; border-collapse: collapse; font-size: 0.87rem; min-width: 720px; }
+    table.ddv-table th {
+      background: var(--accent-light);
+      color: var(--accent-dark);
+      font-weight: 600;
+      text-align: left;
+      padding: 10px 12px;
+      position: sticky; top: 0;
+      border-bottom: 2px solid var(--accent);
+    }
+    table.ddv-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+    }
+    table.ddv-table tr:hover td { background: var(--accent-light); }
+    table.ddv-table .idx-num { color: var(--accent); font-weight: 700; text-align: center; }
+    table.ddv-table a.vlink {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--accent-dark);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 7px;
+      margin: 2px 3px 2px 0;
+    }
+    table.ddv-table a.vlink:hover { background: var(--accent); color: var(--white); border-color: var(--accent); }
+
+    /* Collapsible plain sections (details-style) for section 7 subsections */
+    .ddv-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .ddv-block-toggle {
+      width: 100%;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 18px;
+      background: var(--bg-surface);
+      font-family: var(--font-heading);
+      font-size: 1.02rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .ddv-block-toggle .verse-chevron::before, .ddv-block-toggle .verse-chevron::after { background: var(--accent-dark); }
+    .ddv-block-panel { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+    .ddv-block-panel-inner { padding: 18px; font-size: 0.92rem; color: var(--text); line-height: 1.7; }
+    .ddv-block-panel-inner p { margin-bottom: 12px; }
+    .ddv-block-panel-inner ol, .ddv-block-panel-inner ul { padding-left: 22px; margin-bottom: 12px; }
+    .ddv-block-panel-inner li { margin-bottom: 6px; }
+
+    /* structure table on overview */
+    .struct-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.9rem; }
+    .struct-table th, .struct-table td { border: 1px solid var(--border-light); padding: 9px 12px; text-align: left; }
+    .struct-table th { background: var(--accent-light); color: var(--accent-dark); }
+
+    /* Back to top */
+    .ddv-top-link {
+      position: fixed; bottom: 24px; right: 24px; z-index: 50;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--accent); color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .ddv-top-link.show { opacity: 1; pointer-events: auto; }
+
+    @media (max-width: 640px) {
+      .ddv-jump-btn { width: 30px; height: 30px; font-size: 0.68rem; }
+      .verse-heading { font-size: 0.9rem; }
+    }
+  </style>
+  <link rel="stylesheet" href="../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+<body class="ddv-page"><!-- ── Announcement Bar ─────────────────────────────── -->
+<div class="announcement-bar" id="announcementBar">
+  <span>&#x1F514; Online Vedanta Classes Now Enrolling &mdash;
+    <a href="#" onclick="openModal(); return false;">Know More &rarr;</a>
+  </span>
+  <button class="announcement-close" onclick="closeAnnouncement()" aria-label="Close announcement">&#x2715;</button>
+</div>
+
+<!-- ── Header ──────────────────────────────────────── -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="../research.html" class="nav-link active" data-nav="research">Research</a>
+      <a href="../activity.html" class="nav-link" data-nav="activity">Activity</a>
+      <a href="../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Breathing room below the sticky header before page content begins -->
+<div class="header-spacer" aria-hidden="true"></div>
+
+<div class="page-subnav">
+  <div class="container page-subnav-inner">
+    <span class="page-subnav-crumb"><a href="../research.html">Research</a> / <span>Dṛg-Dṛśya-Viveka</span></span>
+  </div>
+</div>
+<div class="header-spacer" aria-hidden="true"></div>
+
+  <!-- ── Sticky section nav ──────────────────────────── -->
+  <div class="ddv-toc-bar" aria-label="Section navigation">
+    <div class="container">
+      <a class="ddv-toc-link" href="#overview">Overview</a>
+      <a class="ddv-toc-link" href="#sec1">I. Three Seers</a>
+      <a class="ddv-toc-link" href="#sec2">II. Formation &amp; States</a>
+      <a class="ddv-toc-link" href="#sec3">III. Māyā</a>
+      <a class="ddv-toc-link" href="#sec4">IV. Meditation</a>
+      <a class="ddv-toc-link" href="#sec5">V. Jīvanmukta</a>
+      <a class="ddv-toc-link" href="#sec6">VI. Three Jīvas</a>
+      <a class="ddv-toc-link" href="#sec7">Master Index</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ── Hero ─────────────────────────────────────── -->
+    <section class="ddv-hero">
+      <div class="container">
+        <span class="ddv-eyebrow">Prakaraṇa Text &middot; Advaita Vedānta &middot; 46 Ślokas</span>
+        <h1>Dṛg-Dṛśya Vivekaḥ</h1>
+        <span class="ddv-skt-title">दृग्-दृश्य-विवेकः &mdash; An Inquiry into the Nature of the Seer and the Seen</span>
+        <p class="lead">
+          A verse-by-verse study companion tracing how the text isolates an unobjectifiable Witness
+          from every layer of experience, explains Māyā&rsquo;s two powers as the mechanism of bondage,
+          maps six kinds of Samādhi, and finally resolves &ldquo;what is the Jīva&rdquo; through three
+          rival theories &mdash; landing on the water&ndash;wave&ndash;foam image of liberation.
+        </p>
+
+        <div class="ddv-facts">
+          <div class="ddv-fact"><div class="k">Also known as</div><div class="v">Vākya Śuddhā</div></div>
+          <div class="ddv-fact"><div class="k">Traditionally ascribed to</div><div class="v">Bhāratī Tīrtha</div></div>
+          <div class="ddv-fact"><div class="k">Editions used here</div><div class="v">Andre Vas &middot; Nikhilananda (1931)</div></div>
+          <div class="ddv-fact"><div class="k">Method</div><div class="v">Anvaya&ndash;Vyatireka</div></div>
+        </div>
+
+        <div class="ddv-subhead" style="margin-top:0;">Jump to a verse</div>
+        <div class="ddv-jump" id="jumpGrid" aria-label="Jump to a specific verse"></div>
+      </div>
+    </section>
+
+    <!-- ── 0. Overview ──────────────────────────────── -->
+    <section class="ddv-section" id="overview">
+      <div class="container">
+        <div class="ddv-section-tag">Preliminary Orientation</div>
+        <h2>What This Text Is, and How It Is Built</h2>
+        <p class="ddv-framing">
+          Before the verse-by-verse study, the framing facts below situate the text: its status as a
+          Prakaraṇa, its authorship question, its relationship to the <em>Sarasvatī Rahasyopaniṣad</em>,
+          its rational method, and its own six-part internal structure.
+        </p>
+
+        <div class="ddv-block" data-block>
+          <button class="ddv-block-toggle" aria-expanded="false">
+            <span>Nature of the text, authorship, and method</span>
+            <span class="verse-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="ddv-block-panel">
+            <div class="ddv-block-panel-inner">
+              <p><strong>What kind of text this is.</strong> Alternate title: <strong>Vākya Śuddhā</strong>, sometimes ascribed to Śaṅkarācārya (also the name of a commentary on it). Nikhilananda's introduction: <em>"Dṛg-Dṛśya Vivēka, as the name indicates, is an inquiry into the distinction of the 'Seer' (Dṛg) and the 'Seen' (Dṛśya) &mdash; an inquiry which is of the utmost importance for the understanding of the higher Vedānta Philosophy."</em></p>
+              <p>Classed as a <strong>Prakaraṇa</strong> treatise &mdash; confined to one aspect of the subject matter but explaining the chief purpose of Vedānta (jīva&ndash;Brahman identity) via a particular line of argument. Its special feature is its detailed description of the varieties of <strong>Samādhi</strong>, and its exposition of <strong>three theories of Jīva</strong> (necessarily empirical in character). 46 ślokas &mdash; Nikhilananda calls it <em>"an excellent vade mecum for the study of higher Vedānta."</em></p>
+              <p><strong>Authorship dispute.</strong> Three names are associated with the book: <strong>Bhāratī Tīrtha</strong> (Jagad Guru of the Sringeri Math, 1328&ndash;1380 A.D., also linked with <em>Vaiyāsikanyāyamālā</em> and part of <em>Pañcadaśī</em>), <strong>Śaṅkarācārya</strong> (per commentator Ānanda Jñāna), and <strong>Vidyāraṇya</strong> (per Nischaladāsa's <em>Vṛtti Prabhākara</em>). Nikhilananda leans toward Bhāratī Tīrtha as author, with Brahmānanda Bhāratī as author of the <em>Vākya Śuddhā</em> commentary.</p>
+              <p><strong>Relation to the Upaniṣads.</strong> 16 of its ślokas (13&ndash;31, excepting 14, 21, 28) recur in the minor Upaniṣad <em>Sarasvatī Rahasyopaniṣad</em>. Nikhilananda argues the Upaniṣad borrowed from this text, not vice versa &mdash; <em>"which, if true, would indicate the importance of the book."</em></p>
+              <p><strong>Method.</strong> The text employs <strong>Anvaya-Vyatireka</strong> &mdash; the Nyāya "method of Agreement and Disagreement" &mdash; to isolate the unchanging seer from the changing seen at each level. Per the Foreword by V. Subrahmanya Iyer, Vedāntic truth is reachable only via <strong>Buddhi (reason)</strong> sharper than "the edge of a razor" (Kaṭha Up. III.12, III.14) &mdash; not by ritual, theology, or mysticism alone.</p>
+              <p><strong>Central thesis</strong> (Foreword): <em>"the central theme of this work is that Brahman is realized through mystic or Yogic Samādhi (Concentration). After this state is attained, one can see Brahman wherever one turns one's eyes"</em> &mdash; citing V30 as the summary verse of the entire treatise.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ddv-block" data-block>
+          <button class="ddv-block-toggle" aria-expanded="false">
+            <span>The text&rsquo;s own six-part structure</span>
+            <span class="verse-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="ddv-block-panel">
+            <div class="ddv-block-panel-inner">
+              <table class="struct-table">
+                <thead><tr><th>Section</th><th>Verses</th><th>Theme</th></tr></thead>
+                <tbody>
+                  <tr><td>I</td><td>V1&ndash;5</td><td>Discriminative Enquiry &mdash; The Three Seers</td></tr>
+                  <tr><td>II</td><td>V6&ndash;12</td><td>Relationship of the Three Seers (Sākṣī, Mind, Sense-organs) + the Three States</td></tr>
+                  <tr><td>III</td><td>V13&ndash;21</td><td>Cause of Saṃsāra and its Remedy &mdash; the Power of Māyā</td></tr>
+                  <tr><td>IV</td><td>V22&ndash;29</td><td>Meditation Techniques (Internal V23&ndash;26, External V27&ndash;29)</td></tr>
+                  <tr><td>V</td><td>V30&ndash;31</td><td>Jīvanmukta &mdash; the Liberated One</td></tr>
+                  <tr><td>VI</td><td>V32&ndash;46</td><td>Three Types of Jīva</td></tr>
+                </tbody>
+              </table>
+              <p>The whole argument in one line: starting from the plain fact of perception (V1), the text peels away seer/seen pairs level by level to isolate an unobjectifiable Witness (I); explains how that Witness gets falsely bound to a body-mind via reflection and three types of misidentification (II); identifies Māyā's two powers as the mechanism of that binding and of the world's appearance generally (III); prescribes a graded six-fold meditation discipline whose real work is to prepare the mind for the śravaṇa that alone yields liberating knowledge (IV); describes the resulting jīvanmukti as an effortless universal recognition of Brahman (V); and finally resolves the paradox of &ldquo;who is the Jīva that gets liberated&rdquo; by adjudicating between three rival theories of jīva (VI).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         SECTION I — THE THREE SEERS (V1-5)
+    ══════════════════════════════════════════════ -->
+    <section class="ddv-section" id="sec1">
+      <div class="container">
+        <div class="ddv-section-tag">Section I &middot; V1&ndash;5</div>
+        <h2>The Three Seers &mdash; Discriminative Enquiry</h2>
+        <p class="ddv-framing">
+          Governing question: the whole treatise exists to unpack the meaning of the word <strong>&ldquo;Thou&rdquo; (tvam)</strong>
+          in the Mahāvākya <em>Tat Tvam Asi</em> (&ldquo;That Thou Art&rdquo;). Nikhilananda: <em>&ldquo;The first five
+          slokas in the treatise explain the significance of &lsquo;Thou&rsquo;.&rdquo;</em>
+        </p>
+
+        <div class="ddv-toolbar" data-group="sec1">
+          <button data-expand-all>Expand all</button>
+          <button data-collapse-all>Collapse all</button>
+        </div>
+
+        <div class="ddv-accordion" data-group="sec1">
+
+          <div class="verse-item" id="v1">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v1-panel">
+              <span class="verse-tag">V1</span>
+              <span class="verse-heading">Three Levels of Seer&ndash;Seen Relationships</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v1-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">rūpaṃ dṛśyaṃ locanaṃ dṛk taddṛśyaṃ dṛktu mānasam | dṛśyā dhīvṛttayaḥ sākṣī dṛgeva na tu dṛśyate ||</span>
+                  <span class="trans">&ldquo;The form is the seen, and the eye is (its) seer. That (eye) is the seen and the mind is (its) seer. The witness alone is the Seer of thoughts in the mind and never the seen.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <ul>
+                    <li><strong>Three tiers established immediately:</strong> (1) Object &rarr; Eye, (2) Eye &rarr; Mind, (3) Mind's modifications &rarr; Sākṣī (Witness).</li>
+                    <li>Key logical move: whatever is a <em>seer</em> at one level becomes <em>seen</em> at the next &mdash; <strong>except</strong> the Sākṣī, which is <em>&ldquo;dṛg eva na tu dṛśyate&rdquo;</em> &mdash; ever the seer, never the seen.</li>
+                    <li>Nikhilananda's note on the Witness: <em>&ldquo;If a perceiver of the Ātman is sought, the enquiry will end in what is known as a regressus ad infinitum. All entities from the gross objects to the mind are products of Avidyā which itself is insentient (jaḍa)&hellip; the Self is the ultimate Seer because no other seer is known to exist. The knowledge of the Knower is never absent.&rdquo;</em></li>
+                    <li>Vas's summary: <em>&ldquo;Sākṣī cannot directly illuminate the world. Consciousness flows from sākṣī to mind to sense organs to body and illumines the external world.&rdquo;</em></li>
+                  </ul>
+                </div>
+                <div class="concept-tags">
+                  <span class="concept-tag">Dṛk&ndash;Dṛśya relativity</span>
+                  <span class="concept-tag">Sākṣī non-objectifiable</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v2">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v2-panel">
+              <span class="verse-tag">V2</span>
+              <span class="verse-heading">Level 1: Sense Organs with Sense Objects</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v2-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">nīla-pīta-sthūla-sūkṣma-hrasva-dīrgha-ādi-bhedataḥ | nānā-vidhāni rūpāṇi paśyet locanam-ekadhā ||</span>
+                  <span class="trans">&ldquo;The forms are many and varied (blue, yellow, gross, subtle, short, long etc.); the eye remaining the same sees them all.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <ul>
+                    <li>Core principle: <strong>plurality in the seen, unity in the seer</strong>. Nikhilananda: <em>&ldquo;The one characteristic of the objects is their changeability&hellip; The characteristic of the Seer is unchangeability.&rdquo;</em></li>
+                    <li><strong>Rope&ndash;snake analogy introduced here for the first time:</strong> &ldquo;Change is possible only in things which are imagined with reference to a substratum, as is the case with the snake, stick, water-line, garland etc., falsely imagined in a rope.&rdquo; This analogy recurs at V17, V33, V45.</li>
+                    <li>Vas: &ldquo;the same principle will be extended later to consciousness (sākṣī).&rdquo;</li>
+                  </ul>
+                </div>
+                <div class="concept-tags"><span class="concept-tag">Rope&ndash;snake analogy</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v3">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v3-panel">
+              <span class="verse-tag">V3</span>
+              <span class="verse-heading">Level 2: Mind with Sense Organs</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v3-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">āndhya-māndya-paṭutveṣu netra-dharmeṣu ca ekadhā | saṅkalpayet manaḥ śrotra-tvak-ādau yojyatām idam ||</span>
+                  <span class="trans">&ldquo;The mind, remaining the same, knows the different characteristics of the eye &mdash; blindness, dullness, sharpness. This applies also to ear, skin, etc.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <ul>
+                    <li>The eye, previously &ldquo;seer&rdquo; relative to form, is now shown to be <strong>object</strong> relative to mind. Nikhilananda: <em>&ldquo;Though the eye is the perceiver in respect of the various forms, yet it becomes the object of perception in its relation to the mind&hellip; it is the mind that thinks &lsquo;I am blind&rsquo; etc.&rdquo;</em></li>
+                    <li>Establishes the <strong>relativity of &ldquo;seer&rdquo;</strong> &mdash; a status, not an essence, except for the Sākṣī.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v4">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v4-panel">
+              <span class="verse-tag">V4</span>
+              <span class="verse-heading">Level 3: The Witness with the Mind</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v4-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">kāmaḥ saṅkalpa-sandehau śraddhā-aśraddhe dhṛti-itare | hrīḥ-dhīḥ-bhīḥ iti evam ādīn bhāsayati ekadhā citiḥ ||</span>
+                  <span class="trans">&ldquo;Consciousness, remaining the same, illumines desire, determination, doubt, faith, non-faith, steadiness and its opposite, modesty, understanding, fear and such others.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <ul>
+                    <li>Consciousness (citi) is shown to illumine <strong>all mental states as a unity</strong>, itself never becoming an object. Vas: <em>&ldquo;Unlike the sense organs and mind which can be both seer and seen, consciousness is only ever the seer (dṛk), never the seen. One should not attempt to objectify or experience consciousness.&rdquo;</em></li>
+                    <li>Nikhilananda footnote: list of mental states drawn from <em>Bṛhadāraṇyaka Upaniṣad</em> (1.5.3) and <em>Aitareya Upaniṣad</em> (3.2).</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v5">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v5-panel">
+              <span class="verse-tag">V5</span>
+              <span class="verse-heading">Description of Consciousness</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v5-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">na udeti na astam eti eṣā na vṛddhiṃ yāti na kṣayam | svayaṃ vibhāti atha anyāni bhāsayet sādhanaṃ vinā ||</span>
+                  <span class="trans">&ldquo;This (Consciousness) does not rise, does not set, does not increase, does not decay. It shines by Itself and illumines others without any aid.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <ul>
+                    <li>The <strong>six changes of an existent (ṣaḍ-bhāva-vikāra)</strong> are systematically negated of Consciousness. Nikhilananda: <em>&ldquo;birth (janma), existence (āstitva), growth (vṛddhi), change (pariṇāma), decay (apakṣaya) and destruction (nāśa).&rdquo;</em> By negating birth and decay, &ldquo;the four other characteristics are also negated.&rdquo;</li>
+                    <li>Self-luminosity established. Vas: <em>&ldquo;Consciousness illumines everything but is not illumined by anything else&hellip; Sākṣī effortlessly illumines the mind by its mere existence.&rdquo;</em></li>
+                    <li>Nikhilananda cites <em>Kaṭha Upaniṣad</em> 5.15: <em>&ldquo;tam eva bhāntam anubhāti sarvaṃ tasya bhāsā sarvam idaṃ vibhāti&rdquo;</em> &mdash; &ldquo;It shining, all else shines.&rdquo;</li>
+                  </ul>
+                </div>
+                <div class="concept-tags"><span class="concept-tag">Six changes negated</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="ddv-block" data-block>
+          <button class="ddv-block-toggle" aria-expanded="false">
+            <span>Section I &mdash; concept map</span>
+            <span class="verse-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="ddv-block-panel">
+            <div class="ddv-block-panel-inner">
+              <p>Object &sub; Eye &sub; Mind &sub; Sākṣī, where each inner term is <em>seer</em> relative to the outer and <em>seen</em> relative to the next-inner &mdash; except Sākṣī, which breaks the chain by being non-objectifiable, unchanging, and self-luminous (established via the negation of the six changes).</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         SECTION II — FORMATION & FUNCTIONING (V6-12)
+    ══════════════════════════════════════════════ -->
+    <section class="ddv-section" id="sec2">
+      <div class="container">
+        <div class="ddv-section-tag">Section II &middot; V6&ndash;12</div>
+        <h2>Formation &amp; Functioning of the Three Seers</h2>
+        <p class="ddv-framing">How consciousness gets falsely identified with the ego, and the machinery of the three states.</p>
+
+        <div class="ddv-toolbar" data-group="sec2">
+          <button data-expand-all>Expand all</button>
+          <button data-collapse-all>Collapse all</button>
+        </div>
+
+        <div class="ddv-accordion" data-group="sec2">
+
+          <div class="verse-item" id="v6">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v6-panel">
+              <span class="verse-tag">V6</span>
+              <span class="verse-heading">Consciousness Reflected in the Intellect</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v6-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">cit-chāyā-āveśataḥ buddhau bhānaṁ dhīḥ tu dvidhā sthitā | ekā ahaṅkṛtiḥ anyā syāt antaḥkaraṇa-rūpiṇī ||</span>
+                  <span class="trans">&ldquo;The intellect appears conscious on account of the reflection of Consciousness in it. Buddhi is of two kinds: one is egoism (ahaṅkāra), the other is the mind (antaḥkaraṇa).&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <ul>
+                    <li>Introduces <strong>cidābhāsa</strong> (reflection of Consciousness) as the mechanism by which an insentient Buddhi appears sentient. Nikhilananda: <em>&ldquo;Buddhi, by itself, is insentient (jaḍa). But its appearance as subject, object and the means of perception is possible on account of the reflection of Consciousness (cit) in it.&rdquo;</em></li>
+                    <li>Antaḥkaraṇa's fourfold functional breakdown: <strong>ahaṅkāra</strong> (ego/agency), <strong>manas</strong> (volition/doubt), <strong>buddhi</strong> (determination), <strong>citta</strong> (memory).</li>
+                    <li>Vas: consciousness ("I") shines/reflects on the mind, "illumining all its blemishes and limitations which are falsely attributed 'mine'."</li>
+                  </ul>
+                </div>
+                <div class="concept-tags"><span class="concept-tag">Cidābhāsa</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v7">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v7-panel">
+              <span class="verse-tag">V7</span>
+              <span class="verse-heading">How Life Transfers to the Body</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v7-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">chāyā-ahaṅkārayoḥ-aikyaṁ tapta āyaḥ-piṇḍavat-matam | tat-ahaṅkāra-tādātmyāt dehaḥ-cetanatām-agāt ||</span>
+                  <span class="trans">&ldquo;The identity of the reflection (of Consciousness) and the ego is like that of the heated iron ball. That ego, through identification with the body, enlivens the body.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <ul>
+                    <li><strong>The iron-ball/fire analogy (tapta-ayaḥ-piṇḍa)</strong> &mdash; the signature illustration for identity-through-superimposition, reused at V16, V11 note, V18. Nikhilananda: <em>&ldquo;In the case of a red-hot iron ball, fire and iron appear to be identified with each other&hellip; This reflection of Consciousness which identifies itself with the insentient Ahamkāra is what is known as Jīva.&rdquo;</em></li>
+                    <li>Chain of enlivening: Sākṣī &rarr; ahaṅkāra (via reflection) &rarr; body (via identification). Vas: "At death, seer (mind) leaves and body loses its seer capacity, as body cannot borrow from seer (consciousness) directly; it can only borrow from seer (mind)."</li>
+                  </ul>
+                </div>
+                <div class="concept-tags"><span class="concept-tag">Iron-ball analogy</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v8">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v8-panel">
+              <span class="verse-tag">V8</span>
+              <span class="verse-heading">Three Kinds of Ego Identifications</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v8-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">ahaṅkārasya tādātmyaṁ cit-chāyā-deha-sākṣibhiḥ | sahajaṁ karma-jam bhrānti-janyaṁ ca trividhaṁ kramāt ||</span>
+                  <span class="trans">&ldquo;The identification of the ego with the reflection of Consciousness, the body, and the Witness is of three kinds: natural, born of Karma, and born of ignorance.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <table class="mini-table">
+                    <thead><tr><th>Type</th><th>Identified with</th><th>Experiential marker</th></tr></thead>
+                    <tbody>
+                      <tr><td><strong>Natural (sahaja)</strong></td><td>Reflection of Consciousness</td><td>&ldquo;I know&rdquo; (ahaṃ jānāmi)</td></tr>
+                      <tr><td><strong>Karma-born (karma-ja)</strong></td><td>The body</td><td>&ldquo;I am man&rdquo; (ahaṃ manuṣyaḥ)</td></tr>
+                      <tr><td><strong>Ignorance-born (bhrānti-janya)</strong></td><td>The Witness (Sākṣī)</td><td>&ldquo;I am or exist&rdquo; (ahamasmi)</td></tr>
+                    </tbody>
+                  </table>
+                  <p>Nikhilananda: <em>&ldquo;Ignorance of the real nature of Consciousness is called here bhrānti (delusion) which is without beginning and cannot be described as &lsquo;Real&rsquo; or &lsquo;Unreal&rsquo;.&rdquo;</em></p>
+                </div>
+                <div class="concept-tags"><span class="concept-tag">Three-fold identification</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v9">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v9-panel">
+              <span class="verse-tag">V9</span>
+              <span class="verse-heading">How to Deal with These Identifications</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v9-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">sambandhinoḥ asatoḥ nāsti nivṛttiḥ-sahajasya tu | karma-kṣayāt prabodhāt ca nivartete kramād ubhe ||</span>
+                  <span class="trans">&ldquo;The natural identification cannot be annihilated. The other two are eliminated by the exhaustion of Karma and by direct Knowledge, respectively.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <ul>
+                    <li>Practical upshot (Vas): <strong>the natural identification of I-sense with sākṣī need not be annihilated</strong> &mdash; only correctly discerned (sākṣī as untouched light vs. I-sense as changing) &mdash; &ldquo;this way, I-sense need not be annihilated, only seen as a useful mechanism.&rdquo;</li>
+                    <li>Body-identification ends with exhaustion of prārabdha karma (death, or temporarily in dream/deep sleep).</li>
+                    <li>Ignorance-based identification ends <strong>only</strong> by Self-knowledge &mdash; &ldquo;Enlightenment is to permanently objectify the I-sense.&rdquo;</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="ddv-subhead">The Three States (V10&ndash;12)</div>
+        <div class="ddv-accordion" data-group="sec2">
+
+          <div class="verse-item" id="v10">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v10-panel">
+              <span class="verse-tag">V10</span>
+              <span class="verse-heading">The I-sense in the Three States</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v10-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">ahaṅkāra-laye suptau bhavet dehaḥ-api-acetanaḥ | ahaṅkāra-vikāsārdhaḥ svapnaḥ-sarvaḥ tu jāgaraḥ ||</span>
+                  <span class="trans">&ldquo;In deep sleep, when the ego disappears, the body too becomes unconscious. Half-manifestation of ego = dream state; full manifestation of ego = waking state.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <ul>
+                    <li>Deep sleep, citing <em>Chāndogya Up.</em> 8.4.2: <em>&ldquo;andhaḥ san nandho bhavati vraṇavit-saṃvid-bhavati upatāpī saṃ-anupatāpī bhavati&rdquo;</em> &mdash; &ldquo;if blind, ceases to be blind; if wounded, ceases to be wounded; if afflicted, ceases to be afflicted.&rdquo;</li>
+                    <li>Dream, citing <em>Bṛhadāraṇyaka Up.</em> 4.3.10: <em>&ldquo;na tatra rathā na rathayogā na panthāno bhavanti&rdquo;</em> &mdash; &ldquo;There are no (real) chariots in that state&hellip; (he himself creates chariots, horses and roads).&rdquo; Dream is thus &ldquo;partial manifestation of the ego&rdquo; <strong>from the waking standpoint</strong>.</li>
+                  </ul>
+                </div>
+                <div class="concept-tags"><span class="concept-tag">Three states</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v11">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v11-panel">
+              <span class="verse-tag">V11</span>
+              <span class="verse-heading">Functioning of Dream and Waking States</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v11-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">antaḥkaraṇa-vṛttiḥ ca citiḥ-chāya-ekyam-āgatā | vāsanāḥ kalpayet svapne bodhe akṣaiḥ-viṣayān bahiḥ ||</span>
+                  <span class="trans">&ldquo;The mind-modification, having attained identity with the reflection of Consciousness, projects impressions in dream, and imagines external objects with the senses in the waking state.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <ul>
+                    <li>Vas: waking-world &ldquo;is already created by Īśvara (Īśvara-sṛṣṭi)&hellip; Mistake is to consider them &lsquo;mine&rsquo;&hellip; One effect of mokṣa is cessation of ahaṃkāra-mamakāra, recognizing everything belonging to Īśvara.&rdquo;</li>
+                    <li>Doctrine: <strong>both waking and dream experience are mind-modifications only</strong> (vṛtti), differing in whether the objects are &ldquo;external&rdquo; or purely internal projections.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v12">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v12-panel">
+              <span class="verse-tag">V12</span>
+              <span class="verse-heading">Insentiency of the Subtle Body</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v12-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">manaḥ-ahaṅkṛti-upādānam liṅgam ekam jaḍātmakam | avasthā-trayam anveti jāyate mriyate tathā ||</span>
+                  <span class="trans">&ldquo;The one insentient subtle body (liṅgam), constituted of mind and I-sense, goes through the three states, and it is born and it dies.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <ul>
+                    <li><strong>Liṅga-śarīra / Antaḥkaraṇa equated</strong>: &ldquo;one and identical, though from the empirical standpoint they appear as different. Like the water and the wave&hellip;&rdquo;</li>
+                    <li>Subtle body appears sentient &ldquo;on account of its identification with the reflection of Consciousness (cidābhāsaḥ).&rdquo;</li>
+                    <li>Birth/death/state-traversal predicable <strong>only of the ego</strong>, never of Ātman/Self. Vas: &ldquo;At death, the physical body alone is destroyed. The subtle body survives death. Ātman (dṛk) is unassociated with these changing conditions.&rdquo;</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="ddv-block" data-block>
+          <button class="ddv-block-toggle" aria-expanded="false">
+            <span>Section II &mdash; concept map</span>
+            <span class="verse-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="ddv-block-panel">
+            <div class="ddv-block-panel-inner">
+              <p>Cidābhāsa (reflection-mechanism) &rarr; antaḥkaraṇa/ahaṅkāra (two-fold Buddhi) &rarr; 3 identifications (natural/karma/ignorance) &rarr; 3 removability-rules (never/karma-exhaustion/jñāna) &rarr; 3 states as ego-manifestation-degrees (none/half/full) &rarr; subtle body as the vehicle carrying identity across states, itself insentient and impermanent (unlike Sākṣī).</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         SECTION III — MĀYĀ (V13-21)
+    ══════════════════════════════════════════════ -->
+    <section class="ddv-section" id="sec3">
+      <div class="container">
+        <div class="ddv-section-tag">Section III &middot; V13&ndash;21</div>
+        <h2>Cause of Saṃsāra &amp; its Remedy: the Power of Māyā</h2>
+        <p class="ddv-framing">Brahman itself cannot &ldquo;create&rdquo; (being beyond causal relations), so Māyā is postulated as the appearance-cause &mdash; &ldquo;extremely illusive&hellip; cannot be described either as real or unreal.&rdquo;</p>
+
+        <div class="ddv-toolbar" data-group="sec3">
+          <button data-expand-all>Expand all</button>
+          <button data-collapse-all>Collapse all</button>
+        </div>
+
+        <div class="ddv-accordion" data-group="sec3">
+
+          <div class="verse-item" id="v13">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v13-panel">
+              <span class="verse-tag">V13</span>
+              <span class="verse-heading">Māyā&rsquo;s Two Powers</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v13-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">śakti-dvayam hi māyāyā vikṣepa-āvṛti-rūpakam | vikṣepa-śaktiḥ-liṅgādi-brahmāṇḍa-antam jagat sṛjet ||</span>
+                  <span class="trans">&ldquo;Māyā has two powers &mdash; projecting (vikṣepa) and veiling (āvṛti/āvaraṇa). The projecting power creates the world, from the subtle body to the total universe.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <ul>
+                    <li><strong>Vikṣepa-śakti</strong> = projecting power; creates everything &ldquo;from the subtle (liṅga) body to the gross universe.&rdquo;</li>
+                  </ul>
+                </div>
+                <div class="concept-tags"><span class="concept-tag">Māyā&rsquo;s two powers</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v14">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v14-panel">
+              <span class="verse-tag">V14</span>
+              <span class="verse-heading">Projection of Creation</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v14-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">sṛṣṭiḥ-nāma brahma-rūpe sat-cid-ānanda-vastuni | abdhau phena-ādivat sarva-nāma-rūpa-prasāraṇā ||</span>
+                  <span class="trans">&ldquo;Creation is the manifestation of names and forms in the Reality which is Existence-Consciousness-Bliss, like foam etc. in the ocean.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <ul>
+                    <li>Key doctrine: <strong>&ldquo;Creation is manifestation of names and forms (nāma-rūpa), not production of any new substance.&rdquo;</strong> &ldquo;In deep sleep, we experience Brahman without nāma-rūpa. At cosmic dissolution, nāma-rūpa resolves and Brahman alone exists.&rdquo;</li>
+                    <li><strong>Ocean-foam analogy introduced</strong> &mdash; the master image developed fully in V43&ndash;46.</li>
+                    <li>Anti-Buddhist point: <em>&ldquo;Reality is not a void or negation as the Buddhists contend. The appearance of the manifold cannot be based on an Absolute negation&hellip; every appearance has a positive substratum.&rdquo;</em></li>
+                  </ul>
+                </div>
+                <div class="concept-tags"><span class="concept-tag">Ocean&ndash;foam analogy</span><span class="concept-tag">Anti-nihilism</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v15">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v15-panel">
+              <span class="verse-tag">V15</span>
+              <span class="verse-heading">The Veiling Power of Māyā</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v15-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">antaḥ-dṛk-dṛśyayoḥ-bhedaṁ bahiḥ ca brahma-sargayoḥ | āvṛṇoti-aparā śaktiḥ sā saṃsārasya kāraṇam ||</span>
+                  <span class="trans">&ldquo;The other power (of Māyā) veils the distinction between the Seer and the seen within, and between Reality and creation outside. It is the cause of Saṃsāra.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <ul>
+                    <li><strong>Two-fold veiling distinguished:</strong> (1) internal &mdash; Ātman vs. body-mind-senses; (2) external &mdash; Brahman vs. the phenomenal universe. Same mechanism operating subjectively and objectively.</li>
+                    <li>Silver-nacre analogy: <em>&ldquo;the manifested manifold&hellip; is a mere appearance like that of silver in the mother-o'-pearl.&rdquo;</em></li>
+                    <li><strong>Direct causal statement:</strong> this power (āvaraṇa-śakti) alone = &ldquo;the cause of Samsara&rdquo; &mdash; not vikṣepa. Both powers act simultaneously though: &ldquo;the effects of both are seen simultaneously. One cannot be conceived of without the other.&rdquo;</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v16">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v16-panel">
+              <span class="verse-tag">V16</span>
+              <span class="verse-heading">How the Individual Jīva Arises</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v16-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">sākṣiṇaḥ purataḥ bhāti liṅgam dehena saṃyutam | citi-chāya-samāveśāt jīvaḥ syāt vyāvahārikaḥ ||</span>
+                  <span class="trans">&ldquo;The subtle body, in proximity to the Witness and identified with the gross body, due to the presence of Consciousness, shines and becomes the empirical individual (vyāvahārika jīva).&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <ul>
+                    <li><strong>Two mistakes causing saṃsāra</strong> (Vas): <em>&ldquo;[1] Subjective mistake &mdash; Not knowing I am the Sakshi, I think I need external support. [2] Objective mistake &mdash; I think I can get support from the perishable world.&rdquo;</em></li>
+                    <li>Resolution formula: <em>&ldquo;I-Sakshi, lend consciousness to this incidental vyavaharika-jiva. Not knowing this is due to the veiling power (avarana shakti) of maya.&rdquo;</em></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v17">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v17-panel">
+              <span class="verse-tag">V17</span>
+              <span class="verse-heading">Veiling of Seer &amp; Seen Within</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v17-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">asya jīvatvam āropāt sākṣiṇi api avabhāsate | āvṛtau tu vinaṣṭāyām bhede bhāte apa-yāti tat ||</span>
+                  <span class="trans">Translation 1: &ldquo;The jivahood (finitude) of the jiva appears in the Witness also due to superimposition. But when the veiling is destroyed, the difference becomes clear and that (notion of finitude) goes away.&rdquo; Translation 2: &ldquo;The character of an embodied self appears through false superimposition in the Sākṣin also. With the disappearance of the veiling power, the distinction (between the seer and the seen) becomes clear and with it the jivahood superimposition of the Sākṣin is negated (by knowledge).&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <p>Solves an anticipated objection: <em>&ldquo;A doubt arises here. The embodied self is unreal and hence liberation is not possible for it. Again the Sakshin is ever free; therefore no liberation is necessary for it. There is no third entity for whom the scriptures, pointing to liberation, can be prescribed. Therefore scriptures become futile.&rdquo;</em></p>
+                  <ul>
+                    <li>The verse's function: the &ldquo;jīva&rdquo; is a <strong>false superimposition ON the Sākṣin</strong>, not a genuinely third entity &mdash; so knowledge (removing the veil) is the liberation-mechanism, and scripture is not futile.</li>
+                    <li>Vas: &ldquo;Ignorance is removed by Shravana (study of scriptures) and Manana (contemplation). For the wise, the mind-body continues but identification dissolves.&rdquo;</li>
+                  </ul>
+                </div>
+                <div class="concept-tags"><span class="concept-tag">Rope&ndash;snake analogy</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v18">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v18-panel">
+              <span class="verse-tag">V18</span>
+              <span class="verse-heading">Veiling of Reality &amp; Creation Outside &mdash; 1</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v18-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">tathā sarga-brahmaṇoḥ ca bhedam āvṛtya tiṣṭhati | yā śaktiḥ-tat-vaśāt-brahma vikṛtatvena bhāsate ||</span>
+                  <span class="trans">&ldquo;Similarly, the veiling power covers the distinction of creation and Reality; due to its influence, Reality appears as though undergoing modifications.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <ul>
+                    <li>Parallel structure to V15/V17 but applied externally: &ldquo;Just as there is confusion between the Sakshi and the mind-body complex, there is confusion between Brahman and the world.&rdquo;</li>
+                    <li>Analogy: &ldquo;the world is just hollow name-form, like a desk is just name-form over the wood.&rdquo; Mutual superimposition compared again to iron-ball and fire.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v19">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v19-panel">
+              <span class="verse-tag">V19</span>
+              <span class="verse-heading">Veiling of Reality &amp; Creation Outside &mdash; 2</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v19-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">atra api āvṛti-nāśena vibhāti brahma-sargayoḥ | bhedaḥ tayoḥ-vikāraḥ syāt sarge na brahmaṇi kvacit ||</span>
+                  <span class="trans">&ldquo;Here too, by destruction of the veil, the distinction of Reality and creation becomes clear. Of the two, modification exists in creation, never in Reality.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <ul>
+                    <li>Precise doctrinal claim: <strong>&ldquo;the problem is not vikṣepa śakti which gives the body-mind for enjoyment. The problem is āvaraṇa śakti or ignorance.&rdquo;</strong></li>
+                    <li>Change (vikāra) belongs exclusively to the world/name-form side, never to Brahman &mdash; the same asymmetry from Section I (Sākṣī vs. mind) is now generalized to Brahman vs. jagat.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v20">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v20-panel">
+              <span class="verse-tag">V20</span>
+              <span class="verse-heading">Distinguishing Real From Unreal &mdash; 1</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v20-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">asti bhāti priyaṁ rūpam nāma ceti aṁśa-pañcakam | ādya-trayam brahma-rūpam jagad-rūpam tataḥ dvayam ||</span>
+                  <span class="trans">&ldquo;Every entity has five aspects &mdash; it is (asti), it shines (bhāti), it is dear (priyam), its name (nāma), its form (rūpa). The first three belong to Reality, the latter two to the world.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <ul>
+                    <li><strong>The pañcāṃśa (five-aspect) analysis</strong> &mdash; asti=sat, bhāti=cit, priyam=ānanda; nāma+rūpa = māyā's contribution. &ldquo;Even after the negation of names and forms, there exists the common substratum whose nature is Existence-Consciousness-Bliss (Absolute).&rdquo;</li>
+                    <li>Vas: &ldquo;This intellectual discriminative enquiry between the real and unreal is the essence of Vedanta.&rdquo;</li>
+                  </ul>
+                </div>
+                <div class="concept-tags"><span class="concept-tag">Five-aspect analysis</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v21">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v21-panel">
+              <span class="verse-tag">V21</span>
+              <span class="verse-heading">Distinguishing Real From Unreal &mdash; 2</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v21-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">kha-vāyu-agni-jala-urvīṣu deva-tiryaṅ-nara-ādiṣu | abhinnāḥ sat-cid-ānandāḥ bhidyate rūpa-nāmani ||</span>
+                  <span class="trans">&ldquo;Existence-Consciousness-Bliss is the same in ether, air, fire, water, earth, and in gods, animals, man etc. Only names and forms differ.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <ul>
+                    <li>Universalizes V20's analysis across the whole created order. Vas: &ldquo;In insentient objects, only sat is manifest. In sentient beings, sat and chit are manifest due to the mind.&rdquo;</li>
+                    <li>Closes the loop begun at V13 by showing precisely what remains real once Māyā's two powers are seen through.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="ddv-block" data-block>
+          <button class="ddv-block-toggle" aria-expanded="false">
+            <span>Section III &mdash; concept map</span>
+            <span class="verse-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="ddv-block-panel">
+            <div class="ddv-block-panel-inner">
+              <p>Māyā (unreal/real-indescribable) &rarr; 2 powers (vikṣepa=projects world-and-ego, āvaraṇa=conceals distinction, and is <em>the actual cause of saṃsāra</em>) &rarr; operating identically at 2 levels (Sākṣī/jīva internally; Brahman/jagat externally) &rarr; resolvable by discriminating the 5-aspect (asti-bhāti-priyam vs nāma-rūpa) structure of every entity &rarr; yielding the universal sat-cit-ānanda substratum (V21) as the only real.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         SECTION IV — MEDITATION (V22-29)
+    ══════════════════════════════════════════════ -->
+    <section class="ddv-section" id="sec4">
+      <div class="container">
+        <div class="ddv-section-tag">Section IV &middot; V22&ndash;29</div>
+        <h2>Meditation Techniques &mdash; Nididhyāsana</h2>
+        <p class="ddv-framing">Assimilating &ldquo;That Thou Art&rdquo;: <em>&ldquo;Mere intellectual knowledge is not enough. Emotional transformation requires internalization of teaching&hellip; In nididhyasana, words Brahman/Atma should be replaced with &lsquo;I&rsquo;, the meditator.&rdquo;</em></p>
+
+        <div class="ddv-toolbar" data-group="sec4">
+          <button data-expand-all>Expand all</button>
+          <button data-collapse-all>Collapse all</button>
+        </div>
+
+        <div class="ddv-accordion" data-group="sec4">
+
+          <div class="verse-item" id="v22">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v22-panel">
+              <span class="verse-tag">V22</span>
+              <span class="verse-heading">Introduction to Meditation (Nididhyāsana Dhyānam)</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v22-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">upekṣya nāma-rūpe dve sat-cid-ānanda-tatparaḥ | samādhiṁ sarvadā kuryāt hṛdaye vā athavā bahiḥ ||</span>
+                  <span class="trans">&ldquo;Being indifferent to name and form, devoted to Satchidānanda, one should always practise concentration either within the heart or outside.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <ul><li>Sets up the <strong>two loci of practice</strong>: internal (hṛdi) and external (bahiḥ) &mdash; governing the whole section's two-part structure.</li></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v23">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v23-panel">
+              <span class="verse-tag">V23</span>
+              <span class="verse-heading">Varieties in Meditation (taxonomy verse)</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v23-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">savikalpaḥ nirvikalpaḥ samādhiḥ-dvividhaḥ hṛdi | dṛśya-śabda-anuviddhena savikalpaḥ punaḥ-dvidhā ||</span>
+                  <span class="trans">&ldquo;Meditation within is of two kinds: Savikalpa and Nirvikalpa. Savikalpa is again two kinds &mdash; associated with the seen (object) or with a word (auto-suggestion).&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <table class="mini-table">
+                    <thead><tr><th>Kind</th><th>Sub-kind</th><th>Nature</th></tr></thead>
+                    <tbody>
+                      <tr><td rowspan="2"><strong>Savikalpa</strong></td><td>Object-based</td><td>Retains knower-knowledge-known; uses object as aid</td></tr>
+                      <tr><td>Word-based</td><td>Uses Vedāntic auto-suggestion phrases</td></tr>
+                      <tr><td><strong>Nirvikalpa</strong></td><td>&mdash;</td><td>Free of all knower-known distinctions</td></tr>
+                    </tbody>
+                  </table>
+                  <p>This yields <strong>six total kinds of Samādhi</strong> across internal/external &times; object/word/nirvikalpa &mdash; explicitly counted at V29.</p>
+                </div>
+                <div class="concept-tags"><span class="concept-tag">Six-fold Samādhi taxonomy</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="ddv-subhead">Internal (V23&ndash;26)</div>
+        <div class="ddv-accordion" data-group="sec4">
+
+          <div class="verse-item" id="v24">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v24-panel">
+              <span class="verse-tag">V24</span>
+              <span class="verse-heading">Savikalpa: Using Inner Objects to Trigger Inquiry</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v24-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">kāmādyāḥ-cittagāḥ dṛśyāḥ tat-sākṣitvena cetanam | dhyāyet dṛśya-anuviddhaḥ ayam samādhiḥ savikalpakaḥ ||</span>
+                  <span class="trans">&ldquo;Thoughts in the mind (desire etc.) are the seen; meditate on Consciousness as their Witness. This is Savikalpa Samādhi associated with the seen.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <ul>
+                    <li>Technique: thoughts (kāma etc.) = objects; <strong>meditate on Ātman as their witness</strong>, don't suppress thoughts. <em>&ldquo;Focus on Ātman by entertaining thoughts about its nature as witness, pervading, changeless etc. Start with focusing on Ātman as illuminator of thoughts. Progress to seeing it as &lsquo;I&rsquo;, the meditator.&rdquo;</em></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v25">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v25-panel">
+              <span class="verse-tag">V25</span>
+              <span class="verse-heading">Savikalpa: Vedāntic Auto-Suggestion, Eyes Closed</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v25-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">asaṅgaḥ-sat-cid-ānandaḥ svaprabhaḥ dvaita-varjitaḥ | asmi-iti śabda-viddhaḥ ayam samādhiḥ sa-vikalpakaḥ ||</span>
+                  <span class="trans">&ldquo;'I am unattached, Existence-Consciousness-Bliss, self-luminous, free from duality' &mdash; this is Savikalpa Samādhi associated with words.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <ul>
+                    <li>Four Vedāntic auto-suggestion phrases: <strong>asaṅga</strong> (unattached), <strong>svayaṃ-jyoti</strong> (self-effulgent), self-evident consciousness needing no special state, world's mithyā-nature.</li>
+                    <li>Crucial distinction: <em>&ldquo;Yoga vs. Vedanta Meditation: Stopping thoughts is Yogic meditation. Entertaining Vedantic thoughts is Vedantic meditation.&rdquo;</em></li>
+                  </ul>
+                </div>
+                <div class="concept-tags"><span class="concept-tag">Yoga vs Vedānta meditation</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v26">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v26-panel">
+              <span class="verse-tag">V26</span>
+              <span class="verse-heading">Nirvikalpa: Effortless, Closed-Eyed Absorption in Self as Self</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v26-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">sva-anubhūti-rasa-āveśāt dṛśya-śabdau upekṣya tu | nirvikalpaḥ-samādhiḥ-syāt nivāta-sthita-dīpavat ||</span>
+                  <span class="trans">&ldquo;The non-dual state of meditation is that in which the mind becomes steady like an unflickering flame in a windless place, ignoring both the seen (V24) and the words (V25).&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <ul>
+                    <li><strong>Windless-lamp simile</strong> &mdash; Gītā 6.19: <em>&ldquo;yathā dīpo nivātastho neṅgate sopamā smṛtā | yogino yata-cittasya yuñjato yogam ātmanaḥ ||&rdquo;</em> &mdash; &ldquo;As a lamp in a spot unsheltered from the wind, does not flicker&hellip;&rdquo;</li>
+                    <li>Distinguished from deep sleep: <em>&ldquo;The difference between deep sleep and Nirvikalpa Samādhi is that in the former state there is no knowledge of Self, but in the latter there exists no feeling of not knowing the Self, because in the Nirvikalpa Samādhi one becomes identified with the ever-Conscious Ātman.&rdquo;</em></li>
+                    <li>Vāsiṣṭha-Rāmāyaṇa citation (Utpatti-prakaraṇa 117-9): <em>&ldquo;saṃśānta-sarva-saṅkalpā yā śilāntara iva sthitiḥ | jāgrat-nidrā-vinirmuktā sā svarūpa-sthitiḥ smṛtā ||&rdquo;</em></li>
+                  </ul>
+                </div>
+                <div class="concept-tags"><span class="concept-tag">Windless-lamp simile</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="ddv-subhead">External (V27&ndash;29)</div>
+        <div class="ddv-accordion" data-group="sec4">
+
+          <div class="verse-item" id="v27">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v27-panel">
+              <span class="verse-tag">V27</span>
+              <span class="verse-heading">Savikalpa: Using External Objects to Trigger Inquiry</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v27-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">hṛdi iva bāhya-deśe api yasmin kasmin ca vastuni | samādhiḥ-ādyaḥ sat-mātrāt nāma-rūpa-pṛthak-kṛtiḥ ||</span>
+                  <span class="trans">&ldquo;The first kind of Samādhi is possible with any external object (e.g. sun) or internal object. In it, name and form are separated from Pure Existence.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <ul><li>Same 5-aspect method from V20 now applied as a <strong>meditation technique</strong>: dissociate nāma-rūpa from asti (existence) in any chosen external object.</li></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v28">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v28-panel">
+              <span class="verse-tag">V28</span>
+              <span class="verse-heading">Savikalpa: Vedāntic Auto-Suggestion, Eyes Open</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v28-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">akhaṇḍa-eka-rasaṁ vastu sat-cid-ānanda-lakṣaṇam | iti avicchinna-cintā iyam samādhiḥ-madhyamaḥ bhavet ||</span>
+                  <span class="trans">&ldquo;'The Reality is undivided, of the nature of Existence-Consciousness-Limitlessness.' Such uninterrupted contemplation is the middle kind of meditation.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <ul><li>Called explicitly <strong>&ldquo;madhyamaḥ&rdquo;</strong> &mdash; the &ldquo;intermediate&rdquo; absorption, ranked between the first external Samādhi and Nirvikalpa.</li></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v29">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v29-panel">
+              <span class="verse-tag">V29</span>
+              <span class="verse-heading">Nirvikalpa: Unbroken Recognition of Final Reality</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v29-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">stabdhī-bhāvaḥ rasa-āsvādāt tṛtīyaḥ pūrvavat-mataḥ | etaiḥ samādhibhiḥ ṣaḍbhiḥ nayet kālaṁ nirantaram ||</span>
+                  <span class="trans">&ldquo;The total stillness within, due to the experience of fullness, is the third kind (Nirvikalpa) as described before. The practitioner should uninterruptedly spend time in these six kinds of Samādhi.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <p><strong>Vital methodological caveat</strong> (verbatim &mdash; load-bearing for the whole section): <em>&ldquo;Nirvikalpa samadhi naturally happens as a consequence of deliberate savikalpa samadhi practice&hellip; Nirvikalpa samadhi is not compulsory for liberation. Knowledge comes from shravana alone. Meditation only prepares the mind for clear shravana by removing obstacles&hellip; Ultimately aparoksha-jnana (also called sahaja-samādhi) dawns only through shravana with a capable teacher on mahavakyas.&rdquo;</em></p>
+                  <p><strong>Samādhi &ne; liberating knowledge; samādhi is preparatory; śravaṇa (of mahāvākyas, under a teacher) is what actually yields aparokṣa-jñāna.</strong></p>
+                </div>
+                <div class="concept-tags"><span class="concept-tag">Samādhi is preparatory, not liberating</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="ddv-block" data-block>
+          <button class="ddv-block-toggle" aria-expanded="false">
+            <span>Section IV &mdash; concept map</span>
+            <span class="verse-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="ddv-block-panel">
+            <div class="ddv-block-panel-inner">
+              <p>2 loci (internal/external) &times; [2 Savikalpa modes (object/word) + 1 Nirvikalpa mode] = 6 total samādhis &rarr; purpose is not samādhi-as-goal but samādhi-as-preparation for śravaṇa-born knowledge &rarr; culminates in V30's spontaneous, effortless recognition.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         SECTION V — JĪVANMUKTA (V30-31)
+    ══════════════════════════════════════════════ -->
+    <section class="ddv-section" id="sec5">
+      <div class="container">
+        <div class="ddv-section-tag">Section V &middot; V30&ndash;31</div>
+        <h2>Jīvanmukta &mdash; the Liberated One</h2>
+
+        <div class="ddv-toolbar" data-group="sec5">
+          <button data-expand-all>Expand all</button>
+          <button data-collapse-all>Collapse all</button>
+        </div>
+
+        <div class="ddv-accordion" data-group="sec5">
+
+          <div class="verse-item" id="v30">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v30-panel">
+              <span class="verse-tag">V30</span>
+              <span class="verse-heading">Status of a Liberated Being &mdash; the Treatise&rsquo;s Summary Verse</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v30-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">deha-abhimāne galite vijñāte paramātmani | yatra yatra manaḥ yāti tatra tatra samādhayaḥ ||</span>
+                  <span class="trans">&ldquo;When identification with the body disappears and the Supreme Self is known, wherever the mind goes, there is Samādhi.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <p><strong>This is the verse the Foreword itself quotes as encapsulating the whole book's central theme</strong> &mdash; <em>&ldquo;With the disappearance of the attachment to the body and with the realization of the Supreme Self, to whatever object the mind is directed one experiences Samādhi.&rdquo;</em></p>
+                  <ul>
+                    <li>Two types of body-identification (Vas): <em>&ldquo;[1] General identification due to prarabdha karma, [2] Intellectual identification born of ignorance causing emotional problems. Self-knowledge removes only the intellectual identification, not general identification.&rdquo;</em></li>
+                    <li>Terminal description: <em>&ldquo;The jnani has no more sadhana. He abides in natural sahaja samadhi with the teaching&hellip; This effortless samadhi is called jivanmukti.&rdquo;</em></li>
+                    <li>Practice-to-spontaneity arc: <em>&ldquo;the knowledge of Brahman which is at first attainable by effort becomes, later on, quite spontaneous and natural.&rdquo;</em></li>
+                  </ul>
+                </div>
+                <div class="concept-tags"><span class="concept-tag">Foreword&rsquo;s summary verse</span><span class="concept-tag">Jīvanmukti</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v31">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v31-panel">
+              <span class="verse-tag">V31</span>
+              <span class="verse-heading">Supporting Verse from Muṇḍaka Upaniṣad (2.2.8)</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v31-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">bhidyate hṛdaya-granthiḥ chidyante sarva-saṁśayāḥ | kṣīyante ca asya karmāṇi tasmin dṛṣṭe parāvare ||</span>
+                  <span class="trans">&ldquo;The knot of the heart is cut, all doubts are resolved, and all his karmas are exhausted, when the vision of Him who is high and low takes place.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <p><strong>The seven-knot chain</strong> (verbatim): <em>&ldquo;(1) Ignorance &rarr; (2) discontent &rarr; (3) desire &rarr; (4) actions &rarr; (5) six enemies (disappointment, anger, greed, jealousy, envy, meanness) &rarr; (6) papa-kama &rarr; (7) transmigration/rebirth.&rdquo;</em> Realizing Brahman as both cause (Īśvara) and effect (universe) dissolves this whole chain.</p>
+                  <p>&ldquo;High and low&rdquo; (para/apara): <em>&ldquo;The word high (para) signifies Brahmā, what is known as cause of the universe. The word low (apara) signifies the universe etc. which are the effects. It is the non-dual Turīya Brahman alone that exists everywhere, both in the cause and in the effect.&rdquo;</em></p>
+                  <p><strong>Three-fold karma doctrine invoked:</strong> <em>saṃcita</em> (accumulated) and <em>āgāmī</em> (future) karma cease to bind the jñānī; only <em>prārabdha</em> (fructifying) continues till the body lasts. Cites <em>Chāndogya Up.</em> 8.12.1: <em>&ldquo;aśarīraṃ vāva santaṃ na priyāpriye spṛśataḥ&rdquo;</em> &mdash; &ldquo;when he is free of the body, then neither pleasure nor pain touches him.&rdquo;</p>
+
+                  <table class="mini-table">
+                    <thead><tr><th>Citation</th><th>Statement</th></tr></thead>
+                    <tbody>
+                      <tr><td>Muṇḍaka Up. 3.2.9</td><td>&ldquo;brahma veda brahmaiva bhavati&rdquo; &mdash; He who knows Brahman, verily, becomes Brahman</td></tr>
+                      <tr><td>Taittirīya Up. 2.1.1</td><td>&ldquo;brahmavid āpnoti param&rdquo; &mdash; The knower of Brahman attains the Highest</td></tr>
+                      <tr><td>Chāndogya Up. 7.1.3</td><td>&ldquo;tarati śokam ātmavit&rdquo; &mdash; The knower of Self goes beyond grief</td></tr>
+                      <tr><td>Bṛhadāraṇyaka Up. 4.1.4</td><td>&ldquo;abhayaṃ vai janaka prāptosi&rdquo; &mdash; Oh Janaka! You have attained fearlessness</td></tr>
+                      <tr><td>Bṛhadāraṇyaka Up. 4.5.15</td><td>&ldquo;etāvad are khalvamṛtatvam iti&rdquo; &mdash; Thus far goes immortality</td></tr>
+                      <tr><td>Śvetāśvatara Up. 3.8, 6.15</td><td>&ldquo;tam eva viditvā atimṛtyum eti&rdquo; &mdash; Knowing it (Self) one goes beyond death</td></tr>
+                      <tr><td>Bṛhadāraṇyaka Up. 2.4.13</td><td>&ldquo;yatra vā asya sarvam ātmaivābhūt&rdquo; &mdash; When the Self only is all this</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="concept-tags"><span class="concept-tag">Seven-knot chain</span><span class="concept-tag">Three-fold karma</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         SECTION VI — THREE TYPES OF JIVA (V32-46)
+    ══════════════════════════════════════════════ -->
+    <section class="ddv-section" id="sec6">
+      <div class="container">
+        <div class="ddv-section-tag">Section VI &middot; V32&ndash;46</div>
+        <h2>Three Types of Jīva</h2>
+        <p class="ddv-framing">Framing doubt: <em>&ldquo;If the Witness (Sākshin) is really Brahman, then He cannot be Jiva. And if He is Jiva, then He cannot be Brahman. In any case, the teaching is of no use.&rdquo;</em></p>
+
+        <div class="ddv-toolbar" data-group="sec6">
+          <button data-expand-all>Expand all</button>
+          <button data-collapse-all>Collapse all</button>
+        </div>
+
+        <div class="ddv-accordion" data-group="sec6">
+
+          <div class="verse-item" id="v32">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v32-panel">
+              <span class="verse-tag">V32</span>
+              <span class="verse-heading">The Three Jīva-Theories Stated</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v32-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">avacchinnaḥ cidābhāsaḥ tṛtīyaḥ svapna-kalpitaḥ | vijñeyaḥ trividhaḥ jīvaḥ tatra ādyaḥ pāramārthikaḥ ||</span>
+                  <span class="trans">&ldquo;Three Jīvas: (1) avacchinnaḥ cid-ābhāsaḥ &mdash; reflection obtaining in the vyāvahārika waker-jīva, (2) svapna-kalpitaḥ &mdash; jīva imagined in dream (prātibhāsika-jīva), (3) pāramārthikaḥ-jīva &mdash; the awareness common to both.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <p>The three theories, precisely (the taxonomic spine of the whole section):</p>
+                  <table class="mini-table">
+                    <thead><tr><th>Theory</th><th>Sanskrit name</th><th>Mechanism</th><th>Analogy</th></tr></thead>
+                    <tbody>
+                      <tr><td>1. Limitation</td><td><strong>avacchinna-vāda</strong></td><td>Sākṣī limited by upādhis (prāṇa, sense-organ, mind)</td><td>Ākāśa appearing limited by a pot</td></tr>
+                      <tr><td>2. Reflection</td><td><strong>pratibimba-vāda / cidābhāsa-vāda</strong></td><td>Sākṣī fallaciously presented in the mind, partaking of its qualities</td><td>Sun reflected in moving water</td></tr>
+                      <tr><td>3. Appearance/Imagination</td><td><strong>ābhāsa-vāda</strong></td><td>Ātman &ldquo;thinks itself&rdquo; as man/animal via ignorance</td><td>Dreamer imagining himself king/beggar</td></tr>
+                    </tbody>
+                  </table>
+                  <p><strong>The author's own position:</strong> <em>&ldquo;According to the author of this treatise, the first theory (avacchinna-vāda) tells us that the real nature of Jiva is Brahman. This view is, however, not accepted by all schools of Vedānta.&rdquo;</em> An easily-missed methodological admission &mdash; the text takes a side among competing sub-schools.</p>
+                </div>
+                <div class="concept-tags"><span class="concept-tag">Three theories of Jīva</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v33">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v33-panel">
+              <span class="verse-tag">V33</span>
+              <span class="verse-heading">Consciousness Appears Confined due to Upādhi&ndash;Body&ndash;Mind</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v33-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">avacchedaḥ kalpitaḥ syāt avacchedyam tu vāstavam | tasmin jīvatvam āropāt brahmatvam tu svabhāvataḥ ||</span>
+                  <span class="trans">&ldquo;Limitation (avaccheda) is illusory, but that which appears limited (avacchedya) is real. Jivahood is due to superimposition of upādhi-attributes; but really it has the nature of Brahman.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <ul>
+                    <li><strong>New illustration:</strong> the anklet-wearing woman who mistakes her own feet, entwined by anklets, for a snake &mdash; <em>&ldquo;With the removal of the illusion, the snake idea vanishes and her feet remain as they are. Similarly, the limitation of jiva is illusory, not real.&rdquo;</em></li>
+                    <li>Key safeguard against nihilism (Vas): <em>&ldquo;If jivahood is unreal, does it make Sākṣin also unreal? No, because Sākṣin is Brahman, the absolute reality&hellip; the unreal jivahood goes by knowledge but the real Sākṣin ever exists.&rdquo;</em></li>
+                    <li>Rāhu analogy: <em>&ldquo;Rāhu always exists in the firmament. But it cannot be directly perceived except in association with the solar or lunar disc. Similarly Sākshin also becomes an object of perception (Jīva) only in association with egoism, Prāṇa etc.&rdquo;</em></li>
+                  </ul>
+                </div>
+                <div class="concept-tags"><span class="concept-tag">Anklet&ndash;snake analogy</span><span class="concept-tag">Rāhu analogy</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v34">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v34-panel">
+              <span class="verse-tag">V34</span>
+              <span class="verse-heading">Tat Tvam Asi</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v34-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">avacchinnasya jīvasya pūrṇena brahmaṇā ekatām | tat tvam asi ādi vākyāni jaguḥ na itara jīvayoḥ ||</span>
+                  <span class="trans">&ldquo;Such Vedic statements as 'Tat Tvam Asi' declare the identity of partless Brahman with the Jiva (per the Theory of Limitation). It does not agree with the other two theories.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <p><strong>This is the pivot verse:</strong> the Mahāvākya's identity-claim is shown to require the first theory (avaccheda-vāda) specifically &mdash; only under it is the &ldquo;Jīva&rdquo; real enough (a genuine, non-illusory limitation of the real) for an identity-statement to be meaningful, yet unreal enough (mere limitation) for identity with unlimited Brahman not to be contradictory.</p>
+                  <p>Four Mahāvākyas: (1) <em>Tat Tvam Asi</em> &mdash; That Thou Art; (2) <em>Ahaṃ Brahmāsmi</em> &mdash; I am Brahman; (3) <em>Ayam Ātmā Brahma</em> &mdash; This Ātman is Brahman; (4) <em>Prajñānaṃ Brahma</em> &mdash; (Pure) Consciousness is Brahman.</p>
+                  <p>Method named explicitly: <strong>bhāga-tyāga-lakṣaṇā</strong> (also jahad-ajahal-lakṣaṇā) &mdash; &ldquo;a method in which the contradictory elements on both sides are given up&hellip; noticing careful essence of both&hellip; which is Chit or Pure Consciousness.&rdquo;</p>
+                  <p><strong>Ruling:</strong> &ldquo;There cannot be any identity between an illusory appearance and a real entity&rdquo; &mdash; hence theories 2 and 3 (reflection, dream-imagination) cannot ground the Mahāvākya identity; only theory 1 can.</p>
+                </div>
+                <div class="concept-tags"><span class="concept-tag">Bhāga-tyāga-lakṣaṇā</span><span class="concept-tag">Mahāvākyas</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v35">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v35-panel">
+              <span class="verse-tag">V35</span>
+              <span class="verse-heading">How the Vyāvahārika- and Prātibhāsika-jīva Arise from Brahman</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v35-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">brahmaṇi avasthitā māyā vikṣepa āvṛti rūpiṇī | āvṛtya akhaṇḍatāṃ tasmin jaga-jīvau prakalpayet ||</span>
+                  <span class="trans">&ldquo;Māyā, having the two-fold aspect of projection and concealment, is in Brahman. It conceals Brahman's indivisible nature and makes It appear as the world and the embodied being.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <ul><li>Reconnects Section VI directly back to Section III's Māyā-doctrine &mdash; vikṣepa+āvaraṇa now shown producing <strong>both</strong> jagat and jīva together, from Brahman as sole ground.</li></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v36">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v36-panel">
+              <span class="verse-tag">V36</span>
+              <span class="verse-heading">The Confused Vyāvahārika-jīva is Consciousness Obtaining in the Mind</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v36-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">jīvaḥ dhīḥ asti cidābhāsaḥ bhavet bhoktā hi karmakṛt | bhogya rūpam idaṃ sarvam jagat syāt bhūta bhautikam ||</span>
+                  <span class="trans">&ldquo;Jīva is consciousness identified with buddhi, performing actions and enjoying results. All this, consisting of the 5 elements and their products, is jagat.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <ul><li>Definitional verse: Jīva = <strong>bhoktā</strong> (enjoyer) + <strong>karmakṛt</strong> (agent); jagat = <strong>bhogya</strong> (field of enjoyment), made of the <em>pañca-bhūta</em> (5 elements) and their products.</li></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v37">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v37-panel">
+              <span class="verse-tag">V37</span>
+              <span class="verse-heading">Jīva and Jagat Remain Until Liberation</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v37-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">anādi kālam ārabhya mokṣāt pūrvam idaṃ dvayam | vyavahāre sthitam tasmāt ubhayam vyāvahārikam ||</span>
+                  <span class="trans">&ldquo;These two (jīva &amp; jagat), beginningless, have empirical existence and persist till liberation. Both are therefore called vyāvahārika (empirical).&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <ul>
+                    <li>Precise ontological classification (Vas): &ldquo;Their origin cannot be determined, as maya itself is beginningless&rdquo; &mdash; jīva/jagat are ruled <strong>neither sat (real) nor asat/tuccham (utterly unreal), but mithyā</strong>.</li>
+                    <li>Cites Gītā 13.19: &ldquo;prakṛtiṃ puruṣaṃ caiva viddhy-anādī ubhāvapi&rdquo; &mdash; &ldquo;Know both Prakṛti and Puruṣa to be without beginning.&rdquo;</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v38">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v38-panel">
+              <span class="verse-tag">V38</span>
+              <span class="verse-heading">Both Waking and Dream Worlds are Projections of Pāramārthika-jīva</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v38-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">cidābhāsa sthitā nidrā vikṣepa āvṛti rūpiṇī | āvṛtya jīva jagatī pūrve nūtne tu kalpayet ||</span>
+                  <span class="trans">&ldquo;The capacity to dream during sleep (compared to Māyā) has the power of projection and veiling. It first veils the waking-jīva and world, then projects a completely new dream-jīva and dream-world.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <p><strong>Nested Māyā structure</strong> (Vas): <em>&ldquo;Paramarthika-jiva projects the vyavaharika-jiva using maya-shakti, and forgets its true nature by identifying with the vyavaharika-jiva, who further projects a pratibhasika-jiva using nidra-shakti (power to dream), and identifies with pratibhasika-jiva in dreams.&rdquo;</em></p>
+                  <p>Alternate scholiast reading: <strong>Nidrā = Avidyā</strong> &mdash; merges everything within it at deep sleep/cosmic dissolution, then Jīva &ldquo;imagines&rdquo; them afresh at waking. Logical subtlety flagged: &ldquo;Jīva or the Chidābhāsa being itself a creation of Avidyā cannot properly be said to be the ground (āśraya) of Avidyā. But from common experience, &lsquo;I am ignorant&rsquo; (ahaṃ ajñaḥ), such expression may be used.&rdquo;</p>
+                </div>
+                <div class="concept-tags"><span class="concept-tag">Nested-dream structure</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v39">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v39-panel">
+              <span class="verse-tag">V39</span>
+              <span class="verse-heading">Jīva and Jagat are Real Only Due to Ignorance Belonging to the Perceiver</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v39-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">pratīti kālaḥ eva ete sthita tvāt prātibhāsike | na hi svapna prabuddhasya punaḥ svapne sthitiḥ tayoḥ ||</span>
+                  <span class="trans">&ldquo;These two (jiva and perceived world) are incidental, existing only during the period of (dream) experience &mdash; no one after waking sees those objects when dreaming again.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <p>The <strong>empirical-test-for-reality principle</strong>: an object's status is graded by the scope of its &ldquo;experience-period&rdquo; (pratīti-kāla). Generalisation: <em>&ldquo;the entire world of experiences, perceived as real during the state of ignorance, are illusory or imaginary on account of their non-perception after the attainment of Knowledge.&rdquo;</em></p>
+                  <p>Vas adds the crucial asymmetry exploited by V40&ndash;41: <em>&ldquo;Though unreal, waking world has empirical continuity across experiences. While dream world lacks any objective or continuing reality&hellip; Waking world also has no absolute reality but has relative continuity unlike dream.&rdquo;</em></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v40">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v40-panel">
+              <span class="verse-tag">V40</span>
+              <span class="verse-heading">Vyāvahārika-jīva Makes the Same Mistake as Prātibhāsika-jīva</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v40-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">prātibhāsika jīvaḥ yaḥ tat jagat prātibhāsikam | vāstavam manyate anyaḥ tu mithyā iti vyāvahārikaḥ ||</span>
+                  <span class="trans">&ldquo;He who is the dream-jiva takes the dream-world as real. But the waker-jīva takes the dream-world as unreal.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <p>The parallel-mistake argument (verbatim): <em>&ldquo;In dream, the prātibhāsika-jīva refuses to accept the prātibhāsika-jagat as an unreal projection. Takes it to be satyam. Whereas, vyavaharika-jiva sees prātibhāsika-jīva as mithya, and itself as satyam, committing same mistake as prātibhāsika-jīva. Waking and dream worlds contradict each other and cannot both be absolutely real&hellip; Objectively speaking, neither can be real, because real means that which is true throughout.&rdquo;</em></p>
+                  <p>Key argumentative pivot for <strong>negating waking-state absolutism</strong> &mdash; establishing by strict parallel that the waker's confidence in the waking world's reality is symmetrically as naive as the dreamer's confidence in the dream-world's reality.</p>
+                </div>
+                <div class="concept-tags"><span class="concept-tag">Parallel-mistake argument</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v41">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v41-panel">
+              <span class="verse-tag">V41</span>
+              <span class="verse-heading">Vyāvahārika-jīva Considers Waking Real; Pāramārthika-jīva Considers it Mithyā</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v41-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">vyāvahārika jīvaḥ yaḥ tat jagat vyāvahārikam | satyam pratyeti mithyā iti manyate pāramārthikaḥ ||</span>
+                  <span class="trans">&ldquo;He who is the empirical Jiva sees this empirical world as real. But the real Jiva (witness of the 3 states) knows it to be unreal.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <p><strong>Crucial asymmetry &mdash; do not generalize this away</strong> (verbatim): <em>&ldquo;There is an important difference &mdash; when one wakes up from a dream, the dream world physically disappears. But when one wakes up from the vyavaharika waking dream through self-knowledge, this world does not disappear. EG: the illusion of blue sky continues even after knowing there is no real blue. The vyavaharika-jiva and world continue due to prarabdha karma. So there are two types of unreality &mdash; one that disappears on knowledge, another that continues to appear even after knowing it to be unreal. The jnani knows the waking world is mithya even as the senses continue to report it.&rdquo;</em></p>
+                  <p>This distinguishes the DDV's position from a naive &ldquo;world vanishes upon enlightenment&rdquo; reading &mdash; critical for accurate transmission of the doctrine.</p>
+                </div>
+                <div class="concept-tags"><span class="concept-tag">Two types of unreality</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v42">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v42-panel">
+              <span class="verse-tag">V42</span>
+              <span class="verse-heading">Vision of the Pāramārthika-jīva (Jñānī)</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v42-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">pāramārthika jīvaḥ tu brahma aikyam pāramārthikam | pratyeti vīkṣate na anyat vīkṣate tu anṛtātmanā ||</span>
+                  <span class="trans">&ldquo;The Paramarthika Jiva knows its identity with Brahman to be alone real. He does not see the other; if he sees the other, he knows it to be incidental (dependent reality).&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <p>The jñānī's dual operation (Vas): <em>&ldquo;In the presence of paramarthika-jiva, the other two jivas are invoked as needed for duties, while remaining firmly rooted in the ultimate reality. He performs roles seamlessly while cognitively and effortlessly recognizing the mithya status of everything&hellip; He is a jivanmukta jnani, ever established in the ultimate truth.&rdquo;</em></p>
+                  <p>Citations: <em>Chāndogya Up.</em> 7.24.1 &mdash; &ldquo;yatra nānyat paśyati&rdquo; (where one does not see the other); <em>Bṛhadāraṇyaka Up.</em> 2.4.13 &mdash; &ldquo;yatra tvasya sarvam ātmaiva abhūt&rdquo; (when the Self is only all this).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v43">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v43-panel">
+              <span class="verse-tag">V43&ndash;44</span>
+              <span class="verse-heading">Water &gt; Wave &gt; Foam :: Satcit-ānanda &gt; Vyāvahārika-jīva &gt; Prātibhāsika-jīva</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v43-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">V43: mādhurya drava śaitāni nīra-dharmāḥ taraṅgake | anugamyā atha tat niṣṭe phene api anugatā yathā ||<br>V44: sākṣisthāḥ sat cit ānandāḥ sambandhāt vyāvahārike | taddvāreṇa anugacchanti tathā eva prātibhāsike ||</span>
+                  <span class="trans">&ldquo;As sweetness, fluidity, coldness of water inhere in the wave and then in the foam (of which the wave is substratum), so Existence-Consciousness-Bliss (nature of Sākṣin) inhere in the Vyāvahārika-Jīva by relation with Sākṣin, and through it likewise inhere in the Prātibhāsika-Jīva.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <p><strong>The master three-tier analogy explicitly mapped:</strong></p>
+                  <table class="mini-table">
+                    <thead><tr><th>Physical image</th><th>Metaphysical referent</th></tr></thead>
+                    <tbody>
+                      <tr><td>Water</td><td>Sākṣī / Satcit-ānanda</td></tr>
+                      <tr><td>Wave</td><td>Vyāvahārika-jīva</td></tr>
+                      <tr><td>Foam</td><td>Prātibhāsika-jīva</td></tr>
+                    </tbody>
+                  </table>
+                  <p>Transmission-chain (verbatim): <em>&ldquo;Just as the wave borrows its existence, form and motion from the ocean, the vyavaharika-jiva borrows Awareness from the paramarthika-jiva. And just as the foam borrows its brief appearance from the wave, the pratibhasika-jiva depends on the vyavaharika-jiva. I, the sākṣī, lend Awareness to the vyāvahārika-jīva (waker-I), and through the vyāvahārika-jīva, the very same Awareness is given to the prātibhāsika-jīva (dreamer-I). The waker's mind alone gives Awareness to the dream body.&rdquo;</em></p>
+                  <p>Qualifier: &ldquo;The substance is, according to Vedānta, the same as the quality&rdquo; &mdash; water/waves/foam cannot be separated from wetness/fluidity/coldness; ground for treating sat-cit-ānanda as strictly inseparable from, not merely &ldquo;added to,&rdquo; Sākṣī.</p>
+                </div>
+                <div class="concept-tags"><span class="concept-tag">Water&ndash;wave&ndash;foam analogy</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v45">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v45-panel">
+              <span class="verse-tag">V45</span>
+              <span class="verse-heading">Negation of Superimposition &mdash; Truth Remains</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v45-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">laye phenasya tat dharmā dravādyāḥ syuḥ taraṅgake | tasya api vilaye nīre tiṣṭhanti ete yathā purā ||</span>
+                  <span class="trans">&ldquo;With disappearance of the foam, its characteristics merge in the wave; with disappearance of the wave, they merge, as before, in the water.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <ul>
+                    <li>The dissolution-sequence stated precisely, completing the reverse of V43-44's construction-sequence: foam &rarr; wave &rarr; water, with qualities surviving at each backward merger, &ldquo;as before&rdquo; (yathā purā) &mdash; since &ldquo;water always exists. Foam, etc., have no existence separate from water. They appear from and disappear in water. They are nothing but water in another form.&rdquo;</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verse-item" id="v46">
+            <button class="verse-toggle" aria-expanded="false" aria-controls="v46-panel">
+              <span class="verse-tag">V46</span>
+              <span class="verse-heading">Mokṣa</span>
+              <span class="verse-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="verse-panel" id="v46-panel">
+              <div class="verse-panel-inner">
+                <blockquote class="sanskrit-quote">
+                  <span class="skt">prātibhāsika jīvasya laye syuḥ vyāvahārike | tat laye sat cid ānandāḥ paryavasyanti sākṣiṇi ||</span>
+                  <span class="trans">&ldquo;With the dissolution of prātibhāsika-jīva, there remains only vyāvahārika-jīva. With the dissolution of vyāvahārika-jīva, Existence-Consciousness-Fullness alone is &mdash; cognitively understood to be the nature of Sākṣin.&rdquo;</span>
+                </blockquote>
+                <div class="verse-commentary">
+                  <p><strong>Three dissolution-occasions of the waker-jīva</strong> (verbatim): <em>&ldquo;(1) deep sleep and death, (2) dissolution of the universe, and (3) videhamukti.&rdquo;</em> At (1) and (2) the waker-jīva is <em>temporarily</em> dissolved; at (3) &mdash; videhamukti &mdash; it is <em>permanently</em> dissolved, &ldquo;remains as the sākṣī, one with Brahman.&rdquo;</p>
+                  <p><strong>Closing declaration</strong> (Vas, final line of the whole treatise's commentary): <em>&ldquo;The sākṣī does not and cannot resolve. I, the sākṣī, am always present and in me alone the waves and bubbles of creation arise and fall. Life, the play, goes on in me, the sākṣī.&rdquo;</em></p>
+                  <p><strong>Nikhilananda's closing synthesis</strong> (final paragraph of the entire book): <em>&ldquo;As foam and wave have no existence apart from water, so also the entire universe consisting of the ego and the non-ego have no existence apart from Brahman. Verily all that exists is Brahman.&rdquo;</em></p>
+                </div>
+                <div class="concept-tags"><span class="concept-tag">Three occasions of dissolution</span><span class="concept-tag">Sarvaṃ khalvidaṃ brahma</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="ddv-block" data-block>
+          <button class="ddv-block-toggle" aria-expanded="false">
+            <span>Section VI &mdash; concept map</span>
+            <span class="verse-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="ddv-block-panel">
+            <div class="ddv-block-panel-inner">
+              <p>3 rival Jīva-theories (limitation/reflection/dream-imagination, author favors #1 though not universally accepted) &rarr; Māyā (vikṣepa+āvaraṇa) generates jagat+jīva together from Brahman &rarr; jīva/jagat classed as mithyā/vyāvahārika (neither sat nor asat) &rarr; nested-dream structure (pāramārthika&rarr;vyāvahārika&rarr;prātibhāsika, each projecting the next via a &ldquo;sleep&rdquo;-type power) &rarr; symmetry-argument (V40) breaks waking-world absolutism &rarr; asymmetry-caveat (V41) blocks naive &ldquo;world vanishes on enlightenment&rdquo; misreading &rarr; water/wave/foam analogy formalizes the transmission and reverse-dissolution of sat-cit-ānanda through the three jīva-levels &rarr; three dissolution-occasions culminate in videhamukti, where only Sākṣī (=Brahman) remains.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         SECTION 7 — MASTER INDEX
+    ══════════════════════════════════════════════ -->
+    <section class="ddv-section" id="sec7">
+      <div class="container">
+        <div class="ddv-section-tag">Master Index</div>
+        <h2>Overall Perspective &amp; Concept Map</h2>
+
+        <div class="ddv-block" data-block>
+          <button class="ddv-block-toggle" aria-expanded="true">
+            <span>The single argument of the whole text, in one line</span>
+            <span class="verse-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="ddv-block-panel is-open" style="max-height:1000px;">
+            <div class="ddv-block-panel-inner">
+              <p>Starting from the plain fact of perception (V1), the text peels away seer/seen pairs level by level (object&rarr;eye&rarr;mind&rarr;Sākṣī) to isolate an unobjectifiable Witness (Section I); explains how that Witness gets <em>falsely</em> bound to a body-mind via reflection (cidābhāsa) and three types of misidentification (Section II); identifies Māyā's two powers as the mechanism of that binding and of the world's appearance generally, operating identically at the &ldquo;internal&rdquo; (jīva) and &ldquo;external&rdquo; (jagat) scales (Section III); prescribes a graded six-fold meditation discipline whose real work is to prepare the mind for the śravaṇa that alone yields liberating knowledge (Section IV); describes the resulting jīvanmukti as an effortless universal recognition of Brahman (Section V); and finally resolves the paradox of &ldquo;who is the Jīva that gets liberated&rdquo; by adjudicating between three rival theories of jīva, settling (per this author) on the <strong>Limitation theory</strong>, and using the water/wave/foam image to show exactly how Sat-Cit-Ānanda is transmitted through, and finally withdrawn back through, the three grades of Jīva into the sole reality of Sākṣī/Brahman (Section VI).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ddv-subhead">Concept Index &mdash; recurring ideas, with every verse where each appears</div>
+        <div class="ddv-table-wrap">
+          <table class="ddv-table">
+            <thead>
+              <tr><th>#</th><th>Concept</th><th>First appears</th><th>Recurs / developed further</th><th>Cross-links</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="idx-num">1</td><td><strong>Dṛk&ndash;Dṛśya (Seer&ndash;Seen) relativity</strong></td><td><a class="vlink" href="#v1">V1</a></td><td><a class="vlink" href="#v2">V2</a><a class="vlink" href="#v3">V3</a><a class="vlink" href="#v4">V4</a></td><td>Foundation for all later "witness" claims</td></tr>
+              <tr><td class="idx-num">2</td><td><strong>Sākṣī as non-objectifiable, unchanging, self-luminous</strong></td><td><a class="vlink" href="#v1">V1</a><a class="vlink" href="#v5">V5</a></td><td><a class="vlink" href="#v4">V4</a><a class="vlink" href="#v15">V15</a><a class="vlink" href="#v33">V33</a><a class="vlink" href="#v42">V42</a></td><td>Root of &ldquo;dṛg eva na tu dṛśyate&rdquo;</td></tr>
+              <tr><td class="idx-num">3</td><td><strong>Six changes negated of Consciousness</strong> (birth, existence, growth, change, decay, destruction)</td><td><a class="vlink" href="#v5">V5</a></td><td><a class="vlink" href="#v19">V19</a></td><td>Basis for Brahman's immutability claim</td></tr>
+              <tr><td class="idx-num">4</td><td><strong>Rope&ndash;snake analogy</strong> (superimposition on unchanging substratum)</td><td><a class="vlink" href="#v2">V2</a></td><td><a class="vlink" href="#v17">V17</a><a class="vlink" href="#v33">V33</a></td><td>Template for all adhyāropa claims</td></tr>
+              <tr><td class="idx-num">5</td><td><strong>Cidābhāsa</strong> (reflection of Consciousness)</td><td><a class="vlink" href="#v6">V6</a></td><td><a class="vlink" href="#v7">V7</a><a class="vlink" href="#v11">V11</a><a class="vlink" href="#v12">V12</a><a class="vlink" href="#v16">V16</a><a class="vlink" href="#v32">V32</a><a class="vlink" href="#v38">V38</a></td><td>Central mechanism, Sections II/III/VI</td></tr>
+              <tr><td class="idx-num">6</td><td><strong>Iron-ball / fire identity analogy</strong> (tapta-ayaḥ-piṇḍa)</td><td><a class="vlink" href="#v7">V7</a></td><td><a class="vlink" href="#v16">V16</a><a class="vlink" href="#v18">V18</a></td><td>Signature illustration of identity-through-superimposition</td></tr>
+              <tr><td class="idx-num">7</td><td><strong>Three-fold ego-identification</strong> (natural/karma/ignorance) &amp; differential removability</td><td><a class="vlink" href="#v8">V8</a></td><td><a class="vlink" href="#v9">V9</a></td><td>Sets up liberation-mechanism used at V17, V30</td></tr>
+              <tr><td class="idx-num">8</td><td><strong>Antaḥkaraṇa / liṅga-śarīra</strong> (subtle body) &mdash; constitution, insentience, transit</td><td><a class="vlink" href="#v6">V6</a><a class="vlink" href="#v10">V10</a></td><td><a class="vlink" href="#v11">V11</a><a class="vlink" href="#v12">V12</a></td><td>Basis for waking/dream/deep-sleep doctrine</td></tr>
+              <tr><td class="idx-num">9</td><td><strong>Three states</strong> as degrees of ego-manifestation (none/half/full)</td><td><a class="vlink" href="#v10">V10</a></td><td><a class="vlink" href="#v11">V11</a><a class="vlink" href="#v12">V12</a><a class="vlink" href="#v38">V38</a><a class="vlink" href="#v39">V39</a><a class="vlink" href="#v40">V40</a><a class="vlink" href="#v41">V41</a></td><td>Runs through Sections II and VI</td></tr>
+              <tr><td class="idx-num">10</td><td><strong>Māyā's two powers</strong> (vikṣepa / āvaraṇa)</td><td><a class="vlink" href="#v13">V13</a></td><td><a class="vlink" href="#v15">V15</a><a class="vlink" href="#v16">V16</a><a class="vlink" href="#v17">V17</a><a class="vlink" href="#v18">V18</a><a class="vlink" href="#v19">V19</a><a class="vlink" href="#v35">V35</a><a class="vlink" href="#v38">V38</a></td><td>Most repeated structural device in the text</td></tr>
+              <tr><td class="idx-num">11</td><td><strong>Creation as nāma-rūpa manifestation</strong> (ocean/foam)</td><td><a class="vlink" href="#v14">V14</a></td><td><a class="vlink" href="#v20">V20</a><a class="vlink" href="#v43">V43&ndash;46</a></td><td>Anti-nihilist doctrine</td></tr>
+              <tr><td class="idx-num">12</td><td><strong>Internal vs. external veiling</strong> &mdash; same mechanism, two scales</td><td><a class="vlink" href="#v15">V15</a></td><td><a class="vlink" href="#v17">V17</a><a class="vlink" href="#v18">V18</a><a class="vlink" href="#v19">V19</a></td><td>Exploited throughout Section III</td></tr>
+              <tr><td class="idx-num">13</td><td><strong>Five-aspect (pañcāṃśa) analysis</strong>: asti-bhāti-priyam + nāma-rūpa</td><td><a class="vlink" href="#v20">V20</a></td><td><a class="vlink" href="#v21">V21</a><a class="vlink" href="#v27">V27</a></td><td>Bridges Section III (doctrine) and IV (practice)</td></tr>
+              <tr><td class="idx-num">14</td><td><strong>Six-fold Samādhi taxonomy</strong> (internal/external &times; object/word/nirvikalpa)</td><td><a class="vlink" href="#v22">V22&ndash;23</a></td><td><a class="vlink" href="#v24">V24&ndash;25</a><a class="vlink" href="#v27">V27&ndash;28</a><a class="vlink" href="#v26">V26</a><a class="vlink" href="#v29">V29</a></td><td>Complete practice-map of Section IV</td></tr>
+              <tr><td class="idx-num">15</td><td><strong>Yogic vs. Vedāntic meditation</strong> distinguished</td><td><a class="vlink" href="#v25">V25</a></td><td>Implicit V24&ndash;29</td><td>Easily conflated with generic meditation</td></tr>
+              <tr><td class="idx-num">16</td><td><strong>Windless-lamp simile</strong> (Gītā 6.19)</td><td><a class="vlink" href="#v26">V26</a></td><td><a class="vlink" href="#v29">V29</a></td><td>Direct scriptural citation link</td></tr>
+              <tr><td class="idx-num">17</td><td><strong>Samādhi is preparatory; śravaṇa alone yields aparokṣa-jñāna</strong></td><td><a class="vlink" href="#v29">V29</a></td><td><a class="vlink" href="#v17">V17</a></td><td>Anti-misreading safeguard</td></tr>
+              <tr><td class="idx-num">18</td><td><strong>Two types of body-identification</strong> (prārabdha-based / ignorance-based)</td><td><a class="vlink" href="#v30">V30</a></td><td>Echoes <a class="vlink" href="#v8">V8&ndash;9</a></td><td>Connects Sections II and V</td></tr>
+              <tr><td class="idx-num">19</td><td><strong>Jīvanmukti as spontaneous, effortless samādhi</strong></td><td><a class="vlink" href="#v30">V30</a></td><td>&mdash;</td><td>Foreword's chosen summary-verse</td></tr>
+              <tr><td class="idx-num">20</td><td><strong>Seven-knot / seven-link causal chain of bondage</strong></td><td><a class="vlink" href="#v31">V31</a></td><td>&mdash;</td><td>Mechanism dissolved at liberation</td></tr>
+              <tr><td class="idx-num">21</td><td><strong>Three-fold karma</strong> (sañcita/āgāmī/prārabdha)</td><td><a class="vlink" href="#v31">V31</a></td><td>Cf. <a class="vlink" href="#v41">V41</a></td><td>Explains why jñānī's body-world continues post-realization</td></tr>
+              <tr><td class="idx-num">22</td><td><strong>Three theories of Jīva</strong> (avaccheda/pratibimba/dream-imagination)</td><td><a class="vlink" href="#v32">V32</a></td><td><a class="vlink" href="#v33">V33&ndash;34</a><a class="vlink" href="#v40">V40&ndash;42</a></td><td>Central taxonomic device of Section VI</td></tr>
+              <tr><td class="idx-num">23</td><td><strong>Bhāga-tyāga-lakṣaṇā</strong> (Mahāvākya hermeneutic)</td><td><a class="vlink" href="#v34">V34</a></td><td>Implicit in all Tat Tvam Asi discussions</td><td>Technical device, easy to omit</td></tr>
+              <tr><td class="idx-num">24</td><td><strong>Vyāvahārika / Prātibhāsika / Pāramārthika jīva</strong> distinguished functionally</td><td><a class="vlink" href="#v32">V32</a><a class="vlink" href="#v35">V35&ndash;36</a></td><td><a class="vlink" href="#v37">V37</a><a class="vlink" href="#v38">V38</a><a class="vlink" href="#v39">V39</a><a class="vlink" href="#v40">V40</a><a class="vlink" href="#v41">V41</a><a class="vlink" href="#v42">V42</a></td><td>Functional working-out of #22</td></tr>
+              <tr><td class="idx-num">25</td><td><strong>Waking-world persists after knowledge</strong> &mdash; two types of unreality</td><td><a class="vlink" href="#v41">V41</a></td><td>&mdash;</td><td>Prevents error that enlightenment erases empirical experience</td></tr>
+              <tr><td class="idx-num">26</td><td><strong>Water / wave / foam</strong> &mdash; full transmission-and-dissolution analogy</td><td><a class="vlink" href="#v43">V43&ndash;44</a></td><td><a class="vlink" href="#v45">V45</a><a class="vlink" href="#v46">V46</a></td><td>The master analogy resolving the Jīva-question</td></tr>
+              <tr><td class="idx-num">27</td><td><strong>Three occasions of vyāvahārika-jīva's dissolution</strong></td><td><a class="vlink" href="#v46">V46</a></td><td>&mdash;</td><td>Final doctrinal precision</td></tr>
+              <tr><td class="idx-num">28</td><td><strong>&ldquo;Sarvaṃ khalvidaṃ brahma&rdquo;</strong> &mdash; final non-dual conclusion</td><td><a class="vlink" href="#v46">V46</a></td><td>Echoes <a class="vlink" href="#v21">V21</a><a class="vlink" href="#v42">V42</a></td><td>The text's terminal statement</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ddv-subhead">Cross-cutting Analogies (quick reference)</div>
+        <div class="ddv-table-wrap">
+          <table class="ddv-table">
+            <thead><tr><th>Analogy</th><th>Illustrates</th><th>Verses used</th></tr></thead>
+            <tbody>
+              <tr><td>Rope appearing as snake</td><td>Superimposition of unreal on real substratum</td><td><a class="vlink" href="#v2">V2</a><a class="vlink" href="#v17">V17</a><a class="vlink" href="#v33">V33</a></td></tr>
+              <tr><td>Heated iron ball (fire + iron)</td><td>Identity of two distinct things through reflection/association</td><td><a class="vlink" href="#v7">V7</a><a class="vlink" href="#v11">V11</a><a class="vlink" href="#v16">V16</a><a class="vlink" href="#v18">V18</a></td></tr>
+              <tr><td>Ocean, waves, foam</td><td>Sat-cit-ānanda manifesting as, and reabsorbed from, jīva-levels</td><td><a class="vlink" href="#v14">V14</a><a class="vlink" href="#v43">V43&ndash;46</a></td></tr>
+              <tr><td>Space (ākāśa) in a pot</td><td>Apparent limitation of the unlimited by upādhi</td><td><a class="vlink" href="#v33">V33</a> (theory 1)</td></tr>
+              <tr><td>Sun reflected in moving water</td><td>Jīva as fallacious presentation of Sākṣī in mind</td><td><a class="vlink" href="#v32">V32</a> (theory 2)</td></tr>
+              <tr><td>Dreamer imagining himself king/beggar</td><td>Jīva as self-misidentification through ignorance</td><td><a class="vlink" href="#v32">V32</a> (theory 3)</td></tr>
+              <tr><td>Silver in mother-of-pearl</td><td>Phenomenal appearance over real substratum</td><td><a class="vlink" href="#v15">V15</a></td></tr>
+              <tr><td>Windless lamp-flame</td><td>Steadiness of Nirvikalpa Samādhi</td><td><a class="vlink" href="#v26">V26</a><a class="vlink" href="#v29">V29</a></td></tr>
+              <tr><td>Anklet mistaken for snake on one's own feet</td><td>Illusory limitation superimposed on the real</td><td><a class="vlink" href="#v33">V33</a></td></tr>
+              <tr><td>Rāhu visible only via sun/moon disc</td><td>Sākṣī becomes "Jīva" only in association with upādhis</td><td><a class="vlink" href="#v33">V33</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ddv-block" data-block>
+          <button class="ddv-block-toggle" aria-expanded="false">
+            <span>Suggested study sequence (for internalization)</span>
+            <span class="verse-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="ddv-block-panel">
+            <div class="ddv-block-panel-inner">
+              <ol>
+                <li><strong>First pass &mdash; the logic of Section I</strong> (V1&ndash;5): grasp why Sākṣī alone escapes the seer/seen regress. This is the axiom everything else depends on.</li>
+                <li><strong>Second pass &mdash; Section II</strong> (V6&ndash;12): the mechanism (cidābhāsa) and the three-fold bondage-and-release rule (V8&ndash;9) &mdash; memorize this table, since Sections V and VI both presuppose it.</li>
+                <li><strong>Third pass &mdash; Section III</strong> (V13&ndash;21): Māyā's two powers operating at two scales; the doctrinal "cause of saṃsāra" chapter, and the five-aspect method that Section IV turns into a technique.</li>
+                <li><strong>Fourth pass &mdash; Section IV</strong> (V22&ndash;29): the six-fold Samādhi map; keep V29's caveat (samādhi &ne; liberation, śravaṇa is) firmly attached &mdash; the part most likely to be flattened in casual summary.</li>
+                <li><strong>Fifth pass &mdash; Section V</strong> (V30&ndash;31): the shortest section but doctrinally load-bearing &mdash; the Foreword's chosen "whole book in one verse."</li>
+                <li><strong>Sixth pass &mdash; Section VI</strong> (V32&ndash;46): the longest and most technical; anchor everything to the water/wave/foam analogy (V43&ndash;46) as the master image, and keep V40&ndash;41's parallel-yet-asymmetric argument distinct.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <p style="margin-top:24px; font-size:0.85rem; color:var(--text-light); font-style:italic;">
+          Note on sources: quotations are drawn verbatim from either the Andre Vas class-verse commentary (YesVedanta.com) or Swami Nikhilananda's 1931 translation and notes (Sri Ramakrishna Asrama, Mysore). Where the two commentaries diverge in emphasis or wording, both are cross-referenced so the difference is visible rather than smoothed over.
+        </p>
+      </div>
+    </section>
+
+  </main>
+<!-- ── Footer ───────────────────────────────────────── -->
+<footer class="footer" id="contact" aria-label="Site footer">
+  <div class="container">
+
+    <!-- Contact Form -->
+    <div class="footer-form-section fade-up">
+      <h3>Get in Touch</h3>
+      <p>
+        Interested in classes, speaking engagements,
+        or just want to connect? Would love to hear from you.
+      </p>
+
+      <form
+        class="contact-form"
+        id="footerContactForm"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+        method="POST"
+        target="hidden_iframe_footer"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="footerName">Name</label>
+          <input type="text" id="footerName" name="entry.1359782157" class="form-input" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMobile">Mobile</label>
+          <input type="tel" id="footerMobile" name="entry.868180908" class="form-input" placeholder="+91 00000 00000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerEmail">Email</label>
+          <input type="email" id="footerEmail" name="entry.1850310232" class="form-input" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMessage">Message</label>
+          <textarea id="footerMessage" name="entry.1412291420" class="form-input" placeholder="Write your message" rows="2" style="resize:vertical;padding-top:12px;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="sr-only" for="footerSubmit">Submit</label>
+          <button type="submit" id="footerSubmit" class="btn btn-accent" style="height:44px;border-radius:8px;white-space:nowrap;">Send Message</button>
+        </div>
+      </form>
+
+      <iframe name="hidden_iframe_footer" style="display:none;"></iframe>
+
+      <div id="footerSuccessMessage" style="display:none;margin-top:16px;">
+        <div style="background:#ecfdf3;color:#027a48;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;">
+          &#10003; Thank you! Your message has been submitted successfully.
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Grid -->
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" aria-label="Vedanta Study">
+          <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+        </a>
+        <p>
+          Bringing the timeless wisdom of Vedanta to modern life. Explore ancient philosophy
+          through writings, lectures, and interactive online classes.
+        </p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="mailto:info.vedanta.study@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../blog.html">Blogs</a></li>
+          <li><a href="../research.html">Research</a></li>
+          <li><a href="../activity.html">Activity</a></li>
+          <li><a href="../about.html">About Sekharendu</a></li>
+          <li><a href="../index.html#classes" onclick="openModal(); return false;">Online Classes</a></li>
+          <li><a href="#" onclick="openLoginModal(); return false;">Login</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
+          <li><a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer">Instagram Reels</a></li>
+          <li><a href="https://vedantaworld.org" target="_blank" rel="noopener noreferrer">Vedanta World</a></li>
+          <li><a href="mailto:info.vedanta.study@gmail.com">info.vedanta.study@gmail.com</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div style="display:flex;gap:20px;">
+        <a href="../privacy.html">Privacy Policy</a>
+          <a href="../cookies.html">Cookie Policy</a>
+        <a href="../terms.html">Terms of Use</a><a href="../sitemap.html">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Modal: Online Class Enquiry ──────────────── -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div class="modal-badge">Online Classes</div>
+    <h3 id="modalTitle">Know More About Classes</h3>
+    <p>Fill in your details and we&rsquo;ll reach out with class schedule, fees, and more.</p>
+
+    <form
+      class="modal-form"
+      id="enquiryForm"
+      action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+      method="POST"
+      target="hidden_iframe"
+    >
+      <input type="text" name="entry.1359782157" placeholder="Your Full Name *" required autocomplete="name">
+      <input type="email" name="entry.1850310232" placeholder="Email Address *" required autocomplete="email">
+      <input type="tel" name="entry.868180908" placeholder="Phone Number *" required autocomplete="tel">
+      <select name="entry.318502905" required aria-label="How did you come to know about us?">
+        <option value="" disabled selected>How did you come to know about us?</option>
+        <option value="Google Ads / Search">Google Ads / Search</option>
+        <option value="Social Media">Social Media</option>
+        <option value="Word-of-mouth">Word-of-mouth</option>
+      </select>
+      <button type="submit" class="btn btn-accent">Submit Enquiry</button>
+    </form>
+
+    <iframe name="hidden_iframe" style="display:none;"></iframe>
+
+    <div class="modal-success" id="successMessage" style="display:none;">
+      <div class="modal-success-icon">&#10003;</div>
+      <h4>Thank you!</h4>
+      <p>We&rsquo;ve received your enquiry and will get back to you within 24 hours.</p>
+    </div>
+  </div>
+</div>
+
+  <a href="#overview" class="ddv-top-link" id="ddvTopLink" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
+
+  <script src="../common/js/cookieconsent.umd.js"></script>
+<script src="../common/js/cookieconsent-init.js"></script>
+<script src="../common/js/main.js"></script>
+  <script>
+    (function () {
+      // Build quick verse-jump grid (1-46, with 43-44 combined)
+      var jumpGrid = document.getElementById('jumpGrid');
+      var verseIds = [];
+      for (var i = 1; i <= 42; i++) verseIds.push(i);
+      verseIds.push('43'); // 43-44 combined card uses id v43
+      verseIds.push(45, 46);
+      verseIds.forEach(function (n) {
+        var a = document.createElement('a');
+        a.href = '#v' + n;
+        a.className = 'ddv-jump-btn';
+        a.textContent = n;
+        a.setAttribute('data-jump', n);
+        jumpGrid.appendChild(a);
+      });
+
+      // Accordion toggle logic (verse items) — single-open per group, unless "expand all" used
+      function setPanelState(panel, toggleBtn, open) {
+        if (open) {
+          panel.classList.add('is-open');
+          panel.style.maxHeight = panel.scrollHeight + 'px';
+          toggleBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          panel.classList.remove('is-open');
+          panel.style.maxHeight = 0;
+          toggleBtn.setAttribute('aria-expanded', 'false');
+        }
+      }
+
+      document.querySelectorAll('.verse-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var panel = document.getElementById(btn.getAttribute('aria-controls'));
+          var isOpen = btn.getAttribute('aria-expanded') === 'true';
+          var group = btn.closest('.ddv-accordion');
+
+          if (!isOpen && group) {
+            // single-open behavior: close siblings in the same accordion group
+            group.querySelectorAll('.verse-toggle[aria-expanded="true"]').forEach(function (openBtn) {
+              if (openBtn !== btn) {
+                var openPanel = document.getElementById(openBtn.getAttribute('aria-controls'));
+                setPanelState(openPanel, openBtn, false);
+              }
+            });
+          }
+          setPanelState(panel, btn, !isOpen);
+        });
+      });
+
+      // Expand all / Collapse all per section toolbar
+      document.querySelectorAll('[data-expand-all]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var groupName = btn.closest('.ddv-toolbar').getAttribute('data-group');
+          document.querySelectorAll('.ddv-accordion[data-group="' + groupName + '"] .verse-toggle').forEach(function (t) {
+            var panel = document.getElementById(t.getAttribute('aria-controls'));
+            setPanelState(panel, t, true);
+          });
+        });
+      });
+      document.querySelectorAll('[data-collapse-all]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var groupName = btn.closest('.ddv-toolbar').getAttribute('data-group');
+          document.querySelectorAll('.ddv-accordion[data-group="' + groupName + '"] .verse-toggle').forEach(function (t) {
+            var panel = document.getElementById(t.getAttribute('aria-controls'));
+            setPanelState(panel, t, false);
+          });
+        });
+      });
+
+      // Generic collapsible blocks (overview notes, concept maps, study sequence)
+      document.querySelectorAll('.ddv-block-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var panel = btn.nextElementSibling;
+          var isOpen = btn.getAttribute('aria-expanded') === 'true';
+          setPanelState(panel, btn, !isOpen);
+        });
+      });
+
+      // Deep-linking: open + scroll to verse from hash on load, and on hash change
+      function openFromHash() {
+        var hash = window.location.hash;
+        if (!hash) return;
+        var target = document.querySelector(hash);
+        if (!target || !target.classList.contains('verse-item')) return;
+
+        document.querySelectorAll('.verse-item.is-target').forEach(function (el) {
+          el.classList.remove('is-target');
+        });
+        target.classList.add('is-target');
+
+        var toggleBtn = target.querySelector('.verse-toggle');
+        var panel = document.getElementById(toggleBtn.getAttribute('aria-controls'));
+        if (toggleBtn.getAttribute('aria-expanded') !== 'true') {
+          var group = toggleBtn.closest('.ddv-accordion');
+          if (group) {
+            group.querySelectorAll('.verse-toggle[aria-expanded="true"]').forEach(function (openBtn) {
+              var openPanel = document.getElementById(openBtn.getAttribute('aria-controls'));
+              setPanelState(openPanel, openBtn, false);
+            });
+          }
+          setPanelState(panel, toggleBtn, true);
+        }
+        setTimeout(function () {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      }
+      window.addEventListener('hashchange', openFromHash);
+      window.addEventListener('load', openFromHash);
+
+      // Back-to-top button visibility
+      var topLink = document.getElementById('ddvTopLink');
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > 600) topLink.classList.add('show');
+        else topLink.classList.remove('show');
+      });
+
+      // Sticky TOC active-state highlighting
+      var tocLinks = document.querySelectorAll('.ddv-toc-link');
+      var sections = Array.prototype.slice.call(tocLinks).map(function (l) {
+        return document.querySelector(l.getAttribute('href'));
+      });
+      window.addEventListener('scroll', function () {
+        var pos = window.scrollY + 120;
+        var activeIdx = 0;
+        sections.forEach(function (sec, idx) {
+          if (sec && sec.offsetTop <= pos) activeIdx = idx;
+        });
+        tocLinks.forEach(function (l, idx) {
+          l.classList.toggle('active', idx === activeIdx);
+        });
+      });
+    })();
+  </script>
+<script src="../common/js/formguard.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+User-agent: *
+Disallow: /app/
+Disallow: /v13/app/
+Disallow: /common/
+Disallow: /v13/common/
+Disallow: /research/research-card-snippet.html
+Allow: /
+
+# Aggressive commercial crawlers — no benefit to this site
+User-agent: AhrefsBot
+Disallow: /
+User-agent: SemrushBot
+Disallow: /
+User-agent: MJ12bot
+Disallow: /
+User-agent: DotBot
+Disallow: /
+User-agent: PetalBot
+Disallow: /
+User-agent: BLEXBot
+Disallow: /
+User-agent: Bytespider
+Disallow: /
+
+Sitemap: https://vedanta.study/sitemap.xml

@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Srimad Bhagavatam – Vedanta Study</title>
+    <link rel="stylesheet" href="../common/css/styles.css" />
+    <style>
+        /* ── page-specific overrides ── */
+        .container {
+            max-width: 1160px;
+        }
+        .page-subnav {
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 0;
+        }
+        .page-subnav .container {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .page-subnav .subnav-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-light);
+            margin-right: 8px;
+            white-space: nowrap;
+        }
+        .page-subnav a {
+            padding: 6px 13px;
+            font-size: 0.85rem;
+            border-radius: 100px;
+            color: var(--text-muted);
+            transition: var(--transition);
+            white-space: nowrap;
+            text-decoration: none;
+        }
+        .page-subnav a:hover,
+        .page-subnav a.active {
+            background: var(--white);
+            color: var(--text);
+            box-shadow: var(--shadow);
+        }
+
+        /* ── Search box ── */
+        .search-wrap {
+            max-width: 480px;
+            margin: 16px 0 24px;
+            position: relative;
+        }
+        .search-wrap input {
+            width: 100%;
+            padding: 12px 18px 12px 48px;
+            border: 1.5px solid var(--border);
+            border-radius: 100px;
+            font-size: 0.95rem;
+            background: var(--white);
+            color: var(--text);
+            transition: border-color var(--transition), box-shadow var(--transition);
+        }
+        .search-wrap input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(181, 98, 29, 0.1);
+            outline: none;
+        }
+        .search-wrap .search-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            font-size: 1.1rem;
+            pointer-events: none;
+        }
+        .search-empty {
+            display: none;
+            text-align: center;
+            padding: 32px 0;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        .search-empty.show {
+            display: block;
+        }
+
+        /* ── Collapsible chapters ── */
+        details {
+            margin: 1em 0;
+            padding: 0.5em 1em 0.5em 1.5em;
+            border-left: 4px solid var(--accent);
+            background-color: #fcf9f2;
+            border-radius: 4px;
+        }
+        summary {
+            font-weight: 600;
+            font-size: 1.05rem;
+            cursor: pointer;
+            padding: 0.3em 0;
+            color: var(--text);
+        }
+        summary:hover {
+            color: var(--accent-dark);
+        }
+        details details {
+            margin-left: 1.2em;
+            border-left-color: #d4a373;
+            background-color: #fefdfa;
+        }
+        details details summary {
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        details details details {
+            margin-left: 1em;
+            border-left-color: #e8d5b5;
+        }
+        .message {
+            background-color: #f0f4c3;
+            padding: 0.5em 1em;
+            border-radius: 4px;
+            margin: 0.6em 0;
+            border-left: 4px solid #9e9d24;
+        }
+        .quote {
+            font-style: italic;
+            background-color: #e8f0fe;
+            padding: 0.5em 1em;
+            border-radius: 4px;
+            margin: 0.6em 0;
+            border-left: 4px solid #1a73e8;
+            color: #1a237e;
+        }
+        .main-point {
+            font-weight: 600;
+            color: #4e342e;
+        }
+        .highlight {
+            background-color: #f9f2d6;
+            padding: 0 0.2em;
+        }
+        .concept-tag {
+            display: inline-block;
+            background-color: #e0e0e0;
+            padding: 0.1em 0.6em;
+            border-radius: 20px;
+            font-size: 0.8em;
+            margin: 0.2em 0.2em;
+        }
+        .concept-tag a {
+            text-decoration: none;
+            color: var(--text);
+        }
+        .concept-tag a:hover {
+            color: var(--accent);
+        }
+
+        /* ── Canto & chapter headings ── */
+        .canto-title {
+            font-size: 1.8em;
+            margin-top: 1.8em;
+            color: #5d4037;
+            border-bottom: 2px solid #d4a373;
+            padding-bottom: 0.2em;
+        }
+        .chapter-title {
+            font-size: 1.3em;
+            margin-top: 1.2em;
+            color: #4e342e;
+            font-weight: 600;
+        }
+        .intro-section {
+            background: #faf3e0;
+            padding: 1.5em 2em;
+            border-radius: 8px;
+            margin-bottom: 2em;
+        }
+        .intro-section ul {
+            padding-left: 1.5em;
+        }
+        .intro-section li {
+            list-style: disc;
+            margin-bottom: 0.3em;
+        }
+
+        /* ── TOC ── */
+        #toc {
+            background: #faf3e0;
+            padding: 1em 2em;
+            border-radius: 8px;
+            margin-bottom: 2em;
+        }
+        #toc ul {
+            list-style-type: none;
+            padding-left: 0;
+            columns: 3 200px;
+        }
+        #toc li {
+            margin: 0.2em 0;
+            break-inside: avoid;
+        }
+        #toc a {
+            text-decoration: none;
+            color: #5d4037;
+            font-size: 0.9rem;
+        }
+        #toc a:hover {
+            text-decoration: underline;
+            color: var(--accent-dark);
+        }
+        #toc .toc-canto {
+            font-weight: 600;
+            color: var(--accent-dark);
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            #toc ul {
+                columns: 2 160px;
+            }
+            details {
+                padding: 0.5em 0.8em 0.5em 1em;
+            }
+            .intro-section {
+                padding: 1em;
+            }
+            .canto-title {
+                font-size: 1.4rem;
+            }
+            .search-wrap {
+                max-width: 100%;
+            }
+        }
+        @media (max-width: 480px) {
+            #toc ul {
+                columns: 1;
+            }
+            .page-subnav .container {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 4px;
+            }
+            .page-subnav .subnav-label {
+                margin-right: 0;
+            }
+        }
+
+        /* ── concept grid at bottom ── */
+        .concept-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0;
+        }
+        .concept-grid .concept-tag {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+        }
+        .concept-grid .concept-tag a {
+            color: var(--text-muted);
+        }
+        .concept-grid .concept-tag a:hover {
+            color: var(--accent);
+        }
+    </style>
+  <link rel="stylesheet" href="../common/css/cookieconsent.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+<body>
+
+<header class="header" id="header">
+  <div class="container">
+    <a href="../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="../research.html" class="nav-link active" data-nav="research">Research</a>
+      <a href="../activity.html" class="nav-link" data-nav="activity">Activity</a>
+      <a href="../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<div class="header-spacer" aria-hidden="true"></div>
+
+    <!-- ─── PAGE SUBNAV ─── -->
+    <nav class="page-subnav" aria-label="Section navigation">
+        <div class="container">
+            <span class="subnav-label">📖 Bhagavatam</span>
+            <a href="../research.html">← Research</a>
+            <a href="#canto1">Canto 1</a>
+            <a href="#canto2">Canto 2</a>
+            <a href="#canto3">Canto 3</a>
+            <a href="#canto4">Canto 4</a>
+            <a href="#canto5">Canto 5</a>
+            <a href="#canto6">Canto 6</a>
+            <a href="#canto7">Canto 7</a>
+            <a href="#canto8">Canto 8</a>
+            <a href="#canto9">Canto 9</a>
+            <a href="#canto10">Canto 10</a>
+            <a href="#canto11">Canto 11</a>
+            <a href="#canto12">Canto 12</a>
+            <a href="#concepts">Concepts</a>
+        </div>
+    </nav>
+
+    <main class="container" style="padding-top: 24px;">
+
+        <!-- ─── HEADER ─── -->
+        <header style="margin-bottom: 20px;">
+            <h1 style="font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 4px;">Srimad Bhagavatam</h1>
+            <p style="color: var(--text-muted); font-size: 1.05rem; font-family: var(--font-heading); font-style: italic;">
+                The Story of the Supreme Personality of Godhead
+            </p>
+            <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 4px;">
+                <a href="../research.html" style="color: var(--accent);">← Back to Research</a>
+            </p>
+        </header>
+
+        <!-- ─── SEARCH ─── -->
+        <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="pageSearch" placeholder="Search chapters, stories, concepts…" />
+        </div>
+        <div class="search-empty" id="searchEmpty">No matching content found.</div>
+
+        <!-- ─── TABLE OF CONTENTS ─── -->
+        <nav id="toc" aria-label="Table of Contents">
+            <h2 style="font-size: 1.3rem; margin-bottom: 12px;">Contents</h2>
+            <ul>
+                <li><a href="#introduction">Introduction &amp; Background</a></li>
+                <li><a href="#canto1"><span class="toc-canto">Canto 1</span> — Creation</a></li>
+                <li><a href="#canto2"><span class="toc-canto">Canto 2</span> — The Cosmic Manifestation</a></li>
+                <li><a href="#canto3"><span class="toc-canto">Canto 3</span> — The Status Quo</a></li>
+                <li><a href="#canto4"><span class="toc-canto">Canto 4</span> — The Fourth Order</a></li>
+                <li><a href="#canto5"><span class="toc-canto">Canto 5</span> — The Creative Impetus</a></li>
+                <li><a href="#canto6"><span class="toc-canto">Canto 6</span> — Prescribed Duties</a></li>
+                <li><a href="#canto7"><span class="toc-canto">Canto 7</span> — The Science of God</a></li>
+                <li><a href="#canto8"><span class="toc-canto">Canto 8</span> — Withdrawal of the Cosmos</a></li>
+                <li><a href="#canto9"><span class="toc-canto">Canto 9</span> — Liberation</a></li>
+                <li><a href="#canto10"><span class="toc-canto">Canto 10</span> — The Summum Bonum</a></li>
+                <li><a href="#canto11"><span class="toc-canto">Canto 11</span> — General History</a></li>
+                <li><a href="#canto12"><span class="toc-canto">Canto 12</span> — The Age of Deterioration</a></li>
+                <li><a href="#concepts">Philosophical Concepts</a></li>
+            </ul>
+        </nav>
+
+        <!-- ======================== INTRODUCTION ======================== -->
+        <section id="introduction" class="intro-section">
+            <h2 style="font-size: 1.6rem; margin-bottom: 8px;">Introduction &amp; Background</h2>
+            <p><strong>The Srimad Bhagavatam</strong> (Bhagavata Purana) is the "ripe fruit" of the Vedic tree, presenting the essence of all scriptures in a narrative centered on Lord Krsna.</p>
+            <div class="quote">
+                "Completely rejecting all religious activities which are materially motivated, this Bhagavata Purana propounds the highest truth… The highest truth is reality distinguished from illusion for the welfare of all."<br />
+                <strong>— Canto 1, Chapter 1, Verse 2</strong>
+            </div>
+            <ul>
+                <li><strong>Author:</strong> Sage <strong>Krishna-Dwaipayana Vyasa</strong></li>
+                <li><strong>Narrator:</strong> <strong>Sukadeva Gosvami</strong> to King <strong>Pariksit</strong></li>
+                <li><strong>Setting:</strong> Pariksit, cursed to die in seven days, sits on the Ganges bank and hears the Bhagavatam.</li>
+                <li><strong>Theme:</strong> The science of God (Bhagavan), the living entity (jiva), the material world (maya), and <strong>Bhakti-yoga</strong> as the means to liberation.</li>
+                <li><strong>Structure:</strong> 12 Cantos, 332 chapters, culminating in the pastimes of Lord Krsna (Canto 10).</li>
+            </ul>
+        </section>
+
+        <!-- ======================== CANTO 1 ======================== -->
+        <section id="canto1">
+            <h2 class="canto-title">Canto 1 — Creation</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.2em;"><strong>Overview:</strong> Sets the stage for the entire Bhagavatam. The sages at Naimisaranya ask Suta Gosvami about the ultimate good. The narration of King Pariksit’s story begins, and the importance of hearing about the Lord is established.</p>
+
+            <details>
+                <summary>Chapter 1 — Questions by the Sages</summary>
+                <p><strong>Main Story:</strong> Sages led by Saunaka ask Suta Gosvami to narrate the essence of all scriptures. They inquire about the purpose of Lord Krsna’s appearance and the ultimate truth.</p>
+                <div class="message"><strong>Message:</strong> The human form is meant for understanding the Absolute Truth. The narrations of the Lord’s glories are the supreme medicine for the conditioned soul.</div>
+                <div class="quote">"Living beings who are entangled in the complicated meshes of birth and death can be freed immediately by even unconsciously chanting the holy name of Krsna, which is feared by fear personified." — <strong>Verse 14</strong></div>
+            </details>
+
+            <details>
+                <summary>Chapter 2 — Divinity and Divine Service</summary>
+                <p><strong>Main Story:</strong> Suta replies, offering respects to Sukadeva and Vyasa. He explains the supreme occupation (dharma) for humanity: devotional service unto the Lord, unmotivated and uninterrupted.</p>
+                <div class="message"><strong>Message:</strong> The supreme dharma is <span class="highlight">Bhakti-yoga</span>. Fruitive activities (karma) and speculative knowledge (jnana) are not the ultimate goal; the end is pure love for God.</div>
+                <div class="quote">"The supreme occupation [dharma] for all humanity is that by which men can attain to loving devotional service unto the transcendent Lord. Such devotional service must be unmotivated and uninterrupted to completely satisfy the self." — <strong>Verse 6</strong></div>
+                <p><span class="main-point">Key Point:</span> The Lord is indirectly associated with the three modes of nature, but He is transcendental. Worship of Visnu in the mode of goodness is the highest form of worship.</p>
+            </details>
+
+            <details>
+                <summary>Chapter 3 — Krsna Is the Source of All Incarnations</summary>
+                <p><strong>Main Story:</strong> Suta lists the primary incarnations, beginning with the four Kumaras and culminating in Lord Krsna. All incarnations are plenary portions, but Lord Krsna is the original Personality of Godhead.</p>
+                <div class="message"><strong>Message:</strong> Lord Krsna is the <span class="highlight">source of all incarnations</span>. He is the complete Supreme Being, and all other forms emanate from Him.</div>
+                <div class="quote">"All of the above-mentioned incarnations are either plenary portions or portions of the plenary portions of the Lord, but Lord Sri Krsna is the original Personality of Godhead." — <strong>Verse 28</strong></div>
+            </details>
+
+            <details>
+                <summary>Chapter 4 — The Appearance of Sri Narada</summary>
+                <p><strong>Main Story:</strong> The sages ask how Sukadeva came to recite the Bhagavatam. Suta describes how Vyasa felt dissatisfied after compiling the Vedas, and Narada appeared to guide him.</p>
+                <div class="message"><strong>Message:</strong> Even great sages can feel dissatisfied if they do not describe the glories of the Lord. The ultimate purpose of all Vedic literature is to glorify the Supreme Person.</div>
+            </details>
+
+            <details>
+                <summary>Chapter 5 — Narada’s Instructions to Vyasadeva</summary>
+                <p><strong>Main Story:</strong> Narada instructs Vyasa that his dissatisfaction is due to not having broadcast the Lord’s glories. He narrates his own past life and how he became a devotee by associating with sages.</p>
+                <div class="message"><strong>Message:</strong> The remedy for all miseries is to dedicate one’s activities to the Lord. <span class="highlight">Bhakti-yoga</span> brings lasting satisfaction.</div>
+                <div class="quote">"O good soul, does not a thing, applied therapeutically, cure a disease which was caused by that very same thing?" — <strong>Verse 33</strong> (using the cause of bondage as the cause of liberation when dedicated to the Lord).</div>
+                <p><span class="main-point">Key Point:</span> Hearing and chanting about the Lord is the most auspicious activity. Narada, as a son of a maidservant, was purified simply by serving devotees and hearing the Lord’s glories.</p>
+            </details>
+
+            <details>
+                <summary>Chapter 6 — Conversation Between Narada and Vyasadeva</summary>
+                <p><strong>Main Story:</strong> Narada recounts his life story, detailing his birth, service to sages, and personal realization. He describes how he was given a transcendental body and travels everywhere singing the Lord’s glories.</p>
+                <div class="message"><strong>Message:</strong> The chanting of the Lord’s holy name is the most powerful means to cross the ocean of nescience. By engaging in devotional service, one becomes free from all material contamination.</div>
+                <div class="quote">"It is personally experienced by me that those who are always full of cares and anxieties due to desiring contact of the senses with their objects can cross the ocean of nescience on a most suitable boat—the constant chanting of the transcendental activities of the Personality of Godhead." — <strong>Verse 34</strong></div>
+            </details>
+
+            <details>
+                <summary>Chapter 7 — The Son of Drona Punished</summary>
+                <p><strong>Main Story:</strong> Suta narrates the story of King Pariksit. Arjuna captures Asvatthama, who killed the five sons of Draupadi. Lord Krsna orders him to punish him, but Arjuna spares him, cutting off his hair and jewel instead, following Draupadi’s plea for mercy.</p>
+                <div class="message"><strong>Message:</strong> True justice is tempered with mercy. Even offenders should not be killed if they surrender, but they must be punished according to the principles of religion.</div>
+                <div class="quote">"A person who knows the principles of religion does not kill an enemy who is careless, intoxicated, insane, asleep, afraid or devoid of his chariot." — <strong>Verse 36</strong></div>
+            </details>
+
+            <details>
+                <summary>Chapter 8 — Prayers by Queen Kunti and Parikshit Saved</summary>
+                <p><strong>Main Story:</strong> The Pandavas lament. Kunti Devi offers prayers to Lord Krsna, praising His transcendental nature and asking for calamities so she can remember Him more. Lord Krsna protects the unborn Pariksit from the brahmastra.</p>
+                <div class="message"><strong>Message:</strong> A pure devotee does not pray for material happiness. Kunti’s prayer exemplifies <span class="highlight">pure devotion</span>: she asks for distress because it helps her remember the Lord.</div>
+                <div class="quote">"I wish that all those calamities would happen again and again so that we could see You again and again, for seeing You means that we will no longer see repeated births and deaths." — <strong>Kunti, Verse 25</strong></div>
+            </details>
+
+            <details>
+                <summary>Chapter 9 — The Passing Away of Bhismadeva</summary>
+                <p><strong>Main Story:</strong> Bhismadeva, lying on a bed of arrows, awaits the auspicious moment of death. He imparts instructions on religion and duty to Yudhisthira. He fixes his mind on Lord Krsna, offers prayers, and gives up his life.</p>
+                <div class="message"><strong>Message:</strong> The perfection of life is to remember the Lord at the time of death. Bhismadeva demonstrates that one who is fixed in devotional service can achieve the supreme destination.</div>
+                <div class="quote">"The Personality of Godhead, who appears in the mind of the devotee by attentive devotion and meditation and by chanting of the holy name, releases the devotee from the bondage of fruitful activities at the time of his quitting the material body." — <strong>Verse 23</strong></div>
+                <p><span class="main-point">Key Point:</span> Bhismadeva’s meditation on the Lord’s form as a chariot driver, His pastimes, and His qualities is a perfect example of remembering the Lord at the time of death.</p>
+            </details>
+
+            <details>
+                <summary>Chapter 10 — Departure of Lord Krsna for Dvaraka</summary>
+                <p><strong>Main Story:</strong> After the Kuruksetra war, Lord Krsna prepares to return to Dvaraka. The Pandavas, especially the women, are overcome with grief. They glorify Him as He departs.</p>
+                <div class="message"><strong>Message:</strong> The love of the devotees for the Lord is the highest standard of devotion. Their separation from Him causes great distress, and they find comfort only in glorifying His qualities.</div>
+                <div class="quote">"The intelligent, who have understood the Supreme Lord in association with pure devotees and have become freed from bad materialistic association, can never avoid hearing the glories of the Lord, even though they have heard them only once." — <strong>Verse 11</strong></div>
+            </details>
+
+            <details>
+                <summary>Chapter 11 — Lord Krsna’s Entrance into Dvaraka</summary>
+                <p><strong>Main Story:</strong> Lord Krsna returns to His opulent city of Dvaraka. He is greeted by the citizens, His relatives, and His sixteen thousand queens. The description highlights the transcendental beauty and opulence of the Lord’s abode.</p>
+                <div class="message"><strong>Message:</strong> The Lord is the reservoir of all beauty and opulence. His pastimes in Dvaraka demonstrate how a devotee can enjoy life in a spiritualized way, free from material contamination.</div>
+            </details>
+
+            <details>
+                <summary>Chapter 12 — Birth of Emperor Pariksit</summary>
+                <p><strong>Main Story:</strong> The sages predict the glorious future of the unborn Pariksit. They describe his qualities and how he will be saved by the Lord and later become a great devotee. He will be named Pariksit because he will “examine” all men in his search for the Lord.</p>
+                <div class="message"><strong>Message:</strong> The blessings of the Lord and His devotees are the greatest fortune. Pariksit’s life is a testament to the Lord’s protection and the power of devotional service.</div>
+            </details>
+
+            <details>
+                <summary>Chapter 13 — Dhrtarastra Quits Home</summary>
+                <p><strong>Main Story:</strong> Vidura returns and advises Dhrtarastra to leave home. Dhrtarastra, along with Gandhari, leaves for the forest. Yudhisthira laments, but Narada consoles him.</p>
+                <div class="message"><strong>Message:</strong> Attachment to family is the root of bondage. A wise person should renounce them at the end of life to focus on spiritual realization.</div>
+                <div class="quote">"He is certainly a first-class man who awakens and understands, either by himself or from others, the falsity and misery of this material world and thus leaves home and depends fully on the Personality of Godhead residing within his heart." — <strong>Verse 27</strong></div>
+            </details>
+
+            <details>
+                <summary>Chapter 14 — The Disappearance of Lord Krsna</summary>
+                <p><strong>Main Story:</strong> Yudhisthira observes inauspicious omens. Arjuna returns from Dvaraka, dejected, and informs the King that the Yadu dynasty has been destroyed and Krsna has left the earth.</p>
+                <div class="message"><strong>Message:</strong> The Lord’s appearance and disappearance are according to His own will. He descends to relieve the burden of the earth and reestablish religion.</div>
+                <div class="quote">"The Supreme Lord relinquished the body which He manifested to diminish the burden of the earth. Just like a magician, He relinquishes one body to accept different ones, like the fish incarnation and others." — <strong>Verse 35</strong></div>
+            </details>
+
+            <details>
+                <summary>Chapter 15 — The Pandavas Retire Timely</summary>
+                <p><strong>Main Story:</strong> Arjuna laments the absence of Krsna. Upon hearing of Krsna’s departure, Yudhisthira decides to return home, back to Godhead. He, his brothers, and Draupadi renounce the kingdom and start on the path of liberation.</p>
+                <div class="message"><strong>Message:</strong> The ultimate goal is to go back home, back to Godhead. The Pandavas, having performed their duties, demonstrate the renunciation required to achieve the highest perfection.</div>
+            </details>
+
+            <details>
+                <summary>Chapter 16 — How Pariksit Received the Age of Kali</summary>
+                <p><strong>Main Story:</strong> Pariksit encounters the personality of Kali, who is beating a cow and a bull. He prepares to punish Kali, but the personalities of Religion and Earth explain their lamentable condition due to the absence of Krsna.</p>
+                <div class="message"><strong>Message:</strong> The age of Kali is characterized by irreligion and suffering. The presence of a righteous king can keep the influence of Kali in check.</div>
+            </details>
+
+            <details>
+                <summary>Chapter 17 — Punishment and Reward of Kali</summary>
+                <p><strong>Main Story:</strong> Pariksit prepares to kill Kali. Kali surrenders and asks for a place to live. Pariksit grants him residence in gambling, drinking, prostitution, animal slaughter, and gold.</p>
+                <div class="message"><strong>Message:</strong> The king is the protector of religious principles. He must punish the irreligious but can be merciful to those who surrender. By allowing Kali to live in certain places, Pariksit restricts his influence.</div>
+            </details>
+
+            <details>
+                <summary>Chapter 18 — Maharaja Pariksit Cursed by a Brahmana Boy</summary>
+                <p><strong>Main Story:</strong> While hunting, the tired Pariksit enters the hermitage of the sage Samika. The sage is in deep meditation and does not offer the King hospitality. Feeling insulted, the King places a dead snake on the sage’s shoulder. The sage’s son, Srngi, curses the King to be bitten by a snake within seven days.</p>
+                <div class="message"><strong>Message:</strong> The power of a brahmana’s curse is great and should not be used lightly. Proper etiquette towards saintly persons is emphasized.</div>
+                <div class="quote">"The devotees of the Lord are so forbearing that even though they are defamed, cheated, cursed, disturbed, neglected or even killed, they are never inclined to avenge themselves." — <strong>Verse 48</strong></div>
+            </details>
+
+            <details>
+                <summary>Chapter 19 — The Appearance of Sukadeva Gosvami</summary>
+                <p><strong>Main Story:</strong> Pariksit, accepting the curse, sits on the Ganges bank to fast until death. All the great sages assemble. Sukadeva Gosvami appears, and Pariksit asks him the ultimate question: what is the duty of a person about to die?</p>
+                <div class="message"><strong>Message:</strong> The story sets the stage for the Bhagavatam. Pariksit’s perfect example of detachment and Sukadeva’s position as the topmost transcendentalist create the ideal conditions for hearing and understanding the science of God.</div>
+                <div class="quote">"Please let me know what a man should hear, chant, remember and worship, and also what he should not do. Please explain all this to me." — <strong>Pariksit, Verse 38</strong></div>
+            </details>
+        </section>
+
+        <!-- ======================== CANTO 2 ======================== -->
+        <section id="canto2">
+            <h2 class="canto-title">Canto 2 — The Cosmic Manifestation</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.2em;"><strong>Overview:</strong> Sukadeva begins his reply to Pariksit. This Canto details the method of God realization, meditation on the universal form (virat-rupa), and the Lord within the heart.</p>
+
+            <details>
+                <summary>Chapter 1 — The First Step in God Realization</summary>
+                <p><strong>Main Story:</strong> Sukadeva advises Pariksit to meditate upon the universal form of the Lord (virat-rupa) as a preliminary step. He describes the various parts of the universal body in terms of the planetary systems.</p>
+                <div class="message"><strong>Message:</strong> The cosmic manifestation is the Lord’s external body. By meditating upon it, one can gradually realize the Lord’s presence everywhere.</div>
+                <div class="quote">"The highest perfection of human life, achieved either by complete knowledge of matter and spirit, by practice of mystic powers, or by perfect discharge of occupational duty, is to remember the Personality of Godhead at the end of life." — <strong>Verse 6</strong></div>
+                <p><span class="main-point">Key Point:</span> The virat-rupa meditation is a beginner’s process. It helps one understand that the Lord is the Supreme Controller of all material energies.</p>
+            </details>
+
+            <details>
+                <summary>Chapter 2 — The Lord in the Heart</summary>
+                <p><strong>Main Story:</strong> Sukadeva describes meditation on the Lord’s four-armed form within the heart. He explains the yogic process of withdrawing the senses and life air to achieve samadhi and go back to Godhead.</p>
+                <div class="message"><strong>Message:</strong> The ultimate goal is to realize the Lord in His personal form. The process of devotional service (bhakti) is the direct and highest path to this realization.</div>
+                <div class="quote">"The transcendentalists desire to avoid everything godless, for they know that supreme situation in which everything is related with the Supreme Lord Visnu." — <strong>Verse 18</strong></div>
+            </details>
+
+            <details>
+                <summary>Chapter 3 — Pure Devotional Service: The Change in Heart</summary>
+                <p><strong>Main Story:</strong> Sukadeva explains that those who desire material benefits worship various demigods. However, those who are actually intelligent, whether they have desires, are desireless, or desire liberation, should worship the Supreme Lord, Krsna, alone.</p>
+                <div class="message"><strong>Message:</strong> Bhakti-yoga is the most excellent of all processes. It is not a means to an end; it is the end itself. The association of pure devotees is the only way to achieve this highest perfection.</div>
+                <div class="quote">"A person who has broader intelligence, whether he be full of all material desire, without any material desire, or desiring liberation, must by all means worship the supreme whole, the Personality of Godhead." — <strong>Verse 10</strong></div>
+                <p><span class="main-point">Key Point:</span> The true symptom of a devotee is a change of heart. When one’s heart melts with love for Krsna and tears flow, it indicates a high stage of devotional service.</p>
+            </details>
+
+            <details>
+                <summary>Chapter 4 — The Process of Creation</summary>
+                <p><strong>Main Story:</strong> Sukadeva offers obeisances to the Lord and begins to explain the process of creation. He recounts how the Lord, through His energies, creates the phenomenal world as a pastime.</p>
+                <div class="message"><strong>Message:</strong> The Lord is the cause of all causes. He is completely independent and creates the material world for the liberation of the conditioned souls who want to enjoy separately from Him.</div>
+            </details>
+
+            <details>
+                <summary>Chapter 5 — The Cause of All Causes</summary>
+                <p><strong>Main Story:</strong> Sukadeva narrates a conversation between Brahma and Narada. Brahma explains that he is not the ultimate cause of creation but is a product of the Lord’s energy. He describes the hierarchical emanation of the material elements from the Supreme.</p>
+                <div class="message"><strong>Message:</strong> The Lord is the cause of all causes. Everything emanates from Him, is maintained by Him, and ultimately dissolves into Him. The conception of being an independent creator is an illusion.</div>
+                <div class="quote">"The Supreme Lord is pure spiritual form, transcendental to all material qualities, yet for the sake of the creation of the material world and its maintenance and annihilation, He accepts through His external energy the material modes of nature called goodness, passion and ignorance." — <strong>Verse 18</strong></div>
+            </details>
+
+            <details>
+                <summary>Chapter 6 — Purusa-sukta Confirmed</summary>
+                <p><strong>Main Story:</strong> Brahma continues his explanation, describing the universal form of the Lord (virat-rupa) and how the various demigods, sacrifices, and living entities are parts of that cosmic body. He confirms the statements of the Purusa-sukta hymn.</p>
+                <div class="message"><strong>Message:</strong> The entire cosmic manifestation is the Lord’s body. The various demigods and functions of nature are part of His opulence. This understanding helps one see the unity behind the diversity of the material world.</div>
+            </details>
+
+            <details>
+                <summary>Chapter 7 — Scheduled Incarnations with Specific Functions</summary>
+                <p><strong>Main Story:</strong> Brahma describes to Narada the various incarnations of the Lord (lila-avatars) and their specific functions, such as the boar (Varaha), fish (Matsya), tortoise (Kurma), and Nrsimha.</p>
+                <div class="message"><strong>Message:</strong> The Lord incarnates to protect His devotees, annihilate the demons, and reestablish the principles of religion. His incarnations are beyond material conception and are fully potent.</div>
+            </details>
+
+            <details>
+                <summary>Chapter 8 — Questions by King Pariksit</summary>
+                <p><strong>Main Story:</strong> Pariksit requests Sukadeva to explain the Bhagavatam in detail. He asks about the process of creation, the nature of the living entity, the different planetary systems, and the nature of time.</p>
+                <div class="message"><strong>Message:</strong> A sincere student’s questions are the basis for imparting transcendental knowledge. Pariksit’s inquiries set the stage for the comprehensive teachings of the Bhagavatam.</div>
+            </details>
+
+            <details>
+                <summary>Chapter 9 — Answers by Citing the Lord’s Version</summary>
+                <p><strong>Main Story:</strong> Sukadeva explains that the Bhagavatam was first spoken by the Lord Himself to Brahma. He describes Brahma’s vision of the Lord in Vaikuntha and the Lord’s instructions to him about the process of creation and the nature of the Supreme.</p>
+                <div class="message"><strong>Message:</strong> The knowledge of the Bhagavatam comes directly from the Supreme Lord. It is the most confidential and essential teaching of all the Vedas.</div>
+            </details>
+
+            <details>
+                <summary>Chapter 10 — Bhagavatam Is the Answer to All Questions</summary>
+                <p><strong>Main Story:</strong> Sukadeva outlines the ten characteristics (dasa-laksana) of the Srimad Bhagavatam: creation, subcreation, planetary systems, protection, the creative impetus, the change of Manus, the science of God, liberation, and the summum bonum.</p>
+                <div class="message"><strong>Message:</strong> The Bhagavatam contains all the essential knowledge of the Vedas. Its purpose is to reveal the Absolute Truth, the Supreme Personality of Godhead, and the process of returning to Him.</div>
+            </details>
+        </section>
+
+        <!-- ======================== CANTO 3 ======================== -->
+        <section id="canto3">
+            <h2 class="canto-title">Canto 3 — The Status Quo</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.2em;"><strong>Overview:</strong> Describes the state before creation, Brahma’s birth and prayers, and the subsequent creation. Contains the conversations between Vidura and Maitreya, and the story of Kardama Muni and Devahuti, including Kapila’s teachings.</p>
+
+            <details>
+                <summary>Chapter 1 — Questions by Vidura</summary>
+                <p><strong>Main Story:</strong> Sukadeva begins the narration of the conversation between Vidura and Maitreya. Vidura, having left Hastinapura, approaches Maitreya and asks about the activities of the Lord and the process of creation.</p>
+                <div class="message"><strong>Message:</strong> The glories of the Lord are the only topic that can truly satisfy the soul. The questions of a sincere devotee like Vidura are the highest form of spiritual inquiry.</div>
+            </details>
+
+            <details>
+                <summary>Chapter 2 — Remembrance of Lord Krsna</summary>
+                <p><strong>Main Story:</strong> Uddhava, overwhelmed by separation from Krsna, describes His pastimes to Vidura. He recounts the Lord’s childhood activities in Vrndavana, His killing of demons, and His eventual departure from Mathura.</p>
+                <div class="message"><strong>Message:</strong> The pastimes of the Lord are so powerful that simply remembering them can elevate a devotee to the highest spiritual platform. Uddhava’s ecstatic remembrance is a practical example of the power of smarana.</div>
+            </details>
+
+            <details>
+                <summary>Chapter 3 — Remembrance of Lord Krsna</summary>
+                <p><strong>Main Story:</strong> Uddhava continues, describing Krsna’s activities in Mathura and Dvaraka: His killing of Kamsa, His marriage to Rukmini and other queens, and His role in the Kuruksetra war.</p>
+                <div class="message"><strong>Message:</strong> The Lord’s pastimes are not ordinary activities; they are transcendental and reveal His position as the Supreme Personality of Godhead.</div>
+            </details>
+
+            <details>
+                <summary>Chapters 4–6 — Vidura Meets Maitreya &amp; The Creation of the Universal Form</summary>
+                <p><strong>Main Story:</strong> Vidura approaches Maitreya, who explains the creation of the universe. The Lord enters the elements, and the universal form (Hiranyagarbha, or the virat-rupa) comes into existence. The various demigods are created from the different parts of this gigantic form.</p>
+                <div class="message"><strong>Message:</strong> The Lord is the ultimate source of the cosmic manifestation. The demigods and the various functions of nature are His servants, and the whole universe is an expansion of His energy.</div>
+                <div class="quote">"The supreme occupation [dharma] for all humanity is that by which men can attain to loving devotional service unto the transcendent Lord." — <strong>Reiterated (Canto 2, Ch 2, V 6)</strong></div>
+            </details>
+
+            <details>
+                <summary>Chapters 7–10 — Brahma’s Prayers &amp; Divisions of Creation</summary>
+                <p><strong>Main Story:</strong> Brahma offers prayers to the Lord and is empowered to create. He creates the first creations: the four Kumaras (who refuse to create), Lord Rudra (from his anger), and the ten Prajapatis.</p>
+                <div class="message"><strong>Message:</strong> Brahma is the secondary creator, acting under the direction of the Supreme Lord. The creation of the living entities and the various species is a systematic process.</div>
+            </details>
+
+            <details>
+                <summary>Chapters 11–13 — Calculation of Time &amp; The Appearance of Varaha</summary>
+                <p><strong>Main Story:</strong> Maitreya explains the measurement of time from the atom to the life span of Brahma. He then narrates the story of the boar incarnation (Varaha), who lifted the earth from the Garbhodaka Ocean and killed the demon Hiranyaksa.</p>
+                <div class="message"><strong>Message:</strong> Time is the Lord’s potency, and it controls all material transformations. The Lord’s incarnations demonstrate His power to protect the devotees and maintain the universe.</div>
+                <div class="quote">"The Lord, who is the enjoyer of all sacrifices, delivered the earth from within the water by His own potency."</div>
+            </details>
+
+            <details>
+                <summary>Chapters 14–19 — Hiranyakasipu, Prahlada &amp; The Battle with Varaha</summary>
+                <p><strong>Main Story:</strong> The story of Hiranyakasipu and Prahlada is introduced. Diti performs a vow to get a son who can kill Indra. The Lord appears as the boar to kill Hiranyaksa. The enmity between Hiranyakasipu and Lord Varaha is described, culminating in the demon’s death.</p>
+                <div class="message"><strong>Message:</strong> The Lord protects His devotees and punishes the demons. The story of Prahlada is a central theme of the Bhagavatam, illustrating the power of devotion.</div>
+            </details>
+
+            <details>
+                <summary>Chapters 20–33 — Kardama Muni, Devahuti &amp; Kapila’s Instructions</summary>
+                <p><strong>Main Story:</strong> Maitreya narrates the story of Kardama Muni and his marriage to Devahuti. Their son, Kapila, is an incarnation of the Lord and teaches His mother the science of self-realization (Sankhya-yoga). Devahuti achieves liberation by following her son’s instructions.</p>
+                <div class="message"><strong>Message:</strong> The path of <span class="highlight">Bhakti-yoga</span> is the highest and most practical means of liberation. Kapila’s teachings combine analytical knowledge of matter and spirit with devotion to the Supreme Lord, showing that knowledge and devotion are complementary.</div>
+                <div class="quote">"Perfection in self-realization cannot be attained by any kind of yogi unless he engages in devotional service to the Supreme Personality of Godhead, for that is the only auspicious path." — <strong>Kapila, Chapter 25, Verse 19</strong></div>
+                <p><span class="main-point">Key Point:</span> The process of bhakti-yoga is described in detail, including the qualities of a devotee, the nature of devotional service, and the goal of achieving love of God.</p>
+                <div class="quote">"The symptoms of a sadhu are that he is tolerant, merciful and friendly to all living entities." — <strong>Kapila, Chapter 25, Verse 21</strong></div>
+            </details>
+        </section>
+
+        <!-- ======================== CANTO 4 ======================== -->
+        <section id="canto4">
+            <h2 class="canto-title">Canto 4 — The Creation of the Fourth Order</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.2em;"><strong>Overview:</strong> Focuses on the descendants of Daksa, the creation of the Manus, and the stories of great devotees like Dhruva Maharaja and King Prthu. Highlights the importance of devotional service in achieving the highest goals.</p>
+
+            <details>
+                <summary>Chapters 1–7 — Daksa’s Offense and the Frustration of His Sacrifice</summary>
+                <p><strong>Main Story:</strong> Daksa insults Lord Siva, leading to a curse by Sati, Daksa’s daughter and Siva’s wife. Sati gives up her body. In retaliation, Siva’s followers destroy Daksa’s sacrifice. Later, Brahma and Visnu pacify Siva, and Daksa is given the head of a goat, completing the sacrifice.</p>
+                <div class="message"><strong>Message:</strong> Insulting a pure devotee of the Lord is a grievous offense. The power of a brahmana’s curse is immense, and one must be careful to respect saintly persons.</div>
+            </details>
+
+            <details>
+                <summary>Chapters 8–12 — The Story of Dhruva Maharaja</summary>
+                <p><strong>Main Story:</strong> Dhruva, a five-year-old prince, is insulted by his stepmother. He undergoes severe austerities to please the Lord and is blessed with a special planet (the polestar). He later returns to his kingdom, becomes a great devotee, and attains the Vaikuntha planets.</p>
+                <div class="message"><strong>Message:</strong> The Lord is readily available to anyone who seeks Him with determination, regardless of their age or background. Dhruva’s unwavering determination is a powerful example for all devotees. <strong>The importance of taking shelter of a spiritual master</strong> is also highlighted (Narada guides him).</div>
+                <div class="quote">"A person who desires liberation from this material world should not fall under the control of anger because when bewildered by anger one becomes a source of dread for all others." — <strong>Manu, Chapter 11, Verse 32</strong></div>
+            </details>
+
+            <details>
+                <summary>Chapters 13–23 — The Story of King Prthu</summary>
+                <p><strong>Main Story:</strong> The story of King Vena, who was killed by the brahmanas for his irreligiosity. Prthu is born from his body and is installed as the first king. He milks the earth to provide sustenance for his citizens, performs sacrifices, and worships the Lord. He is instructed by the four Kumaras and ultimately returns to Godhead.</p>
+                <div class="message"><strong>Message:</strong> A king’s duty is to protect the citizens and uphold religious principles. Prthu is an ideal ruler, showing that even within the realm of politics, one can be a great devotee. His life exemplifies the principle of <span class="highlight">dedicating all activities to the Lord</span>.</div>
+                <div class="quote">"My dear Lord, I therefore do not wish to have the benediction of merging into Your existence… I want the benediction of at least one million ears, for thus I may be able to hear about the glories of Your lotus feet from the mouths of Your pure devotees." — <strong>Prthu, Chapter 20, Verse 24</strong></div>
+            </details>
+
+            <details>
+                <summary>Chapters 24–30 — The Allegory of King Puranjana</summary>
+                <p><strong>Main Story:</strong> Narada instructs King Pracinabarhi through the allegorical story of King Puranjana, who represents the conditioned soul. The story describes the soul’s journey through the material body, its attachment to the senses, and its entanglement in material life.</p>
+                <div class="message"><strong>Message:</strong> This allegory reveals the nature of the conditioned soul and the process of transmigration. It teaches the need to detach from the material body and its sense objects and to take shelter of the Supreme Lord.</div>
+                <div class="quote">"The allegory of King Puranjana, described herein according to authority, was heard by me from my spiritual master, and it is full of spiritual knowledge. If one can understand the purpose of this allegory, he will certainly be relieved from the bodily conception and will clearly understand life after death." — <strong>Chapter 29, Verse 85</strong></div>
+            </details>
+        </section>
+
+        <!-- ======================== CANTO 5 ======================== -->
+        <section id="canto5">
+            <h2 class="canto-title">Canto 5 — The Creative Impetus</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.2em;"><strong>Overview:</strong> Describes the activities of Priyavrata and his descendants, detailed descriptions of the universe, and the story of Bharata Maharaja and Jada Bharata, illustrating the importance of detachment and pure devotion.</p>
+
+            <details>
+                <summary>Chapters 1–7 — The Activities of Priyavrata and His Sons</summary>
+                <p><strong>Main Story:</strong> Priyavrata is instructed by Lord Brahma to rule the universe. He governs the earth and creates the seven islands with the rims of his chariot. His descendants, including Agnidhra and Nabhi, become great kings and devotees. Lord Rsabhadeva appears as the son of Nabhi.</p>
+                <div class="message"><strong>Message:</strong> The Lord’s energy is all-pervading, and He works through His devotees to maintain the world. The activities of Priyavrata and his descendants demonstrate how the material world is a manifestation of the Lord’s creative potency.</div>
+            </details>
+
+            <details>
+                <summary>Chapters 8–13 — The Story of Bharata Maharaja</summary>
+                <p><strong>Main Story:</strong> King Bharata, a great devotee, becomes attached to a deer and, due to that attachment, takes birth as a deer in his next life. He then takes birth as a brahmana named Jada Bharata, who appears mad but is actually the topmost devotee. He gives instructions on detachment and self-realization to King Rahugana.</p>
+                <div class="message"><strong>Message:</strong> Even a great devotee can fall due to attachment to material objects. The story of Jada Bharata emphasizes the need for <span class="highlight">constant vigilance and detachment</span>. It also teaches that a devotee’s real position is beyond the perception of ordinary people.</div>
+                <div class="quote">"Unless one has the opportunity to smear his entire body with the dust of the lotus feet of great devotees, one cannot realize the Absolute Truth." — <strong>Jada Bharata, Chapter 12, Verse 12</strong></div>
+            </details>
+
+            <details>
+                <summary>Chapters 14–26 — The Description of the Universe</summary>
+                <p><strong>Main Story:</strong> Sukadeva gives a detailed description of the universe, including the planets, the solar system, the arrangement of Jambudvipa (the earth planet), the mountains, rivers, and the lower planetary systems. He explains the movements of the sun and the stars.</p>
+                <div class="message"><strong>Message:</strong> The universe is a complex and ordered manifestation of the Lord’s energy. Understanding its structure can help one appreciate the grandeur of the Lord’s creation and develop a sense of reverence and detachment.</div>
+            </details>
+        </section>
+
+        <!-- ======================== CANTO 6 ======================== -->
+        <section id="canto6">
+            <h2 class="canto-title">Canto 6 — Prescribed Duties for Mankind</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.2em;"><strong>Overview:</strong> Emphasizes atonement and the power of chanting the holy name. Includes the story of Ajamila, the Narayana-kavaca shield, and the progeny of Daksa’s daughters.</p>
+
+            <details>
+                <summary>Chapter 1 — The History of the Life of Ajamila</summary>
+                <p><strong>Main Story:</strong> Ajamila, a brahmana, falls from his position due to bad association and becomes a sinful person. On his deathbed, he calls for his son, Narayana, and unconsciously chants the holy name of the Lord. The messengers of Yamaraja come to take him, but the Visnudutas arrive to save him.</p>
+                <div class="message"><strong>Message:</strong> The holy name of the Lord is so powerful that it can deliver even the most sinful person, even if chanted accidentally or unconsciously. <strong>This chapter is a pivotal text in the Bhagavatam, establishing the supreme importance of the holy name.</strong></div>
+                <div class="quote">"The chanting of the holy name of Lord Visnu is the best process of atonement for a thief of gold or other valuables, for a drunkard, for one who betrays a friend or relative, for one who kills a brahmana, or for one who indulges in sex with the wife of his guru or another superior." — <strong>Verses 9-10</strong></div>
+            </details>
+
+            <details>
+                <summary>Chapter 2 — Ajamila Delivered by the Visnudutas</summary>
+                <p><strong>Main Story:</strong> The Visnudutas argue with the Yamadutas, proving that Ajamila has been purified by chanting the name of Narayana. They explain that chanting the Lord’s name destroys all sinful reactions and that devotional service is the only true and permanent atonement.</p>
+                <div class="message"><strong>Message:</strong> The holy name is the supreme purifier. It is more effective than any ritualistic process of atonement. The Visnudutas’ explanation confirms the superior power of bhakti-yoga.</div>
+                <div class="quote">"If one chants the holy name of the Lord and then dies because of an accidental misfortune… one is immediately absolved from having to enter hellish life, even though he is sinful." — <strong>Verse 15</strong></div>
+            </details>
+
+            <details>
+                <summary>Chapter 3 — Yamaraja Instructs His Messengers</summary>
+                <p><strong>Main Story:</strong> The Yamadutas return to Yamaraja and explain their defeat. Yamaraja, understanding the glories of the Visnudutas and the holy name, instructs his messengers to never approach the devotees of the Lord. He explains that devotional service is the ultimate and most confidential religious principle.</p>
+                <div class="message"><strong>Message:</strong> Yamaraja, the supreme judge of the sinful, acknowledges the supremacy of devotional service. The real religious principle is to surrender unto the Supreme Lord and love Him.</div>
+                <div class="quote">"Devotional service, beginning with the chanting of the holy name of the Lord, is the ultimate religious principle for the living entity in human society." — <strong>Verse 22</strong></div>
+            </details>
+
+            <details>
+                <summary>Chapters 4–8 — The Narayana-kavaca Shield &amp; The Appearance of Vrtrasura</summary>
+                <p><strong>Main Story:</strong> The demigods are defeated by the demons. They receive the Narayana-kavaca (the protective shield of Lord Narayana) from Visvarupa. The demon Vrtrasura appears, and the demigods take shelter of the Lord, who instructs them to approach Dadhici for his bones to create a weapon.</p>
+                <div class="message"><strong>Message:</strong> The Narayana-kavaca is a powerful spiritual armor that protects the devotee from all kinds of dangers. The story of Vrtrasura highlights the ultimate source of the demigods’ power is the Lord, and the Lord always protects His devotees.</div>
+            </details>
+
+            <details>
+                <summary>Chapters 9–13 — The Battle with Vrtrasura &amp; His Glorious Death</summary>
+                <p><strong>Main Story:</strong> A fierce battle ensues between Indra and Vrtrasura. Vrtrasura, although a demon, is actually a great devotee. He is finally killed by Indra’s thunderbolt, and his soul returns to the spiritual world to become an associate of Lord Sankarsana. Indra suffers the sin of killing a brahmana and is purified by performing sacrifices.</p>
+                <div class="message"><strong>Message:</strong> Vrtrasura’s death is a powerful example of how even an enemy of the Lord can attain liberation by being constantly absorbed in thoughts of Krsna. His glorious death demonstrates the power of the Lord’s mercy.</div>
+                <div class="quote">"O my Lord, source of all opportunities, I do not desire to enjoy in Dhruvaloka, the heavenly planets or the planet where Lord Brahma resides… I simply seek friendship in the association of Your pious and enlightened devotees." — <strong>Vrtrasura, Verse 25</strong></div>
+            </details>
+
+            <details>
+                <summary>Chapters 14–19 — The Story of King Citraketu</summary>
+                <p><strong>Main Story:</strong> King Citraketu is blessed with a son by Angira. The other queens kill the child out of jealousy. Citraketu is taught spiritual knowledge by Narada and Angira. He meets Lord Sankarsana and is then cursed by Parvati to become a demon, but he remains a pure devotee.</p>
+                <div class="message"><strong>Message:</strong> The story illustrates the temporary nature of material relationships and the importance of spiritual knowledge. It shows how a devotee can remain unaffected by happiness and distress, even under the most trying circumstances.</div>
+                <div class="quote">"As a sleeping person acts according to the body manifested in his dreams and accepts it to be himself, so one identifies with his present body, which he acquired because of his past religious or irreligious actions, and is unable to know his past or future lives." — <strong>Chapter 1, Verse 49</strong></div>
+            </details>
+        </section>
+
+        <!-- ======================== CANTO 7 ======================== -->
+        <section id="canto7">
+            <h2 class="canto-title">Canto 7 — The Science of God</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.2em;"><strong>Overview:</strong> Centered on the story of Prahlada Maharaja. Demonstrates the power of devotional service, the Lord’s protection of His devotee, and the ultimate triumph of good over evil. Contains the Lord’s appearance as Nrsimhadeva.</p>
+
+            <details>
+                <summary>Chapter 1 — The Supreme Lord Is Equal to Everyone</summary>
+                <p><strong>Main Story:</strong> Narada explains to Yudhisthira that the Lord is equal to everyone and that His so-called partiality towards the demigods and enmity towards the demons is an illusion caused by His external energy. He recounts the story of Jaya and Vijaya, the doorkeepers of Vaikuntha.</p>
+                <div class="message"><strong>Message:</strong> The Lord is neutral to all, but He appears partial because He favors the devotees and punishes the nondevotees. This is not partiality but the natural result of a person’s consciousness.</div>
+                <div class="quote">"By enmity or by devotional service, by fear, by affection or by lusty desire—by all of these or any one of them—if a conditioned soul somehow or other concentrates his mind upon the Lord, the result is the same." — <strong>Verse 26</strong></div>
+            </details>
+
+            <details>
+                <summary>Chapters 2–4 — Hiranyakasipu’s Plan to Become Immortal</summary>
+                <p><strong>Main Story:</strong> Hiranyakasipu, enraged by his brother’s death, performs severe austerities and receives a boon from Brahma that makes him almost invincible. He terrorizes the universe, and the demigods surrender to the Lord for protection.</p>
+                <div class="message"><strong>Message:</strong> Material power, even when seemingly unlimited, is temporary and insignificant before the power of the Supreme Lord. Hiranyakasipu’s arrogance is the classic example of the downfall of a demoniac personality.</div>
+            </details>
+
+            <details>
+                <summary>Chapters 5–6 — Prahlada Maharaja, the Saintly Son</summary>
+                <p><strong>Main Story:</strong> Prahlada, born in a demoniac family, is a great devotee from childhood. He teaches his schoolmates about the importance of Krsna consciousness and the futility of material existence. His father, Hiranyakasipu, is enraged and tries to kill him in many ways.</p>
+                <div class="message"><strong>Message:</strong> The power of devotional service is so great that it can protect a devotee from any attack. Prahlada’s teachings are a profound guide to spiritual life for all aspiring devotees.</div>
+                <div class="quote">"One who is sufficiently intelligent should use the human form of body from the very beginning of life to practice the activities of devotional service, giving up all other engagements." — <strong>Prahlada, Chapter 6, Verse 1</strong></div>
+            </details>
+
+            <details>
+                <summary>Chapter 7 — What Prahlada Learned in the Womb</summary>
+                <p><strong>Main Story:</strong> Prahlada recounts how, while in his mother’s womb, he was instructed by Narada Muni. He describes the nature of the soul, the material body, and the process of devotional service. He explains the path of liberation and the importance of associating with devotees.</p>
+                <div class="message"><strong>Message:</strong> The teachings of Narada Muni are the essence of spiritual knowledge. Prahlada’s ability to remember these teachings from the womb demonstrates the power of devotional service and the Lord’s special mercy.</div>
+            </details>
+
+            <details>
+                <summary>Chapters 8–10 — Lord Nrsimhadeva Slays the Demon &amp; Prahlada Pacifies Him</summary>
+                <p><strong>Main Story:</strong> Hiranyakasipu challenges Prahlada to show him where his Lord is, and he strikes a pillar. Lord Nrsimhadeva emerges from the pillar and kills Hiranyakasipu. Prahlada, seeing the Lord’s fearsome form, offers prayers to pacify Him. The Lord blesses Prahlada and establishes him as the king.</p>
+                <div class="message"><strong>Message:</strong> The Lord appears in His incarnation to protect His devotee. Nrsimhadeva’s appearance demonstrates that the Lord is present everywhere and can appear in any form to save His surrendered soul. Prahlada’s prayers are a model of pure devotional service, free from all material desires.</div>
+                <div class="quote">"My Lord, O Supreme Personality of Godhead, because I was born in a family of asuras, I am naturally attached to material enjoyment… I am very much afraid of material conditions, and I desire to be liberated from materialistic life. It is for this reason that I have taken shelter of Your lotus feet." — <strong>Prahlada, Chapter 10, Verse 2</strong></div>
+                <p><span class="main-point">Key Point:</span> Prahlada prays only for the mercy of the Lord, not for material benedictions or even liberation. He exemplifies the highest stage of devotion.</p>
+            </details>
+
+            <details>
+                <summary>Chapters 11–15 — The Perfect Society &amp; Ideal Family Life</summary>
+                <p><strong>Main Story:</strong> Narada describes the principles of the varnasrama system (the four social and spiritual orders), the behavior of a perfect person, and the ideal family life. These chapters provide a comprehensive guide to the structure of a spiritually-oriented society.</p>
+                <div class="message"><strong>Message:</strong> The varnasrama system is designed to help human beings progress towards spiritual liberation. It is a scientific arrangement of society based on one’s qualities and work, not on birth. The ultimate goal of this system is to please the Supreme Personality of Godhead.</div>
+                <div class="quote">"The brahmanas, especially those engaged in preaching the glories of the Lord throughout the entire world, are recognized and worshiped by the Supreme Personality of Godhead." — <strong>Verse 42</strong></div>
+            </details>
+        </section>
+
+        <!-- ======================== CANTO 8 ======================== -->
+        <section id="canto8">
+            <h2 class="canto-title">Canto 8 — Withdrawal of the Cosmic Manifestation</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.2em;"><strong>Overview:</strong> Describes periodical dissolutions and the appearance of various Manus. Includes the stories of Gajendra’s prayers (Gajendra-moksa), the churning of the milk ocean, and the Vamana incarnation, who defeats Bali Maharaja.</p>
+
+            <details>
+                <summary>Chapters 1–4 — The Manus &amp; The Story of Gajendra</summary>
+                <p><strong>Main Story:</strong> Sukadeva describes the various Manus who rule the universe in different ages. The story of Gajendra, the elephant king, is narrated. Gajendra is attacked by a crocodile and, in his distress, offers heartfelt prayers to the Lord. Lord Visnu appears and rescues him, granting him liberation.</p>
+                <div class="message"><strong>Message:</strong> The Lord is always ready to help His devotees in distress. Gajendra’s prayers are a classic example of the power of surrender and the Lord’s immediate response to those who call upon Him with sincerity.</div>
+                <div class="quote">"I offer my respectful obeisances unto the Supreme Person, Vasudeva. Because of Him this material body acts due to the presence of spirit, and He is therefore the root cause of everyone." — <strong>Gajendra, Verse 2</strong></div>
+            </details>
+
+            <details>
+                <summary>Chapters 5–11 — The Churning of the Milk Ocean &amp; The Battle</summary>
+                <p><strong>Main Story:</strong> The demigods and demons churn the milk ocean to obtain nectar. Lord Siva saves the universe from the poison that emerges. Laksmi appears and chooses Lord Visnu as her husband. Dhanvantari appears with the nectar. The Lord, in the form of Mohini-murti, distributes the nectar to the demigods, cheating the demons.</p>
+                <div class="message"><strong>Message:</strong> The Lord is the supreme enjoyer and the protector of His devotees. He uses His internal potency to arrange the victory of the devotees, who are always under His shelter. The story of Mohini-murti shows the Lord’s cleverness in protecting His devotees.</div>
+                <div class="quote">"The Supreme Personality of Godhead is the best friend and well-wisher of the three worlds. Thus when the demigods had almost finished drinking the nectar, the Lord, in the presence of all the demons, disclosed His original form." — <strong>Chapter 9, Verse 27</strong></div>
+            </details>
+
+            <details>
+                <summary>Chapters 12–22 — The Vamana Incarnation &amp; Bali Maharaja’s Surrender</summary>
+                <p><strong>Main Story:</strong> Lord Vamana, the dwarf brahmana, appears to reclaim the three worlds from the demon king Bali. He asks for three paces of land and then expands to cover all the worlds with two steps. Bali, unable to fulfill the promise, offers his head as the third step and is blessed by the Lord.</p>
+                <div class="message"><strong>Message:</strong> The Lord’s desire is always to benefit His devotees. By taking everything from Bali, He saved him from material entanglement and blessed him with pure devotional service. Bali’s surrender is a powerful example of the quality of a true devotee.</div>
+                <div class="quote">"I do not fear being deprived of all my possessions, living in hellish life, being arrested for poverty by the ropes of Varuna or being punished by You as much as I fear defamation." — <strong>Bali Maharaja, Chapter 22, Verse 3</strong></div>
+            </details>
+        </section>
+
+        <!-- ======================== CANTO 9 ======================== -->
+        <section id="canto9">
+            <h2 class="canto-title">Canto 9 — Liberation</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.2em;"><strong>Overview:</strong> Describes the dynasties of the kings who descended from the sun and moon, including Lord Ramacandra, Parasurama, and the ancestors of Lord Krsna.</p>
+
+            <details>
+                <summary>Chapters 1–8 — The Dynasties of the Sons of Manu &amp; The Story of Sagara</summary>
+                <p><strong>Main Story:</strong> Sukadeva describes the descendants of the sons of Manu, including the story of King Sudyumna, who is transformed into a woman. He narrates the histories of King Ambarisa, the story of Saubhari Muni, and the birth of the sons of Sagara, who are burned to ashes by Kapila Muni’s glance.</p>
+                <div class="message"><strong>Message:</strong> The stories illustrate the power of the Lord’s mercy and the importance of proper behavior, especially towards brahmanas and devotees. The story of Sagara’s sons shows the necessity of receiving the Lord’s mercy, symbolized by the Ganges.</div>
+            </details>
+
+            <details>
+                <summary>Chapters 9–11 — The Story of Lord Ramacandra</summary>
+                <p><strong>Main Story:</strong> Sukadeva summarizes the pastimes of Lord Ramacandra. He describes His birth, His marriage to Sita, His exile, the kidnapping of Sita by Ravana, the battle in Lanka, and His eventual return to Ayodhya to rule as the ideal king.</p>
+                <div class="message"><strong>Message:</strong> Lord Ramacandra is an ideal devotee and an ideal ruler. His pastimes demonstrate the perfection of duty, the importance of truthfulness, and the victory of good over evil. His life is a model for all human beings.</div>
+                <div class="quote">"Lord Ramacandra took a vow to accept only one wife and have no connection with any other women. He was a saintly king, and everything in His character was good, untinged by qualities like anger. He taught good behavior for everyone, especially for householders, in terms of varnasrama-dharma." — <strong>Chapter 10, Verse 54</strong></div>
+            </details>
+
+            <details>
+                <summary>Chapters 12–20 — The Dynasties of Kusa, Nimi, Pururava &amp; Yayati</summary>
+                <p><strong>Main Story:</strong> The text traces the descendants of the sun-god through Kusa, Nimi, and Pururava. The famous story of King Yayati is narrated: he becomes old by a curse, borrows youth from his youngest son Puru, and after many years of sense enjoyment realizes its futility and returns to his son his youth. He then renounces the world and attains liberation.</p>
+                <div class="message"><strong>Message:</strong> The story of Yayati teaches that material sense gratification is never satisfying. True liberation comes from renunciation and devotional service to the Lord. The importance of a qualified son is also highlighted.</div>
+                <div class="quote">"One who knows that material happiness, whether good or bad, in this life or in the next, on this planet or on the heavenly planets, is temporary and useless, and that an intelligent person should not try to enjoy or even think of such things, is the knower of the self." — <strong>Yayati, Chapter 19, Verse 20</strong></div>
+            </details>
+
+            <details>
+                <summary>Chapters 21–24 — The Dynasties of Bharata &amp; The Descendants of Yayati</summary>
+                <p><strong>Main Story:</strong> The history of the descendants of Puru, leading up to the birth of Lord Krsna in the Yadu dynasty. The genealogy from Bharata to Santanu is given, establishing the context for the Kuru and Pandava families.</p>
+                <div class="message"><strong>Message:</strong> The history of the dynasties connects the past with the present, showing how the Lord’s plan unfolds through the generations of kings and rulers.</div>
+            </details>
+        </section>
+
+        <!-- ======================== CANTO 10 ======================== -->
+        <section id="canto10">
+            <h2 class="canto-title">Canto 10 — The Summum Bonum</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.2em;"><strong>Overview:</strong> The most cherished Canto. Describes the advent, childhood pastimes, and adult activities of Lord Krsna, including the pastimes in Vrndavana, Mathura, and Dvaraka.</p>
+
+            <details>
+                <summary>Chapters 1–4 — The Advent of Lord Krsna</summary>
+                <p><strong>Main Story:</strong> Devaki and Vasudeva are imprisoned by Kamsa. Lord Brahma and the demigods offer prayers for the Lord’s appearance. Lord Krsna appears in Devaki’s womb. He is transferred to the house of Nanda and Yasoda in Gokula, and Yogamaya appears as the daughter of Yasoda to deceive Kamsa.</p>
+                <div class="message"><strong>Message:</strong> The Lord’s appearance is a manifestation of His causeless mercy. He descends to protect His devotees and to reestablish the principles of religion.</div>
+            </details>
+
+            <details>
+                <summary>Chapters 5–10 — Krsna’s Childhood Pastimes</summary>
+                <p><strong>Main Story:</strong> Krsna’s childhood pastimes: killing the demoness Putana, overturning the cart (Sakatasura), the visit of Garga Muni, killing the demon Trnavarta, and showing the universal form within His mouth to Mother Yasoda. He is bound by Yasoda and uproots the Yamala-arjuna trees.</p>
+                <div class="message"><strong>Message:</strong> The Lord’s pastimes are full of transcendental bliss. Even His childish mischief serves the purpose of elevating His devotees. The incident of binding the Lord shows how He is controlled by the pure love of His devotee.</div>
+                <div class="quote">"Neither Lord Brahma, nor Lord Siva, nor even the goddess of fortune… can obtain from the Supreme Personality of Godhead, the deliverer from this material world, such mercy as received by mother Yasoda." — <strong>Chapter 9, Verse 20</strong></div>
+            </details>
+
+            <details>
+                <summary>Chapters 11–18 — The Cowherd Pastimes</summary>
+                <p><strong>Main Story:</strong> Krsna and Balarama protect the people of Vraja. They kill the demons Bakasura, Vatsasura, and Aghasura. They engage in the rasa dance with the gopis, steal the gopis’ clothes, and perform other playful pastimes. They kill Dhenuka, chastise Kaliya, and swallow the forest fire.</p>
+                <div class="message"><strong>Message:</strong> The Lord’s pastimes in Vrndavana are the highest expression of His love for His devotees. The rasa dance is the ultimate expression of the soul’s longing for the Supreme.</div>
+                <div class="quote">"The gopis became proud of themselves for having received such special attention from Krsna, the Supreme Personality of Godhead, and each of them thought herself the best woman on earth. Lord Kesava, seeing the gopis too proud of their good fortune, wanted to relieve them of this pride and show them further mercy. Thus He immediately disappeared." — <strong>Chapter 29, Verses 47-48</strong></div>
+            </details>
+
+            <details>
+                <summary>Chapters 19–28 — The Lifting of Govardhana &amp; The Rasa Dance</summary>
+                <p><strong>Main Story:</strong> Krsna stops the worship of Indra and organizes the worship of Govardhana Hill. Angry Indra sends devastating rain, but Krsna lifts the hill to protect the villagers. He is anointed as Govinda. The rasa dance with the gopis, their songs of separation, and their reunion with the Lord are described.</p>
+                <div class="message"><strong>Message:</strong> The Lord is the protector of His devotees, and He can shield them from any danger. The rasa dance is the pinnacle of conjugal love for the Supreme.</div>
+                <div class="quote">"I am not able to repay My debt for your spotless service, even within a lifetime of Brahma. Your connection with Me is beyond reproach. You have worshiped Me, cutting off all domestic ties, which are difficult to break. Therefore please let your own glorious deeds be your compensation." — <strong>Lord Krsna to the gopis, Chapter 32, Verse 22</strong></div>
+            </details>
+
+            <details>
+                <summary>Chapters 29–46 — Krsna’s Activities in Vrndavana and Mathura</summary>
+                <p><strong>Main Story:</strong> The pastimes continue with the killing of Arista, Kesi, and the arrival of Akrura to take Krsna to Mathura. Krsna and Balarama enter Mathura, break the bow, and kill Kuvalayapida and the wrestlers Canura and Mustika. They kill Kamsa, release their parents, and install Ugrasena as king.</p>
+                <div class="message"><strong>Message:</strong> The Lord demonstrates His power in Mathura by defeating the oppressors. He establishes His rule and protects His devotees.</div>
+            </details>
+
+            <details>
+                <summary>Chapters 47–90 — Krsna in Dvaraka</summary>
+                <p><strong>Main Story:</strong> Krsna returns to Vrndavana to console the gopis through Uddhava. He marries Rukmini and other princesses. The stories of the Syamantaka jewel, the killing of Narakasura, the marriage of Aniruddha to Usa, and the story of Sudama are narrated. The death of Sisupala and the glorious pastimes in Dvaraka are also described.</p>
+                <div class="message"><strong>Message:</strong> Lord Krsna, as the supreme enjoyer, establishes the ideal householder life. He shows that one can be a perfect devotee while fulfilling all social duties.</div>
+                <div class="quote">"Do not think of Krsna as an ordinary child, because He is the Supreme Personality of Godhead, inexhaustible and the Soul of all beings. The Lord has concealed His inconceivable opulences and is thus outwardly appearing to be an ordinary human being." — <strong>Narada to Vasudeva, Chapter 82, Verse 49</strong></div>
+            </details>
+        </section>
+
+        <!-- ======================== CANTO 11 ======================== -->
+        <section id="canto11">
+            <h2 class="canto-title">Canto 11 — The General History</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.2em;"><strong>Overview:</strong> Contains the important instructions of Lord Krsna to Uddhava (Uddhava-gita), elaborating on the principles of Bhakti-yoga. Describes the curse on the Yadu dynasty and the disappearance of the Lord.</p>
+
+            <details>
+                <summary>Chapters 1–6 — The Curse on the Yadu Dynasty &amp; The Nine Yogendras</summary>
+                <p><strong>Main Story:</strong> Lord Krsna decides to withdraw His dynasty. The curse of the brahmanas causes the Yadus to fight among themselves. The teachings of the nine Yogendras (sons of Rsabhadeva) to King Nimi are narrated, explaining the essence of devotional service.</p>
+                <div class="message"><strong>Message:</strong> The Lord arranges for the withdrawal of His dynasty to relieve the burden of the earth. The teachings of the Yogendras emphasize the importance of surrendering to the Lord, seeing everything in relation to Him, and engaging in devotional service.</div>
+            </details>
+
+            <details>
+                <summary>Chapters 7–30 — Lord Krsna’s Instructions to Uddhava (Uddhava-gita)</summary>
+                <p><strong>Main Story:</strong> Lord Krsna instructs Uddhava on the philosophy of Bhakti-yoga. He explains the principles of knowledge, renunciation, and devotional service. He describes the characteristics of a devotee, the process of meditation, the nature of the varnasrama system, and the ultimate goal of life. He warns against the dangers of material association and emphasizes the importance of chanting His holy name.</p>
+                <div class="message"><strong>Message:</strong> The Uddhava-gita is a summary of the essential teachings of the Bhagavatam. It provides a complete guide to spiritual life. It emphasizes that <span class="highlight">devotional service (Bhakti) is the highest and most effective means of achieving liberation</span>.</div>
+                <div class="quote">"The unalloyed devotional service rendered to Me by My devotees brings Me under their control. I cannot be thus controlled by those engaged in mystic yoga, Sankhya philosophy, pious work, Vedic study, austerity or renunciation." — <strong>Chapter 14, Verse 20</strong></div>
+                <p><span class="main-point">Key Point:</span> The Lord is ultimately controlled by the pure love of His devotee. Devotional service is the only means by which one can capture the Lord’s heart.</p>
+                <div class="quote">"In the age of Kali, intelligent persons perform congregational chanting to worship the incarnation of Godhead who constantly sings the names of Krsna. Although His complexion is not blackish, He is Krsna Himself. He is accompanied by His associates, servants, weapons and confidential companions." — <strong>Chapter 5, Verse 32</strong> (This is a key verse describing the manifestation of Lord Caitanya, who is Krsna Himself).</div>
+            </details>
+        </section>
+
+        <!-- ======================== CANTO 12 ======================== -->
+        <section id="canto12">
+            <h2 class="canto-title">Canto 12 — The Age of Deterioration</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.2em;"><strong>Overview:</strong> Describes the degraded dynasties and symptoms of Kali-yuga, summarizes the entire Bhagavatam, and concludes with the story of King Pariksit’s death and the recitation of the entire Bhagavatam.</p>
+
+            <details>
+                <summary>Chapters 1–2 — The Degraded Dynasties &amp; Symptoms of Kali-yuga</summary>
+                <p><strong>Main Story:</strong> Sukadeva describes the future kings who will rule during Kali-yuga, men of low character who will oppress the citizens. He lists the symptoms of the age of Kali: religion will be forgotten, honesty will decline, and people will become increasingly short-lived and degraded.</p>
+                <div class="message"><strong>Message:</strong> The age of Kali is a dangerous time for spiritual life. However, even in this dark age, there is a saving grace: the holy name of the Lord. By chanting the Hare Krsna mantra, one can transcend the influence of Kali and achieve the highest perfection.</div>
+                <div class="quote">"In Kali-yuga, wealth alone will be considered the sign of a man's good birth, proper behavior and fine qualities. And law and justice will be applied only on the basis of one's power." — <strong>Chapter 2, Verse 2</strong></div>
+            </details>
+
+            <details>
+                <summary>Chapters 3–4 — The Bhumi-gita &amp; The Four Categories of Annihilation</summary>
+                <p><strong>Main Story:</strong> The earth laments the foolishness of kings who try to conquer her. Sukadeva describes the different types of cosmic annihilation and the process of liberation. He explains that devotional service is the only boat that can carry one across the ocean of material existence.</p>
+                <div class="message"><strong>Message:</strong> The impermanent nature of the material world should inspire one to seek permanent shelter in the Lord. The process of liberation is the ultimate goal of human life.</div>
+            </details>
+
+            <details>
+                <summary>Chapters 5–7 — Sukadeva’s Final Instructions &amp; The Puranic Literatures</summary>
+                <p><strong>Main Story:</strong> Sukadeva gives his final instructions to Pariksit, advising him to meditate on the Supreme Soul. Pariksit is then bitten by Taksaka and attains the spiritual world. Sukadeva describes the divisions of the Vedas and the Puranas, establishing the Srimad Bhagavatam as the topmost Purana.</p>
+                <div class="message"><strong>Message:</strong> The perfection of life is to remember the Lord at the time of death. The Srimad Bhagavatam is the essence of all Vedic knowledge and the supreme means of achieving liberation in the age of Kali.</div>
+                <div class="quote">"Srimad-Bhagavatam is declared to be the essence of all Vedanta philosophy. One who has felt satisfaction from its nectarean mellow will never be attracted to any other literature." — <strong>Chapter 13, Verse 15</strong></div>
+            </details>
+
+            <details>
+                <summary>Chapters 8–13 — Markandeya’s Prayers &amp; The Glories of Srimad-Bhagavatam</summary>
+                <p><strong>Main Story:</strong> The text describes the vision of Markandeya Rsi, who sees the infant Lord Vishnu within the mouth of a leaf. Lord Siva and Parvati glorify Markandeya. The final chapters glorify the Bhagavatam as the supreme Purana and describe the process of giving it as a gift.</p>
+                <div class="message"><strong>Message:</strong> These chapters summarize and reinforce the main themes of the Bhagavatam: the power of the Lord’s illusory energy, the importance of devotional service, and the supreme position of Srimad-Bhagavatam as the most potent scripture for this age.</div>
+                <div class="quote">"I offer my obeisances to that Supreme Personality of Godhead, who is the original and greatest of all beings, Lord Sri Krsna. He is the author of the Vedas, and just to destroy His devotees' fear of material existence, like a bee He has collected this nectarean essence of all knowledge and self-realization." — <strong>Chapter 13, Verse 22</strong></div>
+            </details>
+        </section>
+
+        <!-- ======================== PHILOSOPHICAL CONCEPTS ======================== -->
+        <section id="concepts" style="margin-top: 48px; padding-top: 24px; border-top: 2px solid var(--border);">
+            <h2 style="font-size: 1.6rem; margin-bottom: 12px;">Philosophical Concepts</h2>
+            <p style="color: var(--text-muted); margin-bottom: 16px;">Click a concept to jump to the relevant section.</p>
+            <div class="concept-grid">
+                <span class="concept-tag"><a href="#canto1">Bhakti-yoga</a></span>
+                <span class="concept-tag"><a href="#canto2">Supreme Personality of Godhead</a></span>
+                <span class="concept-tag"><a href="#canto3">Creation</a></span>
+                <span class="concept-tag"><a href="#canto6">The Holy Name</a></span>
+                <span class="concept-tag"><a href="#canto7">Devotional Service</a></span>
+                <span class="concept-tag"><a href="#canto4">Detachment</a></span>
+                <span class="concept-tag"><a href="#canto10">Pastimes of Krsna</a></span>
+                <span class="concept-tag"><a href="#canto11">Uddhava-gita</a></span>
+                <span class="concept-tag"><a href="#canto4">Varnasrama</a></span>
+                <span class="concept-tag"><a href="#canto2">Meditation</a></span>
+                <span class="concept-tag"><a href="#canto7">Surrender</a></span>
+                <span class="concept-tag"><a href="#canto5">Cosmology</a></span>
+                <span class="concept-tag"><a href="#canto3">Sankhya</a></span>
+                <span class="concept-tag"><a href="#canto10">Rasa Dance</a></span>
+                <span class="concept-tag"><a href="#canto12">Kali-yuga</a></span>
+                <span class="concept-tag"><a href="#canto6">Atonement</a></span>
+                <span class="concept-tag"><a href="#canto1">Karma</a></span>
+                <span class="concept-tag"><a href="#canto4">Dhruva</a></span>
+                <span class="concept-tag"><a href="#canto7">Nrsimhadeva</a></span>
+                <span class="concept-tag"><a href="#canto8">Gajendra</a></span>
+                <span class="concept-tag"><a href="#canto9">Ramacandra</a></span>
+            </div>
+        </section>
+
+        <p style="margin-top: 40px; font-size: 0.85rem; color: var(--text-light); text-align: center; border-top: 1px solid var(--border); padding-top: 24px;">
+            <a href="../research.html" style="color: var(--accent);">← Back to Research</a>
+        </p>
+
+    </main>
+
+    <!-- ─── FOOTER ─── -->
+    <footer class="footer" style="margin-top: 48px;">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo-text">Vedanta<span class="logo-accent">.study</span></div>
+                    <p>Exploring the eternal wisdom of the Vedas, Upanishads, and Bhagavad Gita.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="../research.html">Research</a></li>
+                        <li><a href="../activity.html">Activity</a></li>
+                        <li><a href="../blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="../research/bhagavatam.html">Bhagavatam</a></li>
+                        <li><a href="upanishad.html">Upanishads</a></li>
+                        <li><a href="gita/index.html">Bhagavad Gita</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+      <div class="footer-legal" style="display:flex;gap:20px;flex-wrap:wrap;"><a href="../privacy.html">Privacy Policy</a>
+          <a href="../cookies.html">Cookie Policy</a><a href="../terms.html">Terms of Use</a><a href="../sitemap.html">Sitemap</a></div>
+                <p>&copy; 2025 Vedanta.study</p>
+                <div>
+                    <a href="../privacy.html">Privacy Policy</a> &middot;
+                    <a href="#">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ─── SEARCH SCRIPT ─── -->
+    <script>
+        (function() {
+            const searchInput = document.getElementById('pageSearch');
+            const emptyMsg = document.getElementById('searchEmpty');
+            const allDetails = document.querySelectorAll('details');
+            const allSummaries = document.querySelectorAll('details > summary');
+            const allContent = document.querySelectorAll('details > *:not(summary)');
+
+            function filterContent(term) {
+                const q = term.trim().toLowerCase();
+                let found = false;
+
+                allDetails.forEach(detail => {
+                    // Check if this detail or any of its children contain the search term
+                    const text = detail.textContent.toLowerCase();
+                    const matches = q === '' || text.includes(q);
+                    detail.style.display = matches ? '' : 'none';
+                    if (matches) found = true;
+                });
+
+                // Also show/hide the search empty message
+                emptyMsg.classList.toggle('show', q !== '' && !found);
+            }
+
+            searchInput.addEventListener('input', function() {
+                filterContent(this.value);
+            });
+
+            // Expand all details when searching
+            searchInput.addEventListener('focus', function() {
+                if (this.value.trim().length > 0) {
+                    allDetails.forEach(d => d.setAttribute('open', 'true'));
+                }
+            });
+
+            searchInput.addEventListener('blur', function() {
+                if (this.value.trim().length === 0) {
+                    allDetails.forEach(d => d.removeAttribute('open'));
+                    emptyMsg.classList.remove('show');
+                }
+            });
+
+            // If search has content, expand all
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('#pageSearch')) {
+                    const val = searchInput.value.trim();
+                    if (val.length > 0) {
+                        allDetails.forEach(d => d.setAttribute('open', 'true'));
+                    }
+                }
+            });
+
+            // Keyboard shortcut: Ctrl+Shift+F to focus search
+            document.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.shiftKey && (e.key === 'f' || e.key === 'F')) {
+                    e.preventDefault();
+                    searchInput.focus();
+                    searchInput.select();
+                }
+            });
+        })();
+    </script>
+
+<script src="../common/js/cookieconsent.umd.js"></script>
+<script src="../common/js/cookieconsent-init.js"></script>
+<script src="../common/js/main.js"></script>
+</body>
+</html>

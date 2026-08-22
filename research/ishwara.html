@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A study companion to Iswara Darshan, the spiritual autobiography of Swami Tapovan Maharaj — background, chapter-by-chapter analysis of Part I, the Sanskrit verses he quotes, and a searchable concept index.">
+  <meta name="keywords" content="Iswara Darshan, Ishwara Darshana, Swami Tapovan Maharaj, Tapovanam, Uttarkashi, Chinmayananda, Vedanta, Vedanta Study, Kerala, sannyasa, Himalayas">
+  <meta property="og:title" content="Iswara Darshan — Swami Tapovan Maharaj: A Study Companion | Vedanta Study">
+  <meta property="og:description" content="The Vision of God: background, chapter analysis of Part I, and the Sanskrit verses Tapovanam quotes — searchable by concept.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://vedanta.study/research/ishwara.html">
+  <meta property="og:image" content="/common/images/og_image2.jpg">
+
+  <title>Iswara Darshan &mdash; Swami Tapovan Maharaj | Vedanta Study</title>
+
+  <link rel="stylesheet" href="../common/css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+/* ============================================================
+   Iswara Darshan — page-scoped styles for research/ishwara.html
+   Built on the vedanta.study tokens in common/css/styles.css
+   All selectors namespaced .id-* to avoid collisions
+============================================================ */
+
+.id-hero-dev{
+  font-family: var(--font-heading);
+  font-size: clamp(1.15rem, 2.6vw, 1.55rem);
+  color: var(--accent); letter-spacing: .04em; margin-bottom: 12px;
+}
+.page-hero .id-hero-source{ font-size: .9rem; color: var(--text-light); margin-top: 10px; }
+.id-stats{
+  display: flex; flex-wrap: wrap; gap: 34px;
+  margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border);
+}
+.id-stats .num{ font-family: var(--font-heading); font-size: 1.85rem; color: var(--accent); line-height: 1; }
+.id-stats .lbl{
+  font-size: .74rem; text-transform: uppercase; letter-spacing: .1em;
+  color: var(--text-light); margin-top: 6px;
+}
+
+/* ── Toolbar ─────────────────────────────────────── */
+.id-toolbar{
+  position: sticky; top: 64px; z-index: 40;
+  background: rgba(250,248,245,.95); backdrop-filter: blur(8px);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+}
+.id-toolbar-inner{ display: flex; flex-direction: column; gap: 12px; }
+.id-search-row{ display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.id-search{ position: relative; flex: 1; min-width: 240px; }
+.id-search i{
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  color: var(--text-light); font-size: .85rem;
+}
+.id-search input{
+  width: 100%; padding: 11px 14px 11px 38px;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-card); color: var(--text); font-size: .95rem;
+  transition: var(--transition);
+}
+.id-search input:focus{ border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+.id-toolbar .btn{ padding: 9px 18px; font-size: .8rem; }
+
+.id-chips{
+  display: flex; flex-wrap: nowrap; gap: 6px; align-items: center;
+  overflow-x: auto; padding-bottom: 3px;
+  scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+.id-chips::-webkit-scrollbar{ height: 5px; }
+.id-chips::-webkit-scrollbar-thumb{ background: var(--border); border-radius: 3px; }
+.id-chips-lbl{
+  font-size: .72rem; text-transform: uppercase; letter-spacing: .1em;
+  color: var(--text-light); margin-right: 4px; white-space: nowrap; flex-shrink: 0;
+}
+.id-chip{
+  font-family: var(--font-body); font-size: .78rem; flex-shrink: 0;
+  padding: 5px 13px; border: 1px solid var(--border);
+  background: var(--bg-card); color: var(--text-muted);
+  border-radius: 100px; transition: var(--transition); white-space: nowrap;
+}
+.id-chip:hover{ border-color: var(--accent); color: var(--accent); }
+.id-chip[aria-pressed="true"]{ background: var(--accent); border-color: var(--accent); color: var(--white); }
+.id-chip .n{ opacity: .65; font-size: .7rem; margin-left: 5px; }
+.id-count{ font-size: .8rem; color: var(--text-light); }
+
+/* ── Blocks ──────────────────────────────────────── */
+.id-block{ padding: 56px 0; border-bottom: 1px solid var(--border-light); scroll-margin-top: 190px; }
+.id-block:last-of-type{ border-bottom: none; }
+.id-block .section-title{ margin-bottom: 10px; }
+.id-lede{ color: var(--text-muted); max-width: 720px; margin-bottom: 28px; font-size: 1.02rem; }
+.id-prose{ max-width: 760px; }
+.id-prose p{ margin-bottom: 16px; color: var(--text-muted); }
+.id-prose p b{ color: var(--text); font-weight: 600; }
+.id-prose ul{ list-style: none; margin-bottom: 16px; }
+.id-prose ul li{ position: relative; padding-left: 20px; margin-bottom: 9px; color: var(--text-muted); }
+.id-prose ul li::before{
+  content: ""; position: absolute; left: 0; top: 11px;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--accent-mid);
+}
+.id-prose h4{ margin: 26px 0 10px; color: var(--text); }
+.id-prose h4:first-child{ margin-top: 0; }
+
+.id-pull{
+  border-left: 3px solid var(--accent); background: var(--accent-light);
+  padding: 18px 22px; border-radius: 0 var(--radius) var(--radius) 0; margin: 24px 0;
+}
+.id-pull .section-label{ display: block; margin-bottom: 6px; }
+.id-pull p{
+  font-family: var(--font-heading); font-size: 1.12rem; font-style: italic;
+  color: var(--accent-dark); margin: 0; line-height: 1.55;
+}
+.id-note{
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px 22px; margin: 24px 0;
+  font-size: .92rem; color: var(--text-muted);
+}
+.id-note b{ color: var(--text); }
+.id-warn{ border-color: var(--accent-mid); }
+
+/* ── Folds ───────────────────────────────────────── */
+.id-fold{
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-card); margin-bottom: 10px; overflow: hidden;
+}
+.id-fold > summary{
+  list-style: none; cursor: pointer; padding: 16px 20px;
+  display: flex; align-items: center; gap: 14px; transition: var(--transition);
+}
+.id-fold > summary::-webkit-details-marker{ display: none; }
+.id-fold > summary:hover{ background: var(--bg-surface); }
+.id-fold > summary:focus-visible{ outline: 2px solid var(--accent); outline-offset: -2px; }
+.id-fold > summary h3{ flex: 1; font-size: 1.15rem; }
+.id-fold > summary .id-chev{ color: var(--accent); font-size: .8rem; transition: transform var(--transition); }
+.id-fold[open] > summary .id-chev{ transform: rotate(90deg); }
+.id-fold[open] > summary{ border-bottom: 1px solid var(--border-light); }
+.id-fold-body{ padding: 20px 22px 24px; }
+.id-fold-body p:last-child, .id-fold-body ul:last-child{ margin-bottom: 0; }
+
+/* ── Chapter ─────────────────────────────────────── */
+.id-chapter{
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-card); margin-bottom: 14px; overflow: hidden;
+  scroll-margin-top: 190px;
+}
+.id-chapter > summary{
+  list-style: none; cursor: pointer; padding: 20px 22px;
+  display: flex; align-items: flex-start; gap: 18px; transition: var(--transition);
+}
+.id-chapter > summary::-webkit-details-marker{ display: none; }
+.id-chapter > summary:hover{ background: var(--bg-surface); }
+.id-chapter > summary:focus-visible{ outline: 2px solid var(--accent); outline-offset: -2px; }
+.id-ch-num{
+  font-family: var(--font-heading); font-size: 1.75rem; color: var(--accent);
+  line-height: 1; min-width: 36px; opacity: .85;
+}
+.id-ch-head{ flex: 1; }
+.id-ch-head h3{ font-size: 1.2rem; margin-bottom: 4px; }
+.id-ch-head p{ font-size: .88rem; color: var(--text-light); line-height: 1.55; }
+.id-ch-meta{ font-size: .72rem; color: var(--text-light); white-space: nowrap; margin-top: 6px; }
+.id-chapter > summary .id-chev{ color: var(--accent); font-size: .82rem; margin-top: 6px; transition: transform var(--transition); }
+.id-chapter[open] > summary .id-chev{ transform: rotate(90deg); }
+.id-chapter[open] > summary{ border-bottom: 1px solid var(--border-light); }
+.id-ch-body{ padding: 20px 22px 24px; }
+
+.id-q{
+  background: var(--accent-light); border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 14px 18px; margin-bottom: 16px; max-width: 760px;
+}
+.id-q .section-label{ display: block; margin-bottom: 4px; }
+.id-q p{
+  font-family: var(--font-heading); font-size: 1.08rem; font-style: italic;
+  color: var(--accent-dark); line-height: 1.5; margin: 0;
+}
+.id-row{ margin-bottom: 16px; max-width: 760px; }
+.id-row > .section-label{ display: block; margin-bottom: 6px; }
+.id-idea{ font-size: 1.02rem; color: var(--text); line-height: 1.65; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.id-detail{ color: var(--text-muted); line-height: 1.78; }
+.id-msg{
+  background: var(--bg-surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px 18px; max-width: 760px; margin-bottom: 18px;
+}
+.id-msg .section-label{ display: block; margin-bottom: 5px; }
+.id-msg p{
+  font-family: var(--font-heading); font-size: 1.12rem; font-style: italic;
+  color: var(--accent-dark); margin: 0; line-height: 1.5;
+}
+.id-context{
+  background: var(--bg-card); border: 1px solid var(--accent-mid);
+  border-radius: var(--radius); padding: 16px 20px; max-width: 760px; margin-bottom: 18px;
+}
+.id-context .section-label{ display: block; margin-bottom: 6px; color: var(--accent-dark); }
+.id-context p{ font-size: .93rem; color: var(--text-muted); line-height: 1.75; margin: 0; }
+
+/* ── Verse ───────────────────────────────────────── */
+.id-verse{
+  border: 1px solid var(--border); border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--bg); padding: 18px 20px; margin-bottom: 14px; max-width: 760px;
+}
+.id-verse .section-label{ display: block; margin-bottom: 8px; }
+.id-dev{
+  font-family: 'Noto Serif Devanagari', var(--font-heading), serif;
+  font-size: 1.06rem; line-height: 2; color: var(--text);
+  margin-bottom: 8px; white-space: pre-line;
+}
+.id-iast{
+  font-size: .87rem; font-style: italic; color: var(--accent-dark);
+  line-height: 1.75; margin-bottom: 10px; white-space: pre-line;
+}
+.id-vtr{ font-size: .97rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 8px; }
+.id-vsrc{ font-size: .82rem; color: var(--text-light); line-height: 1.6; font-style: italic; }
+
+.id-tags{ display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.id-tag{
+  font-family: var(--font-body); font-size: .71rem;
+  padding: 4px 11px; border: 1px solid var(--border);
+  background: transparent; color: var(--text-light);
+  border-radius: 100px; transition: var(--transition);
+}
+.id-tag:hover{ border-color: var(--accent); color: var(--accent); }
+
+.id-hide{ display: none !important; }
+.id-empty{
+  padding: 48px 0; text-align: center; color: var(--text-light);
+  font-family: var(--font-heading); font-style: italic; font-size: 1.1rem;
+}
+
+/* ── Cards ───────────────────────────────────────── */
+.id-cgrid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.id-card{
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px 22px; transition: var(--transition);
+}
+.id-card:hover{ box-shadow: var(--shadow-sm); border-color: var(--accent-mid); }
+.id-card h4{ font-size: 1.05rem; margin-bottom: 4px; }
+.id-card > p{ font-size: .85rem; color: var(--text-light); margin-bottom: 14px; line-height: 1.55; }
+.id-refs{ display: flex; flex-wrap: wrap; gap: 5px; }
+.id-refs button{
+  font-family: var(--font-body); font-size: .71rem;
+  padding: 3px 9px; border: 1px solid var(--border); background: var(--bg);
+  color: var(--text-muted); border-radius: var(--radius-sm); transition: var(--transition);
+}
+.id-refs button:hover{ background: var(--accent); border-color: var(--accent); color: var(--white); }
+
+.id-timeline{ max-width: 760px; }
+.id-tl{
+  display: grid; grid-template-columns: 78px 1fr; gap: 4px 18px;
+  padding: 14px 0; border-bottom: 1px solid var(--border-light);
+}
+.id-tl:last-child{ border-bottom: none; }
+.id-tl .yr{ font-size: .8rem; font-weight: 600; color: var(--accent); padding-top: 2px; }
+.id-tl .ev{ font-size: .95rem; color: var(--text-muted); line-height: 1.65; }
+.id-tl .ev b{ color: var(--text); font-weight: 600; }
+
+.id-src cite{ font-style: italic; color: var(--text); }
+
+.id-top{
+  position: fixed; right: 22px; bottom: 22px; z-index: 50;
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--bg-card); border: 1px solid var(--border);
+  color: var(--accent); display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: var(--transition);
+}
+.id-top.show{ opacity: 1; pointer-events: auto; }
+.id-top:hover{ background: var(--accent); color: var(--white); border-color: var(--accent); }
+
+/* ── Responsive ──────────────────────────────────── */
+@media (max-width: 860px){
+  .id-toolbar{ position: static; backdrop-filter: none; }
+  .id-block, .id-chapter{ scroll-margin-top: 90px; }
+  .id-stats{ gap: 24px; }
+}
+@media (max-width: 560px){
+  .id-block{ padding: 40px 0; }
+  .id-chapter > summary{ padding: 16px; gap: 14px; flex-wrap: wrap; }
+  .id-ch-num{ font-size: 1.4rem; min-width: 26px; }
+  .id-ch-meta{ flex-basis: 100%; white-space: normal; }
+  .id-ch-body{ padding: 16px; }
+  .id-cgrid{ grid-template-columns: 1fr; }
+  .id-tl{ grid-template-columns: 1fr; gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .id-chev, .id-top, .id-card{ transition: none !important; }
+  html{ scroll-behavior: auto !important; }
+}
+@media print{
+  .header, .header-spacer, .page-subnav, .id-toolbar, .id-top, .footer{ display: none !important; }
+  .id-chapter, .id-fold, .id-verse{ break-inside: avoid; }
+  .id-ch-body, .id-fold-body{ display: block !important; }
+}
+
+  </style>
+  <link rel="stylesheet" href="../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+<body>
+
+<!-- ── Header ──────────────────────────────────────── -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="../research.html" class="nav-link active" data-nav="research">Research</a>
+      <a href="../activity.html" class="nav-link" data-nav="activity">Activity</a>
+      <a href="../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="header-spacer" aria-hidden="true"></div>
+
+<div class="page-subnav">
+  <div class="container page-subnav-inner">
+    <span class="page-subnav-crumb"><a href="../research.html">Research</a> / <span>Iswara Darshan</span></span>
+    <div class="page-subnav-links">
+      <a href="#background">The Author</a>
+      <a href="#text">Chapters</a>
+      <a href="#concepts">Concept Index</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── Page hero ───────────────────────────────────── -->
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero-inner">
+      <span class="section-label">Research &middot; Modern Ved&#257;ntic Lives</span>
+      <div class="id-hero-dev">&#2312;&#2358;&#2381;&#2357;&#2352;&#2342;&#2352;&#2381;&#2358;&#2344;&#2350;&#2381;</div>
+      <h1>Iswara Darshan</h1>
+      <p>The Vision of God, or the Life of Swami Thapovanam &mdash; a spiritual autobiography written by the author about himself, in the third person, under his boyhood name. Part I traced chapter by chapter, with the Sanskrit verses he chose to quote, the philosophical positions he takes, and the context needed to read them accurately.</p>
+      <p class="id-hero-source">Swami Tapovan Maharaj (1889&ndash;1957) &middot; Guru of Swami Chinmayananda &middot; Tapovan Kutir, Uttarkashi</p>
+      <div class="id-stats">
+        <div><div class="num">9</div><div class="lbl">Chapters covered</div></div>
+        <div><div class="num">I</div><div class="lbl">Part</div></div>
+        <div><div class="num">16</div><div class="lbl">Concepts</div></div>
+        <div><div class="num">6</div><div class="lbl">Sanskrit verses</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Toolbar ─────────────────────────────────────── -->
+<div class="id-toolbar">
+  <div class="container id-toolbar-inner">
+    <div class="id-search-row">
+      <div class="id-search">
+        <i class="fas fa-search" aria-hidden="true"></i>
+        <input id="idSearch" type="search" placeholder="Search a theme, place or person &mdash; e.g. Ramana, Kaladi, bhakti, sannyasa" aria-label="Search the chapters">
+      </div>
+      <button class="btn btn-outline" id="idExpand" type="button">Expand all</button>
+      <button class="btn btn-outline" id="idCollapse" type="button">Collapse all</button>
+      <button class="btn btn-outline" id="idReset" type="button">Reset</button>
+    </div>
+    <div class="id-chips" role="group" aria-label="Filter by concept">
+      <span class="id-chips-lbl">Filter by concept</span>
+      <button class="id-chip" type="button" data-tag="isvara" aria-pressed="false">God: existence &amp; nature<span class="n">3</span></button>
+      <button class="id-chip" type="button" data-tag="pramana" aria-pressed="false">How God is known<span class="n">1</span></button>
+      <button class="id-chip" type="button" data-tag="saguna" aria-pressed="false">Form &amp; formlessness<span class="n">1</span></button>
+      <button class="id-chip" type="button" data-tag="vairagya" aria-pressed="false">Dispassion<span class="n">6</span></button>
+      <button class="id-chip" type="button" data-tag="samskara" aria-pressed="false">Saṁskāra &amp; rebirth<span class="n">3</span></button>
+      <button class="id-chip" type="button" data-tag="bhakti" aria-pressed="false">Devotion<span class="n">2</span></button>
+      <button class="id-chip" type="button" data-tag="karma" aria-pressed="false">Action &amp; its fruits<span class="n">2</span></button>
+      <button class="id-chip" type="button" data-tag="jnana" aria-pressed="false">Knowledge &amp; discrimination<span class="n">5</span></button>
+      <button class="id-chip" type="button" data-tag="sannyasa" aria-pressed="false">Renunciation &amp; the monk<span class="n">3</span></button>
+      <button class="id-chip" type="button" data-tag="grihastha" aria-pressed="false">Family, duty &amp; the household<span class="n">4</span></button>
+      <button class="id-chip" type="button" data-tag="nature" aria-pressed="false">Nature as the face of God<span class="n">3</span></button>
+      <button class="id-chip" type="button" data-tag="tirtha" aria-pressed="false">Pilgrimage &amp; temples<span class="n">3</span></button>
+      <button class="id-chip" type="button" data-tag="satsanga" aria-pressed="false">Holy company — and its scarcity<span class="n">2</span></button>
+      <button class="id-chip" type="button" data-tag="sastra" aria-pressed="false">Scholarship versus realisation<span class="n">2</span></button>
+      <button class="id-chip" type="button" data-tag="adhikara" aria-pressed="false">Caste, eligibility &amp; reform<span class="n">1</span></button>
+      <button class="id-chip" type="button" data-tag="moksha" aria-pressed="false">Liberation, the goal of life<span class="n">2</span></button>
+    </div>
+    <div class="id-count" id="idCount" aria-live="polite">Showing all 9 chapters of Part I</div>
+  </div>
+</div>
+
+<main>
+  <div class="container">
+
+    <!-- ── Scope note ── -->
+    <section class="id-block" id="scope">
+      <span class="section-label">Please read first</span>
+      <h2 class="section-title">What this page is, and what it is not</h2>
+      <div class="id-prose">
+        <div class="id-note id-warn">
+          <b>On quotation.</b> The English <cite>Iswara Darshan</cite> is a modern translation published by the Chinmaya Mission and is <b>in copyright</b>; every page of the scanned edition is marked as such. This page therefore does not reproduce its text. What you will find below is close analytical paraphrase &mdash; the arguments in their original order, the distinctions Tapovanam draws, the positions he takes and the ones he rejects &mdash; together with short signature phrases where the exact wording carries the sense. The <b>Sanskrit verses are given in full</b>, since those are ancient and out of copyright; the English renderings of them are original to this page. To read Tapovanam in his own words, the book itself is inexpensive and in print, and the link is in the sources below.
+        </div>
+        <div class="id-note">
+          <b>On coverage.</b> This study covers <b>Part I, Chapters 1&ndash;9</b>, corresponding to pages 1&ndash;57 of the printed edition &mdash; the extent of the scan supplied. The book continues well beyond this point, through the sannyāsa initiation at Rishikesh and the years in the Himalayas. Two gaps should be noted: pages 23&ndash;27 are absent, so <b>Chapter 6 survives here only as its closing page</b>; and page 36 is absent from Chapter 8. These gaps are marked in the chapters concerned rather than papered over.
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Introduction ── -->
+    <section class="id-block" id="introduction">
+      <span class="section-label">Orientation</span>
+      <h2 class="section-title">Introduction</h2>
+      <p class="id-lede">A saint&rsquo;s autobiography, written in the third person, about a boy called Subramania.</p>
+      <div class="id-prose">
+        <p>The most unusual thing about <cite>Iswara Darshan</cite> is its grammar. Tapovanam is writing his own life, but he writes it as biography: the subject is always <i>Subramania</i>, or later <i>Chidvilāsa</i>, never <i>I</i>. He tells us at the end of the first chapter that he is setting down briefly the life of a sannyāsin who was blessed with the perception of God, and that these spiritual adventures are known to him alone. The disclosure is made in a single clause and never repeated. A reader who comes to the book without knowing whose life it is may get some distance in before realising.</p>
+
+        <p>The effect of that choice is peculiar and, on reflection, deliberate. It allows him to describe his own devotion, dispassion and equanimity in terms that would be intolerable in the first person &mdash; and it enacts, at the level of pronoun, exactly the position the book argues for. The one who acts is not the one who is. When his father dies, the text records that the young man&rsquo;s mind was moved slightly and that he used his power of discrimination to preserve his tranquillity; the observation is clinical, and it is being made about the author.</p>
+
+        <p>The book is also not, in the ordinary sense, a book of teaching. It has no chapters on method, no graded path, no instruction to the reader. It proceeds by narrative, and the doctrine arrives as commentary on events &mdash; a father&rsquo;s ambition prompting a page on attachment, a pilgrimage prompting a defence of image-worship, a quarrel with pundits prompting the sharpest passage in Part I on who may renounce. To read it for doctrine alone is to miss how it works; to read it for narrative alone is to miss why it was written.</p>
+
+        <div class="id-pull">
+          <span class="section-label">The stated purpose, Chapter 1</span>
+          <p>To satisfy the irrepressible curiosity of friends, to arouse in seekers after Truth a desire to travel the path of Self-realization, and to afford the joy of the Soul.</p>
+        </div>
+
+        <p>One further note on register. Tapovanam was a considerable Sanskrit poet and an accomplished orator before he renounced both, and the prose &mdash; even through translation &mdash; carries that formation. Kerala is described as white with her fame and dark with her perennial forests. The Ganga at Hardwar is a fair maiden in her adolescence. These are not decorations. His route to God was substantially aesthetic, and the book says so: it was on hills and in forests, on riverbanks and lake shores, that he found peace of soul.</p>
+      </div>
+    </section>
+
+    <!-- ── The author ── -->
+    <section class="id-block" id="background">
+      <span class="section-label">Context</span>
+      <h2 class="section-title">Swami Tapovan Maharaj</h2>
+      <p class="id-lede">The man Swami Chinmayananda described as a God without temple, a Veda without language.</p>
+
+      <details class="id-fold" open>
+        <summary><h3>The life in outline</h3><i class="fas fa-chevron-right id-chev" aria-hidden="true"></i></summary>
+        <div class="id-fold-body id-prose">
+          <p>Born in 1889 in a village near Palghat in Kerala, into a Nair family of some standing &mdash; father Achuthan Nair, mother named Balamba in this book. The birth fell on the Śukla-pakṣa Ekādaśī of Mārgaśīrṣa, which is Gītā Jayantī, and the book notes the auspiciousness without labouring it. He left formal English education at sixteen, taught himself and was tutored in Sanskrit grammar, logic and literature, and by his late teens was a published poet and a sought-after public speaker.</p>
+          <p>His mother died while he was still young; his father when he was twenty-one. He stayed on at home for years afterwards out of duty to a younger brother, and left only once that brother was established. In <b>1923</b>, at thirty-four, he walked out of Palghat without announcement &mdash; telling his brother he was going to the Harihara temple &mdash; and never returned to worldly life. He was initiated into sannyāsa at Rishikesh by <b>Swami Janardhana Giri</b> of Kailash Ashram and given the name <b>Tapovanam</b>, ‘forest of austerities&rsquo;.</p>
+          <p>He settled at Uttarkashi in a mud hut called <b>Tapovan Kutir</b>, facing the Ganga, and did not leave the Himalayan region again, coming down only to Rishikesh in the winters. He kept no āśram and had little patience with the institution. His regimen was famously austere: one meal a day, and two cold baths in the Ganga. He died there on 16 January 1957.</p>
+          <div class="id-note"><b>Divergences worth knowing.</b> Sources differ on details. The book gives his boyhood name as <b>Subramania</b> and his mother as <b>Balamba</b>; Chinmaya Mission accounts give the household name <b>Chippu Kutty</b> and some name the mother <b>Kunchamma</b>. The scan of the birth-year on page 4 is damaged and reads ‘188E&rsquo;; standard sources give 1889. None of this is in dispute in substance, but a study page should not smooth it over.</div>
+        </div>
+      </details>
+
+      <details class="id-fold">
+        <summary><h3>The lineage: Chinmayananda and after</h3><i class="fas fa-chevron-right id-chev" aria-hidden="true"></i></summary>
+        <div class="id-fold-body id-prose">
+          <p>Tapovanam accepted resident disciples rarely and trained them under conditions few could survive. The one who did, and who changed the reach of the teaching entirely, was Balakrishna Menon &mdash; a journalist who had come to Rishikesh initially to expose what he suspected was a racket, was received by Swami Sivananda, and was then sent up to Uttarkashi. He became <b>Swami Chinmayananda</b>, and from 1951 took Vedānta to an English-educated urban India through the jñāna-yajña lecture format and the Chinmaya Mission.</p>
+          <p>The historical irony is worth stating plainly. Tapovanam refused platforms, closed his own magazine, gave up public speaking permanently, and lived in deliberate obscurity; his principal disciple built one of the largest public teaching movements in modern Hinduism. Swami Sundaranand, the Himalayan mountaineer-photographer, was also his student.</p>
+          <p>Chinmayananda&rsquo;s description of him &mdash; a God without temple, a Veda without language &mdash; is quoted so often that its precision is easy to miss. Both halves are about absence of institution.</p>
+        </div>
+      </details>
+
+      <details class="id-fold">
+        <summary><h3>His writings</h3><i class="fas fa-chevron-right id-chev" aria-hidden="true"></i></summary>
+        <div class="id-fold-body id-prose">
+          <ul>
+            <li><b>Iswara Darshan</b> &mdash; the spiritual autobiography, composed in Sanskrit and also circulated in Malayalam, and the subject of this page.</li>
+            <li><b>Himagiri Viharam</b> (<i>Wanderings in the Himalayas</i>) &mdash; his best-known work, and the one on which his literary reputation chiefly rests.</li>
+            <li><b>Kailasa Yatra</b> &mdash; the pilgrimage to Kailāsa and Mānasarovara.</li>
+            <li>Commentarial and devotional works, including on the <cite>Saundarya-laharī</cite>, and hymns of his own composition &mdash; among them the <i>Viṣṇu Yamakam</i> written after his father&rsquo;s death, mentioned in Chapter 5.</li>
+          </ul>
+          <p>All of them share one quality that this book displays on nearly every page: an exact and unsentimental attention to landscape, treated not as scenery but as evidence.</p>
+        </div>
+      </details>
+
+      <details class="id-fold">
+        <summary><h3>How to read this book</h3><i class="fas fa-chevron-right id-chev" aria-hidden="true"></i></summary>
+        <div class="id-fold-body id-prose">
+          <p><b>Watch the pronoun.</b> Every judgement passed on Subramania&rsquo;s character is a judgement the author is passing on himself, in the third person, decades later. Read the praise as assessment rather than as boasting, and it becomes a much stranger and more interesting document.</p>
+          <p><b>Separate the two registers.</b> The narrative passages and the doctrinal excursions alternate, often mid-paragraph. Tapovanam will describe a temple and then spend a page on why images are permissible; he will mention his father&rsquo;s hopes and then argue about the nature of attachment. The excursions are where the Vedānta is.</p>
+          <p><b>Note what is dated and what is not.</b> Some of the social material &mdash; on caste, on marriage, on women &mdash; belongs to a particular time and place, and this page marks it as such where it arises rather than quietly omitting it. The philosophical core is not similarly bound.</p>
+          <p><b>Read Chapter 9 last and slowest.</b> It is the longest, the most doctrinally dense, and it contains the Calcutta debate on a non-Brahmin&rsquo;s right to sannyāsa &mdash; which is Tapovanam recording, without self-pity, an obstacle placed in his own path.</p>
+        </div>
+      </details>
+
+      <details class="id-fold">
+        <summary><h3>A short chronology</h3><i class="fas fa-chevron-right id-chev" aria-hidden="true"></i></summary>
+        <div class="id-fold-body id-timeline">
+          <div class="id-tl"><span class="yr">1889</span><span class="ev">Born near Palghat, Kerala, on <b>G&#299;t&#257; Jayant&#299;</b>. Named Subramania.</span></div>
+          <div class="id-tl"><span class="yr">c. 1898</span><span class="ev">Studies Malayalam to the ninth year, then joins an English-medium school at some distance from home.</span></div>
+          <div class="id-tl"><span class="yr">c. 1905</span><span class="ev">At sixteen, <b>abandons English schooling permanently</b>. Begins Sanskrit under Sankaran Nair and Krishna Sastri.</span></div>
+          <div class="id-tl"><span class="yr">c. 1907</span><span class="ev">Composes <i>Vibhakarom</i> in his eighteenth year; studies grammar and Ny&#257;ya under Venkatachala Sastrigal.</span></div>
+          <div class="id-tl"><span class="yr">1910</span><span class="ev">At twenty-one, <b>his father dies</b>. Composes the hymn <i>Vi&#7779;&#7751;u Yamakam</i>. Defers sanny&#257;sa for his brother&rsquo;s sake.</span></div>
+          <div class="id-tl"><span class="yr">c. 1915</span><span class="ev">From his twenty-sixth year, pilgrimage becomes frequent &mdash; K&#257;ladi, Trivandrum, Kanyakumari.</span></div>
+          <div class="id-tl"><span class="yr">c. 1918</span><span class="ev">Edits and publishes the magazine <b>Gokhale</b> at Palghat; welcomes Gandhi and Tagore at public gatherings.</span></div>
+          <div class="id-tl"><span class="yr">c. 1920</span><span class="ev">Closes the magazine; delivers his <b>last public speech</b> to the All Kerala Sahitya Parishad. Meets Ramana Maharshi at Tiruvannamalai.</span></div>
+          <div class="id-tl"><span class="yr">c. 1921</span><span class="ev">Travels to Calcutta at Santy&#257;nanda Sarasvat&#299;&rsquo;s invitation; named <b>Chidvil&#257;sa</b>; tours North India, Rishikesh and Hardwar. <i>Part I of the supplied scan ends here.</i></span></div>
+          <div class="id-tl"><span class="yr">1923</span><span class="ev">At thirty-four, leaves home for good. Initiated at Rishikesh by Swami Janardhana Giri as <b>Swami Tapovanam</b>.</span></div>
+          <div class="id-tl"><span class="yr">1920s&ndash;50s</span><span class="ev">Settles at <b>Tapovan Kutir</b>, Uttarkashi. Writes <i>Himagiri Viharam</i> and <i>Kailasa Yatra</i>. Teaches Swami Chinmayananda.</span></div>
+          <div class="id-tl"><span class="yr">1957</span><span class="ev">Dies at Uttarkashi on 16 January.</span></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ── Chapters ── -->
+    <section class="id-block" id="text">
+      <span class="section-label">The Text</span>
+      <h2 class="section-title">Part I, Chapter by Chapter</h2>
+      <p class="id-lede">Each chapter with the question it turns on, its main idea, a close account of its argument and narrative, the message it leaves, and the Sanskrit verses Tapovanam quotes. Search or filter by concept using the toolbar above.</p>
+
+      <div id="idEmpty" class="id-empty id-hide">No chapter matches that. Try a broader word, or reset the filters.</div>
+
+      <details class="id-chapter" open id="ch-1" data-tags="isvara pramana moksha jnana" data-text="Why there must be a God, and why this life is being written If God cannot be seen, on what ground may we affirm that God is? The book opens not with narrative but with an argument: there can be no effect without a cause, and the supreme evidence for God is the pure and alert mind of the good. The first chapter is philosophical throughout and mentions its subject only at the very end. Tapovanam argues from causality — a barren woman brings forth no child, and a world of this beauty cannot be the haphazard product of inert matter. He then makes the epistemological move that governs the whole book: we do not see the king in person, yet we cannot fail to recognise his authority operating around us. God is inferred from the operation of His power. He dismisses the Cārvāka materialists and the modern scientists in a single paragraph, declining even to argue further. Then comes the turn: God is Brahman, one spirit shining through all objects, and to know Him directly is the supreme object of human life. Only in the last paragraph does he disclose his purpose — to set down the life of a sannyāsin who was blessed with that perception, one who passed through life like a man walking over a razor&#x27;s edge. Direct perception of God is the supreme object of human life. This book is the record of one man who reached it. Note the structure of the argument. Tapovanam does not claim that God is proved; he claims that the settled conviction of the good and pure-minded is itself the highest evidence available, and that such minds cannot be at peace without it. This is closer to a moral argument than a cosmological one, and it sets the tone for a book that will everywhere prefer the testimony of realised lives to the testimony of debate. tajjīvitaṁ jīvitam āhur āryā yad īśa-pādārpitam īśa-niṣṭham |
+na jīvitaṁ jīvitam arpitaṁ yad vinaśvarārthāya vinaṣṭham etat || The noble call that life alone a life which is laid at the Lord&#x27;s feet and fixed on Him. A life spent for perishable ends is no life; it is already lost. Quoted by Tapovanam at the close of Chapter 1; he attributes it simply to ‘the wise ones’. God: existence &amp; nature How God is known Liberation, the goal of life Knowledge &amp; discrimination">
+        <summary>
+          <span class="id-ch-num">1</span>
+          <div class="id-ch-head">
+            <h3>Why there must be a God, and why this life is being written</h3>
+            <p>The book opens not with narrative but with an argument: there can be no effect without a cause, and the supreme evidence for God is the pure and alert mind of the good.</p>
+          </div>
+          <span class="id-ch-meta">pp. 1–3</span>
+          <i class="fas fa-chevron-right id-chev" aria-hidden="true"></i>
+        </summary>
+        <div class="id-ch-body">
+          <div class="id-q">
+            <span class="section-label">The question this chapter turns on</span>
+            <p>If God cannot be seen, on what ground may we affirm that God is?</p>
+          </div>
+          <div class="id-row">
+            <span class="section-label">Main idea</span>
+            <p class="id-idea">The book opens not with narrative but with an argument: there can be no effect without a cause, and the supreme evidence for God is the pure and alert mind of the good.</p>
+          </div>
+          <div class="id-row">
+            <span class="section-label">In detail</span>
+            <p class="id-detail">The first chapter is philosophical throughout and mentions its subject only at the very end. Tapovanam argues from causality — a barren woman brings forth no child, and a world of this beauty cannot be the haphazard product of inert matter. He then makes the epistemological move that governs the whole book: we do not see the king in person, yet we cannot fail to recognise his authority operating around us. God is inferred from the operation of His power. He dismisses the Cārvāka materialists and the modern scientists in a single paragraph, declining even to argue further. Then comes the turn: God is Brahman, one spirit shining through all objects, and to know Him directly is the supreme object of human life. Only in the last paragraph does he disclose his purpose — to set down the life of a sannyāsin who was blessed with that perception, one who passed through life like a man walking over a razor's edge.</p>
+          </div>
+          <div class="id-msg">
+            <span class="section-label">The message</span>
+            <p>Direct perception of God is the supreme object of human life. This book is the record of one man who reached it.</p>
+          </div>
+          <div class="id-verse">
+            <span class="section-label">Verse quoted in this chapter</span>
+            <div class="id-dev">तज्जीवितं जीवितमाहुरार्या यदीशपादार्पितमीशनिष्ठम् ।
+न जीवितं जीवितमर्पितं यद्विनश्वरार्थाय विनष्टमेतत् ॥</div>
+            <div class="id-iast">tajjīvitaṁ jīvitam āhur āryā yad īśa-pādārpitam īśa-niṣṭham |
+na jīvitaṁ jīvitam arpitaṁ yad vinaśvarārthāya vinaṣṭham etat ||</div>
+            <p class="id-vtr">The noble call that life alone a life which is laid at the Lord&#x27;s feet and fixed on Him. A life spent for perishable ends is no life; it is already lost.</p>
+            <p class="id-vsrc">Quoted by Tapovanam at the close of Chapter 1; he attributes it simply to ‘the wise ones’.</p>
+          </div>
+          <div class="id-context">
+            <span class="section-label">Context &amp; what to notice</span>
+            <p>Note the structure of the argument. Tapovanam does not claim that God is proved; he claims that the settled conviction of the good and pure-minded is itself the highest evidence available, and that such minds cannot be at peace without it. This is closer to a moral argument than a cosmological one, and it sets the tone for a book that will everywhere prefer the testimony of realised lives to the testimony of debate.</p>
+          </div>
+          <div class="id-tags"><button class="id-tag" type="button" data-tag="isvara">God: existence &amp; nature</button><button class="id-tag" type="button" data-tag="pramana">How God is known</button><button class="id-tag" type="button" data-tag="moksha">Liberation, the goal of life</button><button class="id-tag" type="button" data-tag="jnana">Knowledge &amp; discrimination</button></div>
+        </div>
+      </details>
+      <details class="id-chapter" id="ch-2" data-tags="samskara bhakti nature isvara" data-text="Kerala, the birth, and the mystery of inherited tendency Why is one child drawn to God from the beginning, when others are not? Because the seed of saṁskāra, carried over from previous lives, is already present at birth. Great souls are born, not made. The chapter opens with a hymn to Kerala — the land of Śaṅkara and of Kulaśekhara — and then narrows to a small village near Palghat and the birth of a son to Achuthan Nair and Balamba, named Subramania. The astrologers are baffled: the horoscope shows Kesari-yoga, signifying great prosperity, coupled with Kemadruma-yoga, signifying extreme poverty; it indicates no married life, and yet great knowledge, devotion and fame. Tapovanam lets the contradiction stand and asks drily who in the world can foresee the future accurately. The boy learns the Malayalam alphabet, memorises hymns to Gaṇapati, Śiva, Kṛṣṇa and Rāma, sets up a stone as a Śivaliṅga in a room of his father&#x27;s house and conducts daily pūjā. He refuses ornaments and silk. Hearing a recital praising Rāvaṇa&#x27;s hoarded gold, he interrupts to ask whether Rāvaṇa ate the gold or ate rice like everyone else — and if rice, what use was the gold. The rudiments of a noble aspiration are already present at birth; they are fenced round by merit carried over from past lives. The date is worth a note. The scan of this page is damaged and reads ‘188E’; standard sources give 1889, on the Śukla-pakṣa Ekādaśī of Mārgaśīrṣa — Gītā Jayantī, which Tapovanam himself remarks upon as an auspicious sign. On the name there is genuine divergence: the book gives Subramania, Chinmaya Mission sources give the household name Chippu Kutty, and some accounts name the mother Kunchamma rather than Balamba. Saṁskāra &amp; rebirth Devotion Nature as the face of God God: existence &amp; nature">
+        <summary>
+          <span class="id-ch-num">2</span>
+          <div class="id-ch-head">
+            <h3>Kerala, the birth, and the mystery of inherited tendency</h3>
+            <p>Because the seed of saṁskāra, carried over from previous lives, is already present at birth. Great souls are born, not made.</p>
+          </div>
+          <span class="id-ch-meta">pp. 4–7</span>
+          <i class="fas fa-chevron-right id-chev" aria-hidden="true"></i>
+        </summary>
+        <div class="id-ch-body">
+          <div class="id-q">
+            <span class="section-label">The question this chapter turns on</span>
+            <p>Why is one child drawn to God from the beginning, when others are not?</p>
+          </div>
+          <div class="id-row">
+            <span class="section-label">Main idea</span>
+            <p class="id-idea">Because the seed of saṁskāra, carried over from previous lives, is already present at birth. Great souls are born, not made.</p>
+          </div>
+          <div class="id-row">
+            <span class="section-label">In detail</span>
+            <p class="id-detail">The chapter opens with a hymn to Kerala — the land of Śaṅkara and of Kulaśekhara — and then narrows to a small village near Palghat and the birth of a son to Achuthan Nair and Balamba, named <b>Subramania</b>. The astrologers are baffled: the horoscope shows Kesari-yoga, signifying great prosperity, coupled with Kemadruma-yoga, signifying extreme poverty; it indicates no married life, and yet great knowledge, devotion and fame. Tapovanam lets the contradiction stand and asks drily who in the world can foresee the future accurately. The boy learns the Malayalam alphabet, memorises hymns to Gaṇapati, Śiva, Kṛṣṇa and Rāma, sets up a stone as a Śivaliṅga in a room of his father's house and conducts daily pūjā. He refuses ornaments and silk. Hearing a recital praising Rāvaṇa's hoarded gold, he interrupts to ask whether Rāvaṇa ate the gold or ate rice like everyone else — and if rice, what use was the gold.</p>
+          </div>
+          <div class="id-msg">
+            <span class="section-label">The message</span>
+            <p>The rudiments of a noble aspiration are already present at birth; they are fenced round by merit carried over from past lives.</p>
+          </div>
+          <div class="id-context">
+            <span class="section-label">Context &amp; what to notice</span>
+            <p>The date is worth a note. The scan of this page is damaged and reads ‘188E’; standard sources give <b>1889</b>, on the Śukla-pakṣa Ekādaśī of Mārgaśīrṣa — Gītā Jayantī, which Tapovanam himself remarks upon as an auspicious sign. On the name there is genuine divergence: the book gives <i>Subramania</i>, Chinmaya Mission sources give the household name <i>Chippu Kutty</i>, and some accounts name the mother Kunchamma rather than Balamba.</p>
+          </div>
+          <div class="id-tags"><button class="id-tag" type="button" data-tag="samskara">Saṁskāra &amp; rebirth</button><button class="id-tag" type="button" data-tag="bhakti">Devotion</button><button class="id-tag" type="button" data-tag="nature">Nature as the face of God</button><button class="id-tag" type="button" data-tag="isvara">God: existence &amp; nature</button></div>
+        </div>
+      </details>
+      <details class="id-chapter" id="ch-3" data-tags="jnana vairagya samskara nature grihastha" data-text="Walking out of an English education What is an education worth, if it cannot answer the question you actually have? At sixteen he abandons school for good — not from idleness, but because he has measured what it offers against what he wants and found it wanting. The chapter begins with a wry observation about fathers who mistake their sons&#x27; distinctions for their own, and Achuthan Nair&#x27;s castles in the air: degrees from Indian and foreign universities, a big government post, a fortune, fame. Then the son quietly dismantles it. He finds English education dry as a skeleton; he seeks no job and wants no wealth; all he wants is a morsel of food once a day. His mother has already died, and his father, deep in bereavement, remonstrates fondly. The reply, given with respect and humility, is remarkable for a boy of sixteen: he has not ended his studies, he loves English science and poetry and will continue with tutors, but he longs to study Sanskrit — and the course of his life, he says, is naturally determined by the tendencies inherited from previous lives. Nobody need entertain high hopes about his future. The rest of the chapter describes his settled routine — early rising, bathing, meditation on Śiva, the Pañcākṣarī mantra, scientific treatises and the Upaniṣads before breakfast — and his evenings in the small wood near his father&#x27;s house, where he lost all count of time. He who meditates upon renunciation becomes a man of renunciation; he who meditates upon worldly pleasure becomes a worldling. There is a striking aside in this chapter on the reality of the gods. Ancient thinkers disputed whether the gods have form or exist only as mantra; moderns accept neither view. Tapovanam refuses the whole quarrel: whether or not the god of one&#x27;s meditation actually exists, it is certainly possible to meditate and to secure the fruits of meditation — and to debate the matter, he says, is as meaningless as arguing about the complexion of the crow or the number of its teeth. It is an unusually pragmatic position for a book of this kind. sa yat-kratur bhavati tat karma kurute yat karma kurute tad abhisampadyate As is a man&#x27;s conviction, so is the action he performs; and as is the action he performs, so does he become. Cited by Tapovanam as ‘the Vedic saying’ in explaining why the object of meditation determines the meditator. Knowledge &amp; discrimination Dispassion Saṁskāra &amp; rebirth Nature as the face of God Family, duty &amp; the household">
+        <summary>
+          <span class="id-ch-num">3</span>
+          <div class="id-ch-head">
+            <h3>Walking out of an English education</h3>
+            <p>At sixteen he abandons school for good — not from idleness, but because he has measured what it offers against what he wants and found it wanting.</p>
+          </div>
+          <span class="id-ch-meta">pp. 8–12</span>
+          <i class="fas fa-chevron-right id-chev" aria-hidden="true"></i>
+        </summary>
+        <div class="id-ch-body">
+          <div class="id-q">
+            <span class="section-label">The question this chapter turns on</span>
+            <p>What is an education worth, if it cannot answer the question you actually have?</p>
+          </div>
+          <div class="id-row">
+            <span class="section-label">Main idea</span>
+            <p class="id-idea">At sixteen he abandons school for good — not from idleness, but because he has measured what it offers against what he wants and found it wanting.</p>
+          </div>
+          <div class="id-row">
+            <span class="section-label">In detail</span>
+            <p class="id-detail">The chapter begins with a wry observation about fathers who mistake their sons' distinctions for their own, and Achuthan Nair's castles in the air: degrees from Indian and foreign universities, a big government post, a fortune, fame. Then the son quietly dismantles it. He finds English education dry as a skeleton; he seeks no job and wants no wealth; all he wants is a morsel of food once a day. His mother has already died, and his father, deep in bereavement, remonstrates fondly. The reply, given with respect and humility, is remarkable for a boy of sixteen: he has not ended his studies, he loves English science and poetry and will continue with tutors, but he longs to study Sanskrit — and the course of his life, he says, is naturally determined by the tendencies inherited from previous lives. Nobody need entertain high hopes about his future. The rest of the chapter describes his settled routine — early rising, bathing, meditation on Śiva, the Pañcākṣarī mantra, scientific treatises and the Upaniṣads before breakfast — and his evenings in the small wood near his father's house, where he lost all count of time.</p>
+          </div>
+          <div class="id-msg">
+            <span class="section-label">The message</span>
+            <p>He who meditates upon renunciation becomes a man of renunciation; he who meditates upon worldly pleasure becomes a worldling.</p>
+          </div>
+          <div class="id-verse">
+            <span class="section-label">Verse quoted in this chapter</span>
+            <div class="id-dev">स यत्क्रतुर्भवति तत्कर्म कुरुते यत्कर्म कुरुते तदभिसम्पद्यते</div>
+            <div class="id-iast">sa yat-kratur bhavati tat karma kurute yat karma kurute tad abhisampadyate</div>
+            <p class="id-vtr">As is a man&#x27;s conviction, so is the action he performs; and as is the action he performs, so does he become.</p>
+            <p class="id-vsrc">Cited by Tapovanam as ‘the Vedic saying’ in explaining why the object of meditation determines the meditator.</p>
+          </div>
+          <div class="id-context">
+            <span class="section-label">Context &amp; what to notice</span>
+            <p>There is a striking aside in this chapter on the reality of the gods. Ancient thinkers disputed whether the gods have form or exist only as mantra; moderns accept neither view. Tapovanam refuses the whole quarrel: whether or not the god of one's meditation actually exists, it is certainly possible to meditate and to secure the fruits of meditation — and to debate the matter, he says, is as meaningless as arguing about the complexion of the crow or the number of its teeth. It is an unusually pragmatic position for a book of this kind.</p>
+          </div>
+          <div class="id-tags"><button class="id-tag" type="button" data-tag="jnana">Knowledge &amp; discrimination</button><button class="id-tag" type="button" data-tag="vairagya">Dispassion</button><button class="id-tag" type="button" data-tag="samskara">Saṁskāra &amp; rebirth</button><button class="id-tag" type="button" data-tag="nature">Nature as the face of God</button><button class="id-tag" type="button" data-tag="grihastha">Family, duty &amp; the household</button></div>
+        </div>
+      </details>
+      <details class="id-chapter" id="ch-4" data-tags="sannyasa vairagya grihastha jnana" data-text="The reply that shocked a father What is the use of studying Nyāya? A teacher answers the question innocently — Nyāya prepares one for Vedānta, and Vedānta helps the dispassionate to realise God — and the father is struck as if by lightning. The scene is the pivot of Part I. Sri Venkatachala Sastrigal is teaching the boy Siddhānta-kaumudī and logic for a handsome fee. Achuthan Nair asks politely what use the study of Nyāya will be to his son. The reply is entirely ordinary, and its effect entirely unexpected: no father wants his son to grow rich in dispassion and in the thirst for God-realisation. Tapovanam observes the universal hypocrisy without bitterness — a man may honour sannyāsins and pay homage to their holiness, and still wish his own son to stay at home. Meanwhile the son&#x27;s mind runs the other way. He rehearses the argument to himself at length: it is the cord of desire that binds; the man led by desire is like the bullock pulled by a string through its nose; Siddhārtha gave up a newborn son, a beautiful wife and a throne. Then the chapter makes its most important distinction — what really matters is not external renunciation but internal, and the saffron robe is the least important thing about it. But he does nothing rash. He bides his time. What matters is not the robe but the mind. Those who go in for the outward signs alone are following ignorance. The chapter contains one of the book&#x27;s sharpest social observations, and it is aimed at the pious rather than the worldly: everyone wishes to renounce the world and withdraw into the forest, but wishes his own son to stick to his place. Tapovanam calls this the work of illusion and moves on without moralising. Renunciation &amp; the monk Dispassion Family, duty &amp; the household Knowledge &amp; discrimination">
+        <summary>
+          <span class="id-ch-num">4</span>
+          <div class="id-ch-head">
+            <h3>The reply that shocked a father</h3>
+            <p>A teacher answers the question innocently — Nyāya prepares one for Vedānta, and Vedānta helps the dispassionate to realise God — and the father is struck as if by lightning.</p>
+          </div>
+          <span class="id-ch-meta">pp. 13–17</span>
+          <i class="fas fa-chevron-right id-chev" aria-hidden="true"></i>
+        </summary>
+        <div class="id-ch-body">
+          <div class="id-q">
+            <span class="section-label">The question this chapter turns on</span>
+            <p>What is the use of studying Nyāya?</p>
+          </div>
+          <div class="id-row">
+            <span class="section-label">Main idea</span>
+            <p class="id-idea">A teacher answers the question innocently — Nyāya prepares one for Vedānta, and Vedānta helps the dispassionate to realise God — and the father is struck as if by lightning.</p>
+          </div>
+          <div class="id-row">
+            <span class="section-label">In detail</span>
+            <p class="id-detail">The scene is the pivot of Part I. Sri Venkatachala Sastrigal is teaching the boy Siddhānta-kaumudī and logic for a handsome fee. Achuthan Nair asks politely what use the study of Nyāya will be to his son. The reply is entirely ordinary, and its effect entirely unexpected: no father wants his son to grow rich in dispassion and in the thirst for God-realisation. Tapovanam observes the universal hypocrisy without bitterness — a man may honour sannyāsins and pay homage to their holiness, and still wish his own son to stay at home. Meanwhile the son's mind runs the other way. He rehearses the argument to himself at length: it is the cord of desire that binds; the man led by desire is like the bullock pulled by a string through its nose; Siddhārtha gave up a newborn son, a beautiful wife and a throne. Then the chapter makes its most important distinction — what really matters is not external renunciation but internal, and the saffron robe is the least important thing about it. But he does nothing rash. He bides his time.</p>
+          </div>
+          <div class="id-msg">
+            <span class="section-label">The message</span>
+            <p>What matters is not the robe but the mind. Those who go in for the outward signs alone are following ignorance.</p>
+          </div>
+          <div class="id-context">
+            <span class="section-label">Context &amp; what to notice</span>
+            <p>The chapter contains one of the book's sharpest social observations, and it is aimed at the pious rather than the worldly: everyone wishes to renounce the world and withdraw into the forest, but wishes his own son to stick to his place. Tapovanam calls this the work of illusion and moves on without moralising.</p>
+          </div>
+          <div class="id-tags"><button class="id-tag" type="button" data-tag="sannyasa">Renunciation &amp; the monk</button><button class="id-tag" type="button" data-tag="vairagya">Dispassion</button><button class="id-tag" type="button" data-tag="grihastha">Family, duty &amp; the household</button><button class="id-tag" type="button" data-tag="jnana">Knowledge &amp; discrimination</button></div>
+        </div>
+      </details>
+      <details class="id-chapter" id="ch-5" data-tags="bhakti grihastha sannyasa vairagya moksha" data-text="The father&#x27;s death, and the fire that blazed up What does bereavement do to a mind already inclined to renounce? It removes the last restraint. With his father gone, the smouldering fire of dispassion blazed into flame — and yet he stays, for the sake of a younger brother still at school. He is twenty-one. His father dies. Tapovanam handles his own grief in the third person and with notable restraint: his mind was moved slightly, but using the power of discrimination he preserved his tranquillity, and had the presence of mind to console the sorrowing kinsfolk. He observes the forty-one day vrata as eldest son and performs the last rites at the Peroor temple. Then, to lift his mind from sorrow to the feet of God, he composes a hymn — Viṣṇu Yamakam. The chapter turns into an extended treatment of bhakti: it requires no wealth, no stupendous effort at mind-control, no exceptional powers of discrimination, and without a touch of it the other three paths become dry, dull and insipid. He then makes the claim that matters most for a Vedāntin: between Parā Bhakti and Advaita there is no difference, and the Bhaktas and Advaitins who argue about superiority look childish to those who know. The chapter ends with the one obstacle that keeps him at home — a younger brother still a student, whom it would be cruel to abandon. As far as it is practicable, one should enter sannyāsa with the approval of all, causing pain to nobody. Two things in this chapter repay attention. First, the identification of Parā Bhakti with Advaita is not a rhetorical concession; it is the position from which the entire book is written, and it explains how a man who would spend his life on Advaita could also compose devotional hymns to Viṣṇu and Śiva without inconsistency. Second, the decision to stay for his brother&#x27;s sake is presented as a principle and not merely as sentiment: one should avoid causing pain to anybody by accepting sannyāsa. śravaṇaṁ kīrtanaṁ viṣṇoḥ smaraṇaṁ pāda-sevanam |
+arcanaṁ vandanaṁ dāsyaṁ sakhyam ātma-nivedanam || Hearing, singing and remembering the Lord; serving His feet; worship, salutation, servitude, friendship, and the offering of oneself. Bhāgavata-purāṇa 7.5.23 — the nine limbs of devotion, quoted by Tapovanam in the course of describing his own bhakti. Devotion Family, duty &amp; the household Renunciation &amp; the monk Dispassion Liberation, the goal of life">
+        <summary>
+          <span class="id-ch-num">5</span>
+          <div class="id-ch-head">
+            <h3>The father's death, and the fire that blazed up</h3>
+            <p>It removes the last restraint. With his father gone, the smouldering fire of dispassion blazed into flame — and yet he stays, for the sake of a younger brother still at school.</p>
+          </div>
+          <span class="id-ch-meta">pp. 18–22</span>
+          <i class="fas fa-chevron-right id-chev" aria-hidden="true"></i>
+        </summary>
+        <div class="id-ch-body">
+          <div class="id-q">
+            <span class="section-label">The question this chapter turns on</span>
+            <p>What does bereavement do to a mind already inclined to renounce?</p>
+          </div>
+          <div class="id-row">
+            <span class="section-label">Main idea</span>
+            <p class="id-idea">It removes the last restraint. With his father gone, the smouldering fire of dispassion blazed into flame — and yet he stays, for the sake of a younger brother still at school.</p>
+          </div>
+          <div class="id-row">
+            <span class="section-label">In detail</span>
+            <p class="id-detail">He is twenty-one. His father dies. Tapovanam handles his own grief in the third person and with notable restraint: his mind was moved slightly, but using the power of discrimination he preserved his tranquillity, and had the presence of mind to console the sorrowing kinsfolk. He observes the forty-one day vrata as eldest son and performs the last rites at the Peroor temple. Then, to lift his mind from sorrow to the feet of God, he composes a hymn — <i>Viṣṇu Yamakam</i>. The chapter turns into an extended treatment of bhakti: it requires no wealth, no stupendous effort at mind-control, no exceptional powers of discrimination, and without a touch of it the other three paths become dry, dull and insipid. He then makes the claim that matters most for a Vedāntin: <b>between Parā Bhakti and Advaita there is no difference</b>, and the Bhaktas and Advaitins who argue about superiority look childish to those who know. The chapter ends with the one obstacle that keeps him at home — a younger brother still a student, whom it would be cruel to abandon.</p>
+          </div>
+          <div class="id-msg">
+            <span class="section-label">The message</span>
+            <p>As far as it is practicable, one should enter sannyāsa with the approval of all, causing pain to nobody.</p>
+          </div>
+          <div class="id-verse">
+            <span class="section-label">Verse quoted in this chapter</span>
+            <div class="id-dev">श्रवणं कीर्तनं विष्णोः स्मरणं पादसेवनम् ।
+अर्चनं वन्दनं दास्यं सख्यमात्मनिवेदनम् ॥</div>
+            <div class="id-iast">śravaṇaṁ kīrtanaṁ viṣṇoḥ smaraṇaṁ pāda-sevanam |
+arcanaṁ vandanaṁ dāsyaṁ sakhyam ātma-nivedanam ||</div>
+            <p class="id-vtr">Hearing, singing and remembering the Lord; serving His feet; worship, salutation, servitude, friendship, and the offering of oneself.</p>
+            <p class="id-vsrc">Bhāgavata-purāṇa 7.5.23 — the nine limbs of devotion, quoted by Tapovanam in the course of describing his own bhakti.</p>
+          </div>
+          <div class="id-context">
+            <span class="section-label">Context &amp; what to notice</span>
+            <p>Two things in this chapter repay attention. First, the identification of Parā Bhakti with Advaita is not a rhetorical concession; it is the position from which the entire book is written, and it explains how a man who would spend his life on Advaita could also compose devotional hymns to Viṣṇu and Śiva without inconsistency. Second, the decision to stay for his brother's sake is presented as a principle and not merely as sentiment: one should avoid causing pain to anybody by accepting sannyāsa.</p>
+          </div>
+          <div class="id-tags"><button class="id-tag" type="button" data-tag="bhakti">Devotion</button><button class="id-tag" type="button" data-tag="grihastha">Family, duty &amp; the household</button><button class="id-tag" type="button" data-tag="sannyasa">Renunciation &amp; the monk</button><button class="id-tag" type="button" data-tag="vairagya">Dispassion</button><button class="id-tag" type="button" data-tag="moksha">Liberation, the goal of life</button></div>
+        </div>
+      </details>
+      <details class="id-chapter" id="ch-6" data-tags="sannyasa vairagya grihastha samskara" data-text="Continence, and the pressure to marry Is lifelong brahmacarya actually possible, or is it a figment of the imagination? Modern opinion says it cannot be done. The lives of many strict, lifelong brahmacārins whose minds were fixed on the Self prove otherwise. Only a fragment of this chapter survives in the supplied scan, and it is a fragment on brahmacarya. The argument is made carefully and without triumphalism. Tapovanam concedes at once that the ideal is not easily attainable for the common run of men and women, and that it is better for them to marry and become householders; those who repudiate the institution of marriage without the capacity for the alternative deviate from good conduct and expose themselves to a series of miseries. Against that background, the pressure on a handsome, wealthy, learned young bachelor is treated as entirely natural and even proper — the desire of parents and friends is excusable and their method may be impeccable. What makes him an exception is not superior virtue but a settled conviction of the triviality of earthly love, already established through discrimination and dispassion. The ideal is not for everyone, and marriage is the honourable norm. What is required of the exception is conviction, not contempt. Coverage gap. Pages 23–27 are not present in the supplied scan, so Chapter 6 is represented here only by its closing page. What is summarised above is that page alone; the body of the chapter is not available to this study. Renunciation &amp; the monk Dispassion Family, duty &amp; the household Saṁskāra &amp; rebirth">
+        <summary>
+          <span class="id-ch-num">6</span>
+          <div class="id-ch-head">
+            <h3>Continence, and the pressure to marry</h3>
+            <p>Modern opinion says it cannot be done. The lives of many strict, lifelong brahmacārins whose minds were fixed on the Self prove otherwise.</p>
+          </div>
+          <span class="id-ch-meta">pp. 23–28</span>
+          <i class="fas fa-chevron-right id-chev" aria-hidden="true"></i>
+        </summary>
+        <div class="id-ch-body">
+          <div class="id-q">
+            <span class="section-label">The question this chapter turns on</span>
+            <p>Is lifelong brahmacarya actually possible, or is it a figment of the imagination?</p>
+          </div>
+          <div class="id-row">
+            <span class="section-label">Main idea</span>
+            <p class="id-idea">Modern opinion says it cannot be done. The lives of many strict, lifelong brahmacārins whose minds were fixed on the Self prove otherwise.</p>
+          </div>
+          <div class="id-row">
+            <span class="section-label">In detail</span>
+            <p class="id-detail">Only a fragment of this chapter survives in the supplied scan, and it is a fragment on brahmacarya. The argument is made carefully and without triumphalism. Tapovanam concedes at once that the ideal is not easily attainable for the common run of men and women, and that <b>it is better for them to marry and become householders</b>; those who repudiate the institution of marriage without the capacity for the alternative deviate from good conduct and expose themselves to a series of miseries. Against that background, the pressure on a handsome, wealthy, learned young bachelor is treated as entirely natural and even proper — the desire of parents and friends is excusable and their method may be impeccable. What makes him an exception is not superior virtue but a settled conviction of the triviality of earthly love, already established through discrimination and dispassion.</p>
+          </div>
+          <div class="id-msg">
+            <span class="section-label">The message</span>
+            <p>The ideal is not for everyone, and marriage is the honourable norm. What is required of the exception is conviction, not contempt.</p>
+          </div>
+          <div class="id-context">
+            <span class="section-label">Context &amp; what to notice</span>
+            <p><b>Coverage gap.</b> Pages 23–27 are not present in the supplied scan, so Chapter 6 is represented here only by its closing page. What is summarised above is that page alone; the body of the chapter is not available to this study.</p>
+          </div>
+          <div class="id-tags"><button class="id-tag" type="button" data-tag="sannyasa">Renunciation &amp; the monk</button><button class="id-tag" type="button" data-tag="vairagya">Dispassion</button><button class="id-tag" type="button" data-tag="grihastha">Family, duty &amp; the household</button><button class="id-tag" type="button" data-tag="samskara">Saṁskāra &amp; rebirth</button></div>
+        </div>
+      </details>
+      <details class="id-chapter" id="ch-7" data-tags="vairagya tirtha satsanga karma sastra" data-text="The magazine, the platform, and the renunciation of fame What is wrong with using one&#x27;s gifts in the service of the world? Nothing — until one notices that speakers and writers come to care more for applause than for the truth. He stops, and never speaks in public again. Friends suggest he do something of service to the world, and the idea materialises as a magazine named for Gopala Krishna Gokhale, with Subramania as editor and publisher. It avoids politics; it carries literature, social reform, morality and religion. He moves to Palghat, rises at about 3 a.m. in Brahma-muhūrta, walks two miles to a river to bathe, and spends hours in a sequestered spot before returning by eight. He becomes a popular orator — pleasing voice, lucid analysis, evident sincerity — and is called on to welcome Gandhi and Tagore. Two years of journalism convince him that a man bent on Self-realisation and ignorant of the art of advertisement cannot succeed as a journalist, and the magazine closes. Then comes the judgement that ends this phase of his life: out of the desire for fame — the last infirmity of noble minds — even learned men stoop to deliver vain speeches, twisting facts to gratify their hearers. His address on the aim of literature to the All Kerala Sahitya Parishad is the last public speech he ever gives. The chapter closes with pilgrimage: Chidambaram at the Ārdrā festival, Rameswaram, Sri Ranga, Kanchi, and the climb at Tiruvannamalai to Ramana Maharshi. Turning away from the platform, he concentrated all his energies on realising the Self in this life itself. Two figures in this chapter deserve marking. At Chidambaram he meets Chattiswami, an avadhūta who wore an inverted earthen bowl on his head that served as his begging bowl, never looked into another&#x27;s face or talked, and accepted no gifts — the very embodiment of dispassion. The sight, Tapovanam writes, filled him with the feeling that his life&#x27;s purpose was already fulfilled; he wished to speak with him, and could not. At Tiruvannamalai he finds Ramana Maharshi seated in a cave, clad like an avadhūta, watching unmoved as monkeys carry off the fruit his devotees had placed before him. Tapovanam spends the day there and comes down the hill convinced that Peace is truth and Peace is Brahman. jalajaṁ vilokya jalajantu khaṇḍitam |
+svakucaṁ vilokya likucopamaṁ jale ||
+aruṇena vīta-karuṇena cakṣuṣā |
+prarusoda bāla-ruru-locanāpatim || Seeing the lotus torn by water-creatures, and seeing her own breast in the water grown like a likuca fruit, with reddened and pitiless eye she wept for the lord of the fawn-eyed girl. The stanza discussed with Mahāmahopādhyāya Dandipani Deekshitar at Chidambaram, in a conversation on the nature and objects of literature. The reading of this verse is difficult and the rendering here is provisional. Dispassion Pilgrimage &amp; temples Holy company — and its scarcity Action &amp; its fruits Scholarship versus realisation">
+        <summary>
+          <span class="id-ch-num">7</span>
+          <div class="id-ch-head">
+            <h3>The magazine, the platform, and the renunciation of fame</h3>
+            <p>Nothing — until one notices that speakers and writers come to care more for applause than for the truth. He stops, and never speaks in public again.</p>
+          </div>
+          <span class="id-ch-meta">pp. 29–35</span>
+          <i class="fas fa-chevron-right id-chev" aria-hidden="true"></i>
+        </summary>
+        <div class="id-ch-body">
+          <div class="id-q">
+            <span class="section-label">The question this chapter turns on</span>
+            <p>What is wrong with using one&#x27;s gifts in the service of the world?</p>
+          </div>
+          <div class="id-row">
+            <span class="section-label">Main idea</span>
+            <p class="id-idea">Nothing — until one notices that speakers and writers come to care more for applause than for the truth. He stops, and never speaks in public again.</p>
+          </div>
+          <div class="id-row">
+            <span class="section-label">In detail</span>
+            <p class="id-detail">Friends suggest he do something of service to the world, and the idea materialises as a magazine named for Gopala Krishna Gokhale, with Subramania as editor and publisher. It avoids politics; it carries literature, social reform, morality and religion. He moves to Palghat, rises at about 3 a.m. in Brahma-muhūrta, walks two miles to a river to bathe, and spends hours in a sequestered spot before returning by eight. He becomes a popular orator — pleasing voice, lucid analysis, evident sincerity — and is called on to welcome Gandhi and Tagore. Two years of journalism convince him that a man bent on Self-realisation and ignorant of the art of advertisement cannot succeed as a journalist, and the magazine closes. Then comes the judgement that ends this phase of his life: out of the desire for fame — <b>the last infirmity of noble minds</b> — even learned men stoop to deliver vain speeches, twisting facts to gratify their hearers. His address on the aim of literature to the All Kerala Sahitya Parishad is the last public speech he ever gives. The chapter closes with pilgrimage: Chidambaram at the Ārdrā festival, Rameswaram, Sri Ranga, Kanchi, and the climb at Tiruvannamalai to Ramana Maharshi.</p>
+          </div>
+          <div class="id-msg">
+            <span class="section-label">The message</span>
+            <p>Turning away from the platform, he concentrated all his energies on realising the Self in this life itself.</p>
+          </div>
+          <div class="id-verse">
+            <span class="section-label">Verse quoted in this chapter</span>
+            <div class="id-dev">जलजं विलोक्य जलजन्तु खण्डितम् ।
+स्वकुचं विलोक्य लिकुचोपमं जले ॥
+अरुणेन वीतकरुणेन चक्षुषा ।
+प्ररुरोद बालरुरुलोचनापतिम् ॥</div>
+            <div class="id-iast">jalajaṁ vilokya jalajantu khaṇḍitam |
+svakucaṁ vilokya likucopamaṁ jale ||
+aruṇena vīta-karuṇena cakṣuṣā |
+prarusoda bāla-ruru-locanāpatim ||</div>
+            <p class="id-vtr">Seeing the lotus torn by water-creatures, and seeing her own breast in the water grown like a likuca fruit, with reddened and pitiless eye she wept for the lord of the fawn-eyed girl.</p>
+            <p class="id-vsrc">The stanza discussed with Mahāmahopādhyāya Dandipani Deekshitar at Chidambaram, in a conversation on the nature and objects of literature. The reading of this verse is difficult and the rendering here is provisional.</p>
+          </div>
+          <div class="id-context">
+            <span class="section-label">Context &amp; what to notice</span>
+            <p>Two figures in this chapter deserve marking. At Chidambaram he meets <b>Chattiswami</b>, an avadhūta who wore an inverted earthen bowl on his head that served as his begging bowl, never looked into another's face or talked, and accepted no gifts — the very embodiment of dispassion. The sight, Tapovanam writes, filled him with the feeling that his life's purpose was already fulfilled; he wished to speak with him, and could not. At Tiruvannamalai he finds <b>Ramana Maharshi</b> seated in a cave, clad like an avadhūta, watching unmoved as monkeys carry off the fruit his devotees had placed before him. Tapovanam spends the day there and comes down the hill convinced that Peace is truth and Peace is Brahman.</p>
+          </div>
+          <div class="id-tags"><button class="id-tag" type="button" data-tag="vairagya">Dispassion</button><button class="id-tag" type="button" data-tag="tirtha">Pilgrimage &amp; temples</button><button class="id-tag" type="button" data-tag="satsanga">Holy company — and its scarcity</button><button class="id-tag" type="button" data-tag="karma">Action &amp; its fruits</button><button class="id-tag" type="button" data-tag="sastra">Scholarship versus realisation</button></div>
+        </div>
+      </details>
+      <details class="id-chapter" id="ch-8" data-tags="vairagya tirtha nature saguna jnana" data-text="Attachment, and the pilgrimage to Kāladi What is it that actually binds a man to the world? Attachment — and God is the great string-puller who binds all moving and motionless things into a garland with its cord. The chapter opens with its most memorable image: the flowers may wither, but the thread remains intact; attachment survives even the destruction of the body. Desire, anger, covetousness, pride, jealousy, spite, sorrow and fear all have their origin here. And attachment is mobile — when you reclaim the mind from gold it runs to woman; reclaim it from woman and it runs after name and fame. The remedy is discrimination applied like an axe to the root of the tree of worldliness. From his twenty-sixth year the temple visits grow more frequent. He walks alone through the summer heat to Kāladi, Śaṅkara&#x27;s birthplace, bathes in the Periyar where tradition says a crocodile seized the boy Śaṅkara&#x27;s leg, and sits long on the bank in silent meditation. At Alwaye he goes to the Advaitāśrama to meet Sri Narayana Guru and finds him away. Later he travels by boat down the backwaters to Trivandrum, worships Sri Padmanābha, and reaches Kanyakumari, where he gathers small conch shells from the shore and strings them at home into a rosary — a rosary he still had with him years later, wandering in Rishikesh and Uttarkashi. Apply the axe of discrimination to the root of this huge tree of worldliness, and cut it down once for all. The chapter contains a defence of image-worship that is worth setting beside his Advaita. Doubts about how the Infinite can rest in a finite form at Padmanābha&#x27;s temple he calls simply irrelevant: the wise ancients introduced images to purify the minds of those incapable of introspection, and the wise will never unsettle the faith of the ignorant. Let the unenlightened worship even these images with flowers and sweetmeats; there is no harm. jayatu jayatu jaitraśrī-yuta śaṅkarāryo |
+jayatu jayatu dhanyā kālaṭi grāma-bhūmiḥ ||
+jayatu jayatu puṇyaḥ sat-prasūḥ kera-deśo |
+jayatu jayatu bhadrā bhāratīyaṁ dharitrī || Victory to the noble Śaṅkara, crowned with conquering glory. Victory to the blessed village-soil of Kāladi. Victory to holy Kerala, mother of the good. Victory to this auspicious land of Bhārata. Composed by Tapovanam himself at Kāladi and given in the text. Dispassion Pilgrimage &amp; temples Nature as the face of God Form &amp; formlessness Knowledge &amp; discrimination">
+        <summary>
+          <span class="id-ch-num">8</span>
+          <div class="id-ch-head">
+            <h3>Attachment, and the pilgrimage to Kāladi</h3>
+            <p>Attachment — and God is the great string-puller who binds all moving and motionless things into a garland with its cord.</p>
+          </div>
+          <span class="id-ch-meta">pp. 36–41</span>
+          <i class="fas fa-chevron-right id-chev" aria-hidden="true"></i>
+        </summary>
+        <div class="id-ch-body">
+          <div class="id-q">
+            <span class="section-label">The question this chapter turns on</span>
+            <p>What is it that actually binds a man to the world?</p>
+          </div>
+          <div class="id-row">
+            <span class="section-label">Main idea</span>
+            <p class="id-idea">Attachment — and God is the great string-puller who binds all moving and motionless things into a garland with its cord.</p>
+          </div>
+          <div class="id-row">
+            <span class="section-label">In detail</span>
+            <p class="id-detail">The chapter opens with its most memorable image: the flowers may wither, but the thread remains intact; attachment survives even the destruction of the body. Desire, anger, covetousness, pride, jealousy, spite, sorrow and fear all have their origin here. And attachment is mobile — when you reclaim the mind from gold it runs to woman; reclaim it from woman and it runs after name and fame. The remedy is discrimination applied like an axe to the root of the tree of worldliness. From his twenty-sixth year the temple visits grow more frequent. He walks alone through the summer heat to <b>Kāladi</b>, Śaṅkara's birthplace, bathes in the Periyar where tradition says a crocodile seized the boy Śaṅkara's leg, and sits long on the bank in silent meditation. At Alwaye he goes to the Advaitāśrama to meet <b>Sri Narayana Guru</b> and finds him away. Later he travels by boat down the backwaters to Trivandrum, worships Sri Padmanābha, and reaches Kanyakumari, where he gathers small conch shells from the shore and strings them at home into a rosary — a rosary he still had with him years later, wandering in Rishikesh and Uttarkashi.</p>
+          </div>
+          <div class="id-msg">
+            <span class="section-label">The message</span>
+            <p>Apply the axe of discrimination to the root of this huge tree of worldliness, and cut it down once for all.</p>
+          </div>
+          <div class="id-verse">
+            <span class="section-label">Verse quoted in this chapter</span>
+            <div class="id-dev">जयतु जयतु जैत्रश्रीयुत शङ्कराद्यो ।
+जयतु जयतु धन्या कालटि ग्रामभूमिः ॥
+जयतु जयतु पुण्यः सत्प्रसू केरदेशो ।
+जयतु जयतु भद्रा भारतीयं धरित्री ॥</div>
+            <div class="id-iast">jayatu jayatu jaitraśrī-yuta śaṅkarāryo |
+jayatu jayatu dhanyā kālaṭi grāma-bhūmiḥ ||
+jayatu jayatu puṇyaḥ sat-prasūḥ kera-deśo |
+jayatu jayatu bhadrā bhāratīyaṁ dharitrī ||</div>
+            <p class="id-vtr">Victory to the noble Śaṅkara, crowned with conquering glory. Victory to the blessed village-soil of Kāladi. Victory to holy Kerala, mother of the good. Victory to this auspicious land of Bhārata.</p>
+            <p class="id-vsrc">Composed by Tapovanam himself at Kāladi and given in the text.</p>
+          </div>
+          <div class="id-context">
+            <span class="section-label">Context &amp; what to notice</span>
+            <p>The chapter contains a defence of image-worship that is worth setting beside his Advaita. Doubts about how the Infinite can rest in a finite form at Padmanābha's temple he calls simply irrelevant: the wise ancients introduced images to purify the minds of those incapable of introspection, and the wise will never unsettle the faith of the ignorant. Let the unenlightened worship even these images with flowers and sweetmeats; <b>there is no harm</b>.</p>
+          </div>
+          <div class="id-tags"><button class="id-tag" type="button" data-tag="vairagya">Dispassion</button><button class="id-tag" type="button" data-tag="tirtha">Pilgrimage &amp; temples</button><button class="id-tag" type="button" data-tag="nature">Nature as the face of God</button><button class="id-tag" type="button" data-tag="saguna">Form &amp; formlessness</button><button class="id-tag" type="button" data-tag="jnana">Knowledge &amp; discrimination</button></div>
+        </div>
+      </details>
+      <details class="id-chapter" id="ch-9" data-tags="karma isvara jnana satsanga adhikara sastra tirtha" data-text="Karma, the Supreme Self, and the road north If desire binds, should the seeker abandon action altogether? No. Renunciation of action offends against world order. It is not action but attachment to its results that produces misery. The longest chapter in the supplied scan, and the most doctrinally dense. It opens on karma: desire even without action causes saṁsāra, but action without desire does not — it leads to emancipation. The man who restrains his senses outwardly while his imagination runs on is what the Gītā calls a mithyācāra, a hypocrite, an extinct volcano boiling inside. Then follows a sustained description of the Supreme Self: formless like the sky, subject to no change, neither masculine nor feminine nor neuter, pervading everything as oil pervades the sesame seed and butter the milk, seeing without eyes and walking without legs. Tapovanam then gives his working definition of the spiritual life, and it is strikingly unmystical — to sit half an hour morning and evening in statue-like meditation while acting wickedly the rest of the day is not spiritual life; seeing God everywhere, treating all creatures with respect and love, never deviating a hair&#x27;s breadth from truth and duty, is. He adds the observation that not by shifting your residence, nor by changing the name of the āśrama, can you change your mind. The narrative then resumes: a wandering North Indian sannyāsin arrives, studies his face, and predicts he will soon become a mendicant; an invitation comes from Santyānanda Sarasvatī; he travels by way of Puri to Calcutta, visits Belur Math and Swami Brahmānanda, and is given the name Chidvilāsa. Then, at a gathering of pundits, the confrontation. Sweet, loving, balanced life always and everywhere — that is the true spiritual life. God is the Universe; love of the universe and love of God are one, not two. The Calcutta debate. This is the most charged passage in Part I and deserves to be read closely. A pundit, angered at Chidvilāsa citing Santyānanda Sarasvatī as an authority, demands to know what right a non-Brahmin has to become a sannyāsin — if a man breaks the time-honoured rule, how can his words be true? Chidvilāsa&#x27;s reply reframes the question entirely: if a man sincerely desires to become a sannyāsin, passes his life in the thought of God and acts accordingly, how can he be other than a Brahmin? Only those possessing true knowledge, tapas and dispassion succeed in the sannyāsin&#x27;s way of life, and he does not understand how such people can be classed with those dominated by rajas and tamas. Told that he has not studied the Śāstras properly and has no business arguing with his elders, he answers with disarming courtesy that he argues not for victory but to understand the truth, and that in every way they are his elders and teachers. The dispute is settled by bystanders broadened by modern education, who call it a controversial subject and calm both sides. Tapovanam, himself a Nair and not a Brahmin, is recording the obstacle he personally faced — and the passage should be read as testimony rather than as abstract argument. śarīra-yātrāpi ca te na prasiddhyed akarmaṇaḥ Even the maintenance of your body would not be accomplished without action. Bhagavad-gītā 3.8, quoted by a pundit in the Calcutta debate to argue that jñānī and ajñānī alike must act. Action &amp; its fruits God: existence &amp; nature Knowledge &amp; discrimination Holy company — and its scarcity Caste, eligibility &amp; reform Scholarship versus realisation Pilgrimage &amp; temples">
+        <summary>
+          <span class="id-ch-num">9</span>
+          <div class="id-ch-head">
+            <h3>Karma, the Supreme Self, and the road north</h3>
+            <p>No. Renunciation of action offends against world order. It is not action but attachment to its results that produces misery.</p>
+          </div>
+          <span class="id-ch-meta">pp. 42–57</span>
+          <i class="fas fa-chevron-right id-chev" aria-hidden="true"></i>
+        </summary>
+        <div class="id-ch-body">
+          <div class="id-q">
+            <span class="section-label">The question this chapter turns on</span>
+            <p>If desire binds, should the seeker abandon action altogether?</p>
+          </div>
+          <div class="id-row">
+            <span class="section-label">Main idea</span>
+            <p class="id-idea">No. Renunciation of action offends against world order. It is not action but attachment to its results that produces misery.</p>
+          </div>
+          <div class="id-row">
+            <span class="section-label">In detail</span>
+            <p class="id-detail">The longest chapter in the supplied scan, and the most doctrinally dense. It opens on karma: desire even without action causes saṁsāra, but action without desire does not — it leads to emancipation. The man who restrains his senses outwardly while his imagination runs on is what the Gītā calls a <i>mithyācāra</i>, a hypocrite, an extinct volcano boiling inside. Then follows a sustained description of the Supreme Self: formless like the sky, subject to no change, neither masculine nor feminine nor neuter, pervading everything as oil pervades the sesame seed and butter the milk, seeing without eyes and walking without legs. Tapovanam then gives his working definition of the spiritual life, and it is strikingly unmystical — to sit half an hour morning and evening in statue-like meditation while acting wickedly the rest of the day is <b>not</b> spiritual life; seeing God everywhere, treating all creatures with respect and love, never deviating a hair's breadth from truth and duty, is. He adds the observation that not by shifting your residence, nor by changing the name of the āśrama, can you change your mind. The narrative then resumes: a wandering North Indian sannyāsin arrives, studies his face, and predicts he will soon become a mendicant; an invitation comes from Santyānanda Sarasvatī; he travels by way of Puri to Calcutta, visits Belur Math and Swami Brahmānanda, and is given the name <b>Chidvilāsa</b>. Then, at a gathering of pundits, the confrontation.</p>
+          </div>
+          <div class="id-msg">
+            <span class="section-label">The message</span>
+            <p>Sweet, loving, balanced life always and everywhere — that is the true spiritual life. God is the Universe; love of the universe and love of God are one, not two.</p>
+          </div>
+          <div class="id-verse">
+            <span class="section-label">Verse quoted in this chapter</span>
+            <div class="id-dev">शरीरयात्रापि च ते न प्रसिद्ध्येदकर्मणः</div>
+            <div class="id-iast">śarīra-yātrāpi ca te na prasiddhyed akarmaṇaḥ</div>
+            <p class="id-vtr">Even the maintenance of your body would not be accomplished without action.</p>
+            <p class="id-vsrc">Bhagavad-gītā 3.8, quoted by a pundit in the Calcutta debate to argue that jñānī and ajñānī alike must act.</p>
+          </div>
+          <div class="id-context">
+            <span class="section-label">Context &amp; what to notice</span>
+            <p><b>The Calcutta debate.</b> This is the most charged passage in Part I and deserves to be read closely. A pundit, angered at Chidvilāsa citing Santyānanda Sarasvatī as an authority, demands to know what right a non-Brahmin has to become a sannyāsin — if a man breaks the time-honoured rule, how can his words be true? Chidvilāsa's reply reframes the question entirely: if a man sincerely desires to become a sannyāsin, passes his life in the thought of God and acts accordingly, how can he be other than a Brahmin? Only those possessing true knowledge, tapas and dispassion succeed in the sannyāsin's way of life, and he does not understand how such people can be classed with those dominated by rajas and tamas. Told that he has not studied the Śāstras properly and has no business arguing with his elders, he answers with disarming courtesy that he argues not for victory but to understand the truth, and that in every way they are his elders and teachers. The dispute is settled by bystanders broadened by modern education, who call it a controversial subject and calm both sides. Tapovanam, himself a Nair and not a Brahmin, is recording the obstacle he personally faced — and the passage should be read as testimony rather than as abstract argument.</p>
+          </div>
+          <div class="id-tags"><button class="id-tag" type="button" data-tag="karma">Action &amp; its fruits</button><button class="id-tag" type="button" data-tag="isvara">God: existence &amp; nature</button><button class="id-tag" type="button" data-tag="jnana">Knowledge &amp; discrimination</button><button class="id-tag" type="button" data-tag="satsanga">Holy company — and its scarcity</button><button class="id-tag" type="button" data-tag="adhikara">Caste, eligibility &amp; reform</button><button class="id-tag" type="button" data-tag="sastra">Scholarship versus realisation</button><button class="id-tag" type="button" data-tag="tirtha">Pilgrimage &amp; temples</button></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ── Concept index ── -->
+    <section class="id-block" id="concepts">
+      <span class="section-label">Reference</span>
+      <h2 class="section-title">Index of Concepts</h2>
+      <p class="id-lede">Sixteen threads running through Part I. Click a chapter number to open it; use the toolbar chips above to filter.</p>
+      <div class="id-cgrid">
+        <div class="id-card">
+          <h4>God: existence &amp; nature</h4>
+          <p>The one cause of creation, sustenance and dissolution</p>
+          <div class="id-refs"><button type="button" data-chapter="1">Ch 1</button><button type="button" data-chapter="2">Ch 2</button><button type="button" data-chapter="9">Ch 9</button></div>
+        </div>
+        <div class="id-card">
+          <h4>How God is known</h4>
+          <p>Inference, scripture, and the pure mind as evidence</p>
+          <div class="id-refs"><button type="button" data-chapter="1">Ch 1</button></div>
+        </div>
+        <div class="id-card">
+          <h4>Form &amp; formlessness</h4>
+          <p>Why the formless takes form, and what images are for</p>
+          <div class="id-refs"><button type="button" data-chapter="8">Ch 8</button></div>
+        </div>
+        <div class="id-card">
+          <h4>Dispassion</h4>
+          <p>Vairāgya as the fruit of seeing clearly, not of forcing</p>
+          <div class="id-refs"><button type="button" data-chapter="3">Ch 3</button><button type="button" data-chapter="4">Ch 4</button><button type="button" data-chapter="5">Ch 5</button><button type="button" data-chapter="6">Ch 6</button><button type="button" data-chapter="7">Ch 7</button><button type="button" data-chapter="8">Ch 8</button></div>
+        </div>
+        <div class="id-card">
+          <h4>Saṁskāra &amp; rebirth</h4>
+          <p>Tendencies carried across lives; great souls are born, not made</p>
+          <div class="id-refs"><button type="button" data-chapter="2">Ch 2</button><button type="button" data-chapter="3">Ch 3</button><button type="button" data-chapter="6">Ch 6</button></div>
+        </div>
+        <div class="id-card">
+          <h4>Devotion</h4>
+          <p>Bhakti as the easiest path, and its identity with Advaita</p>
+          <div class="id-refs"><button type="button" data-chapter="2">Ch 2</button><button type="button" data-chapter="5">Ch 5</button></div>
+        </div>
+        <div class="id-card">
+          <h4>Action &amp; its fruits</h4>
+          <p>Niṣkāma-karma, the hypocrite, and the duty of the wise</p>
+          <div class="id-refs"><button type="button" data-chapter="7">Ch 7</button><button type="button" data-chapter="9">Ch 9</button></div>
+        </div>
+        <div class="id-card">
+          <h4>Knowledge &amp; discrimination</h4>
+          <p>Viveka between the eternal and the ephemeral</p>
+          <div class="id-refs"><button type="button" data-chapter="1">Ch 1</button><button type="button" data-chapter="3">Ch 3</button><button type="button" data-chapter="4">Ch 4</button><button type="button" data-chapter="8">Ch 8</button><button type="button" data-chapter="9">Ch 9</button></div>
+        </div>
+        <div class="id-card">
+          <h4>Renunciation &amp; the monk</h4>
+          <p>Inner versus outer renunciation; the discipline of the order</p>
+          <div class="id-refs"><button type="button" data-chapter="4">Ch 4</button><button type="button" data-chapter="5">Ch 5</button><button type="button" data-chapter="6">Ch 6</button></div>
+        </div>
+        <div class="id-card">
+          <h4>Family, duty &amp; the household</h4>
+          <p>Father, brother, obligation — and the timing of departure</p>
+          <div class="id-refs"><button type="button" data-chapter="3">Ch 3</button><button type="button" data-chapter="4">Ch 4</button><button type="button" data-chapter="5">Ch 5</button><button type="button" data-chapter="6">Ch 6</button></div>
+        </div>
+        <div class="id-card">
+          <h4>Nature as the face of God</h4>
+          <p>Forests, rivers, moonlight; the aesthetic route to the Infinite</p>
+          <div class="id-refs"><button type="button" data-chapter="2">Ch 2</button><button type="button" data-chapter="3">Ch 3</button><button type="button" data-chapter="8">Ch 8</button></div>
+        </div>
+        <div class="id-card">
+          <h4>Pilgrimage &amp; temples</h4>
+          <p>Chidambaram, Rameswaram, Kāladi, Kāśī, Vṛndāvana</p>
+          <div class="id-refs"><button type="button" data-chapter="7">Ch 7</button><button type="button" data-chapter="8">Ch 8</button><button type="button" data-chapter="9">Ch 9</button></div>
+        </div>
+        <div class="id-card">
+          <h4>Holy company — and its scarcity</h4>
+          <p>Meeting sages, and the disappointment of finding scholars only</p>
+          <div class="id-refs"><button type="button" data-chapter="7">Ch 7</button><button type="button" data-chapter="9">Ch 9</button></div>
+        </div>
+        <div class="id-card">
+          <h4>Scholarship versus realisation</h4>
+          <p>Learning as a camel&#x27;s burden; knowledge not translated into life</p>
+          <div class="id-refs"><button type="button" data-chapter="7">Ch 7</button><button type="button" data-chapter="9">Ch 9</button></div>
+        </div>
+        <div class="id-card">
+          <h4>Caste, eligibility &amp; reform</h4>
+          <p>Who may take sannyāsa; the Calcutta debate</p>
+          <div class="id-refs"><button type="button" data-chapter="9">Ch 9</button></div>
+        </div>
+        <div class="id-card">
+          <h4>Liberation, the goal of life</h4>
+          <p>Direct perception of God as the supreme object of human life</p>
+          <div class="id-refs"><button type="button" data-chapter="1">Ch 1</button><button type="button" data-chapter="5">Ch 5</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Sources ── -->
+    <section class="id-block" id="sources" style="padding-bottom:56px">
+      <span class="section-label">Reference</span>
+      <h2 class="section-title">Sources &amp; Further Reading</h2>
+      <div class="id-prose id-src">
+        <h4>The text itself</h4>
+        <ul>
+          <li>Swami Tapovan Maharaj, <cite>Iswara Darshan</cite> (Chinmaya Mission / Central Chinmaya Mission Trust). The English translation of the Sanskrit original. In print and inexpensive; this page is a companion to it, not a substitute for it.</li>
+          <li>Swami Tapovan Maharaj, <cite>Wanderings in the Himalayas</cite> (<i>Himagiri Viharam</i>) and <cite>Kailasa Yatra</cite> &mdash; the travel works, and the natural next reading. The sensibility that makes Chapter 8 of this book memorable is given a whole volume there.</li>
+        </ul>
+
+        <h4>On his life and lineage</h4>
+        <ul>
+          <li>Chinmaya Mission biographical accounts of Swami Tapovanam, which supply the details this book omits &mdash; the 1923 departure, the Rishikesh initiation under Swami Janardhana Giri, and the Uttarkashi years.</li>
+          <li>Swami Chinmayananda&rsquo;s recollections of his years at Tapovan Kutir, which are the fullest picture we have of Tapovanam as a teacher rather than as a young seeker.</li>
+        </ul>
+
+        <h4>Texts he draws on</h4>
+        <ul>
+          <li><cite>Bhagavad-g&#299;t&#257;</cite> &mdash; which he had by heart in his teens and recited daily; quoted directly in Chapter 9 on the necessity of action.</li>
+          <li><cite>Bh&#257;gavata-pur&#257;&#7751;a</cite> &mdash; the nine limbs of devotion at 7.5.23, quoted in Chapter 5.</li>
+          <li>&#346;a&#7749;kara&rsquo;s works and the Upani&#7779;ads, read from his teens onward; and the <cite>Saundarya-lahar&#299;</cite>, on which he later commented.</li>
+        </ul>
+
+        <div class="id-note">
+          <b>On this page.</b> The chapter analyses, questions, messages and contextual notes are original editorial work prepared for vedanta.study, based on a close reading of Part I. They are <b>not</b> translations or reproductions of the copyrighted English text of <cite>Iswara Darshan</cite>, which remains with the Chinmaya Mission. The Sanskrit verses are ancient or, in two cases, Tapovanam&rsquo;s own composition; the Devan&#257;gar&#299;, IAST and English renderings given here were prepared for this page from the scanned text and should be checked against a printed edition before scholarly citation, since the scan is of variable quality and one verse in Chapter 7 is textually difficult.
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<button class="id-top" type="button" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
+
+<!-- ── Footer (shared site footer) ── -->
+<footer class="footer" id="contact" aria-label="Site footer">
+  <div class="container">
+
+    <!-- Contact Form -->
+    <div class="footer-form-section fade-up">
+      <h3>Get in Touch</h3>
+      <p>
+        Interested in classes, speaking engagements,
+        or just want to connect? Would love to hear from you.
+      </p>
+
+      <form
+        class="contact-form"
+        id="footerContactForm"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+        method="POST"
+        target="hidden_iframe_footer"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="footerName">Name</label>
+          <input type="text" id="footerName" name="entry.1359782157" class="form-input" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMobile">Mobile</label>
+          <input type="tel" id="footerMobile" name="entry.868180908" class="form-input" placeholder="+91 00000 00000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerEmail">Email</label>
+          <input type="email" id="footerEmail" name="entry.1850310232" class="form-input" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMessage">Message</label>
+          <textarea id="footerMessage" name="entry.1412291420" class="form-input" placeholder="Write your message" rows="2" style="resize:vertical;padding-top:12px;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="sr-only" for="footerSubmit">Submit</label>
+          <button type="submit" id="footerSubmit" class="btn btn-accent" style="height:44px;border-radius:8px;white-space:nowrap;">Send Message</button>
+        </div>
+      </form>
+
+      <iframe name="hidden_iframe_footer" style="display:none;"></iframe>
+
+      <div id="footerSuccessMessage" style="display:none;margin-top:16px;">
+        <div style="background:#ecfdf3;color:#027a48;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;">
+          &#10003; Thank you! Your message has been submitted successfully.
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Grid -->
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" aria-label="Vedanta Study">
+          <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+        </a>
+        <p>
+          Bringing the timeless wisdom of Vedanta to modern life. Explore ancient philosophy
+          through writings, lectures, and interactive online classes.
+        </p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="mailto:info.vedanta.study@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../blog.html">Blogs</a></li>
+          <li><a href="../research.html">Research</a></li>
+          <li><a href="../activity.html">Activity</a></li>
+          <li><a href="../about.html">About Sekharendu</a></li>
+          <li><a href="../index.html#classes">Online Classes</a></li>
+          <li><a href="../index.html">Login</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
+          <li><a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer">Instagram Reels</a></li>
+          <li><a href="https://vedantaworld.org" target="_blank" rel="noopener noreferrer">Vedanta World</a></li>
+          <li><a href="mailto:info.vedanta.study@gmail.com">info.vedanta.study@gmail.com</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div style="display:flex;gap:20px;">
+        <a href="../privacy.html">Privacy Policy</a>
+          <a href="../cookies.html">Cookie Policy</a>
+        <a href="../terms.html">Terms of Use</a><a href="../sitemap.html">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var input    = document.getElementById('idSearch');
+  var chips    = [].slice.call(document.querySelectorAll('.id-chip'));
+  var chapters = [].slice.call(document.querySelectorAll('.id-chapter'));
+  var count    = document.getElementById('idCount');
+  var empty    = document.getElementById('idEmpty');
+  var active   = {};
+
+  function norm(s){
+    return (s||'').toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+      .replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"');
+  }
+
+  chapters.forEach(function(c){ c.dataset.hay = norm(c.dataset.text || ''); });
+
+  function apply(){
+    var terms = norm(input.value.trim());
+    terms = terms ? terms.split(/\s+/) : [];
+    var keys = Object.keys(active);
+    var filtering = terms.length || keys.length;
+    var shown = 0;
+
+    chapters.forEach(function(c){
+      var tags = (c.dataset.tags || '').split(' ');
+      var tagOk = keys.length === 0 || keys.some(function(k){ return tags.indexOf(k) !== -1; });
+      var textOk = terms.every(function(t){ return c.dataset.hay.indexOf(t) !== -1; });
+      var ok = tagOk && textOk;
+      c.classList.toggle('id-hide', !ok);
+      if(ok){ shown++; if(filtering) c.open = true; }
+      else { c.open = false; }
+    });
+
+    count.textContent = filtering
+      ? shown + ' of 9 chapters match'
+      : 'Showing all 9 chapters of Part I';
+    empty.classList.toggle('id-hide', shown !== 0);
+  }
+
+  var t;
+  input.addEventListener('input', function(){ clearTimeout(t); t = setTimeout(apply, 120); });
+
+  chips.forEach(function(ch){
+    ch.addEventListener('click', function(){
+      var k = ch.dataset.tag;
+      if(active[k]){ delete active[k]; ch.setAttribute('aria-pressed','false'); }
+      else { active[k] = 1; ch.setAttribute('aria-pressed','true'); }
+      apply();
+    });
+  });
+
+  document.getElementById('idReset').addEventListener('click', function(){
+    input.value = ''; active = {};
+    chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+    chapters.forEach(function(c,i){ c.open = (i === 0); });
+    apply();
+  });
+  document.getElementById('idExpand').addEventListener('click', function(){
+    chapters.forEach(function(c){ if(!c.classList.contains('id-hide')) c.open = true; });
+  });
+  document.getElementById('idCollapse').addEventListener('click', function(){
+    chapters.forEach(function(c){ c.open = false; });
+  });
+
+  function openChapter(n){
+    var c = document.getElementById('ch-' + n);
+    if(!c) return;
+    input.value = ''; active = {};
+    chips.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+    apply();
+    c.open = true;
+    setTimeout(function(){ c.scrollIntoView({ block: 'start' }); }, 60);
+  }
+
+  document.addEventListener('click', function(e){
+    if(!e.target.closest) return;
+    var el = e.target.closest('.id-tag');
+    if(el){
+      var k = el.dataset.tag;
+      input.value = ''; active = {}; active[k] = 1;
+      chips.forEach(function(c){ c.setAttribute('aria-pressed', c.dataset.tag === k ? 'true' : 'false'); });
+      apply();
+      document.getElementById('text').scrollIntoView({ block: 'start' });
+      return;
+    }
+    var b = e.target.closest('[data-chapter]');
+    if(b) openChapter(b.dataset.chapter);
+  });
+
+  function openHash(){
+    var m = /^#ch-(\d+)$/.exec(location.hash);
+    if(m) openChapter(m[1]);
+  }
+  window.addEventListener('hashchange', openHash);
+
+  var top = document.querySelector('.id-top');
+  window.addEventListener('scroll', function(){
+    top.classList.toggle('show', window.scrollY > 800);
+  }, { passive: true });
+
+  var header = document.getElementById('header');
+  window.addEventListener('scroll', function(){
+    header.classList.toggle('scrolled', window.scrollY > 10);
+  });
+  var mt = document.getElementById('menuToggle'), nav = document.getElementById('mainNav');
+  if(mt) mt.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    mt.setAttribute('aria-expanded', open);
+  });
+
+  var fades = [].slice.call(document.querySelectorAll('.fade-up'));
+  if(fades.length){
+    if('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){ en.target.classList.add('visible'); io.unobserve(en.target); }
+        });
+      }, { rootMargin: '0px 0px -40px 0px' });
+      fades.forEach(function(el){ io.observe(el); });
+    } else { fades.forEach(function(el){ el.classList.add('visible'); }); }
+  }
+
+  var ff = document.getElementById('footerContactForm');
+  if(ff) ff.addEventListener('submit', function(){
+    setTimeout(function(){
+      ff.reset();
+      var ok = document.getElementById('footerSuccessMessage');
+      if(ok) ok.style.display = 'block';
+    }, 600);
+  });
+
+  apply();
+  openHash();
+})();
+
+</script>
+<script src="../common/js/formguard.js" defer></script>
+<script src="../common/js/cookieconsent.umd.js"></script>
+<script src="../common/js/cookieconsent-init.js"></script>
+<script src="../common/js/main.js"></script>
+</body>
+</html>

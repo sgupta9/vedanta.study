@@ -1,0 +1,102 @@
+# ============================================================
+#  vedanta.study — root hardening
+#  Apache 2.4 (Namecheap/cPanel). Place at public_html/.htaccess
+# ============================================================
+
+# ── 1 · No directory browsing anywhere ─────────────────────
+Options -Indexes -MultiViews
+
+# ── Friendly error pages ───────────────────────────────────
+# IMPORTANT: these paths are relative to the DOCUMENT ROOT, not to this
+# file. They are correct only when the site is served from the domain root.
+#
+#   Site at https://vedanta.study/          -> /index.html      (below)
+#   Site at https://vedanta.study/v13/      -> /v13/index.html
+#
+# If you are testing in a subfolder, edit both lines to match, or leave
+# them commented out and Apache will show its own plain error page.
+# Pointing these at a path that does not exist produces an unstyled
+# fallback page, which looks like the block failed when it actually worked.
+ErrorDocument 403 /index.html
+ErrorDocument 404 /index.html
+
+# ── 2 · Block dotfiles, backups, source and data files ─────
+# .htaccess, .git, .env, .DS_Store, editor swap files, etc.
+<FilesMatch "(^\.|~$|\.(bak|old|orig|save|swp|swo|log|ini|sh|sql|json|md|py|dist|inc|conf|cfg|lock|yml|yaml|env|gitignore|DS_Store)$)">
+  Require all denied
+</FilesMatch>
+
+# Explicitly protect config and bootstrap by name, wherever they live
+<FilesMatch "^(config|common|db|secrets|credentials)\.php$">
+  Require all denied
+</FilesMatch>
+
+# Allow the two JSON/text files that MUST stay public
+<Files "robots.txt">
+  Require all granted
+</Files>
+<Files "sitemap.xml">
+  Require all granted
+</Files>
+
+# ── 3 · Block access to .git / vendor / node_modules dirs ──
+RedirectMatch 404 /\.git
+RedirectMatch 404 /\.svn
+RedirectMatch 404 /node_modules
+RedirectMatch 404 /__MACOSX
+
+# ── 4 · Force HTTPS ────────────────────────────────────────
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# ── 5 · Security headers ───────────────────────────────────
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+  # Hide PHP version
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+</IfModule>
+ServerSignature Off
+
+# ── 6 · Block bad / aggressive bots and empty user agents ──
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_USER_AGENT} ^$ [NC,OR]
+  RewriteCond %{HTTP_USER_AGENT} (ahrefs|semrush|mj12bot|dotbot|petalbot|blexbot|seokicks|zoominfo|serpstat|megaindex|dataforseo|barkrowler|sogou|bytespider) [NC,OR]
+  RewriteCond %{HTTP_USER_AGENT} (curl|wget|python-requests|python-urllib|libwww-perl|httrack|nikto|sqlmap|nmap|masscan|zgrab) [NC]
+  RewriteRule ^ - [F,L]
+</IfModule>
+
+# ── 7 · Block suspicious query strings (basic WAF) ─────────
+<IfModule mod_rewrite.c>
+  RewriteCond %{QUERY_STRING} (\<|%3C).*script.*(\>|%3E) [NC,OR]
+  RewriteCond %{QUERY_STRING} (union\s+select|concat\s*\(|information_schema|benchmark\s*\() [NC,OR]
+  RewriteCond %{QUERY_STRING} (base64_encode|base64_decode|eval\s*\(|GLOBALS(=|\[|%)) [NC,OR]
+  RewriteCond %{QUERY_STRING} (\.\./|\.\.%2f) [NC]
+  RewriteRule ^ - [F,L]
+</IfModule>
+
+# ── 8 · Only allow normal HTTP methods ─────────────────────
+<IfModule mod_rewrite.c>
+  RewriteCond %{REQUEST_METHOD} ^(TRACE|TRACK|DEBUG|CONNECT)
+  RewriteRule ^ - [F,L]
+</IfModule>
+
+# ── 9 · Caching for static assets ──────────────────────────
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg      "access plus 1 year"
+  ExpiresByType image/png       "access plus 1 year"
+  ExpiresByType image/webp      "access plus 1 year"
+  ExpiresByType image/svg+xml   "access plus 1 year"
+  ExpiresByType text/css        "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+</IfModule>

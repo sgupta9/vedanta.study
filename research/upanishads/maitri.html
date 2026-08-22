@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Maitrī Upanishad: structure, key mantras with Sanskrit, word-to-word, translation and commentary.">
+  <meta property="og:title" content="Maitrī Upanishad — Study Companion — Vedanta Study">
+  <meta property="og:description" content="Maitrī Upanishad: structure, key mantras with Sanskrit, word-to-word, translation and commentary.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/common/images/og_image2.jpg">
+  <title>Maitrī Upanishad — Study Companion — Vedanta Study</title>
+  <link rel="stylesheet" href="../../common/css/styles.css">
+  <link rel="stylesheet" href="../../common/css/upanishad.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+<body>
+<!-- ── Announcement Bar ─────────────────────────────── -->
+<div class="announcement-bar" id="announcementBar">
+  <span>&#x1F514; Online Vedanta Classes Now Enrolling &mdash;
+    <a href="#" onclick="openModal(); return false;">Know More &rarr;</a>
+  </span>
+  <button class="announcement-close" onclick="closeAnnouncement()" aria-label="Close announcement">&#x2715;</button>
+</div>
+
+<!-- ── Header ──────────────────────────────────────── -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="../../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="../../research.html" class="nav-link active" data-nav="research">Research</a>
+      <a href="../../activity.html" class="nav-link" data-nav="activity">Activity</a>
+      <a href="../../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Breathing room below the sticky header before page content begins -->
+<div class="header-spacer" aria-hidden="true"></div>
+
+<div class="page-subnav">
+  <div class="container page-subnav-inner">
+    <span class="page-subnav-crumb"><a href="../../research.html">Research</a> / <a href="../upanishad.html">The Upaniṣads</a> / <span>Maitrī Upanishad</span></span>
+  </div>
+</div>
+<div class="header-spacer" aria-hidden="true"></div>
+  <main>
+    <div class="container">
+      <nav class="upd-breadcrumb" aria-label="Breadcrumb">
+        <a href="../../research.html">Research</a> &rsaquo; <a href="../../research/upanishad.html">Upaniṣads</a> &rsaquo; Maitrī Upanishad
+      </nav>
+      <section class="upd-hero">
+        <div class="upd-hero-inner">
+          <span class="upd-hero-icon"><svg viewBox="0 0 48 48" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 34h36" opacity="0.5"/><path d="M14 34c0-8 4-12 9-12 3 0 4 2 4 4 0-6 3-10 8-10 2 0 4 1 5 3-2 0-4 1-4 4v11"/><circle cx="39" cy="17" r="0.8" fill="currentColor" stroke="none"/><path d="M10 40c3 2 8 3 14 3s11-1 14-3" opacity="0.5"/></svg></span>
+          <div>
+            <h1>Maitrī Upanishad</h1>
+            <div class="upd-dev-title">मैत्र्युपनिषत्</div>
+          </div>
+        </div>
+        <div class="upd-chips"><span class="upd-chip"><b>Veda:</b> Kṛṣṇa Yajurveda</span><span class="upd-chip"><b>Structure:</b> 7 prapāṭhakas</span><span class="upd-chip"><b>Mantras:</b> varies by recension</span><span class="upd-chip"><b>Key topics:</b> mind, yoga, guṇas, liberation</span></div>
+      </section>
+      <div class="upd-about">
+        The Maitrī (Maitrāyaṇīya) is the latest of the twelve, a consciously synthesizing text of seven prapāṭhakas that already quotes and weaves earlier Upaniṣads. Its frame is King Bṛhadratha, who has renounced his throne and asks the sage Śākāyanya the starkest question in the corpus: 'in this foul-smelling, pithless body, what good is the enjoyment of desires?' The reply distinguishes the elemental self (bhūtātman) — battered by the guṇas, 'like a bird caught in a snare' — from the immutable inner Self, and prescribes the earliest listing of six-limbed (ṣaḍaṅga) yoga. Its most quoted verse makes the mind alone the cause of bondage and liberation. No Śaṅkara bhāṣya exists; the traditional commentary is Rāmatīrtha's dīpikā.
+        <div class="upd-keymsg"><i class="fas fa-om" aria-hidden="true"></i> The mind causes both bondage and liberation.</div>
+      </div>
+      <div class="upd-toolbar">
+        <div class="up-search-wrap">
+          <input type="search" id="updSearch" class="up-search" placeholder="Search within this Upaniṣad…" aria-label="Search mantras">
+          <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+        </div>
+        <button class="btn btn-ghost" id="expandAll">Expand all</button>
+        <button class="btn btn-ghost" id="collapseAll">Collapse all</button>
+      </div>
+      <div class="upd-phase-note"><i class="fas fa-circle-info" aria-hidden="true"></i>
+        <b>Phase 1 coverage.</b> This page currently presents the text's structure and its most important
+        mantras with full apparatus (Devanāgarī, IAST, word-to-word, translation, commentary). Complete
+        verse-by-verse treatment — as on the Īśa and Māṇḍūkya pages — will be added section by section
+        in later phases.</div>
+      <h2 class="upd-section-head">Structure &amp; contents <span class="sec-sub">chapter/section outline</span></h2>
+      <div class="mantra">
+        <button class="mantra-toggle" aria-expanded="false">
+          <span class="mantra-no"><i class="fas fa-scroll" aria-hidden="true"></i></span>
+          <span class="mantra-key"><b>Prapāṭhakas 1–2</b></span>
+          <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
+        </button>
+        <div class="mantra-body"><p class="m-trans" style="padding-top:12px;">Bṛhadratha's disillusion and Śākāyanya's teaching; the Self that 'moves about in the body'; the story of the Vālakhilyas.</p></div>
+      </div>
+      <div class="mantra">
+        <button class="mantra-toggle" aria-expanded="false">
+          <span class="mantra-no"><i class="fas fa-scroll" aria-hidden="true"></i></span>
+          <span class="mantra-key"><b>Prapāṭhaka 3</b></span>
+          <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
+        </button>
+        <div class="mantra-body"><p class="m-trans" style="padding-top:12px;">The bhūtātman: the elemental self overcome by the guṇas, wandering in saṁsāra 'like the wave-tossed'; the immutable Self unstained.</p></div>
+      </div>
+      <div class="mantra">
+        <button class="mantra-toggle" aria-expanded="false">
+          <span class="mantra-no"><i class="fas fa-scroll" aria-hidden="true"></i></span>
+          <span class="mantra-key"><b>Prapāṭhakas 4–5</b></span>
+          <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
+        </button>
+        <div class="mantra-body"><p class="m-trans" style="padding-top:12px;">Discipline: study, dharma, austerity; the forms of the One under many divine names; the cosmic and individual person.</p></div>
+      </div>
+      <div class="mantra">
+        <button class="mantra-toggle" aria-expanded="false">
+          <span class="mantra-no"><i class="fas fa-scroll" aria-hidden="true"></i></span>
+          <span class="mantra-key"><b>Prapāṭhaka 6 (the longest)</b></span>
+          <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
+        </button>
+        <div class="mantra-body"><p class="m-trans" style="padding-top:12px;">Om, the two Brahmans (sound and silence); the sun and the inner person; food and time; ṣaḍaṅga-yoga; mind as the cause of bondage and freedom.</p></div>
+      </div>
+      <div class="mantra">
+        <button class="mantra-toggle" aria-expanded="false">
+          <span class="mantra-no"><i class="fas fa-scroll" aria-hidden="true"></i></span>
+          <span class="mantra-key"><b>Prapāṭhaka 7</b></span>
+          <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
+        </button>
+        <div class="mantra-body"><p class="m-trans" style="padding-top:12px;">The rays of the Self; final synthesis and warnings against false teachers; the closing benediction.</p></div>
+      </div>
+      <h2 class="upd-section-head">Key mantras <span class="sec-sub">full apparatus</span></h2>
+      <div class="mantra" id="mantra-maitri-6-34">
+        <button class="mantra-toggle" aria-expanded="false">
+          <span class="mantra-no">6.34 (part)</span>
+          <span class="mantra-key">Mind alone is the cause of bondage and liberation: attached to objects, bound; freed of objects, liberated.</span>
+          <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
+        </button>
+        <div class="mantra-body">
+          <div class="m-label">Mūla — Devanāgarī</div>
+          <p class="m-dev">मन एव मनुष्याणां कारणं बन्धमोक्षयोः ।<br>बन्धाय विषयासक्तं मुक्त्यै निर्विषयं स्मृतम् ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">mana eva manuṣyāṇāṁ kāraṇaṁ bandha-mokṣayoḥ |<br>bandhāya viṣayāsaktaṁ muktyai nirviṣayaṁ smṛtam ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+          <tr><td>manaḥ eva manuṣyāṇām</td><td>mind alone, for human beings</td></tr>
+          <tr><td>kāraṇam bandha-mokṣayoḥ</td><td>is the cause of bondage and liberation</td></tr>
+          <tr><td>bandhāya viṣaya-āsaktam</td><td>attached to objects — (it makes) for bondage</td></tr>
+          <tr><td>muktyai nirviṣayam smṛtam</td><td>freed of objects, it is declared to make for liberation</td></tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">Mind alone is, for human beings, the cause of bondage and of liberation: attached to objects, it leads to bondage; freed of objects, it is declared to lead to liberation.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb" aria-hidden="true"></i> Mind alone is the cause of bondage and liberation: attached to objects, bound; freed of objects, liberated.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The single most quoted verse of the Maitrī (it recurs in the Amṛtabindu Upaniṣad and across yoga literature). The metaphysics of the whole text is compressed here: the Self is never actually bound; bondage and freedom are events in the mind. Hence the practical corollary the same section draws — 'the mind must ever be plunged in the heart'; citta-śuddhi and citta-nirodha become the entire path.<span class="comm-src">Source: Maitrī 6.34 with Rāmatīrtha's dīpikā; cf. Amṛtabindu 2</span></p>
+        </div>
+      </div>
+      <div class="mantra" id="mantra-maitri-1-3">
+        <button class="mantra-toggle" aria-expanded="false">
+          <span class="mantra-no">1.3</span>
+          <span class="mantra-key">Bṛhadratha's inquiry: in this body afflicted by desire, anger, separation — what good is the enjoyment of desires?</span>
+          <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
+        </button>
+        <div class="mantra-body">
+          <div class="m-label">Mūla — Devanāgarī</div>
+          <p class="m-dev">… अस्मिञ्शरीरे किं कामोपभोगैः ।<br>… इच्छया द्वेषेण … प्रियविप्रयोगेण … किं कामोपभोगैः ।<br>सर्वं चेदं क्षयिष्णु पश्यामः … ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">… asmiñ śarīre kiṁ kāmopabhogaiḥ |<br>… icchayā dveṣeṇa … priya-viprayogeṇa … kiṁ kāmopabhogaiḥ |<br>sarvaṁ cedaṁ kṣayiṣṇu paśyāmaḥ … ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+          <tr><td>asmin śarīre</td><td>in this body</td></tr>
+          <tr><td>kim kāma-upabhogaiḥ</td><td>what good is the enjoyment of desires?</td></tr>
+          <tr><td>icchayā dveṣeṇa</td><td>(afflicted) by desire, by aversion</td></tr>
+          <tr><td>priya-viprayogeṇa</td><td>by separation from the dear</td></tr>
+          <tr><td>sarvam ca idam kṣayiṣṇu paśyāmaḥ</td><td>and all this we see to be perishing</td></tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">…In this body, what good is the enjoyment of desires? Afflicted as it is by desire, aversion… separation from what is dear… what good is the enjoyment of desires? And all this we see to be perishing…</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb" aria-hidden="true"></i> Bṛhadratha's inquiry: in this body afflicted by desire, anger, separation — what good is the enjoyment of desires?</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The fullest statement of vairāgya-as-starting-point in the corpus: the king's catalogue runs from the body's constituents through gnats and mosquitoes to the drying of great oceans and the fall of pole-star and gods — impermanence surveyed at every scale. Śākāyanya's initial reply ('this is the way of things; be content') is refused, and only then does the teaching begin: dispassion must be tested before knowledge is given.<span class="comm-src">Source: Maitrī 1.2–4 with Rāmatīrtha's dīpikā</span></p>
+        </div>
+      </div>
+      <div class="mantra" id="mantra-maitri-3-2">
+        <button class="mantra-toggle" aria-expanded="false">
+          <span class="mantra-no">3.2</span>
+          <span class="mantra-key">The bhūtātman, overcome by the guṇas, bound by the fruits of action, wanders — the inner Self remains unstained.</span>
+          <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
+        </button>
+        <div class="mantra-body">
+          <div class="m-label">Mūla — Devanāgarī</div>
+          <p class="m-dev">… स वा एष भूतात्मा … गुणैः … अभिभूयमानः … स्वकर्मभिः … बध्यमानः … परिभ्रमति ।<br>… अथ योऽयमन्योऽन्तरात्मा … स निर्लेप इव … ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">… sa vā eṣa bhūtātmā … guṇaiḥ … abhibhūyamānaḥ … sva-karmabhiḥ … badhyamānaḥ … paribhramati |<br>… atha yo 'yam anyo 'ntarātmā … sa nirlepa iva … ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+          <tr><td>saḥ vai eṣaḥ bhūtātmā</td><td>this is verily the elemental self</td></tr>
+          <tr><td>guṇaiḥ abhibhūyamānaḥ</td><td>overcome by the guṇas</td></tr>
+          <tr><td>sva-karmabhiḥ badhyamānaḥ</td><td>bound by its own actions</td></tr>
+          <tr><td>paribhramati</td><td>it wanders (through bodies and wombs)</td></tr>
+          <tr><td>anyaḥ antarātmā</td><td>the other, the inner Self</td></tr>
+          <tr><td>saḥ nirlepaḥ iva</td><td>it remains unstained, as it were</td></tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">…This is the elemental self, which — overcome by the guṇas, bound by its own actions — wanders on… But the other, the inner Self, remains as it were unstained.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb" aria-hidden="true"></i> The bhūtātman, overcome by the guṇas, bound by the fruits of action, wanders — the inner Self remains unstained.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The Maitrī's central distinction, its rendering of the two-birds teaching in Sāṅkhya-inflected vocabulary: bhūtātman (the guṇa-made, transmigrating personality) versus the immutable antarātman. The chapter's images are among the most vivid in the literature — the elemental self 'like a bird caught in a snare', consciousness apparently stained 'as iron overcome by fire' takes the hammering meant for the fire. The 'iva' ('as it were') carries the whole of Advaita: the staining never truly occurs.<span class="comm-src">Source: Maitrī 3.1–5 with Rāmatīrtha's dīpikā</span></p>
+        </div>
+      </div>
+      <div class="mantra" id="mantra-maitri-6-18">
+        <button class="mantra-toggle" aria-expanded="false">
+          <span class="mantra-no">6.18</span>
+          <span class="mantra-key">The six-limbed yoga: breath-control, withdrawal, meditation, concentration, contemplation, absorption.</span>
+          <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
+        </button>
+        <div class="mantra-body">
+          <div class="m-label">Mūla — Devanāgarī</div>
+          <p class="m-dev">तथा तत्प्रयोगकल्पः प्राणायामः प्रत्याहारो ध्यानं धारणा तर्कः समाधिः षडङ्गा इत्युच्यते योगः ॥</p>
+          <div class="m-label">IAST</div>
+          <p class="m-iast">tathā tat-prayoga-kalpaḥ prāṇāyāmaḥ pratyāhāro dhyānaṁ dhāraṇā tarkaḥ samādhiḥ ṣaḍ-aṅgā ity ucyate yogaḥ ||</p>
+          <div class="m-label">Word-to-word</div>
+          <table class="m-words">
+          <tr><td>tathā tat-prayoga-kalpaḥ</td><td>now, the rule for its practice</td></tr>
+          <tr><td>prāṇāyāmaḥ</td><td>breath-control</td></tr>
+          <tr><td>pratyāhāraḥ</td><td>withdrawal of the senses</td></tr>
+          <tr><td>dhyānam</td><td>meditation</td></tr>
+          <tr><td>dhāraṇā</td><td>concentration</td></tr>
+          <tr><td>tarkaḥ</td><td>contemplative inquiry</td></tr>
+          <tr><td>samādhiḥ</td><td>absorption</td></tr>
+          <tr><td>ṣaṭ-aṅgāḥ iti ucyate yogaḥ</td><td>this is called the six-limbed yoga</td></tr>
+          </table>
+          <div class="m-label">Translation</div>
+          <p class="m-trans">Now the rule for its practice: breath-control, withdrawal, meditation, concentration, contemplative inquiry, and absorption — this is called the six-limbed yoga.</p>
+          <div class="m-keymsg"><i class="fas fa-lightbulb" aria-hidden="true"></i> The six-limbed yoga: breath-control, withdrawal, meditation, concentration, contemplation, absorption.</div>
+          <div class="m-label">Commentary</div>
+          <p class="m-comm">The earliest formal aṅga-list of yoga in the literature — predating and differing from Patañjali's eight (no yama-niyama-āsana; and 'tarka', reasoned contemplation, appears as a limb nowhere else, a distinctly Upaniṣadic touch: inquiry inside the practice, not before it). The goal stated in the same breath: by this yoga one 'sees the shining Self' and attains oneness — practice in the service of jñāna.<span class="comm-src">Source: Maitrī 6.18 with Rāmatīrtha's dīpikā</span></p>
+        </div>
+      </div>
+      <div class="upd-sources">
+        <b>Sources &amp; authentication.</b> Mantra texts are the received public-domain Sanskrit.
+        Translations on this page are original renderings prepared against the cited commentaries:
+        Śaṅkarācārya's bhāṣyas as translated by Swami Gambhirananda (<i>Eight Upaniṣads with the Commentary
+        of Śaṅkarācārya</i>, 2 vols., Advaita Ashrama) and, for the Bṛhadāraṇyaka and Chāndogya, Swami
+        Mādhavānanda and Gambhirananda respectively; the Śvetāśvatara with its traditionally attributed
+        bhāṣya; the Maitrī with Rāmatīrtha's dīpikā (no Śaṅkara bhāṣya exists for it). Commentary notes are
+        summaries of these bhāṣyas, not verbatim extracts; per-mantra citations are given above for
+        verification against the printed editions.
+      </div>
+        <div class="upd-nav-links">
+          <a class="btn btn-outline" href="../../research/upanishads/svetasvatara.html">&larr; Śvetāśvatara Upanishad</a>
+          <a class="btn btn-outline" href="../../research/upanishad.html">All Upaniṣads</a>
+          <a class="btn btn-outline" href="../../research/upanishads/isa.html">Īśa Upanishad &rarr;</a>
+        </div>
+    </div>
+  </main>
+  <!-- ── Footer ───────────────────────────────────────── -->
+<footer class="footer" id="contact" aria-label="Site footer">
+  <div class="container">
+
+    <!-- Contact Form -->
+    <div class="footer-form-section fade-up">
+      <h3>Get in Touch</h3>
+      <p>
+        Interested in classes, speaking engagements,
+        or just want to connect? Would love to hear from you.
+      </p>
+
+      <form
+        class="contact-form"
+        id="footerContactForm"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+        method="POST"
+        target="hidden_iframe_footer"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="footerName">Name</label>
+          <input type="text" id="footerName" name="entry.1359782157" class="form-input" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMobile">Mobile</label>
+          <input type="tel" id="footerMobile" name="entry.868180908" class="form-input" placeholder="+91 00000 00000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerEmail">Email</label>
+          <input type="email" id="footerEmail" name="entry.1850310232" class="form-input" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMessage">Message</label>
+          <textarea id="footerMessage" name="entry.1412291420" class="form-input" placeholder="Write your message" rows="2" style="resize:vertical;padding-top:12px;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="sr-only" for="footerSubmit">Submit</label>
+          <button type="submit" id="footerSubmit" class="btn btn-accent" style="height:44px;border-radius:8px;white-space:nowrap;">Send Message</button>
+        </div>
+      </form>
+
+      <iframe name="hidden_iframe_footer" style="display:none;"></iframe>
+
+      <div id="footerSuccessMessage" style="display:none;margin-top:16px;">
+        <div style="background:#ecfdf3;color:#027a48;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;">
+          &#10003; Thank you! Your message has been submitted successfully.
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Grid -->
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../../index.html" class="logo" aria-label="Vedanta Study">
+          <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+        </a>
+        <p>
+          Bringing the timeless wisdom of Vedanta to modern life. Explore ancient philosophy
+          through writings, lectures, and interactive online classes.
+        </p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="mailto:info.vedanta.study@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="../../index.html">Home</a></li>
+          <li><a href="../../blog.html">Blogs</a></li>
+          <li><a href="../../research.html">Research</a></li>
+          <li><a href="../../activity.html">Activity</a></li>
+          <li><a href="../../about.html">About Sekharendu</a></li>
+          <li><a href="../../index.html#classes" onclick="openModal(); return false;">Online Classes</a></li>
+          <li><a href="#" onclick="openLoginModal(); return false;">Login</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
+          <li><a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer">Instagram Reels</a></li>
+          <li><a href="https://vedantaworld.org" target="_blank" rel="noopener noreferrer">Vedanta World</a></li>
+          <li><a href="mailto:info.vedanta.study@gmail.com">info.vedanta.study@gmail.com</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div style="display:flex;gap:20px;">
+        <a href="../../privacy.html">Privacy Policy</a>
+          <a href="../../cookies.html">Cookie Policy</a>
+        <a href="../../terms.html">Terms of Use</a><a href="../../sitemap.html">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Modal: Online Class Enquiry ──────────────── -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div class="modal-badge">Online Classes</div>
+    <h3 id="modalTitle">Know More About Classes</h3>
+    <p>Fill in your details and we&rsquo;ll reach out with class schedule, fees, and more.</p>
+
+    <form
+      class="modal-form"
+      id="enquiryForm"
+      action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+      method="POST"
+      target="hidden_iframe"
+    >
+      <input type="text" name="entry.1359782157" placeholder="Your Full Name *" required autocomplete="name">
+      <input type="email" name="entry.1850310232" placeholder="Email Address *" required autocomplete="email">
+      <input type="tel" name="entry.868180908" placeholder="Phone Number *" required autocomplete="tel">
+      <select name="entry.318502905" required aria-label="How did you come to know about us?">
+        <option value="" disabled selected>How did you come to know about us?</option>
+        <option value="Google Ads / Search">Google Ads / Search</option>
+        <option value="Social Media">Social Media</option>
+        <option value="Word-of-mouth">Word-of-mouth</option>
+      </select>
+      <button type="submit" class="btn btn-accent">Submit Enquiry</button>
+    </form>
+
+    <iframe name="hidden_iframe" style="display:none;"></iframe>
+
+    <div class="modal-success" id="successMessage" style="display:none;">
+      <div class="modal-success-icon">&#10003;</div>
+      <h4>Thank you!</h4>
+      <p>We&rsquo;ve received your enquiry and will get back to you within 24 hours.</p>
+    </div>
+  </div>
+</div>
+<script src="../../common/js/cookieconsent.umd.js"></script>
+<script src="../../common/js/cookieconsent-init.js"></script>
+<script src="../../common/js/main.js"></script>
+<script src="../../common/js/upanishad.js"></script>
+<script src="../../common/js/formguard.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Self-Knowledge — Study Notebook</title>
+<link rel="stylesheet" href="../common/css/styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root{
+    --bg:#f4efe6;
+    --paper:#fffdf8;
+    --paper-2:#faf4e9;
+    --ink:#2e2419;
+    --muted:#66584a;
+    --accent:#b8874f;
+    --accent-2:#8c6330;
+    --line:#e2d3bb;
+    --shadow:0 12px 30px rgba(0,0,0,.06);
+    --drawer:#f1e6d4;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    color:var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    background:
+      radial-gradient(circle at top left, rgba(184,135,79,.08), transparent 30%),
+      linear-gradient(180deg, #efe5d4 0%, var(--bg) 18%, #f8f5ee 100%);
+    line-height:1.65;
+  }
+
+  .topbar{
+    position:sticky;
+    top:0;
+    z-index:30;
+    background:linear-gradient(180deg,#f5e8cf 0%, #f7f2e8 100%);
+    border-bottom:1px solid var(--line);
+    box-shadow:0 2px 14px rgba(0,0,0,.03);
+  }
+
+  .topbar-inner{
+    max-width:1200px;
+    margin:0 auto;
+    padding:14px 18px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+
+  .menu-btn{
+    border:1px solid #ccb28b;
+    background:#f7ebd8;
+    color:#6b4b21;
+    border-radius:12px;
+    padding:10px 14px;
+    cursor:pointer;
+    font-size:1rem;
+  }
+
+  .titlebox{
+    min-width:0;
+  }
+
+  .badge{
+    display:inline-block;
+    background:#efe2c8;
+    border:1px solid #d9c39a;
+    color:#6a4921;
+    border-radius:999px;
+    padding:4px 10px;
+    font-size:.8rem;
+    margin-bottom:6px;
+  }
+
+  h1,h2,h3{
+    margin:0 0 10px;
+    font-family: Palatino, Georgia, serif;
+    line-height:1.2;
+  }
+
+  h1{font-size:1.6rem}
+  h2{font-size:1.35rem;color:#6b4b21}
+  h3{font-size:1.05rem;color:#8a612c}
+
+  .layout{
+    max-width:1200px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns: 1fr;
+    gap:18px;
+    padding:18px;
+  }
+
+  aside.drawer{
+    position:fixed;
+    inset:0 auto 0 0;
+    width:min(330px, 88vw);
+    background:linear-gradient(180deg, #f3e7d1 0%, var(--drawer) 100%);
+    border-right:1px solid var(--line);
+    box-shadow:var(--shadow);
+    transform:translateX(-105%);
+    transition:transform .25s ease;
+    z-index:40;
+    overflow:auto;
+    padding:18px 16px 24px;
+  }
+
+  aside.drawer.open{transform:translateX(0)}
+  .drawer h2{font-size:1.2rem}
+  .drawer .close{
+    border:1px solid #ccb28b;
+    background:#fff8ee;
+    border-radius:10px;
+    padding:8px 10px;
+    cursor:pointer;
+    float:right;
+    margin-top:-4px;
+  }
+
+  .drawer nav a{
+    display:block;
+    padding:9px 10px;
+    margin:6px 0;
+    text-decoration:none;
+    color:#5f421c;
+    background:#fff7ea;
+    border:1px solid #dfc8a2;
+    border-radius:10px;
+  }
+
+  .overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(35,26,16,.28);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s ease;
+    z-index:35;
+  }
+
+  .overlay.show{
+    opacity:1;
+    pointer-events:auto;
+  }
+
+  .content{
+    min-width:0;
+  }
+
+  .sheet{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:18px;
+    box-shadow:var(--shadow);
+    padding:18px 18px 10px;
+    margin-bottom:18px;
+  }
+
+  .intro{
+    background:linear-gradient(180deg, #fffaf1 0%, #faf4e9 100%);
+  }
+
+  .muted{color:var(--muted)}
+  .section-note{font-size:.96rem;color:var(--muted);margin-top:6px}
+
+  .pill-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:12px;
+  }
+  .pill-row a{
+    text-decoration:none;
+    color:#5f421c;
+    background:#f3e7d1;
+    border:1px solid #dcc49e;
+    padding:6px 10px;
+    border-radius:999px;
+    font-size:.92rem;
+  }
+
+  .two-col{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+
+  @media (min-width: 980px){
+    .layout{
+      grid-template-columns: 1fr;
+      padding:22px;
+    }
+    .content{
+      margin-left:0;
+    }
+    h1{font-size:2rem}
+    .two-col{grid-template-columns:1fr 1fr}
+  }
+
+  details.chapter{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:18px;
+    box-shadow:var(--shadow);
+    margin:14px 0;
+    overflow:hidden;
+  }
+
+  details.chapter > summary{
+    list-style:none;
+    cursor:pointer;
+    padding:18px 18px 16px;
+    background:linear-gradient(180deg,#fffaf2 0%, #f9f2e6 100%);
+    border-bottom:1px solid transparent;
+  }
+
+  details.chapter > summary::-webkit-details-marker{display:none}
+
+  details.chapter[open] > summary{
+    border-bottom:1px solid var(--line);
+  }
+
+  .chapter-head{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    gap:10px;
+  }
+
+  .chap-no{
+    font-size:.82rem;
+    background:#efe2c8;
+    border:1px solid #d9c39a;
+    color:#6a4921;
+    border-radius:999px;
+    padding:3px 10px;
+  }
+
+  .chapter-body{
+    padding:16px 18px 18px;
+    background:var(--paper);
+  }
+
+  .topic{
+    margin-top:12px;
+    padding-top:12px;
+    border-top:1px dashed var(--line);
+  }
+
+  ul, ol{
+    margin:8px 0 0 18px;
+    padding:0;
+  }
+
+  li{margin:5px 0}
+
+  .subtle{
+    font-size:.94rem;
+    color:var(--muted);
+  }
+
+  .notebook-lines{
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.65), rgba(255,255,255,.65)),
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 26px,
+        rgba(184,135,79,.08) 27px,
+        rgba(184,135,79,.08) 27px
+      );
+    border-left:4px solid rgba(184,135,79,.35);
+  }
+</style>
+  <link rel="stylesheet" href="../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+<body><!-- ── Announcement Bar ─────────────────────────────── -->
+<div class="announcement-bar" id="announcementBar">
+  <span>&#x1F514; Online Vedanta Classes Now Enrolling &mdash;
+    <a href="#" onclick="openModal(); return false;">Know More &rarr;</a>
+  </span>
+  <button class="announcement-close" onclick="closeAnnouncement()" aria-label="Close announcement">&#x2715;</button>
+</div>
+
+<!-- ── Header ──────────────────────────────────────── -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="../research.html" class="nav-link active" data-nav="research">Research</a>
+      <a href="../activity.html" class="nav-link" data-nav="activity">Activity</a>
+      <a href="../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Breathing room below the sticky header before page content begins -->
+<div class="header-spacer" aria-hidden="true"></div>
+
+<div class="page-subnav">
+  <div class="container page-subnav-inner">
+    <span class="page-subnav-crumb"><a href="../research.html">Research</a> / <span>Self-Knowledge</span></span>
+  </div>
+</div>
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="drawer">
+  <button class="close" id="closeBtn">Close</button>
+  <h2>Study Notebook</h2>
+  <p class="subtle">Navigate by chapter.</p>
+  <nav>
+    <a href="#one-liners">One-line summaries</a>
+    <a href="#ch1">Chapter 1 — Universe</a>
+    <a href="#ch2">Chapter 2 — Hinduism</a>
+    <a href="#ch3">Chapter 3 — Guru and Disciple</a>
+    <a href="#ch4">Chapter 4 — God and Avatara</a>
+    <a href="#ch5">Chapter 5 — Bhakti Yoga</a>
+    <a href="#ch6">Chapter 6 — How to Develop Bhakti</a>
+    <a href="#ch7">Chapter 7 — Japa Yoga</a>
+    <a href="#ch8">Chapter 8 — Karma Yoga</a>
+    <a href="#ch9">Chapter 9 — Maya</a>
+    <a href="#ch10">Chapter 10 — Brahma Vidya</a>
+    <a href="#ch11">Chapter 11 — Vedanta</a>
+    <a href="#ch12">Chapter 12 — Jnana Yoga</a>
+    <a href="#ch13">Chapter 13 — Jivanmukta</a>
+  </nav>
+</aside>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="menu-btn" id="menuBtn">☰ Chapters</button>
+    <div class="titlebox">
+      <span class="badge">Light traditional study notebook</span>
+      <h1>Self-Knowledge — Swami Sivananda</h1>
+      <div class="muted">Collapsible chapter canvas with a side navigation drawer.</div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <div class="content">
+
+    <section class="sheet intro notebook-lines" id="one-liners">
+      <h2>One-line chapter summary</h2>
+      <ol>
+        <li><strong>Universe</strong> — The cosmos is a manifestation of Brahman, and self-knowledge resolves the riddle of creation.</li>
+        <li><strong>Hinduism</strong> — True Hinduism is universal, tolerant, and rooted in practical realization rather than sectarian identity.</li>
+        <li><strong>Guru and Disciple</strong> — Liberation requires a humble, disciplined student guided by a realized teacher.</li>
+        <li><strong>God and Avatara</strong> — God is both personal and impersonal, and avatarhood is divine compassion made active.</li>
+        <li><strong>Bhakti Yoga</strong> — Devotion matures into love that sees God in all and surrenders ego completely.</li>
+        <li><strong>How to Develop Bhakti</strong> — Faith, prayer, sankirtan, charity, and satsanga steadily deepen devotion.</li>
+        <li><strong>Japa Yoga</strong> — Repetition of the divine name is a simple but powerful way to transform consciousness.</li>
+        <li><strong>Karma Yoga</strong> — Work becomes liberating when done without attachment and with offering-mindedness.</li>
+        <li><strong>Maya</strong> — Bondage arises from ignorance, ego, and the power of appearance that veils reality.</li>
+        <li><strong>Brahma Vidya</strong> — Knowledge of the Self begins by distinguishing the real from body, mind, and waking experience.</li>
+        <li><strong>Vedanta</strong> — Vedanta is the vision of oneness, supported by practice, contemplation, and meditation.</li>
+        <li><strong>Jnana Yoga</strong> — Inquiry into Brahman dissolves confusion, revealing the timeless Self.</li>
+        <li><strong>Jivanmukta</strong> — The liberated sage is inwardly free, even while moving through ordinary life.</li>
+      </ol>
+    </section>
+
+    <section class="sheet">
+      <h2>Reading flow</h2>
+      <div class="two-col">
+        <div>
+          <p>The book moves from cosmology to practice, then from practice to realization. First it explains the universe, religion, and the guru; then it builds devotion, discipline, and self-inquiry. After that it sharpens the philosophical framework through Maya, Brahma Vidya, and Vedanta, and finally ends with the liberated state of the Jivanmukta.</p>
+        </div>
+        <div>
+          <p>Use the drawer to jump around, and open only one chapter at a time if you want a clean notebook feel. The collapsible format keeps the page compact while preserving the full study path.</p>
+        </div>
+      </div>
+    </section>
+
+    <details class="chapter" id="ch1">
+      <summary>
+        <div class="chapter-head"><span class="chap-no">Chapter 1</span><h2>Universe</h2></div>
+        <div class="subtle">Creation, evolution, rebirth, death, and moksha.</div>
+      </summary>
+      <div class="chapter-body notebook-lines">
+        <p>Creation, evolution, rebirth, death, and moksha show that the world rests in Brahman and must be understood through discrimination.</p>
+        <div class="topic">
+          <h3>Thought-flow</h3>
+          <ul>
+            <li>Creation and evolution arise from Brahman, not from nothing.</li>
+            <li>The world is a dependent appearance, like a rope mistaken for a snake.</li>
+            <li>Rebirth, death, and moksha are understood through the relation of cause and effect.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <details class="chapter" id="ch2">
+      <summary>
+        <div class="chapter-head"><span class="chap-no">Chapter 2</span><h2>Hinduism</h2></div>
+        <div class="subtle">Universal religion, practical spirituality, and the glory of India.</div>
+      </summary>
+      <div class="chapter-body notebook-lines">
+        <p>Hinduism is presented as an all-embracing, universal path rooted in Sanatana Dharma, tolerance, and practical spirituality.</p>
+        <div class="topic">
+          <h3>Thought-flow</h3>
+          <ul>
+            <li>Hinduism is defined broadly as Sanatana Dharma and a universal spiritual way.</li>
+            <li>True religion is practical realization, tolerance, and love for all beings.</li>
+            <li>India is portrayed as a spiritual land oriented to inner conquest.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <details class="chapter" id="ch3">
+      <summary>
+        <div class="chapter-head"><span class="chap-no">Chapter 3</span><h2>Guru and Disciple</h2></div>
+        <div class="subtle">Necessity of guidance, qualifications, and karma theory.</div>
+      </summary>
+      <div class="chapter-body notebook-lines">
+        <p>The seeker needs a qualified guru, inner discipline, and strong qualifications such as dispassion, humility, and sustained aspiration.</p>
+        <div class="topic">
+          <h3>Thought-flow</h3>
+          <ul>
+            <li>A guru is needed because guidance is essential on the spiritual path.</li>
+            <li>The disciple must cultivate qualifications before receiving deep instruction.</li>
+            <li>Karma theory is used to distinguish Sanchita, Prarabdha, and Agami.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <details class="chapter" id="ch4">
+      <summary>
+        <div class="chapter-head"><span class="chap-no">Chapter 4</span><h2>God and Avatara</h2></div>
+        <div class="subtle">Saguna and Nirguna Brahman, grace, worship, and descent.</div>
+      </summary>
+      <div class="chapter-body notebook-lines">
+        <p>God is explained in Saguna and Nirguna terms, with grace, worship, and avatarhood serving the descent of divine help.</p>
+        <div class="topic">
+          <h3>Thought-flow</h3>
+          <ul>
+            <li>God is described both as personal form and formless reality.</li>
+            <li>Grace, devotion, idol worship, and mental worship are all vehicles of ascent.</li>
+            <li>Avatara descends to restore dharma and uplift seekers.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <details class="chapter" id="ch5">
+      <summary>
+        <div class="chapter-head"><span class="chap-no">Chapter 5</span><h2>Bhakti Yoga</h2></div>
+        <div class="subtle">Love, devotion, cosmic feeling, and para bhakti.</div>
+      </summary>
+      <div class="chapter-body notebook-lines">
+        <p>Devotion is refined from emotion into cosmic love, faith, surrender, and the transformation of the heart.</p>
+        <div class="topic">
+          <h3>Thought-flow</h3>
+          <ul>
+            <li>Bhakti is defined as love that steadily purifies the heart.</li>
+            <li>Bhakti develops through stages, from devotion with form to para bhakti.</li>
+            <li>Cosmic love is the mature form of devotion.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <details class="chapter" id="ch6">
+      <summary>
+        <div class="chapter-head"><span class="chap-no">Chapter 6</span><h2>How to Develop Bhakti</h2></div>
+        <div class="subtle">Prayer, sankirtan, charity, satsanga, and surrender.</div>
+      </summary>
+      <div class="chapter-body notebook-lines">
+        <p>Bhakti grows through prayer, sankirtan, charity, satsanga, faith, and surrender in daily life.</p>
+        <div class="topic">
+          <h3>Thought-flow</h3>
+          <ul>
+            <li>Bhakti is strengthened by regular spiritual habits and attitudes.</li>
+            <li>Prayer, namaskara, sankirtan, charity, satsanga, and surrender are emphasized.</li>
+            <li>The chapter turns devotion into a lived discipline.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <details class="chapter" id="ch7">
+      <summary>
+        <div class="chapter-head"><span class="chap-no">Chapter 7</span><h2>Japa Yoga</h2></div>
+        <div class="subtle">Easy sadhana, mantra repetition, and bhava.</div>
+      </summary>
+      <div class="chapter-body notebook-lines">
+        <p>Japa is the easy, steady sadhana that purifies the mind through repetition, attention, and feeling.</p>
+        <div class="topic">
+          <h3>Thought-flow</h3>
+          <ul>
+            <li>Japa is presented as accessible to all and easy to begin.</li>
+            <li>Mantras, ajapa, and likhita japa support repeated remembrance.</li>
+            <li>The key is continuity with bhava, not mechanical repetition.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <details class="chapter" id="ch8">
+      <summary>
+        <div class="chapter-head"><span class="chap-no">Chapter 8</span><h2>Karma Yoga</h2></div>
+        <div class="subtle">Selfless action, duty, and purification.</div>
+      </summary>
+      <div class="chapter-body notebook-lines">
+        <p>Action becomes spiritual when done selflessly, as duty, without attachment to reward or ego.</p>
+        <div class="topic">
+          <h3>Thought-flow</h3>
+          <ul>
+            <li>Work is not an obstacle when done without selfish desire.</li>
+            <li>Karma Yoga transforms ordinary action into spiritual practice.</li>
+            <li>The aim is purification, not personal gain.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <details class="chapter" id="ch9">
+      <summary>
+        <div class="chapter-head"><span class="chap-no">Chapter 9</span><h2>Maya</h2></div>
+        <div class="subtle">Veiling power, projection, avidya, and ahankara.</div>
+      </summary>
+      <div class="chapter-body notebook-lines">
+        <p>Maya, avidya, and ahankara explain why the One appears as many and why bondage persists.</p>
+        <div class="topic">
+          <h3>Thought-flow</h3>
+          <ul>
+            <li>Maya is the power that veils unity and projects multiplicity.</li>
+            <li>Avidya and ahankara sustain bondage and mistaken identity.</li>
+            <li>Understanding Maya weakens attachment to appearance.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <details class="chapter" id="ch10">
+      <summary>
+        <div class="chapter-head"><span class="chap-no">Chapter 10</span><h2>Brahma Vidya</h2></div>
+        <div class="subtle">Three bodies, three states, and superimposition.</div>
+      </summary>
+      <div class="chapter-body notebook-lines">
+        <p>The three bodies, three states, and superimposition are analyzed to support direct knowledge of the Self.</p>
+        <div class="topic">
+          <h3>Thought-flow</h3>
+          <ul>
+            <li>The three bodies and three states are analyzed to separate Self from non-Self.</li>
+            <li>Brahma Vidya is knowledge through discrimination and direct understanding.</li>
+            <li>Adhyasa, or superimposition, explains the basic error behind bondage.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <details class="chapter" id="ch11">
+      <summary>
+        <div class="chapter-head"><span class="chap-no">Chapter 11</span><h2>Vedanta</h2></div>
+        <div class="subtle">Oneness, practice, unity in diversity, meditation.</div>
+      </summary>
+      <div class="chapter-body notebook-lines">
+        <p>Vedanta teaches unity, practice, meditation, and the philosophical vision that underlies liberation.</p>
+        <div class="topic">
+          <h3>Thought-flow</h3>
+          <ul>
+            <li>Vedanta is presented as a philosophy of oneness.</li>
+            <li>Its teaching must be practiced in daily life and meditation.</li>
+            <li>Unity in diversity is highlighted as a mature vision.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <details class="chapter" id="ch12">
+      <summary>
+        <div class="chapter-head"><span class="chap-no">Chapter 12</span><h2>Jnana Yoga</h2></div>
+        <div class="subtle">Brahman, inquiry, schools, tattvas, and discipline.</div>
+      </summary>
+      <div class="chapter-body notebook-lines">
+        <p>Jnana Yoga points to Brahman, the nature of reality, the student of wisdom, and the discipline of inquiry.</p>
+        <div class="topic">
+          <h3>Thought-flow</h3>
+          <ul>
+            <li>Jnana Yoga asks what Brahman is and what is truly real.</li>
+            <li>The chapter reviews schools, tattvas, and the needs of aspirants.</li>
+            <li>Knowledge matures through inquiry, reflection, and steadfastness.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <details class="chapter" id="ch13">
+      <summary>
+        <div class="chapter-head"><span class="chap-no">Chapter 13</span><h2>Jivanmukta</h2></div>
+        <div class="subtle">Liberation while living, freedom, and peace.</div>
+      </summary>
+      <div class="chapter-body notebook-lines">
+        <p>The liberated one lives free while still embodied, established in knowledge, peace, and inner freedom.</p>
+        <div class="topic">
+          <h3>Thought-flow</h3>
+          <ul>
+            <li>A jivanmukta is liberated while still living in the body.</li>
+            <li>Freedom is inward, rooted in knowledge and detachment.</li>
+            <li>The sage lives in peace, beyond bondage and fear.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+  </div>
+</div>
+
+<script>
+  const drawer = document.getElementById('drawer');
+  const overlay = document.getElementById('overlay');
+  const menuBtn = document.getElementById('menuBtn');
+  const closeBtn = document.getElementById('closeBtn');
+
+  function openDrawer(){
+    drawer.classList.add('open');
+    overlay.classList.add('show');
+  }
+  function closeDrawer(){
+    drawer.classList.remove('open');
+    overlay.classList.remove('show');
+  }
+  menuBtn.addEventListener('click', openDrawer);
+  closeBtn.addEventListener('click', closeDrawer);
+  overlay.addEventListener('click', closeDrawer);
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
+</script><!-- ── Footer ───────────────────────────────────────── -->
+<footer class="footer" id="contact" aria-label="Site footer">
+  <div class="container">
+
+    <!-- Contact Form -->
+    <div class="footer-form-section fade-up">
+      <h3>Get in Touch</h3>
+      <p>
+        Interested in classes, speaking engagements,
+        or just want to connect? Would love to hear from you.
+      </p>
+
+      <form
+        class="contact-form"
+        id="footerContactForm"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+        method="POST"
+        target="hidden_iframe_footer"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="footerName">Name</label>
+          <input type="text" id="footerName" name="entry.1359782157" class="form-input" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMobile">Mobile</label>
+          <input type="tel" id="footerMobile" name="entry.868180908" class="form-input" placeholder="+91 00000 00000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerEmail">Email</label>
+          <input type="email" id="footerEmail" name="entry.1850310232" class="form-input" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMessage">Message</label>
+          <textarea id="footerMessage" name="entry.1412291420" class="form-input" placeholder="Write your message" rows="2" style="resize:vertical;padding-top:12px;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="sr-only" for="footerSubmit">Submit</label>
+          <button type="submit" id="footerSubmit" class="btn btn-accent" style="height:44px;border-radius:8px;white-space:nowrap;">Send Message</button>
+        </div>
+      </form>
+
+      <iframe name="hidden_iframe_footer" style="display:none;"></iframe>
+
+      <div id="footerSuccessMessage" style="display:none;margin-top:16px;">
+        <div style="background:#ecfdf3;color:#027a48;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;">
+          &#10003; Thank you! Your message has been submitted successfully.
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Grid -->
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" aria-label="Vedanta Study">
+          <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+        </a>
+        <p>
+          Bringing the timeless wisdom of Vedanta to modern life. Explore ancient philosophy
+          through writings, lectures, and interactive online classes.
+        </p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="mailto:info.vedanta.study@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../blog.html">Blogs</a></li>
+          <li><a href="../research.html">Research</a></li>
+          <li><a href="../activity.html">Activity</a></li>
+          <li><a href="../about.html">About Sekharendu</a></li>
+          <li><a href="../index.html#classes" onclick="openModal(); return false;">Online Classes</a></li>
+          <li><a href="#" onclick="openLoginModal(); return false;">Login</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
+          <li><a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer">Instagram Reels</a></li>
+          <li><a href="https://vedantaworld.org" target="_blank" rel="noopener noreferrer">Vedanta World</a></li>
+          <li><a href="mailto:info.vedanta.study@gmail.com">info.vedanta.study@gmail.com</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div style="display:flex;gap:20px;">
+        <a href="../privacy.html">Privacy Policy</a>
+          <a href="../cookies.html">Cookie Policy</a>
+        <a href="../terms.html">Terms of Use</a><a href="../sitemap.html">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Modal: Online Class Enquiry ──────────────── -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div class="modal-badge">Online Classes</div>
+    <h3 id="modalTitle">Know More About Classes</h3>
+    <p>Fill in your details and we&rsquo;ll reach out with class schedule, fees, and more.</p>
+
+    <form
+      class="modal-form"
+      id="enquiryForm"
+      action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+      method="POST"
+      target="hidden_iframe"
+    >
+      <input type="text" name="entry.1359782157" placeholder="Your Full Name *" required autocomplete="name">
+      <input type="email" name="entry.1850310232" placeholder="Email Address *" required autocomplete="email">
+      <input type="tel" name="entry.868180908" placeholder="Phone Number *" required autocomplete="tel">
+      <select name="entry.318502905" required aria-label="How did you come to know about us?">
+        <option value="" disabled selected>How did you come to know about us?</option>
+        <option value="Google Ads / Search">Google Ads / Search</option>
+        <option value="Social Media">Social Media</option>
+        <option value="Word-of-mouth">Word-of-mouth</option>
+      </select>
+      <button type="submit" class="btn btn-accent">Submit Enquiry</button>
+    </form>
+
+    <iframe name="hidden_iframe" style="display:none;"></iframe>
+
+    <div class="modal-success" id="successMessage" style="display:none;">
+      <div class="modal-success-icon">&#10003;</div>
+      <h4>Thank you!</h4>
+      <p>We&rsquo;ve received your enquiry and will get back to you within 24 hours.</p>
+    </div>
+  </div>
+</div>
+<script src="../common/js/cookieconsent.umd.js"></script>
+<script src="../common/js/cookieconsent-init.js"></script>
+<script src="../common/js/main.js"></script>
+<script src="../common/js/formguard.js" defer></script>
+</body>
+</html>

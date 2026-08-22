@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../../common/css/styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vairāgya Prakaraṇa — On Dispassion | Yogavāsiṣṭha Study Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:           #FAF8F5;
+  --bg-surface:   #F0EDE7;
+  --bg-card:      #FFFFFF;
+  --border:       #E0D9D0;
+  --border-light: #EDE8E2;
+  --text:         #1C1C1C;
+  --text-muted:   #6B6560;
+  --text-light:   #9B9590;
+  --accent:       #B5621D;
+  --accent-dark:  #8F4A10;
+  --accent-light: #FDF0E3;
+  --accent-mid:   #E8923A;
+  --white:        #FFFFFF;
+
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+
+  --radius-sm: 4px;
+  --radius:    8px;
+  --radius-lg: 16px;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow:    0 4px 16px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+
+  --transition: 0.25s ease;
+  --container: 800px;
+}
+*, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+html { scroll-behavior: smooth; font-size:16px; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration:none; }
+.container { width:100%; max-width: var(--container); margin:0 auto; padding:0 24px; }
+h1,h2,h3,h4 { font-family: var(--font-heading); font-weight:500; line-height:1.25; }
+
+.hero {
+  text-align:center;
+  padding: 88px 24px 56px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--accent-light) 0%, var(--bg) 78%);
+}
+.hero-label {
+  display:inline-block;
+  font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.14em;
+  color:var(--accent); background:var(--white); border:1px solid var(--border);
+  padding:5px 14px; border-radius:100px; margin-bottom:22px;
+}
+.hero h1 { font-size:clamp(2.1rem, 5.5vw, 3.4rem); color:var(--text); margin-bottom:8px; }
+.hero .sanskrit { font-family:var(--font-heading); font-style:italic; color:var(--accent-dark); font-size:clamp(1.1rem,2.6vw,1.4rem); margin-bottom:20px; }
+.hero p.lede { max-width:540px; margin:0 auto; color:var(--text-muted); font-size:1rem; }
+
+nav.toc {
+  position:sticky; top:0; z-index:30;
+  background:rgba(250,248,245,0.95);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);
+}
+nav.toc .container { display:flex; gap:6px; overflow-x:auto; padding-top:10px; padding-bottom:10px; }
+nav.toc a {
+  flex-shrink:0;
+  font-size:0.78rem; font-weight:500; color:var(--text-muted);
+  padding:7px 13px; border-radius:100px; white-space:nowrap; transition:var(--transition);
+  border:1px solid transparent;
+}
+nav.toc a:hover { background:var(--bg-surface); color:var(--text); }
+nav.toc a.active { background:var(--text); color:var(--white); }
+
+.section { padding:56px 0; }
+.section-label {
+  font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.14em;
+  color:var(--accent); display:block; margin-bottom:8px;
+}
+.section-title { font-size:clamp(1.4rem,3vw,1.9rem); margin-bottom:12px; }
+.section-desc { color:var(--text-muted); max-width:600px; font-size:0.98rem; }
+
+.accordion { margin-top:32px; display:flex; flex-direction:column; gap:12px; }
+.acc-item {
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  overflow:hidden;
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+.acc-item.open { box-shadow:var(--shadow); border-color:var(--accent-mid); }
+.acc-header {
+  width:100%;
+  display:flex; align-items:center; gap:14px;
+  padding:20px 22px;
+  cursor:pointer;
+  background:none; border:none; text-align:left;
+  font-family:var(--font-body);
+}
+.acc-ref {
+  font-size:0.72rem; font-weight:600; letter-spacing:0.04em;
+  color:var(--accent-dark); background:var(--accent-light);
+  padding:4px 10px; border-radius:100px; flex-shrink:0; white-space:nowrap;
+}
+.acc-title-wrap { flex:1; min-width:0; }
+.acc-title { font-family:var(--font-heading); font-size:1.15rem; color:var(--text); font-weight:600; }
+.acc-title .san { font-style:italic; font-weight:400; color:var(--text-light); font-size:0.85em; }
+.acc-sub { font-size:0.82rem; color:var(--text-muted); margin-top:2px; }
+.acc-chevron {
+  flex-shrink:0; width:20px; height:20px; color:var(--text-light);
+  transition:transform var(--transition);
+}
+.acc-item.open .acc-chevron { transform:rotate(180deg); color:var(--accent); }
+
+.acc-panel { max-height:0; overflow:hidden; transition:max-height 0.4s ease; }
+.acc-item.open .acc-panel { max-height:7000px; }
+.acc-body { padding:0 22px 26px; border-top:1px solid var(--border-light); }
+.acc-body-inner { padding-top:18px; }
+.acc-body p { color:var(--text-muted); margin-bottom:14px; font-size:0.98rem; }
+.acc-body p strong { color:var(--text); font-weight:600; }
+.acc-body p em { color:var(--accent-dark); font-style:italic; }
+
+.acc-body h4 {
+  font-family:var(--font-body); font-size:0.72rem; font-weight:700; text-transform:uppercase;
+  letter-spacing:0.1em; color:var(--accent); margin:20px 0 8px;
+}
+.acc-body h4:first-child { margin-top:0; }
+
+blockquote {
+  margin:16px 0; padding:14px 18px;
+  background:var(--accent-light);
+  border-left:3px solid var(--accent);
+  border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+}
+blockquote p { font-family:var(--font-heading); font-style:italic; font-size:1.02rem; color:var(--text); margin-bottom:6px !important; }
+blockquote cite { font-size:0.75rem; font-style:normal; color:var(--accent-dark); font-weight:600; }
+
+.gloss-row { display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; }
+.gloss { font-size:0.72rem; color:var(--text-muted); border:1px solid var(--border); background:var(--bg-surface); padding:4px 11px; border-radius:100px; }
+
+table.concept-index { width:100%; border-collapse:collapse; margin-top:22px; font-size:0.92rem; }
+table.concept-index th {
+  text-align:left; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.08em;
+  color:var(--accent); border-bottom:2px solid var(--border); padding:8px 10px 10px;
+}
+table.concept-index td { padding:13px 10px; border-bottom:1px solid var(--border-light); color:var(--text-muted); vertical-align:top; }
+table.concept-index td.term { color:var(--text); font-weight:600; font-family:var(--font-heading); }
+table.concept-index td.ref { font-size:0.78rem; color:var(--accent-dark); white-space:nowrap; font-weight:600; }
+table.concept-index tr:hover td { background:var(--bg-surface); }
+
+footer { border-top:1px solid var(--border); padding:48px 0 90px; }
+footer h3 { font-size:1.1rem; margin-bottom:14px; color:var(--text); }
+.roadmap { list-style:none; padding:0; margin:0 0 22px; display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+.roadmap li { font-size:0.82rem; padding:9px 12px; border:1px solid var(--border); border-radius:var(--radius-sm); color:var(--text-light); background:var(--bg-card); }
+.roadmap li.done { border-color:var(--accent-mid); color:var(--accent-dark); font-weight:500; }
+.roadmap li.done::before { content:"✓ "; color:var(--accent); }
+footer .note { font-size:0.85rem; color:var(--text-muted); max-width:620px; line-height:1.65; }
+
+@media (max-width:600px){
+  .hero{padding:64px 20px 42px;}
+  .roadmap{grid-template-columns:1fr;}
+  .acc-header{padding:16px 16px;}
+  .acc-body{padding:0 16px 20px;}
+}
+</style>
+  <link rel="stylesheet" href="../../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+<body><!-- ── Announcement Bar ─────────────────────────────── -->
+<div class="announcement-bar" id="announcementBar">
+  <span>&#x1F514; Online Vedanta Classes Now Enrolling &mdash;
+    <a href="#" onclick="openModal(); return false;">Know More &rarr;</a>
+  </span>
+  <button class="announcement-close" onclick="closeAnnouncement()" aria-label="Close announcement">&#x2715;</button>
+</div>
+
+<!-- ── Header ──────────────────────────────────────── -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="../../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="../../research.html" class="nav-link active" data-nav="research">Research</a>
+      <a href="../../activity.html" class="nav-link" data-nav="activity">Activity</a>
+      <a href="../../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Breathing room below the sticky header before page content begins -->
+<div class="header-spacer" aria-hidden="true"></div>
+
+<div class="page-subnav">
+  <div class="container page-subnav-inner">
+    <span class="page-subnav-crumb"><a href="../../research.html">Research</a> / <a href="1.html">Yogavāsiṣṭha</a> / <span>Part I · Vairāgya</span></span>
+  </div>
+</div>
+<div class="page-subnav" aria-label="Yogavāsiṣṭha parts">
+  <div class="container">
+    <span class="subnav-label">Yogavāsiṣṭha Study Companion</span>
+    <a href="1.html" class="nav-link active">Part I &middot; Vairāgya</a>
+    <a href="2.html" class="nav-link">Part II &middot; Mumukṣu</a>
+    <a href="3.html" class="nav-link">Part III &middot; Utpatti</a>
+    <a href="4.html" class="nav-link">Part IV &middot; Sthiti</a>
+    <a href="5.html" class="nav-link">Part V &middot; Upaśama</a>
+    <a href="6.1.html" class="nav-link">Part VI.1 &middot; Nirvāṇa I</a>
+    <a href="6.2.html" class="nav-link">Part VI.2 &middot; Nirvāṇa II</a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="container">
+    <span class="hero-label">Yogavāsiṣṭha Study Companion · Part 1 of 6</span>
+    <h1>On Dispassion</h1>
+    <div class="sanskrit">Vairāgya Prakaraṇa</div>
+    <p class="lede">Chapters I:1 – I:33 (1,500 of the scripture's 32,000 couplets). Vālmīki's frame narrative, and Rāma's discourse of dispassion before the assembled court of Ayodhyā — the opening gate of the entire scripture.</p>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="container" id="navlinks">
+    <a href="#t1" data-target="t1">Frame of transmission</a>
+    <a href="#t2" data-target="t2">Rāma's withdrawal</a>
+    <a href="#t3" data-target="t3">Wealth &amp; life-span</a>
+    <a href="#t4" data-target="t4">Egotism &amp; the mind</a>
+    <a href="#t5" data-target="t5">Craving</a>
+    <a href="#t6" data-target="t6">The body</a>
+    <a href="#t7" data-target="t7">Stages of life</a>
+    <a href="#t8" data-target="t8">Time &amp; fate</a>
+    <a href="#t9" data-target="t9">Heroism redefined</a>
+    <a href="#t10" data-target="t10">Rāma's plea</a>
+    <a href="#t11" data-target="t11">The assembly's response</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  <div class="section" style="padding-bottom:0;">
+    <span class="section-label">Reading this Part</span>
+    <h2 class="section-title">Eleven Topics: Why Nothing Ordinary Satisfies</h2>
+    <p class="section-desc">Click a topic to open it — opening one closes the others, and the jump-links above do the same. Part One's shape is simple: a frame establishing why the teaching should be trusted, the court drama around Rāma's withdrawal, then his own sustained discourse working through every object ordinarily mistaken for a source of happiness, one at a time.</p>
+  </div>
+
+  <div class="accordion" id="accordion">
+
+    <!-- ============ TOPIC 1 — FRAME ============ -->
+    <div class="acc-item" id="t1" data-id="t1">
+      <button class="acc-header">
+        <span class="acc-ref">I:1 – 3</span>
+        <span class="acc-title-wrap">
+          <div class="acc-title">The Frame of Transmission</div>
+          <div class="acc-sub">Speakers: Agastya, Vālmīki</div>
+        </span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-body"><div class="acc-body-inner">
+        <p>Before a single teaching is given, the text establishes <em>why</em> it should be trusted and <em>who</em> is fit to receive it. This nested frame — Agastya to Sutīkṣṇa, Vālmīki to Bharadvāja, and finally Vālmīki to the assembled court — is not decoration: the qualification of the listener (adhikārī) and the reliability of the scripture are treated as prerequisites to the teaching itself.</p>
+
+        <h4>I:1 — The Opening Question</h4>
+        <p>Sutīkṣṇa asks Agastya whether liberation is reached through action (karma) or through knowledge (jñāna). Agastya answers that both function together, "as a bird flies with two wings" — neither alone suffices. To establish this, he narrates a legend: the ascetic Kāruṇya's dispassion troubles his father Agniveśya, who tells him the older story of the royal sage Ariṣṭanemi, offered heaven by Indra yet unsatisfied by it, who is sent instead to the sage Vālmīki for the deeper answer. Vālmīki's response is the dialogue between Rāma and Vasiṣṭha — the entire body of the scripture that follows.</p>
+
+        <h4>I:2 — The Qualified Student, and the Scripture's Lineage</h4>
+        <p>Vālmīki defines the fit student (adhikārī) precisely: not one who is wholly ignorant, and not one already enlightened, but one who feels the tension of bondage and the aspiration for freedom. He then traces the scripture's transmission — Vālmīki composed it, taught it to his disciple Bharadvāja, who narrated it to Brahmā; Brahmā, delighted, sent Bharadvāja back to Vālmīki with the charge to complete and disseminate it as a means for all beings to cross saṃsāra. This section also introduces <em>kākatālīya</em> — the crow-and-the-ripened-coconut image for events that appear causally linked but are merely coincident in time, a recurring diagnostic the text uses against naive causal thinking.</p>
+        <blockquote><p>"He is qualified to study this scripture who feels 'I am bound, I should be liberated.'"</p><cite>I:2</cite></blockquote>
+
+        <h4>I:3 — World-Appearance as Confusion; Mokṣa Defined</h4>
+        <p>Vālmīki states what Venkatesananda's own introduction singles out as the essence of the entire scripture: the world-appearance is a superimposed confusion, comparable to the apparent blueness of the sky, which has no substance of its own. He defines mokṣa as the total relinquishing of vāsanā (conditioning), distinguishing <strong>impure vāsanā</strong> — rooted in nescience and ego-sense, the seed of further birth — from <strong>pure vāsanā</strong>, which merely sustains the body of one already liberated-while-living (jīvanmukta) without generating further birth. The narrative then turns to Rāma: his pilgrimage across the country, and his return to Ayodhyā outwardly unchanged in duty but inwardly transformed.</p>
+        <blockquote><p>"This world-appearance is a confusion: even as the blueness of the sky is an optical illusion."</p><cite>I:3 (verse 1.3.2 — flagged by Venkatesananda as the essence of the entire teaching)</cite></blockquote>
+        <div class="gloss-row">
+          <span class="gloss">adhikārī (qualification)</span>
+          <span class="gloss">kākatālīya</span>
+          <span class="gloss">jagat-bhrama (world-appearance)</span>
+          <span class="gloss">vāsanā: pure vs. impure</span>
+          <span class="gloss">jīvanmukti (anticipated)</span>
+        </div>
+      </div></div></div>
+    </div>
+
+    <!-- ============ TOPIC 2 — WITHDRAWAL ============ -->
+    <div class="acc-item" id="t2" data-id="t2">
+      <button class="acc-header">
+        <span class="acc-ref">I:4 – 12</span>
+        <span class="acc-title-wrap">
+          <div class="acc-title">Rāma's Withdrawal</div>
+          <div class="acc-sub">Speakers: Vālmīki (narration), Daśaratha, Viśvāmitra, Vasiṣṭha</div>
+        </span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-body"><div class="acc-body-inner">
+        <p>The court drama that surrounds Rāma's silence. This section matters structurally: it shows dispassion arising <em>correctly</em> — not as depression or dysfunction, but as a lucid response to seeing clearly — and has Viśvāmitra explicitly distinguish the two.</p>
+
+        <h4>I:4–6 — The Visible Change</h4>
+        <p>Rāma returns from pilgrimage and, over time, grows visibly thin and withdrawn. Daśaratha questions him directly; Rāma politely denies anything is wrong and falls silent. Daśaratha turns to Vasiṣṭha, who answers enigmatically that such changes never arise in noble persons without cause — implying that something significant, not pathological, is unfolding in Rāma, though he declines to name it yet.</p>
+
+        <h4>I:7–9 — Viśvāmitra's Request</h4>
+        <p>The sage Viśvāmitra arrives seeking Rāma's help against demons — followers of Khara and Dūṣaṇa — disrupting his rites. Daśaratha refuses, protesting that Rāma is not yet sixteen and untested in war, and offers his own army instead. Viśvāmitra is angered by the refusal of a given word. Vasiṣṭha intervenes, telling the king that reneging on a promise is unworthy of a king's exemplary conduct, and that Rāma will be safe under Viśvāmitra's protection. Daśaratha yields.</p>
+
+        <h4>I:10 — The Chamberlain's Report</h4>
+        <p>Sent to fetch Rāma, an attendant reports his dejection. Daśaratha questions the chamberlain, who gives a detailed, almost clinical account of Rāma's state since the pilgrimage: indifference to bathing, to worship, to jewels, to the palace dancers (whom Rāma now regards "as tormentors"); mechanical performance of ordinary acts; withdrawal into solitude; and repeated murmuring that wealth, adversity, and possessions are all unreal. The chamberlain is careful to note what this state is <em>not</em>: Rāma is "not deluded nor demented, and not enlightened either" — a description poised exactly at the threshold this text is interested in.</p>
+
+        <h4>I:11–12 — Diagnosis: Wisdom, Not Delusion</h4>
+        <p>Viśvāmitra reframes what the household has read as a crisis: Rāma's condition, he says, is "full of wisdom and dispassion" and points toward enlightenment rather than away from it. Rāma is summoned, arrives composed, and — pressed by his father — begins his answer: since the pilgrimage, a persistent line of questioning has taken root in him about what happiness could possibly mean amid objects that are, by nature, always changing.</p>
+        <div class="gloss-row">
+          <span class="gloss">a king's word as dharma</span>
+          <span class="gloss">phenomenology of emerging vairāgya</span>
+          <span class="gloss">distinguished from delusion or depression</span>
+        </div>
+      </div></div></div>
+    </div>
+
+    <!-- ============ TOPIC 3 ============ -->
+    <div class="acc-item" id="t3" data-id="t3">
+      <button class="acc-header">
+        <span class="acc-ref">I:13 – 14</span>
+        <span class="acc-title-wrap">
+          <div class="acc-title">On Wealth (artha) and the Life-Span (āyus)</div>
+          <div class="acc-sub">Speaker: Rāma, before the court of Ayodhyā</div>
+        </span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-body"><div class="acc-body-inner">
+        <p>Rāma's discourse proper begins here — a sustained, topic-by-topic examination of every object ordinarily mistaken for a source of happiness, developed through a barrage of concrete analogies rather than abstract assertion.</p>
+        <p>Wealth is shown to corrupt indiscriminately — available equally to the good and the wicked, and corrosive of compassion once pursued passionately. Rāma runs through a chain of paired images (wealth as night to the lotus of right action, as wind to the lamp of clear insight, as flood to the wave of enmity) to show wealth actively working against every virtue it appears to serve. The life-span receives the same treatment: as fragile as a "water droplet on a leaf," valuable only insofar as it is used for self-knowledge — otherwise merely extending the duration of suffering.</p>
+        <blockquote><p>"Wealth seeks him who has already been chosen by death."</p><cite>I:13</cite></blockquote>
+      </div></div></div>
+    </div>
+
+    <!-- ============ TOPIC 4 ============ -->
+    <div class="acc-item" id="t4" data-id="t4">
+      <button class="acc-header">
+        <span class="acc-ref">I:15 – 16</span>
+        <span class="acc-title-wrap">
+          <div class="acc-title">On Egotism (ahaṃkāra) and the Restless Mind</div>
+          <div class="acc-sub">Speaker: Rāma</div>
+        </span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-body"><div class="acc-body-inner">
+        <p>Rāma names ahaṃkāra as the root generator of suffering — the "I" that suffers — and traces every calamity back to it. He explicitly separates the notion "I am Rāma" from his real nature, resolving to abandon the egotistic identification while noting the difficulty: he feels he is already free of it, yet remains unhappy, which he offers back to Vasiṣṭha as a live problem rather than resolving it himself.</p>
+        <p>The mind, in turn, is described as never reaching satiety no matter how much it acquires — "the sieve can never be filled with water" — restless as a caged lion, and, crucially, identified as the very substrate of the three worlds: <em>when the mind vanishes, the worlds vanish too.</em></p>
+        <blockquote><p>"Giving up the egotistic notion that 'I am Rāma'... I wish to rest in the self."</p><cite>I:15</cite></blockquote>
+        <div class="gloss-row"><span class="gloss">ahaṃkāra as root cause</span><span class="gloss">mind as creator of the three worlds</span></div>
+      </div></div></div>
+    </div>
+
+    <!-- ============ TOPIC 5 ============ -->
+    <div class="acc-item" id="t5" data-id="t5">
+      <button class="acc-header">
+        <span class="acc-ref">I:17</span>
+        <span class="acc-title-wrap">
+          <div class="acc-title">On Craving (tṛṣṇā)</div>
+          <div class="acc-sub">Speaker: Rāma</div>
+        </span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-body"><div class="acc-body-inner">
+        <p>Craving is personified as a goblin and, later, as an aged actress who cannot perform well yet refuses to leave the stage — an image of compulsive repetition without payoff. Rāma catalogs how craving inverts his own qualities: it turns a hero into a coward, sight into blindness, joy into misery. It is directionless, driving him one way and then another "like a mad horse," and — significantly — it is said to arise from the very emptiness of the mind, so that even momentary flashes of wisdom are immediately overtaken by fresh delusion.</p>
+      </div></div></div>
+    </div>
+
+    <!-- ============ TOPIC 6 ============ -->
+    <div class="acc-item" id="t6" data-id="t6">
+      <button class="acc-header">
+        <span class="acc-ref">I:18</span>
+        <span class="acc-title-wrap">
+          <div class="acc-title">On the Body (deha) <span class="san">— the tree allegory</span></div>
+          <div class="acc-sub">Speaker: Rāma</div>
+        </span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-body"><div class="acc-body-inner">
+        <p>One of the text's most sustained extended metaphors: the body as a tree growing in the forest of saṃsāra. Its parts are systematically re-described — the restless mind as a monkey playing on it, worries as crickets living in it, craving as a venomous serpent it shelters, anger as a crow perched on it, laughter as its flowers, egotism as a vulture seated on it, desire as a traveler resting in its shade. The point of the extended figure is cumulative: nothing about the body, examined part by part, offers grounds for the ordinary sense of "mine."</p>
+        <blockquote><p>"It is but a boat given to one for crossing this ocean of birth-and-death; one should not regard it as one's self."</p><cite>I:18</cite></blockquote>
+      </div></div></div>
+    </div>
+
+    <!-- ============ TOPIC 7 ============ -->
+    <div class="acc-item" id="t7" data-id="t7">
+      <button class="acc-header">
+        <span class="acc-ref">I:19 – 22</span>
+        <span class="acc-title-wrap">
+          <div class="acc-title">The Stages of Life <span class="san">— childhood, youth, old age</span></div>
+          <div class="acc-sub">Speaker: Rāma</div>
+        </span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-body"><div class="acc-body-inner">
+        <h4>I:19 — Childhood (bālya)</h4>
+        <p>Rāma dismantles the common idealization of childhood as an inherently happy state: helplessness, dependency on others' moods, an easily wounded and easily confused mind, and total exposure to external control are its true marks. He compares the child's hidden capacity for fault and neurosis to an owl asleep in a hollow by day — present but unseen — and notes that the parental habit of pacifying a crying child with impossible promises ("I shall give you the moon for a toy") is precisely how desire for the world is first implanted.</p>
+
+        <h4>I:20–22 (part) — Youth (yauvana) and Sexual Attraction</h4>
+        <p>Youth is described as the period in which wisdom is most easily lost, ruled by a "goblin known as lust." The attraction to physical beauty is examined directly: what is prized in the beloved's body is only flesh, blood, bone, and skin, arranged temporarily — soon to be aged, then consumed by fire or decay. Rāma's point is not aversion for its own sake but a structural observation: this very attraction is what perpetuates saṃsāra, so much so that were the attraction itself to cease, the birth-death cycle it drives would cease with it.</p>
+
+        <h4>I:21–22 (part) — Old Age (jarā)</h4>
+        <p>Old age is shown arriving precisely when desires themselves have not diminished even though the capacity to satisfy them has — the old man begins asking "Who am I? What should I do?" only once it is too late to redirect a life. Senility is likened to a flood cutting the roots of trees at a riverbank, and to a royal attendant who walks ahead of the king, Death, announcing his arrival.</p>
+      </div></div></div>
+    </div>
+
+    <!-- ============ TOPIC 8 ============ -->
+    <div class="acc-item" id="t8" data-id="t8">
+      <button class="acc-header">
+        <span class="acc-ref">I:23 – 26</span>
+        <span class="acc-title-wrap">
+          <div class="acc-title">Time and Fate <span class="san">— Kāla, Kṛtānta, Niyati</span></div>
+          <div class="acc-sub">Speaker: Rāma</div>
+        </span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-body"><div class="acc-body-inner">
+        <h4>I:23–24 — On Time (Kāla)</h4>
+        <p>A sustained meditation on Time as the true universal agent behind Rudra (dissolution), Brahmā (creation), Indra (governance), and Kubera (wealth) — Time is what appears <em>as</em> them, using the sun and moon as a child's plaything. Time itself is said to be inexhaustible: however it is divided or analyzed, it survives indestructible, neither wearied by endless creation nor destroyed along with what it destroys. Even the "mighty Time," the text notes, is ultimately established in Brahman — a first indication, this early in the text, that even the most totalizing cosmic principle is not the final ground.</p>
+        <blockquote><p>"Just as even the great and mighty mountain is rooted on earth, this mighty Time is also established in the absolute being (Brahman)."</p><cite>I:24</cite></blockquote>
+
+        <h4>I:25–26 — Kṛtānta and Niyati (Fate / the Fruit of Action)</h4>
+        <p>A further refinement distinguishes Kṛtānta — "the end of action," the inevitable ripening of deeds — paired allegorically with Niyati (the fixed law of nature) as his consort; together they are described as tirelessly apportioning the fruit of every action to every being. Rāma extends this into a broader indictment of the age: senses as one's own enemies, ego governing intelligence rather than the reverse, weak wisdom, scarce good company. This is less a complaint than a diagnostic list — a survey of exactly the conditions vairāgya must be strong enough to see through.</p>
+        <div class="gloss-row">
+          <span class="gloss">kāla established in Brahman</span>
+          <span class="gloss">kṛtānta — the fruit of action</span>
+          <span class="gloss">niyati — the fixed law of nature</span>
+        </div>
+      </div></div></div>
+    </div>
+
+    <!-- ============ TOPIC 9 ============ -->
+    <div class="acc-item" id="t9" data-id="t9">
+      <button class="acc-header">
+        <span class="acc-ref">I:27 – 29</span>
+        <span class="acc-title-wrap">
+          <div class="acc-title">No Happiness Anywhere; Heroism Redefined</div>
+          <div class="acc-sub">Speaker: Rāma</div>
+        </span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-body"><div class="acc-body-inner">
+        <h4>I:27 — The Thesis Statement</h4>
+        <p>Rāma draws the survey together: none of the three stages of life — childhood, youth, old age — contains happiness in itself, because happiness was never in the objects being sought there. He then redefines heroism away from martial conquest and toward inner mastery, a redefinition that functions as this section's thesis statement.</p>
+        <blockquote><p>"Only him I consider a hero who is able to cross the ocean known as the mind and the senses."</p><cite>I:27</cite></blockquote>
+
+        <h4>I:28–29 — The World as Dream; Life-and-Death as a Dancer</h4>
+        <p>Rāma widens the lens to cosmic instability itself: mountains become craters, forests become cities, fertile land turns to desert — nothing retains its form. He images the cycle of birth and death as a dancer whose skirt is made of living souls, flung by turns to heaven, to hell, and back to earth. Having seen this clearly, he reports that ordinary desire has stopped arising in him "even as a mirage does not appear on the surface of water" — and states plainly that he neither longs for death nor for continued life, only for establishment in wisdom, and asks Vasiṣṭha directly for instruction.</p>
+      </div></div></div>
+    </div>
+
+    <!-- ============ TOPIC 10 ============ -->
+    <div class="acc-item" id="t10" data-id="t10">
+      <button class="acc-header">
+        <span class="acc-ref">I:30 – 31</span>
+        <span class="acc-title-wrap">
+          <div class="acc-title">Rāma's Direct Plea</div>
+          <div class="acc-sub">Speaker: Rāma</div>
+        </span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-body"><div class="acc-body-inner">
+        <p>Rāma names his own position precisely: not fully bound, and not yet free — "partly caught and partly freed," like a tree cut through but not yet severed from its root. This is an important self-diagnosis, because it distinguishes his vairāgya (dispassion, already present) from jñāna (liberating knowledge, not yet attained) — the exact gap the rest of the scripture exists to close.</p>
+        <p>He asks a dense sequence of concrete questions: how does one live engaged in the world's activities while resting in peace; how is the mind freed from lust; whose biography should be studied as a model; what is the "secret" that keeps one unaffected by grief, as mercury is unaffected even when placed in fire.</p>
+        <blockquote><p>"I am partly caught and partly freed... like a tree that has been cut but not severed from its root."</p><cite>I:30</cite></blockquote>
+        <div class="gloss-row"><span class="gloss">vairāgya present, jñāna not yet attained</span><span class="gloss">structural hinge of the entire scripture</span></div>
+      </div></div></div>
+    </div>
+
+    <!-- ============ TOPIC 11 — CLOSE ============ -->
+    <div class="acc-item" id="t11" data-id="t11">
+      <button class="acc-header">
+        <span class="acc-ref">I:32 – 33</span>
+        <span class="acc-title-wrap">
+          <div class="acc-title">The Assembly's Response, and the Hand-off to Vasiṣṭha</div>
+          <div class="acc-sub">Speaker: Vālmīki (narration), the assembled sages</div>
+        </span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-body"><div class="acc-body-inner">
+        <p>Part One closes not with an answer but with the court's recognition that Rāma's questions deserve one — setting up Vasiṣṭha's reply, which becomes Part Two.</p>
+        <p>Rāma falls silent. The assembled court — described as including Vasiṣṭha and Viśvāmitra among the sages, the royal family, citizens, animals, and celestial visitors — is described as sitting motionless "like painted figures," so total is their absorption. A shower of flowers falls from the heavens in tribute. The perfected sages present then call on the wider community of sages to gather and hear how Vasiṣṭha, "the supreme sage," will answer Rāma — the exact hinge on which Part One ends and Part Two (Vasiṣṭha's reply, on the seeker's right conduct) begins.</p>
+      </div></div></div>
+    </div>
+
+  </div>
+
+  <!-- ============ CONCEPT INDEX ============ -->
+  <div class="section" id="index">
+    <span class="section-label">Reference</span>
+    <h2 class="section-title">Concepts Introduced in Part One</h2>
+    <p class="section-desc">A seed index for the master cross-reference table accompanying the full six-part guide. Each term below is traced only to its first appearance in this Part; later Parts extend these rows as the same concepts recur and develop.</p>
+    <table class="concept-index">
+      <thead><tr><th>Term</th><th>First occurrence</th><th>Core idea in this Part</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Adhikārī</td><td class="ref">I:2</td><td>Qualification for the student — neither wholly ignorant nor already enlightened.</td></tr>
+        <tr><td class="term">Kākatālīya</td><td class="ref">I:2</td><td>Apparent-but-not-real causal connection between coincident events (crow / falling coconut).</td></tr>
+        <tr><td class="term">Jagat-bhrama (world-appearance)</td><td class="ref">I:3</td><td>The world as a superimposed confusion, likened to the sky's apparent blueness — flagged as the scripture's essence.</td></tr>
+        <tr><td class="term">Vāsanā</td><td class="ref">I:3</td><td>Mental conditioning; distinguished into impure (binding) and pure (sustaining only the jīvanmukta's body).</td></tr>
+        <tr><td class="term">Mokṣa</td><td class="ref">I:3</td><td>Defined as the total abandonment of vāsanā.</td></tr>
+        <tr><td class="term">Ahaṃkāra (egotism)</td><td class="ref">I:15</td><td>Root generator of suffering; identified with the "I am Rāma" notion Rāma resolves to relinquish.</td></tr>
+        <tr><td class="term">Tṛṣṇā (craving)</td><td class="ref">I:17</td><td>Personified as goblin / aged actress; directionless, rooted in the mind's own emptiness.</td></tr>
+        <tr><td class="term">Deha (the body)</td><td class="ref">I:18</td><td>Sustained tree-allegory — a vessel for crossing saṃsāra, not a valid basis for "mine."</td></tr>
+        <tr><td class="term">Kāla (Time)</td><td class="ref">I:23–24</td><td>The universal agent behind creation, sustenance, and dissolution — itself grounded in Brahman.</td></tr>
+        <tr><td class="term">Kṛtānta / Niyati</td><td class="ref">I:25–26</td><td>The inevitable ripening of action, paired with the fixed law of nature.</td></tr>
+        <tr><td class="term">Vairāgya vs. Jñāna</td><td class="ref">I:30</td><td>Rāma's self-diagnosis: dispassion present, liberating knowledge not yet attained — the structural hinge for the rest of the text.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer id="roadmap">
+    <div class="section" style="padding-top:0;">
+      <h3>Part One of Six</h3>
+      <ul class="roadmap">
+        <li class="done">Part I — On Dispassion (Vairāgya)</li>
+        <li class="done">Part II — On the Seeker's Conduct (Mumukṣu)</li>
+        <li class="done">Part III — On Creation (Utpatti)</li>
+        <li class="done">Part IV — On Existence (Sthiti)</li>
+        <li class="done">Part V — On Dissolution (Upaśama)</li>
+        <li class="done">Part VI.1 — On Liberation, Pūrvārdha</li>
+        <li class="done">Part VI.2 — On Liberation, Uttarārdha</li>
+      </ul>
+      <p class="note">Reformatted to match the design and collapsible-topic structure used across Parts Three through 6.2. Method note: this PDF's embedded font silently drops italicized Sanskrit proper nouns and terms under direct text extraction (Rāma, Vasiṣṭha, Vālmīki, and others vanish outright). This Part was rebuilt from OCR of the source pages to recover them accurately, then organized topically with the original chapter numbering (I:1, I:2 …) preserved throughout for citation. Quotations are kept short by design, since Venkatesananda's 1993 SUNY Press English rendering is itself a copyrighted translation — longer passages are paraphrased rather than reproduced, with the chapter reference given so the original can always be checked directly.</p>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  const items = Array.from(document.querySelectorAll('.acc-item'));
+  const navLinks = Array.from(document.querySelectorAll('nav.toc a'));
+
+  function closeAll(except){
+    items.forEach(it => { if(it !== except) it.classList.remove('open'); });
+  }
+  function setActiveNav(id){
+    navLinks.forEach(l => l.classList.toggle('active', l.dataset.target === id));
+  }
+  function openItem(item, scroll){
+    closeAll(item);
+    item.classList.add('open');
+    setActiveNav(item.dataset.id);
+    if(scroll){
+      const y = item.getBoundingClientRect().top + window.pageYOffset - 76;
+      window.scrollTo({top:y, behavior:'smooth'});
+    }
+  }
+
+  items.forEach(item => {
+    const header = item.querySelector('.acc-header');
+    header.addEventListener('click', () => {
+      if(item.classList.contains('open')){
+        item.classList.remove('open');
+        setActiveNav(null);
+      } else {
+        openItem(item, false);
+      }
+    });
+  });
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.getElementById(link.dataset.target);
+      if(target) openItem(target, true);
+    });
+  });
+
+  if(items.length){ openItem(items[0], false); }
+})();
+</script><!-- ── Footer ───────────────────────────────────────── -->
+<footer class="footer" id="contact" aria-label="Site footer">
+  <div class="container">
+
+    <!-- Contact Form -->
+    <div class="footer-form-section fade-up">
+      <h3>Get in Touch</h3>
+      <p>
+        Interested in classes, speaking engagements,
+        or just want to connect? Would love to hear from you.
+      </p>
+
+      <form
+        class="contact-form"
+        id="footerContactForm"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+        method="POST"
+        target="hidden_iframe_footer"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="footerName">Name</label>
+          <input type="text" id="footerName" name="entry.1359782157" class="form-input" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMobile">Mobile</label>
+          <input type="tel" id="footerMobile" name="entry.868180908" class="form-input" placeholder="+91 00000 00000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerEmail">Email</label>
+          <input type="email" id="footerEmail" name="entry.1850310232" class="form-input" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMessage">Message</label>
+          <textarea id="footerMessage" name="entry.1412291420" class="form-input" placeholder="Write your message" rows="2" style="resize:vertical;padding-top:12px;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="sr-only" for="footerSubmit">Submit</label>
+          <button type="submit" id="footerSubmit" class="btn btn-accent" style="height:44px;border-radius:8px;white-space:nowrap;">Send Message</button>
+        </div>
+      </form>
+
+      <iframe name="hidden_iframe_footer" style="display:none;"></iframe>
+
+      <div id="footerSuccessMessage" style="display:none;margin-top:16px;">
+        <div style="background:#ecfdf3;color:#027a48;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;">
+          &#10003; Thank you! Your message has been submitted successfully.
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Grid -->
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../../index.html" class="logo" aria-label="Vedanta Study">
+          <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+        </a>
+        <p>
+          Bringing the timeless wisdom of Vedanta to modern life. Explore ancient philosophy
+          through writings, lectures, and interactive online classes.
+        </p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="mailto:info.vedanta.study@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="../../index.html">Home</a></li>
+          <li><a href="../../blog.html">Blogs</a></li>
+          <li><a href="../../research.html">Research</a></li>
+          <li><a href="../../activity.html">Activity</a></li>
+          <li><a href="../../about.html">About Sekharendu</a></li>
+          <li><a href="../../index.html#classes" onclick="openModal(); return false;">Online Classes</a></li>
+          <li><a href="#" onclick="openLoginModal(); return false;">Login</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
+          <li><a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer">Instagram Reels</a></li>
+          <li><a href="https://vedantaworld.org" target="_blank" rel="noopener noreferrer">Vedanta World</a></li>
+          <li><a href="mailto:info.vedanta.study@gmail.com">info.vedanta.study@gmail.com</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div style="display:flex;gap:20px;">
+        <a href="../../privacy.html">Privacy Policy</a>
+          <a href="../../cookies.html">Cookie Policy</a>
+        <a href="../../terms.html">Terms of Use</a><a href="../../sitemap.html">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Modal: Online Class Enquiry ──────────────── -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div class="modal-badge">Online Classes</div>
+    <h3 id="modalTitle">Know More About Classes</h3>
+    <p>Fill in your details and we&rsquo;ll reach out with class schedule, fees, and more.</p>
+
+    <form
+      class="modal-form"
+      id="enquiryForm"
+      action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+      method="POST"
+      target="hidden_iframe"
+    >
+      <input type="text" name="entry.1359782157" placeholder="Your Full Name *" required autocomplete="name">
+      <input type="email" name="entry.1850310232" placeholder="Email Address *" required autocomplete="email">
+      <input type="tel" name="entry.868180908" placeholder="Phone Number *" required autocomplete="tel">
+      <select name="entry.318502905" required aria-label="How did you come to know about us?">
+        <option value="" disabled selected>How did you come to know about us?</option>
+        <option value="Google Ads / Search">Google Ads / Search</option>
+        <option value="Social Media">Social Media</option>
+        <option value="Word-of-mouth">Word-of-mouth</option>
+      </select>
+      <button type="submit" class="btn btn-accent">Submit Enquiry</button>
+    </form>
+
+    <iframe name="hidden_iframe" style="display:none;"></iframe>
+
+    <div class="modal-success" id="successMessage" style="display:none;">
+      <div class="modal-success-icon">&#10003;</div>
+      <h4>Thank you!</h4>
+      <p>We&rsquo;ve received your enquiry and will get back to you within 24 hours.</p>
+    </div>
+  </div>
+</div>
+<script src="../../common/js/cookieconsent.umd.js"></script>
+<script src="../../common/js/cookieconsent-init.js"></script>
+<script src="../../common/js/main.js"></script>
+<script src="../../common/js/formguard.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="All 18 chapters and 700 verses of the Bhagavad Gita as expounded by Swami A. Parthasarathy — browse by chapter and topic, search every verse, and open detailed notes on key ideas, Sanskrit terms and scriptural references.">
+  <meta name="keywords" content="Bhagavad Gita, Parthasarathy, Vedanta, verse by verse, Gita commentary, Vedanta Academy">
+  <meta property="og:title" content="Bhagavad Gita, Verse by Verse — Vedanta Study">
+  <meta property="og:description" content="All 18 chapters and 700 verses of the Bhagavad Gita as expounded by Swami A. Parthasarathy — browse by chapter and topic, search every verse, and open detailed notes on key ideas, Sanskrit terms and scriptural references.">
+  <meta property="og:url" content="https://vedanta.study/research/bgita-parthasarathy.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="/common/images/og_image2.jpg">
+  <meta name="twitter:card" content="/common/images/og_image2.jpg">
+  <meta name="twitter:title" content="Bhagavad Gita, Verse by Verse — Vedanta Study">
+  <meta name="twitter:description" content="All 18 chapters and 700 verses of the Bhagavad Gita as expounded by Swami A. Parthasarathy — browse by chapter and topic, search every verse, and open detailed notes on key ideas, Sanskrit terms and scriptural references.">
+  <meta name="twitter:image" content="/common/images/og_image2.jpg">
+  <title>Bhagavad Gita, Verse by Verse — Vedanta Study</title>
+  <link rel="stylesheet" href="../common/css/styles.css?v=202607280323">
+  <link rel="stylesheet" href="../common/css/bgita.css?v=202607280323">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+<body class="bg-page">
+
+<header class="header" id="header">
+  <div class="container">
+    <a href="../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="../research.html" class="nav-link active" data-nav="research">Research</a>
+      <a href="../activity.html" class="nav-link" data-nav="activity">Activity</a>
+      <a href="../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="header-spacer" aria-hidden="true"></div>
+
+<main>
+
+  <section class="bg-hero">
+    <div class="container">
+      <div class="bg-crumb">
+        <a href="../index.html">Home</a> &rsaquo; <a href="../research.html">Research</a> &rsaquo; Bhagavad Gita
+      </div>
+      <h1>The Bhagavad Gita, Verse by Verse</h1>
+      <div class="bg-sanskrit-title">श्रीमद्भगवद्गीता</div>
+      <p class="bg-lede">
+        A study companion to the Gita as expounded by <strong>Swami A. Parthasarathy</strong>.
+        Every chapter is broken into the topics Swamiji uses to structure it, and every verse
+        carries the <strong>word-by-word meaning</strong> of its Sanskrit, its key ideas, the
+        illustrations used to open them out, and each scriptural cross-reference &mdash; all
+        searchable and tagged, so a single word or concept can be traced across the whole text.
+      </p>
+      <div class="bg-stats">
+        <div class="bg-stat"><div class="num">18</div><div class="lbl">Chapters</div></div>
+        <div class="bg-stat"><div class="num" id="bglVerses">&mdash;</div><div class="lbl">Verses</div></div>
+        <div class="bg-stat"><div class="num" id="bglTopics">&mdash;</div><div class="lbl">Topics</div></div>
+        <div class="bg-stat"><div class="num" id="bglWords">&mdash;</div><div class="lbl">Words glossed</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="bg-subheader">
+    <div class="container bg-subheader-inner">
+      <div class="bg-searchwrap" style="flex:1 1 340px">
+        <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+        <label class="sr-only" for="bglSearch">Search all verses</label>
+        <input type="search" id="bglSearch" placeholder="Search 701 verses and every Sanskrit word&hellip;  ( / )" autocomplete="off">
+        <button class="bg-clear" id="bglClear" aria-label="Clear search"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+      </div>
+      <div class="bgl-toolbar">
+        <button class="bg-toolbtn" id="bglExpand">Expand all</button>
+        <button class="bg-toolbtn" id="bglCollapse">Collapse all</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:34px;padding-bottom:0">
+    <div class="container">
+      <h2 style="margin-bottom:6px">Jump to a chapter</h2>
+      <p style="color:var(--text-muted);font-size:.92rem;margin-bottom:20px">
+        Chapters with detailed notes are marked. The rest carry the full text and topic
+        structure while their commentary is prepared.
+      </p>
+      <div class="bgl-tiles"><a class="bgl-tile is-done" href="bgita/ch01.html"><span class="tart"><svg class="bgl-art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 8c8 5 8 27 0 32"/><path d="M14 8c-2 8-2 24 0 32"/><path d="M30 34h14"/><path d="M30 34l4-3M30 34l4 3"/></svg></span><span class="tn">1</span><span class="tt">The Yoga of Arjuna's Despondency</span><span class="td">अर्जुनविषादयोगः</span><span class="tm">47 verses &middot; 6 topics</span></a><a class="bgl-tile is-done" href="bgita/ch02.html"><span class="tart"><svg class="bgl-art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="5.5"/><path d="M24 3.5v5M24 39.5v5M3.5 24h5M39.5 24h5"/></svg></span><span class="tn">2</span><span class="tt">The Yoga of Knowledge</span><span class="td">सांख्ययोगः</span><span class="tm">72 verses &middot; 6 topics</span></a><a class="bgl-tile is-done" href="bgita/ch03.html"><span class="tart"><svg class="bgl-art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="3"/><path d="M24 10v4M24 34v4M10 24h4M34 24h4M14.1 14.1l2.9 2.9M31 31l2.9 2.9M33.9 14.1L31 17M17 31l-2.9 2.9"/></svg></span><span class="tn">3</span><span class="tt">The Yoga of Action</span><span class="td">कर्मयोगः</span><span class="tm">43 verses &middot; 6 topics</span></a><a class="bgl-tile is-done" href="bgita/ch04.html"><span class="tart"><svg class="bgl-art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 40h26M13 40l3-9h16l3 9"/><path d="M24 27c4-3 4-6 2-9 3 1 5 4 5 7"/><path d="M24 27c-3-2-3-5-1-8"/></svg></span><span class="tn">4</span><span class="tt">The Yoga of Renunciation of Action in Wisdom</span><span class="td">ज्ञानकर्मसंन्यासयोगः</span><span class="tm">42 verses &middot; 6 topics</span></a><a class="bgl-tile is-done" href="bgita/ch05.html"><span class="tart"><svg class="bgl-art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 22c0-6 7-10 15-10s15 4 15 10-7 10-15 10S9 28 9 22z"/><path d="M24 12v20M13 18c7 2 15 2 22 0"/><path d="M8 38c3-2 5-2 8 0s5 2 8 0 5-2 8 0 5 2 8 0"/></svg></span><span class="tn">5</span><span class="tt">The Yoga of Renunciation of Action</span><span class="td">कर्मसंन्यासयोगः</span><span class="tm">29 verses &middot; 4 topics</span></a><a class="bgl-tile is-done" href="bgita/ch06.html"><span class="tart"><svg class="bgl-art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 12c4 4 5 8 5 11a5 5 0 01-10 0c0-3 1-7 5-11z"/><path d="M17 32h14l-2 5H19z"/><path d="M13 39h22"/></svg></span><span class="tn">6</span><span class="tt">The Yoga of Meditation</span><span class="td">ध्यानयोगः</span><span class="tm">47 verses &middot; 6 topics</span></a><a class="bgl-tile is-done" href="bgita/ch07.html"><span class="tart"><svg class="bgl-art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 11L38 35H10z"/><path d="M4 24h8"/><path d="M36 20l8-3M37 24h8M36 28l8 3"/></svg></span><span class="tn">7</span><span class="tt">The Yoga of Knowledge and Wisdom</span><span class="td">ज्ञानविज्ञानयोगः</span><span class="tm">30 verses &middot; 6 topics</span></a><a class="bgl-tile is-done" href="bgita/ch08.html"><span class="tart"><svg class="bgl-art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 20c4-5 11-3 10 2s-8 5-9 1"/><path d="M14 30c5 5 14 3 16-3 1-3 0-6-3-7"/><path d="M27 20c3-1 6 0 8 3"/><circle cx="33" cy="12" r="1.6"/><path d="M28 10c3-2 6-1 7 1"/></svg></span><span class="tn">8</span><span class="tt">The Yoga of Imperishable Brahman</span><span class="td">अक्षरब्रह्मयोगः</span><span class="tm">28 verses &middot; 4 topics</span></a><a class="bgl-tile is-done" href="bgita/ch09.html"><span class="tart"><svg class="bgl-art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 32l-2-16 8 6 7-11 7 11 8-6-2 16z"/><path d="M11 37h26"/></svg></span><span class="tn">9</span><span class="tt">The Yoga of Royal Knowledge and Royal Secret</span><span class="td">राजविद्याराजगुह्ययोगः</span><span class="tm">34 verses &middot; 4 topics</span></a><a class="bgl-tile is-done" href="bgita/ch10.html"><span class="tart"><svg class="bgl-art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="8"/><path d="M24 6v5M24 37v5M6 24h5M37 24h5M11.3 11.3l3.5 3.5M33.2 33.2l3.5 3.5M36.7 11.3l-3.5 3.5M14.8 33.2l-3.5 3.5"/></svg></span><span class="tn">10</span><span class="tt">The Yoga of Supreme Manifestation</span><span class="td">विभूतियोगः</span><span class="tm">42 verses &middot; 4 topics</span></a><a class="bgl-tile is-done" href="bgita/ch11.html"><span class="tart"><svg class="bgl-art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="6"/><circle cx="24" cy="24" r="12"/><path d="M24 2v6M24 40v6M2 24h6M40 24h6M8.5 8.5l4 4M35.5 35.5l4 4M39.5 8.5l-4 4M12.5 35.5l-4 4"/><path d="M24 12v-4M24 36v4M12 24H8M36 24h4"/></svg></span><span class="tn">11</span><span class="tt">The Yoga of Vision of the Cosmic Form</span><span class="td">विश्वरूपदर्शनयोगः</span><span class="tm">55 verses &middot; 6 topics</span></a><a class="bgl-tile is-done" href="bgita/ch12.html"><span class="tart"><svg class="bgl-art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 40V19c0-5-2-8-5-10-2-1-4 0-4 3 0 6 2 12 5 17"/><path d="M24 40V19c0-5 2-8 5-10 2-1 4 0 4 3 0 6-2 12-5 17"/><path d="M16 40h16"/></svg></span><span class="tn">12</span><span class="tt">The Yoga of Devotion</span><span class="td">भक्तियोगः</span><span class="tm">20 verses &middot; 3 topics</span></a><a class="bgl-tile is-done" href="bgita/ch13.html"><span class="tart"><svg class="bgl-art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 30h34M7 35h34M7 40h34"/><path d="M9 21c5-6 25-6 30 0-5 6-25 6-30 0z"/><circle cx="24" cy="21" r="3"/></svg></span><span class="tn">13</span><span class="tt">The Yoga of the Distinction between Field and Knower of Field</span><span class="td">क्षेत्रक्षेत्रज्ञविभागयोगः</span><span class="tm">35 verses &middot; 6 topics</span></a><a class="bgl-tile is-done" href="bgita/ch14.html"><span class="tart"><svg class="bgl-art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 8c-6 8-6 24 0 32"/><path d="M24 8c-5 8-5 24 0 32"/><path d="M31 8c6 8 6 24 0 32"/><path d="M12 24h24"/></svg></span><span class="tn">14</span><span class="tt">The Yoga of Distinction of the Three Guṇas</span><span class="td">गुणत्रयविभागयोगः</span><span class="tm">27 verses &middot; 4 topics</span></a><a class="bgl-tile is-done" href="bgita/ch15.html"><span class="tart"><svg class="bgl-art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 6v10"/><path d="M24 10c-5 0-8-2-10-4M24 10c5 0 8-2 10-4"/><path d="M24 16c-7 3-11 9-13 16M24 16c7 3 11 9 13 16"/><path d="M24 16v22"/><path d="M17 28c3 3 11 3 14 0"/></svg></span><span class="tn">15</span><span class="tt">The Yoga of the Supreme Being</span><span class="td">पुरुषोत्तमयोगः</span><span class="tm">20 verses &middot; 4 topics</span></a><a class="bgl-tile is-done" href="bgita/ch16.html"><span class="tart"><svg class="bgl-art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 42V27"/><path d="M24 27L10 8"/><path d="M24 27l14-19"/><circle cx="10" cy="8" r="2.4"/><circle cx="38" cy="8" r="2.4"/></svg></span><span class="tn">16</span><span class="tt">The Yoga of Distinction of Divine and Demoniac Nature</span><span class="td">दैवासुरसम्पद्विभागयोगः</span><span class="tm">24 verses &middot; 4 topics</span></a><a class="bgl-tile is-done" href="bgita/ch17.html"><span class="tart"><svg class="bgl-art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22h12l-2 8H8z"/><path d="M18 22h12l-2 8H20z"/><path d="M30 22h12l-2 8h-8z"/><path d="M6 35h36"/><path d="M12 18v-3M24 18v-4M36 18v-3"/></svg></span><span class="tn">17</span><span class="tt">The Yoga of Threefold Division of Śraddhā Faith</span><span class="td">श्रद्धात्रयविभागयोगः</span><span class="tm">28 verses &middot; 6 topics</span></a><a class="bgl-tile is-done" href="bgita/ch18.html"><span class="tart"><svg class="bgl-art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M30 10c6 5 8 14 4 21-4 8-13 11-20 8-4-2-6-6-4-9 2-4 7-3 8 0"/><path d="M30 10c-4 2-6 7-5 12 1 4 4 6 7 5"/><path d="M18 30c2-3 6-4 9-2"/></svg></span><span class="tn">18</span><span class="tt">The Yoga of Liberation through Renunciation</span><span class="td">मोक्षसंन्यासयोगः</span><span class="tm">78 verses &middot; 10 topics</span></a></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:44px">
+    <div class="container">
+      <h2 style="margin-bottom:6px">Browse chapter, topic and verse</h2>
+      <p style="color:var(--text-muted);font-size:.92rem;margin-bottom:6px">
+        Open a chapter to see its topics; open a topic to see its verses. Searching opens
+        everything that matches.
+      </p>
+      <div class="bg-resultbar">
+        <div><span id="bglCount">&mdash;</span></div>
+      </div>
+      <div id="bgTree"></div>
+    </div>
+  </section>
+
+</main>
+
+<button class="bg-top" id="bgTop" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
+
+<footer class="footer" id="contact" aria-label="Site footer">
+  <div class="container">
+
+    <!-- Contact Form -->
+    <div class="footer-form-section fade-up">
+      <h3>Get in Touch</h3>
+      <p>
+        Interested in classes, speaking engagements,
+        or just want to connect? Would love to hear from you.
+      </p>
+
+      <form
+        class="contact-form"
+        id="footerContactForm"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+        method="POST"
+        target="hidden_iframe_footer"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="footerName">Name</label>
+          <input type="text" id="footerName" name="entry.1359782157" class="form-input" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMobile">Mobile</label>
+          <input type="tel" id="footerMobile" name="entry.868180908" class="form-input" placeholder="+91 00000 00000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerEmail">Email</label>
+          <input type="email" id="footerEmail" name="entry.1850310232" class="form-input" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMessage">Message</label>
+          <textarea id="footerMessage" name="entry.1412291420" class="form-input" placeholder="Write your message" rows="2" style="resize:vertical;padding-top:12px;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="sr-only" for="footerSubmit">Submit</label>
+          <button type="submit" id="footerSubmit" class="btn btn-accent" style="height:44px;border-radius:8px;white-space:nowrap;">Send Message</button>
+        </div>
+      </form>
+
+      <iframe name="hidden_iframe_footer" style="display:none;" title="Form target"></iframe>
+
+      <div id="footerSuccessMessage" style="display:none;margin-top:16px;">
+        <div style="background:#ecfdf3;color:#027a48;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;">
+          &#10003; Thank you! Your message has been submitted successfully.
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Grid -->
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" aria-label="Vedanta Study">
+          <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+        </a>
+        <p>
+          Bringing the timeless wisdom of Vedanta to modern life. Explore ancient philosophy
+          through writings, lectures, and interactive online classes.
+        </p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="mailto:info.vedanta.study@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../blog.html">Blogs</a></li>
+          <li><a href="../research.html">Research</a></li>
+          <li><a href="../activity.html">Activity</a></li>
+          <li><a href="../about.html">About Sekharendu</a></li>
+          <li><a href="../index.html#classes" onclick="if(window.openModal)openModal(); return false;">Online Classes</a></li>
+          <li><a href="#" onclick="if(window.openLoginModal)openLoginModal(); return false;">Login</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
+          <li><a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer">Instagram Reels</a></li>
+          <li><a href="https://vedantaworld.org" target="_blank" rel="noopener noreferrer">Vedanta World</a></li>
+          <li><a href="mailto:info.vedanta.study@gmail.com">info.vedanta.study@gmail.com</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div style="display:flex;gap:20px;">
+        <a href="../privacy.html">Privacy Policy</a>
+          <a href="../cookies.html">Cookie Policy</a>
+        <a href="../terms.html">Terms of Use</a><a href="../sitemap.html">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../common/js/bgita-index.js?v=202607280323"></script>
+<script>window.BGITA_PUBLISHED = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];</script>
+<script src="../common/js/bgita-landing.js?v=202607280323"></script>
+<script src="../common/js/formguard.js" defer></script>
+<script src="../common/js/cookieconsent.umd.js"></script>
+<script src="../common/js/cookieconsent-init.js"></script>
+<script src="../common/js/main.js"></script>
+</body>
+</html>

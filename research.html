@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Research by Sekharendu Gupta — structured studies of the Vedas, Upaniṣads, Bhagavad Gītā, the Itihāsas, and the Vedāntic masters.">
+  <title>Research — Vedanta Study</title>
+  <link rel="stylesheet" href="common/css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- ══════════════════════════════════════════════════════════
+       Functional rules for the collapsible categories + search.
+       These live in the page on purpose: they control what is
+       shown and hidden, so the page must not depend on a cached
+       or out-of-date styles.css to behave correctly. Every
+       *appearance* rule (featured card sizing, divider, headings,
+       chevron) is in common/css/styles.css. Keep the two in step.
+       ══════════════════════════════════════════════════════════ -->
+  <style>
+    /* Collapsed: only cards marked .is-pinned remain visible */
+    .collapse-section:not(.is-open) .collapse-grid > *:not(.is-pinned) { display: none; }
+
+    /* Optional automatic mode — .auto-preview + data-rows on the section */
+    .collapse-section.auto-preview:not(.is-open) .collapse-grid > * { display: flex; }
+    .collapse-section.auto-preview:not(.is-open) .collapse-grid > *:nth-child(n+4) { display: none; }
+    .collapse-section.auto-preview[data-rows="2"]:not(.is-open) .collapse-grid > *:nth-child(n+4) { display: flex; }
+    .collapse-section.auto-preview[data-rows="2"]:not(.is-open) .collapse-grid > *:nth-child(n+7) { display: none; }
+    @media (max-width: 1024px) {
+      .collapse-section.auto-preview:not(.is-open) .collapse-grid > *:nth-child(n+3) { display: none; }
+      .collapse-section.auto-preview[data-rows="2"]:not(.is-open) .collapse-grid > *:nth-child(n+3) { display: flex; }
+      .collapse-section.auto-preview[data-rows="2"]:not(.is-open) .collapse-grid > *:nth-child(n+5) { display: none; }
+    }
+    @media (max-width: 768px) {
+      .collapse-section.auto-preview:not(.is-open) .collapse-grid > *:nth-child(n+2) { display: none; }
+      .collapse-section.auto-preview[data-rows="2"]:not(.is-open) .collapse-grid > *:nth-child(n+2) { display: flex; }
+      .collapse-section.auto-preview[data-rows="2"]:not(.is-open) .collapse-grid > *:nth-child(n+3) { display: none; }
+    }
+
+    /* Categories with nothing to hide drop the toggle control */
+    .collapse-section.is-static .collapse-toggle { display: none; }
+
+    /* Featured strip: 4 across desktop, 3 at tablet, 2 on mobile.
+       Cloned cards must never inherit fade-up's hidden state. */
+    .featured-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .featured-grid .blog-card.fade-up { opacity: 1; transform: none; }
+    @media (max-width: 1024px) { .featured-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 768px)  { .featured-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
+
+    /* Divider between Featured and the catalogue. Kept here as well
+       as in styles.css: without it the ornament would fall back to
+       plain inline text and read like stray content on the page. */
+    .catalogue-divider { padding: 44px 0 8px; text-align: center; }
+    .catalogue-divider-inner {
+      display: flex; align-items: center; gap: 18px;
+      max-width: 620px; margin: 0 auto;
+    }
+    .catalogue-divider-inner::before,
+    .catalogue-divider-inner::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(to right, transparent, #E0D9D0, transparent);
+    }
+    .catalogue-divider-mark {
+      color: #B5621D; font-size: 0.7rem; letter-spacing: 0.5em;
+      line-height: 1; padding-left: 0.5em;
+    }
+    @media (max-width: 768px) { .catalogue-divider { padding: 32px 0 4px; } }
+
+    /* Searching: matches surface wherever they live. !important is
+       needed — the collapse rules above are more specific, and must
+       not win while a search is running. */
+    body.is-searching .collapse-grid > *            { display: flex !important; }
+    body.is-searching .collapse-grid > *.is-hidden  { display: none !important; }
+    .blog-card.is-hidden,
+    body.is-searching .collapse-section.is-hidden,
+    body.is-searching .featured-strip,
+    body.is-searching .catalogue-divider,
+    body.is-searching .collapse-toggle { display: none !important; }
+
+    .search-empty { display: none; }
+    .search-empty.show { display: block; }
+  </style>
+  <link rel="stylesheet" href="common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+<body><!-- ── Announcement Bar ─────────────────────────────── -->
+<div class="announcement-bar" id="announcementBar">
+  <span>&#x1F514; Online Vedanta Classes Now Enrolling &mdash;
+    <a href="#" onclick="openModal(); return false;">Know More &rarr;</a>
+  </span>
+  <button class="announcement-close" onclick="closeAnnouncement()" aria-label="Close announcement">&#x2715;</button>
+</div>
+
+<!-- ── Header ──────────────────────────────────────── -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="research.html" class="nav-link active" data-nav="research">Research</a>
+      <a href="activity.html" class="nav-link" data-nav="activity">Activity</a>
+      <a href="about.html" class="nav-link" data-nav="about">About</a>
+      <a href="index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Breathing room below the sticky header before page content begins -->
+<div class="header-spacer" aria-hidden="true"></div>
+
+<main>
+    <!-- ── Page Hero (dummy hero image — swap out later) ── -->
+    <div class="page-hero" style="background-image:linear-gradient(rgba(20,18,14,0.55),rgba(20,18,14,0.55)),url('common/images/hero.jpg');background-size:cover;background-position:center;">
+      <div class="container">
+        <div class="page-hero-inner" style="color:#fff;">
+          <div class="section-label" style="color:#e8dcc8;">Study &amp; Research</div>
+          <h1 style="color:#fff;">Scriptural &amp; Textual Research</h1>
+          <p style="color:#f1ece1;">Structured studies of the Vedas, the Bhagavad Gītā, the Itihāsas, and the teachings of the Vedāntic masters &mdash; compiled for serious, sustained study.</p>
+
+          <div class="blog-search-bar" role="search">
+            <span class="search-icon" aria-hidden="true"><i class="fas fa-search"></i></span>
+            <input
+              type="search"
+              id="researchSearch"
+              placeholder="Search research…"
+              aria-label="Search research pages"
+              autocomplete="off">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         FEATURED — built automatically, nothing to hand-copy.
+
+         To feature a page, add  data-featured="N"  to its
+         <article class="blog-card"> down in its own category.
+         The script clones every tagged card up here in
+         ascending N order, rendered smaller, four across.
+
+         Currently tagged, in order:
+
+               1. research/vedas_mindmap.html
+               2. research/concept.html
+               3. research/quotations.html
+               4. research/group-discussion.html
+               5. research/vatext.html
+               6. research/stories.html
+               7. research/gita/index.html
+               8. research/SRT/index.html
+
+         N is priority only. Gaps are fine — numbering 1, 5, 9
+         leaves room to slot something in later without
+         renumbering. Remove the attribute and the card drops
+         out of Featured while staying put in its category. Tag
+         none at all and this strip, plus the divider below it,
+         hides itself.
+         ══════════════════════════════════════════════════════ -->
+    <section class="featured-strip" id="featuredStrip">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-label">Start here</span>
+            <h2 class="section-title">Featured</h2>
+          </div>
+        </div>
+        <!-- Filled by the script at the foot of this page -->
+        <div class="featured-grid" id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <!-- ── Divider: Featured above, the full catalogue below ── -->
+    <div class="catalogue-divider" id="catalogueDivider">
+      <div class="container">
+        <div class="catalogue-divider-inner">
+          <span class="catalogue-divider-mark" aria-hidden="true">&#10022;&#10022;&#10022;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         THE CATALOGUE — seven categories, broadest first
+
+           1. Foundations & Core Concepts        6
+           2. Scriptural Study                   6
+           3. The Gītā & the Itihāsas            5
+           4. Masters & Their Teachings          3
+           5. Learning Companions                4
+           6. Āyurveda & the Body                2
+           7. Interesting Read and Suggestions   4
+
+         MOVING A PAGE BETWEEN CATEGORIES: cut its whole
+         <article> block and paste it inside another category's
+         .collapse-grid, then correct both .collapse-count
+         badges. Nothing else refers to the grouping.
+
+         ── WHICH CARDS SHOW WHILE COLLAPSED ──
+         Only those marked  is-pinned  — three per category
+         here. Move the word onto whichever <article> you want
+         previewed; they render in DOM order, so the pinned card
+         highest in the markup leads. Pinning and featuring are
+         independent: a card can be either, both, or neither.
+
+         ── TWO ROWS INSTEAD OF ONE ──
+         The category grid is 3 across on desktop, so pin 6
+         cards instead of 3. No attribute to edit, nothing
+         capped.
+
+         ── ALTERNATIVE: AUTOMATIC PREVIEW ──
+             <section class="collapse-section auto-preview" data-rows="1">   -> first 3
+             <section class="collapse-section auto-preview" data-rows="2">   -> first 6
+         auto-preview ignores is-pinned. One mode or the other
+         per category, never both.
+
+         ── CATEGORIES WITH 3 OR FEWER CARDS ──
+         Nothing to hide, so they carry  is-static is-open  with
+         every card pinned; the toggle removes itself. If one
+         grows past 3 cards, delete is-static is-open and un-pin
+         the extras.
+         ══════════════════════════════════════════════════════ -->
+    <div class="section" style="padding-top: 28px;">
+      <div class="container">
+
+        <!-- ── Foundations & Core Concepts — 5 cards, 3 pinned ── -->
+        <section class="collapse-section">
+          <button class="collapse-head" type="button" aria-expanded="false" aria-controls="grid-concepts">
+            <span class="collapse-title">Foundations &amp; Core Concepts</span>
+            <span class="collapse-count">5</span>
+            <span class="collapse-sub">Where to begin: the Vedic corpus and the vocabulary of Vedānta</span>
+            <span class="collapse-toggle"></span>
+          </button>
+          <div class="blogs-page-grid collapse-grid" id="grid-concepts">
+
+            <article class="blog-card fade-up is-pinned" data-featured="1"
+            data-title="vedic literature mindmap vedas structure"
+            data-excerpt="vedas structure shakhas samhita brahmana aranyaka upanishad"
+            data-category="research">
+            <a href="research/vedas_mindmap.html" tabindex="-1" aria-hidden="true">
+            <div class="blog-card-img"><img src="common/images/22.png" alt="Vedic literature structure" loading="lazy"></div>
+            </a>
+            <div class="blog-card-body">
+            <div class="blog-card-meta"><span class="blog-card-category">Vedas</span></div>
+            <h3><a href="research/vedas_mindmap.html">Vedas Structure</a></h3>
+            <p>A mindmap reconstructing the architecture of Vedic literature &mdash; Śākhās, Saṃhitā, Brāhmaṇa, Āraṇyaka, and Upaniṣad.</p>
+            <a href="research/vedas_mindmap.html" class="blog-card-link">Explore &rarr;</a>
+            </div>
+            </article>
+
+            <article class="blog-card fade-up is-pinned" data-title="concept map vedanta visual"
+              data-excerpt="conceptmap visual map relationships terms vedanta overview" data-category="research">
+              <a href="research/conceptmap.html" tabindex="-1" aria-hidden="true">
+                <div class="blog-card-img"><img src="common/images/19.png" alt="Concept Map" loading="lazy"></div>
+              </a>
+              <div class="blog-card-body">
+                <div class="blog-card-meta">
+                  <span class="blog-card-category">Concepts</span>
+                </div>
+                <h3><a href="research/conceptmap.html">Concept Map</a></h3>
+                <p>A visual map of the principal Vedāntic concepts and how they relate to one another.</p>
+                <a href="research/conceptmap.html" class="blog-card-link">Explore &rarr;</a>
+              </div>
+            </article>
+
+            <article class="blog-card fade-up is-pinned" data-featured="3" data-title="text structured vedanta treatise reader"
+              data-excerpt="vedanta treatise eternities reader structured text" data-category="research">
+              <a href="research/vatext.html" tabindex="-1" aria-hidden="true">
+                <div class="blog-card-img"><img src="common/images/17.png" alt="Structured text reader" loading="lazy">
+                </div>
+              </a>
+              <div class="blog-card-body">
+                <div class="blog-card-meta"><span class="blog-card-category">Reader</span></div>
+                <h3><a href="research/vatext.html">Text Structured</a></h3>
+                <p>A structured, navigable reader presenting a Vedāntic text section by section for close study.</p>
+                <a href="research/vatext.html" class="blog-card-link">Explore &rarr;</a>
+              </div>
+            </article>
+            
+            <article class="blog-card fade-up" data-featured="2" data-title="concepts of vedanta core ideas"
+              data-excerpt="maya brahman atman avidya jiva concepts glossary" data-category="research">
+              <a href="research/concept.html" tabindex="-1" aria-hidden="true">
+                <div class="blog-card-img"><img src="common/images/wordcloud-bg-2.jpg" alt="Vedanta concepts" loading="lazy"></div>
+              </a>
+              <div class="blog-card-body">
+                <div class="blog-card-meta"><span class="blog-card-category">Concepts</span></div>
+                <h3><a href="research/concept.html">Vedanta Concepts</a></h3>
+                <p>A working reference to the core technical vocabulary of Advaita Vedānta &mdash; searchable and cross-linked.</p>
+                <a href="research/concept.html" class="blog-card-link">Explore &rarr;</a>
+              </div>
+            </article>
+
+            <article class="blog-card fade-up" data-title="tatvabodha study notes"
+              data-excerpt="tatvabodha shankaracharya primer study notes" data-category="research">
+              <a href="research/tatvabodha-study.html" tabindex="-1" aria-hidden="true">
+                <div class="blog-card-img"><img src="common/images/wordcloud-bg-5.jpg" alt="Tatvabodha study" loading="lazy"></div>
+              </a>
+              <div class="blog-card-body">
+                <div class="blog-card-meta"><span class="blog-card-category">Primer</span></div>
+                <h3><a href="research/tatvabodha-study.html">Tatvabodha</a></h3>
+                <p>A study companion to Śaṅkarācārya&rsquo;s foundational primer on the basic concepts of Vedānta.</p>
+                <a href="research/tatvabodha-study.html" class="blog-card-link">Explore &rarr;</a>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- ── Learning Companions — 4 cards, 3 pinned ── -->
+        <section class="collapse-section">
+          <button class="collapse-head" type="button" aria-expanded="false" aria-controls="grid-learning">
+            <span class="collapse-title">Learning Companions</span>
+            <span class="collapse-count">5</span>
+            <span class="collapse-sub">Stories, quotations and discussion material for manana</span>
+            <span class="collapse-toggle"></span>
+          </button>
+          <div class="blogs-page-grid collapse-grid" id="grid-learning">
+        
+            <article class="blog-card fade-up is-pinned" data-featured="6" data-title="inspirational spiritual stories"
+              data-excerpt="stories parables scriptures inspiration" data-category="research">
+              <a href="research/stories.html" tabindex="-1" aria-hidden="true">
+                <div class="blog-card-img"><img src="common/images/insta1.jpg" alt="Spiritual stories" loading="lazy"></div>
+              </a>
+              <div class="blog-card-body">
+                <div class="blog-card-meta"><span class="blog-card-category">Stories</span></div>
+                <h3><a href="research/stories.html">Inspirational Spiritual Stories</a></h3>
+                <p>Parables and stories drawn from the scriptures, retold for reflection and manana.</p>
+                <a href="research/stories.html" class="blog-card-link">Explore &rarr;</a>
+              </div>
+            </article>
+        
+            <article class="blog-card fade-up is-pinned" data-featured="4" data-title="group discussion questions answers"
+              data-excerpt="group discussion questions answers vedanta academy themes" data-category="research">
+              <a href="research/group-discussion.html" tabindex="-1" aria-hidden="true">
+                <div class="blog-card-img"><img src="common/images/insta4.jpg" alt="Group Discussion" loading="lazy"></div>
+              </a>
+              <div class="blog-card-body">
+                <div class="blog-card-meta"><span class="blog-card-category">Companion</span></div>
+                <h3><a href="research/group-discussion.html">Group Discussion</a></h3>
+                <p>Every question from the Group Discussion archive, distilled into brief answers organised by theme.</p>
+                <a href="research/group-discussion.html" class="blog-card-link">Explore &rarr;</a>
+              </div>
+            </article>
+        
+            <article class="blog-card fade-up is-pinned" data-featured="5" data-title="quotations sayings vedanta"
+              data-excerpt="quotations sayings doha quotes vedanta" data-category="research">
+              <a href="research/quotations.html" tabindex="-1" aria-hidden="true">
+                <div class="blog-card-img"><img src="common/images/20.png" alt="Quotations" loading="lazy"></div>
+              </a>
+              <div class="blog-card-body">
+                <div class="blog-card-meta"><span class="blog-card-category">Quotations</span></div>
+                <h3><a href="research/quotations.html">Quotations</a></h3>
+                <p>A searchable collection of quotations and sayings from Vedāntic and related sources.</p>
+                <a href="research/quotations.html" class="blog-card-link">Explore &rarr;</a>
+              </div>
+            </article>
+
+            <article class="blog-card fade-up" data-title="inspirational spiritual stories"
+              data-excerpt="bhagavatam stories parables scriptures inspiration" data-category="research">
+              <a href="research/bhagavatam.html" tabindex="-1" aria-hidden="true">
+                <div class="blog-card-img"><img src="common/images/wordcloud-bg-1.jpg" alt="Spiritual stories" loading="lazy"></div>
+              </a>
+              <div class="blog-card-body">
+                <div class="blog-card-meta"><span class="blog-card-category">Stories</span></div>
+                <h3><a href="research/bhagavatam.html">Bhagavatam Stories</a></h3>
+                <p>Bhagavatam stories</p>
+                <a href="research/bhagavatam.html" class="blog-card-link">Explore &rarr;</a>
+              </div>
+            </article>
+        
+            <article class="blog-card fade-up" data-title="inspirational spiritual stories"
+              data-excerpt="stories parables scriptures inspiration" data-category="research">
+              <a href="research/eastern-stories.html" tabindex="-1" aria-hidden="true">
+                <div class="blog-card-img"><img src="common/images/insta3.jpg" alt="Spiritual stories" loading="lazy"></div>
+              </a>
+              <div class="blog-card-body">
+                <div class="blog-card-meta"><span class="blog-card-category">Stories</span></div>
+                <h3><a href="research/eastern-stories.html">Eastern Spiritual Stories</a></h3>
+                <p>Parables and stories drawn from the eastern scriptures, retold for reflection and manana.</p>
+                <a href="research/eastern-stories.html" class="blog-card-link">Explore &rarr;</a>
+              </div>
+            </article>
+            
+        
+          </div>
+        </section>
+
+
+        <!-- ── Scriptural Study — 5 cards, 3 pinned ── -->
+        <section class="collapse-section">
+          <button class="collapse-head" type="button" aria-expanded="false" aria-controls="grid-scripture">
+            <span class="collapse-title">Scriptural Study</span>
+            <span class="collapse-count">7</span>
+            <span class="collapse-sub">The Upaniṣads and the classical prakaraṇa texts</span>
+            <span class="collapse-toggle"></span>
+          </button>
+          <div class="blogs-page-grid collapse-grid" id="grid-scripture">
+
+            <article class="blog-card fade-up is-pinned"
+            data-title="twelve principal upanishads study"
+            data-excerpt="isa kena katha prasna mundaka mandukya taittiriya aitareya chandogya brihadaranyaka svetasvatara maitri upanishads"
+            data-category="research">
+            <a href="research/upanishad.html" tabindex="-1" aria-hidden="true">
+            <div class="blog-card-img"><img src="common/images/blog6.jpg" alt="The Upaniṣads" loading="lazy"></div>
+            </a>
+            <div class="blog-card-body">
+            <div class="blog-card-meta"><span class="blog-card-category">Upaniṣads</span></div>
+            <h3><a href="research/upanishad.html">The Twelve Principal Upaniṣads</a></h3>
+            <p>Study companions to the twelve principal Upaniṣads, with Devanāgarī, translation, and commentary for each.</p>
+            <a href="research/upanishad.html" class="blog-card-link">Explore &rarr;</a>
+            </div>
+            </article>
+
+            <article class="blog-card fade-up is-pinned" data-title="Vivekachudamani" data-excerpt="Vivekachudamani notes"
+            data-category="research">
+            <a href="research/vivekachudamani.html" tabindex="-1" aria-hidden="true">
+            <div class="blog-card-img"><img src="common/images/blog-2.jpg" alt="Vivekachudamani Study" loading="lazy"></div>
+            </a>
+            <div class="blog-card-body">
+            <div class="blog-card-meta"><span class="blog-card-category">Prakarna Grantha</span></div>
+            <h3><a href="research/vivekachudamani.html">Vivekacūḍāmaṇi</a></h3>
+            <p>A study companion to Vivekacūḍāmaṇi, text by Adi Shankaracharya.</p>
+            <a href="research/vivekachudamani.html" class="blog-card-link">Explore &rarr;</a>
+            </div>
+            </article>
+
+            <article class="blog-card fade-up is-pinned"
+            data-title="drig drsya viveka seer seen discrimination"
+            data-excerpt="drg drsya viveka seer seen discrimination witness consciousness"
+            data-category="research">
+            <a href="research/drig-drsya-viveka.html" tabindex="-1" aria-hidden="true">
+            <div class="blog-card-img"><img src="common/images/insta3.jpg" alt="Dṛg-Dṛśya-Viveka" loading="lazy"></div>
+            </a>
+            <div class="blog-card-body">
+            <div class="blog-card-meta"><span class="blog-card-category">Primer</span></div>
+            <h3><a href="research/drig-drsya-viveka.html">Dṛg-Dṛśya-Viveka</a></h3>
+            <p>A verse-by-verse study companion to this classical text on discriminating the seer from the seen.</p>
+            <a href="research/drig-drsya-viveka.html" class="blog-card-link">Explore &rarr;</a>
+            </div>
+            </article>
+
+            <article class="blog-card fade-up" data-title="Brahma Sutra chapters" data-excerpt="badarayana aphorism adhikaranas "
+              data-category="research">
+              <a href="research/brahma.html" tabindex="-1" aria-hidden="true">
+                <div class="blog-card-img"><img src="common/images/wordcloud-bg-1.jpg" alt="Brahma Sutra" loading="lazy"></div>
+              </a>
+              <div class="blog-card-body">
+                <div class="blog-card-meta"><span class="blog-card-category">Prasthana Traya</span></div>
+                <h3><a href="research/brahma.html">Brahma Sutra</a></h3>
+                <p>Brahma-sūtra is the third member of the prasthāna-traya, the triple foundation of Vedānta, standing alongside the
+                  Upaniṣads and the Bhagavad-gītā.</p>
+                <a href="research/brahma.html" class="blog-card-link">Explore &rarr;</a>
+              </div>
+            </article>
+
+            <article class="blog-card fade-up" data-title="Avadhuta Gita" data-excerpt="Avadhuta Gita notes"
+            data-category="research">
+            <a href="research/avadhuta-gita-study.html" tabindex="-1" aria-hidden="true">
+            <div class="blog-card-img"><img src="common/images/blog-1.jpg" alt="Avadhuta Gita Study" loading="lazy"></div>
+            </a>
+            <div class="blog-card-body">
+            <div class="blog-card-meta"><span class="blog-card-category">Primer</span></div>
+            <h3><a href="research/avadhuta-gita-study.html">Avadhuta Gita</a></h3>
+            <p>A study companion to Avadhuta Gita</p>
+            <a href="research/avadhuta-gita-study.html" class="blog-card-link">Explore &rarr;</a>
+            </div>
+            </article>
+
+            <article class="blog-card fade-up"
+            data-title="yogasutra study notes"
+            data-excerpt="patanjali yoga sutra study notes"
+            data-category="research">
+            <a href="research/yoga-sutra.html" tabindex="-1" aria-hidden="true">
+            <div class="blog-card-img"><img src="common/images/wordcloud-bg-2.jpg" alt="Tatvabodha study" loading="lazy"></div>
+            </a>
+            <div class="blog-card-body">
+            <div class="blog-card-meta"><span class="blog-card-category">Primer</span></div>
+            <h3><a href="research/yoga-sutra.html">Yoga Sutra</a></h3>
+            <p>A study companion to Patanjali&rsquo;s Yoga Sutra</p>
+            <a href="research/yoga-sutra.html" class="blog-card-link">Explore &rarr;</a>
+            </div>
+          </article>
+
+            <article class="blog-card fade-up" data-title="panchadasi study notes" data-excerpt="panchadasi Vidyaranya prakarna grantha "
+              data-category="research">
+              <a href="research/panchadasi.html" tabindex="-1" aria-hidden="true">
+                <div class="blog-card-img"><img src="common/images/blog2.jpg" alt="Tatvabodha study" loading="lazy"></div>
+              </a>
+              <div class="blog-card-body">
+                <div class="blog-card-meta"><span class="blog-card-category">Prakarna Grantha</span></div>
+                <h3><a href="research/panchadasi.html">Panchadasi</a></h3>
+                <p>Fifteen chapters arranged in three fives on Being, Consciousness and Bliss.</p>
+                <a href="research/panchadasi.html" class="blog-card-link">Explore &rarr;</a>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- ── The Gītā & the Itihāsas — 3 cards, 3 pinned ── -->
+        <section class="collapse-section">
+          <button class="collapse-head" type="button" aria-expanded="false" aria-controls="grid-itihasa">
+            <span class="collapse-title">The Gītā &amp; the Itihāsas</span>
+            <span class="collapse-count">5</span>
+            <span class="collapse-sub">The Bhagavad Gītā with its commentaries, the Rāmāyaṇa, and the Yogavāsiṣṭha</span>
+            <span class="collapse-toggle"></span>
+          </button>
+          <div class="blogs-page-grid collapse-grid" id="grid-itihasa">
+
+            <article class="blog-card fade-up is-pinned" data-featured="7"
+            data-title="bhagavad gita chapter verse study"
+            data-excerpt="gita chapters verses krishna arjuna sankhya yoga"
+            data-category="research">
+            <a href="research/gita/index.html" tabindex="-1" aria-hidden="true">
+            <div class="blog-card-img"><img src="common/images/gita-sml.png" alt="Bhagavad Gita" loading="lazy"></div>
+            </a>
+            <div class="blog-card-body">
+            <div class="blog-card-meta"><span class="blog-card-category">Gītā</span></div>
+            <h3><a href="research/gita/index.html">Bhagavad Gita</a></h3>
+            <p>An 18-chapter interactive companion to the Gītā, with verse-by-verse navigation.</p>
+            <a href="research/gita/index.html" class="blog-card-link">Explore &rarr;</a>
+            </div>
+            </article>
+
+            <article class="blog-card fade-up is-pinned"
+            data-title="valmiki ramayana complete study companion"
+            data-excerpt="ramayana rama sita valmiki itihasa study"
+            data-category="research">
+            <a href="research/valmiki-ramayana.html" tabindex="-1" aria-hidden="true">
+            <div class="blog-card-img"><img src="common/images/Ramayan-sml.png" alt="Valmiki Ramayana" loading="lazy"></div>
+            </a>
+            <div class="blog-card-body">
+            <div class="blog-card-meta"><span class="blog-card-category">Itihāsa</span></div>
+            <h3><a href="research/valmiki-ramayana.html">Ramayana</a></h3>
+            <p>A complete study companion to Vālmīki&rsquo;s Rāmāyaṇa, read as a work of practical Vedānta.</p>
+            <a href="research/valmiki-ramayana.html" class="blog-card-link">Explore &rarr;</a>
+            </div>
+            </article>
+
+            <article class="blog-card fade-up is-pinned"
+            data-title="yoga vasishtha yogavasistha chapters"
+            data-excerpt="yogavasistha rama vasishtha dialogue liberation"
+            data-category="research">
+            <a href="research/yogavashistha/1.html" tabindex="-1" aria-hidden="true">
+            <div class="blog-card-img"><img src="common/images/vasistha-sml.png" alt="Yoga Vasishtha" loading="lazy"></div>
+            </a>
+            <div class="blog-card-body">
+            <div class="blog-card-meta"><span class="blog-card-category">Itihāsa</span></div>
+            <h3><a href="research/yogavashistha/1.html">Yoga Vasishtha</a></h3>
+            <p>The dialogue between sage Vasiṣṭha and Rāma on the nature of mind, world, and liberation.</p>
+            <a href="research/yogavashistha/1.html" class="blog-card-link">Explore &rarr;</a>
+            </div>
+            </article>
+
+            <article class="blog-card fade-up" data-title="Astavakra Gita chapters"
+              data-excerpt="astavakra king janaka dialogue liberation" data-category="research">
+              <a href="research/astavakra.html" tabindex="-1" aria-hidden="true">
+                <div class="blog-card-img"><img src="common/images/wordcloud-bg-2.jpg" alt="Ashtavakra Gita" loading="lazy"></div>
+              </a>
+              <div class="blog-card-body">
+                <div class="blog-card-meta"><span class="blog-card-category">Itihāsa</span></div>
+                <h3><a href="research/astavakra.html">Ashtavakra Gita</a></h3>
+                <p>The dialogue between sage Ashtavakra and King Janaka on the nature of world, and liberation.</p>
+                <a href="research/astavakra.html" class="blog-card-link">Explore &rarr;</a>
+              </div>
+              </article>
+
+              <article class="blog-card fade-up" data-title="Vyadha Gita chapters"
+                data-excerpt="vyadha gita butcher dialogue liberation" data-category="research">
+                <a href="research/vyadha.html" tabindex="-1" aria-hidden="true">
+                  <div class="blog-card-img"><img src="common/images/wordcloud-bg-3.jpg" alt="Ashtavakra Gita" loading="lazy"></div>
+                </a>
+                <div class="blog-card-body">
+                  <div class="blog-card-meta"><span class="blog-card-category">Itihāsa</span></div>
+                  <h3><a href="research/vyadha.html">Vyadha Gita</a></h3>
+                  <p>The Song of the Butcher — an arrogant ascetic is corrected by a housewife, sent to a meat-seller in Mithilā, and taught
+                  the whole of dharma by a man of the lowest occupation.</p>
+                  <a href="research/vyadha.html" class="blog-card-link">Explore &rarr;</a>
+                </div>
+              </article>
+
+            <!--
+            <article class="blog-card fade-up"
+            data-title="bhagavad gita swami paramarthananda commentary"
+            data-excerpt="gita paramarthananda commentary lectures notes"
+            data-category="research">
+            <a href="research/bgita-paramathananda.html" tabindex="-1" aria-hidden="true">
+            <div class="blog-card-img"><img src="common/images/gita-sml.png" alt="Gītā &mdash; Swami Paramarthananda" loading="lazy"></div>
+            </a>
+            <div class="blog-card-body">
+            <div class="blog-card-meta">
+            <span class="blog-card-category">Gītā</span>
+            </div>
+            <h3><a href="research/bgita-paramathananda.html">Gītā &mdash; Swami Paramarthananda</a></h3>
+            <p>Study notes on the Bhagavad Gītā following Swami Paramarthananda&rsquo;s commentary.</p>
+            <a href="research/bgita-paramathananda.html" class="blog-card-link">Explore &rarr;</a>
+            </div>
+            </article>
+
+            <article class="blog-card fade-up"
+            data-title="bhagavad gita swami parthasarathy commentary"
+            data-excerpt="gita parthasarathy vedanta academy commentary notes"
+            data-category="research">
+            <a href="research/bgita-parthasarathy.html" tabindex="-1" aria-hidden="true">
+            <div class="blog-card-img"><img src="common/images/gita-sml.png" alt="Gītā &mdash; Swami Parthasarathy" loading="lazy"></div>
+            </a>
+            <div class="blog-card-body">
+            <div class="blog-card-meta">
+            <span class="blog-card-category">Gītā</span>
+            </div>
+            <h3><a href="research/bgita-parthasarathy.html">Gītā &mdash; Swami Parthasarathy</a></h3>
+            <p>Study notes on the Bhagavad Gītā following Swami Parthasarathy&rsquo;s commentary.</p>
+            <a href="research/bgita-parthasarathy.html" class="blog-card-link">Explore &rarr;</a>
+            </div>
+            </article>
+          -->
+          </div>
+        </section>
+
+        <!-- ── Masters & Their Teachings — 4 cards ── -->
+
+        <section class="collapse-section">
+          <button class="collapse-head" type="button" aria-expanded="false" aria-controls="grid-masters">
+            <span class="collapse-title">Masters &amp; Their Teachings</span>
+            <span class="collapse-count">5</span>
+            <span class="collapse-sub">The lives, words and couplets of the sages</span>
+            <span class="collapse-toggle"></span>
+          </button>
+          <div class="blogs-page-grid collapse-grid" id="grid-masters">
+
+            <article class="blog-card fade-up is-pinned" data-featured="8"
+            data-title="swami rama tirtha volumes"
+            data-excerpt="swami rama tirtha life teachings volumes"
+            data-category="research">
+            <a href="research/SRT/index.html" tabindex="-1" aria-hidden="true">
+            <div class="blog-card-img"><img src="common/images/SRT-sml.png" alt="Swami Rama Tirtha" loading="lazy"></div>
+            </a>
+            <div class="blog-card-body">
+            <div class="blog-card-meta"><span class="blog-card-category">Masters</span></div>
+            <h3><a href="research/SRT/index.html">Swami Rama Tirtha</a></h3>
+            <p>The collected volumes of Swami Rama Tirtha&rsquo;s life and teaching, organised for study.</p>
+            <a href="research/SRT/index.html" class="blog-card-link">Explore &rarr;</a>
+            </div>
+            </article>
+
+            <article class="blog-card fade-up is-pinned" data-title="Who am I Ramana Maharishi"
+            data-excerpt="who am i ramana maharishi" data-category="research">
+            <a href="research/ramana.html" tabindex="-1" aria-hidden="true">
+            <div class="blog-card-img"><img src="common/images/ramana.png" alt="Ramana Maharishi" loading="lazy"></div>
+            </a>
+            <div class="blog-card-body">
+            <div class="blog-card-meta"><span class="blog-card-category">Masters</span></div>
+            <h3><a href="research/ramana.html">Ramana Maharishi</a></h3>
+            <p><em>Who am I</em> Bhagavan Sri Ramana Maharshi’s written works, and these 28 questions, contains the whole of his teaching</p>
+            <a href="research/ramana.html" class="blog-card-link">Explore &rarr;</a>
+            </div>
+            </article>
+
+            <article class="blog-card fade-up is-pinned" data-title="tapovan maharaj ishwara"
+              data-excerpt="tapovan maharaj ishwara darshan self-realisation" data-category="research">
+              <a href="research/ishwara.html" tabindex="-1" aria-hidden="true">
+                <div class="blog-card-img"><img src="common/images/tapovan.png" alt="Tapovan Maharaj" loading="lazy"></div>
+              </a>
+              <div class="blog-card-body">
+                <div class="blog-card-meta"><span class="blog-card-category">Ishwara Darshan</span></div>
+                <h3><a href="research/ishwara.html">Tapovan Maharaj</a></h3>
+                <p>Teachings of Swami Tapovan Maharaj, in his book Ishwara Darshana</p>
+                <a href="research/ishwara.html" class="blog-card-link">Explore &rarr;</a>
+              </div>
+            </article>
+
+            <article class="blog-card fade-up" data-title="i am that Nisargadatta Maharaj"
+              data-excerpt="i am that Nisargadatta Maharaj" data-category="research">
+              <a href="research/iamthat.html" tabindex="-1" aria-hidden="true">
+                <div class="blog-card-img"><img src="common/images/nmaharaj.png" alt="Nisargadatta" loading="lazy"></div>
+              </a>
+              <div class="blog-card-body">
+                <div class="blog-card-meta"><span class="blog-card-category">Masters</span></div>
+                <h3><a href="research/iamthat.html">Nisargadatta Maharaj</a></h3>
+                <p><em>I Am That</em> is a transcript of Questions asked by devotees, between roughly 1970 and 1973</p>
+                <a href="research/iamthat.html" class="blog-card-link">Explore &rarr;</a>
+              </div>
+            </article>
+
+            <article class="blog-card fade-up"
+            data-title="kabir ke dohe dohas"
+            data-excerpt="kabir dohe dohas couplets sayings vedanta"
+            data-category="research">
+            <a href="research/kabir.html" tabindex="-1" aria-hidden="true">
+            <div class="blog-card-img"><img src="common/images/kabir-sml.png" alt="Kabīr ke Dohe" loading="lazy"></div>
+            </a>
+            <div class="blog-card-body">
+            <div class="blog-card-meta"><span class="blog-card-category">Dohas</span></div>
+            <h3><a href="research/kabir.html">Kabīr ke Dohe</a></h3>
+            <p>The couplets of Sant Kabīr, organised by concept, for reflection alongside Vedāntic study.</p>
+            <a href="research/kabir.html" class="blog-card-link">Explore &rarr;</a>
+            </div>
+            </article>
+            <!--
+            <article class="blog-card fade-up" 
+            data-title="shivananda sivananda self knowledge study notebook"
+            data-excerpt="shivananda sivananda self knowledge atma jnana notebook study" 
+            data-category="research">
+              <a href="research/self-knowledge.html" tabindex="-1" aria-hidden="true">
+                <div class="blog-card-img"><img src="common/images/sivananda.png" alt="Swami Sivananda" loading="lazy"></div>
+              </a>
+              <div class="blog-card-body">
+                <div class="blog-card-meta"><span class="blog-card-category">Notebook</span></div>
+                <h3><a href="research/self-knowledge.html">Swami Sivananda</a></h3>
+                <p>A study notebook on Ātma-jñāna &mdash; the knowledge of the Self at the heart of Vedānta.</p>
+                <a href="research/self-knowledge.html" class="blog-card-link">Explore &rarr;</a>
+              </div>
+            </article>
+          -->
+          </div>
+        </section>
+
+        <!-- ── Āyurveda & the Body — 3 cards, nothing to hide ── -->
+        <section class="collapse-section is-static is-open">
+          <button class="collapse-head" type="button" aria-expanded="true" aria-controls="grid-ayurveda">
+            <span class="collapse-title">Āyurveda &amp; the Body</span>
+            <span class="collapse-count">3</span>
+            <span class="collapse-sub">The classical Indian account of health and constitution</span>
+            <span class="collapse-toggle"></span>
+          </button>
+          <div class="blogs-page-grid collapse-grid" id="grid-ayurveda">
+
+            <article class="blog-card fade-up is-pinned"
+            data-title="charaka samhita ayurveda classical text"
+            data-excerpt="charaka samhita ayurveda medicine classical treatise health"
+            data-category="research">
+            <a href="research/charaka.html" tabindex="-1" aria-hidden="true">
+            <div class="blog-card-img"><img src="common/images/insta4.jpg" alt="Charaka Saṃhitā" loading="lazy"></div>
+            </a>
+            <div class="blog-card-body">
+            <div class="blog-card-meta">
+            <span class="blog-card-category">Āyurveda</span>
+            </div>
+            <h3><a href="research/charaka.html">Charaka Saṃhitā</a></h3>
+            <p>Notes on the Charaka Saṃhitā, the foundational classical treatise of Āyurvedic medicine.</p>
+            <a href="research/charaka.html" class="blog-card-link">Explore &rarr;</a>
+            </div>
+            </article>
+
+            <article class="blog-card fade-up is-pinned"
+            data-title="doshas vata pitta kapha ayurveda"
+            data-excerpt="dosha vata pitta kapha constitution prakriti ayurveda body"
+            data-category="research">
+            <a href="research/doshas.html" tabindex="-1" aria-hidden="true">
+            <div class="blog-card-img"><img src="common/images/insta2.jpg" alt="The Three Doṣas" loading="lazy"></div>
+            </a>
+            <div class="blog-card-body">
+            <div class="blog-card-meta">
+            <span class="blog-card-category">Āyurveda</span>
+            </div>
+            <h3><a href="research/doshas.html">The Three Doṣas</a></h3>
+            <p>Vāta, Pitta and Kapha &mdash; the three doṣas of Āyurveda and what they govern in body and temperament.</p>
+            <a href="research/doshas.html" class="blog-card-link">Explore &rarr;</a>
+            </div>
+            </article>
+
+            <article class="blog-card fade-up" data-title="chakra koshas panca kosa five sheaths"
+              data-excerpt="chakra kosha annamaya pranamaya manomaya vijnanamaya anandamaya taittiriya sheaths" data-category="research">
+              <a href="research/koshas.html" tabindex="-1" aria-hidden="true">
+                <div class="blog-card-img"><img src="common/images/wordcloud-bg-1.jpg" alt="Chakras" loading="lazy"></div>
+              </a>
+              <div class="blog-card-body">
+                <div class="blog-card-meta">
+                  <span class="blog-card-category">Concepts</span>
+                </div>
+                <h3><a href="research/koshas.html">Chakras</a></h3>
+                <p>The pañca-kośa model from the Taittirīya Upaniṣad &mdash; the five sheaths through which the Self is
+                  progressively discerned.</p>
+                <a href="research/koshas.html" class="blog-card-link">Explore &rarr;</a>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- ── Interesting Read and Suggestions — 4 cards, 3 pinned ── -->
+        <section class="collapse-section">
+          <button class="collapse-head" type="button" aria-expanded="false" aria-controls="grid-wider">
+            <span class="collapse-title">Interesting Read and Suggestions</span>
+            <span class="collapse-count">4</span>
+            <span class="collapse-sub">Essays, popular science and cinema read alongside the tradition</span>
+            <span class="collapse-toggle"></span>
+          </button>
+          <div class="blogs-page-grid collapse-grid" id="grid-wider">
+
+            <article class="blog-card fade-up is-pinned"
+            data-title="religion essay comparative"
+            data-excerpt="religion faith comparative essay reflection philosophy"
+            data-category="research">
+            <a href="research/religion.html" tabindex="-1" aria-hidden="true">
+            <div class="blog-card-img"><img src="common/images/video4.jpg" alt="On Religion" loading="lazy"></div>
+            </a>
+            <div class="blog-card-body">
+            <div class="blog-card-meta">
+            <span class="blog-card-category">Essay</span>
+            </div>
+            <h3><a href="research/religion.html">On Religion</a></h3>
+            <p>An essay on religion &mdash; what it holds in common with, and where it parts from, the Vedāntic enquiry.</p>
+            <a href="research/religion.html" class="blog-card-link">Explore &rarr;</a>
+            </div>
+            </article>
+
+            <article class="blog-card fade-up is-pinned" data-title="Cognitive Psychology & Vedānta"
+              data-excerpt="Cognitive Psychology Vedānta solomon paradox spotlight effect cognitive dissonance confirmation bias zeigarnik effect dunning kruger effect pike syndrome maslow marshmallow test"
+              data-category="research">
+              <a href="research/cognitive-psychology.html" tabindex="-1" aria-hidden="true">
+                <div class="blog-card-img"><img src="common/images/27.png" alt="Cognitive Psychology" loading="lazy"></div>
+              </a>
+              <div class="blog-card-body">
+                <div class="blog-card-meta"><span class="blog-card-category">READ</span></div>
+                <h3><a href="research/cognitive-psychology.html">Cognitive Psychology and Vedanta</a></h3>
+                <p>Forty paradoxes, biases and effects from experimental psychology, arranged by the Vedāntic function they
+                  illuminate.</p>
+                <a href="research/cognitive-psychology.html" class="blog-card-link">Explore &rarr;</a>
+              </div>
+            </article>
+            
+            <article class="blog-card fade-up is-pinned" data-title="recommended movies vedanta lens matrix inception"
+              data-excerpt="matrix inception truman show groundhog day movies vedanta" data-category="research">
+              <a href="research/movies.html" tabindex="-1" aria-hidden="true">
+                <div class="blog-card-img"><img src="common/images/21.png" alt="Recommended Movies" loading="lazy"></div>
+              </a>
+              <div class="blog-card-body">
+                <div class="blog-card-meta"><span class="blog-card-category">Movies</span></div>
+                <h3><a href="research/movies.html">Recommended Movies</a></h3>
+                <p>A dozen films &mdash; from The Matrix to Groundhog Day &mdash; read for the Vedāntic themes hidden in plain
+                  sight.</p>
+                <a href="research/movies.html" class="blog-card-link">Explore &rarr;</a>
+              </div>
+            </article>
+
+            <article class="blog-card fade-up" data-title="short history of everything"
+            data-excerpt="bill bryson creation short history everything" data-category="research">
+            <a href="research/short.html" tabindex="-1" aria-hidden="true">
+            <div class="blog-card-img"><img src="common/images/13.png" alt="Short History" loading="lazy"></div>
+            </a>
+            <div class="blog-card-body">
+            <div class="blog-card-meta"><span class="blog-card-category">READ</span></div>
+            <h3><a href="research/short.html">Short History of Nearly Everything</a></h3>
+            <p>Bryson set out to answer the questions a science textbook never bothered to answer.</p>
+            <a href="research/short.html" class="blog-card-link">Explore &rarr;</a>
+            </div>
+            </article>
+
+            <article class="blog-card fade-up" data-title="the body bill bryson"
+            data-excerpt="bill bryson body statistics" data-category="research">
+            <a href="research/body.html" tabindex="-1" aria-hidden="true">
+            <div class="blog-card-img"><img src="common/images/3.png" alt="The Body" loading="lazy"></div>
+            </a>
+            <div class="blog-card-body">
+            <div class="blog-card-meta"><span class="blog-card-category">READ</span></div>
+            <h3><a href="research/body.html">The Body</a></h3>
+            <p>Bill Bryson's head-to-toe tour of the human being.</p>
+            <a href="research/body.html" class="blog-card-link">Explore &rarr;</a>
+            </div>
+            </article>
+
+            
+
+          </div>
+        </section>
+
+        <p class="search-empty" id="searchEmpty" style="display:none;">No research pages match that search.</p>
+
+      </div>
+    </div>
+  </main>
+<!-- ── Footer ───────────────────────────────────────── -->
+<footer class="footer" id="contact" aria-label="Site footer">
+  <div class="container">
+
+    <!-- Contact Form -->
+    <div class="footer-form-section fade-up">
+      <h3>Get in Touch</h3>
+      <p>
+        Interested in classes, speaking engagements,
+        or just want to connect? Would love to hear from you.
+      </p>
+
+      <form
+        class="contact-form"
+        id="footerContactForm"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+        method="POST"
+        target="hidden_iframe_footer"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="footerName">Name</label>
+          <input type="text" id="footerName" name="entry.1359782157" class="form-input" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMobile">Mobile</label>
+          <input type="tel" id="footerMobile" name="entry.868180908" class="form-input" placeholder="+91 00000 00000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerEmail">Email</label>
+          <input type="email" id="footerEmail" name="entry.1850310232" class="form-input" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMessage">Message</label>
+          <textarea id="footerMessage" name="entry.1412291420" class="form-input" placeholder="Write your message" rows="2" style="resize:vertical;padding-top:12px;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="sr-only" for="footerSubmit">Submit</label>
+          <button type="submit" id="footerSubmit" class="btn btn-accent" style="height:44px;border-radius:8px;white-space:nowrap;">Send Message</button>
+        </div>
+      </form>
+
+      <iframe name="hidden_iframe_footer" style="display:none;"></iframe>
+
+      <div id="footerSuccessMessage" style="display:none;margin-top:16px;">
+        <div style="background:#ecfdf3;color:#027a48;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;">
+          &#10003; Thank you! Your message has been submitted successfully.
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Grid -->
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" aria-label="Vedanta Study">
+          <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+        </a>
+        <p>
+          Bringing the timeless wisdom of Vedanta to modern life. Explore ancient philosophy
+          through writings, lectures, and interactive online classes.
+        </p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="mailto:info.vedanta.study@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="blog.html">Blogs</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="activity.html">Activity</a></li>
+      
+        </ul>
+      </nav>
+      
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer">YouTube Channel</a>
+          </li>
+          <li><a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer">Instagram
+              Reels</a></li>
+          <li><a href="index.html#classes" onclick="openModal(); return false;">Online Classes</a></li>
+          <li><a href="about.html">About Sekharendu</a></li>
+          <!--
+                <li><a href="#" onclick="openLoginModal(); return false;">Login</a></li>
+                <li><a href="mailto:info.vedanta.study@gmail.com">info.vedanta.study@gmail.com</a></li>-->
+        </ul>
+      </nav>
+      </div>
+      
+      <div class="footer-bottom">
+        <div style="display:flex;gap:20px;">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="cookies.html">Cookie Policy</a>
+          <a href="terms.html">Terms of Use</a>
+          <!--<a href="sitemap.html">Sitemap</a>-->
+        </div>
+      </div>
+      </div>
+      </footer>
+
+<!-- ── Modal: Online Class Enquiry ──────────────── -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div class="modal-badge">Online Classes</div>
+    <h3 id="modalTitle">Know More About Classes</h3>
+    <p>Fill in your details and we&rsquo;ll reach out with class schedule, fees, and more.</p>
+
+    <form
+      class="modal-form"
+      id="enquiryForm"
+      action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+      method="POST"
+      target="hidden_iframe"
+    >
+      <input type="text" name="entry.1359782157" placeholder="Your Full Name *" required autocomplete="name">
+      <input type="email" name="entry.1850310232" placeholder="Email Address *" required autocomplete="email">
+      <input type="tel" name="entry.868180908" placeholder="Phone Number *" required autocomplete="tel">
+      <select name="entry.318502905" required aria-label="How did you come to know about us?">
+        <option value="" disabled selected>How did you come to know about us?</option>
+        <option value="Google Ads / Search">Google Ads / Search</option>
+        <option value="Social Media">Social Media</option>
+        <option value="Word-of-mouth">Word-of-mouth</option>
+      </select>
+      <button type="submit" class="btn btn-accent">Submit Enquiry</button>
+    </form>
+
+    <iframe name="hidden_iframe" style="display:none;"></iframe>
+
+    <div class="modal-success" id="successMessage" style="display:none;">
+      <div class="modal-success-icon">&#10003;</div>
+      <h4>Thank you!</h4>
+      <p>We&rsquo;ve received your enquiry and will get back to you within 24 hours.</p>
+    </div>
+  </div>
+</div>
+<script src="common/js/cookieconsent.umd.js"></script>
+<script src="common/js/cookieconsent-init.js"></script>
+<script src="common/js/main.js"></script>
+<script>
+/* ══════════════════════════════════════════════════════════════
+   Research landing — Featured strip, category toggling, search
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Build the Featured strip ───────────────────────────────
+   Clones every card tagged data-featured="N" into the strip,
+   lowest N first. Cloning rather than duplicating the markup
+   means a card's text, image, tag and links are written once
+   and can never drift out of step between the two places.   */
+(function () {
+  var grid    = document.getElementById('featuredGrid');
+  var strip   = document.getElementById('featuredStrip');
+  var divider = document.getElementById('catalogueDivider');
+  if (!grid) return;
+
+  var tagged = [].slice.call(document.querySelectorAll('.blog-card[data-featured]'));
+
+  /* Ascending priority; equal values keep page order. */
+  tagged.sort(function (a, b) {
+    return (parseInt(a.getAttribute('data-featured'), 10) || 0) -
+           (parseInt(b.getAttribute('data-featured'), 10) || 0);
+  });
+
+  if (!tagged.length) {
+    if (strip)   strip.style.display   = 'none';
+    if (divider) divider.style.display = 'none';
+    return;
+  }
+
+  tagged.forEach(function (card) {
+    var clone = card.cloneNode(true);
+    /* Strip state that belongs to the original's position:
+       is-pinned governs the collapse, fade-up the scroll
+       animation, data-featured would re-select the clone. */
+    clone.classList.remove('is-pinned', 'is-hidden', 'fade-up', 'visible');
+    clone.removeAttribute('data-featured');
+    clone.removeAttribute('id');
+    grid.appendChild(clone);
+  });
+})();
+
+/* ── Collapse / expand ──────────────────────────────────────
+   Categories marked .is-static have nothing to hide, so they
+   get no listener and CSS hides their toggle.               */
+document.querySelectorAll('.collapse-section:not(.is-static) .collapse-head')
+  .forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var sec  = btn.closest('.collapse-section');
+      var open = sec.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+/* ── Search ─────────────────────────────────────────────────
+   Reads the data-title / data-excerpt attributes already on
+   every card, plus its heading, tag and writeup. While a query
+   is active, body.is-searching overrides the collapsed state so
+   matches surface wherever they live, and the Featured strip
+   steps aside so results aren't pushed below the fold. Only the
+   catalogue cards are searched — the Featured clones would
+   otherwise return every hit twice.                          */
+(function () {
+  var input = document.getElementById('researchSearch');
+  if (!input) return;
+
+  var cards    = [].slice.call(document.querySelectorAll('.collapse-section .blog-card'));
+  var sections = [].slice.call(document.querySelectorAll('.collapse-section'));
+  var empty    = document.getElementById('searchEmpty');
+
+  cards.forEach(function (card) {
+    var heading = card.querySelector('h3');
+    var tag     = card.querySelector('.blog-card-category');
+    var body    = card.querySelector('.blog-card-body p');
+    card._haystack = [
+      card.getAttribute('data-title')   || '',
+      card.getAttribute('data-excerpt') || '',
+      heading ? heading.textContent : '',
+      tag     ? tag.textContent     : '',
+      body    ? body.textContent    : ''
+    ].join(' ').toLowerCase();
+  });
+
+  function run() {
+    var q = input.value.trim().toLowerCase();
+
+    if (!q) {
+      document.body.classList.remove('is-searching');
+      cards.forEach(function (c) { c.classList.remove('is-hidden'); });
+      sections.forEach(function (s) { s.classList.remove('is-hidden'); });
+      if (empty) { empty.classList.remove('show'); empty.style.display = 'none'; }
+      return;
+    }
+
+    document.body.classList.add('is-searching');
+    var total = 0;
+
+    sections.forEach(function (sec) {
+      var hits = 0;
+      [].forEach.call(sec.querySelectorAll('.blog-card'), function (card) {
+        var match = card._haystack.indexOf(q) !== -1;
+        card.classList.toggle('is-hidden', !match);
+        if (match) hits++;
+      });
+      sec.classList.toggle('is-hidden', hits === 0);
+      total += hits;
+    });
+
+    if (empty) {
+      empty.classList.toggle('show', total === 0);
+      empty.style.display = (total === 0) ? 'block' : 'none';
+    }
+  }
+
+  input.addEventListener('input', run);
+  input.addEventListener('search', run);   /* fires on the ✕ in type=search */
+})();
+</script>
+<script src="common/js/formguard.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vālmīki Rāmāyaṇa — Complete Study Companion | vedanta.study</title>
+<link rel="stylesheet" href="../common/css/styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ── Page-specific: Valmiki Ramayana Companion ── */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;500;600&display=swap');
+
+.rama-hero {
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--bg) 0%, var(--accent-light) 160%);
+  padding: 56px 0 44px;
+}
+.rama-hero h1 { margin-bottom: 12px; }
+.rama-hero .hero-excerpt { max-width: 760px; }
+.hero-stats { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 24px; }
+.hero-stat { font-size: 0.82rem; color: var(--text-muted); }
+.hero-stat strong {
+  display: block; font-family: var(--font-heading);
+  font-size: 1.5rem; color: var(--text); font-weight: 600;
+}
+.edition-note {
+  margin-top: 26px; max-width: 800px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-left: 4px solid var(--accent-mid);
+  border-radius: var(--radius); padding: 14px 18px;
+  font-size: 0.85rem; color: var(--text-muted); line-height: 1.65;
+}
+.edition-note strong { color: var(--text); }
+
+/* ── Controls ── */
+.controls {
+  position: sticky; top: 68px; z-index: 800;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+  padding: 14px 0;
+}
+.controls-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.search-wrap { position: relative; flex: 1 1 280px; max-width: 460px; }
+.search-wrap input {
+  width: 100%; padding: 11px 16px 11px 42px;
+  border: 1.5px solid var(--border); border-radius: 100px;
+  background: var(--bg-card); font-size: 0.9rem; color: var(--text);
+  transition: var(--transition);
+}
+.search-wrap input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+.search-wrap svg {
+  position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
+  width: 16px; height: 16px; stroke: var(--text-light);
+}
+.search-count { font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; }
+.controls-actions { display: flex; gap: 8px; margin-left: auto; }
+.mini-btn {
+  font-size: 0.75rem; font-weight: 500; padding: 7px 14px;
+  border: 1.5px solid var(--border); border-radius: 100px;
+  color: var(--text-muted); background: var(--bg-card);
+  transition: var(--transition);
+}
+.mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+.tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.tag-chip {
+  font-size: 0.74rem; font-weight: 600; letter-spacing: 0.03em;
+  padding: 6px 14px; border-radius: 100px;
+  background: var(--bg-surface); color: var(--text-muted);
+  border: 1px solid var(--border-light); transition: var(--transition);
+}
+.tag-chip:hover { border-color: var(--accent); color: var(--accent); }
+.tag-chip.active { background: var(--accent); border-color: var(--accent); color: var(--white); }
+.kanda-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.kanda-pill {
+  font-size: 0.76rem; font-weight: 500; padding: 6px 13px;
+  border-radius: 100px; color: var(--text-muted);
+  border: 1px dashed var(--border); transition: var(--transition);
+}
+.kanda-pill:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-light); }
+
+/* ── Kanda sections ── */
+.kanda-section { padding: 56px 0 20px; scroll-margin-top: 200px; }
+.kanda-head { margin-bottom: 28px; max-width: 860px; }
+.kanda-index {
+  font-family: var(--font-heading); font-style: italic;
+  font-size: 0.95rem; color: var(--accent); margin-bottom: 4px; display: block;
+}
+.kanda-head h2 { margin-bottom: 8px; }
+.kanda-meta { font-size: 0.8rem; color: var(--text-light); margin-bottom: 12px; }
+.kanda-essence { color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; }
+
+/* ── Topic accordions ── */
+.topic {
+  background: var(--bg-card); border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg); margin-bottom: 14px; overflow: hidden;
+  transition: box-shadow var(--transition);
+}
+.topic:hover { box-shadow: var(--shadow-sm); }
+.topic.open { box-shadow: var(--shadow); }
+.topic-toggle {
+  width: 100%; display: flex; align-items: center; gap: 14px;
+  padding: 17px 22px; text-align: left; transition: background var(--transition);
+}
+.topic-toggle:hover { background: var(--bg-surface); }
+.topic-title-wrap { flex: 1; }
+.topic-toggle h3 { font-size: 1.06rem; color: var(--text); font-weight: 500; }
+.sarga-range {
+  font-size: 0.72rem; color: var(--text-light); font-weight: 400;
+  display: block; margin-top: 2px; letter-spacing: 0.02em;
+}
+.topic-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+.topic-tag {
+  font-size: 0.62rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em; padding: 2px 9px; border-radius: 100px;
+  background: var(--accent-light); color: var(--accent);
+}
+.topic-tag.t-kamba { background: #EEF3EA; color: #4A7043; }
+.topic-tag.t-verse { background: #F0EAF5; color: #6B4E8E; }
+.topic-tag.t-rama { background: #FBF3D9; color: #8A6D1C; }
+.chev {
+  width: 22px; height: 22px; flex-shrink: 0; display: flex;
+  align-items: center; justify-content: center;
+  color: var(--text-light); transition: transform var(--transition);
+}
+.topic.open .chev { transform: rotate(180deg); color: var(--accent); }
+.topic-body { display: none; padding: 4px 24px 26px; }
+.topic.open .topic-body { display: block; }
+.topic-body > p { color: var(--text-muted); font-size: 0.93rem; margin-bottom: 16px; }
+
+.subtopic { margin: 18px 0; padding-left: 16px; border-left: 2px solid var(--border); }
+.subtopic h4 { font-size: 0.97rem; margin-bottom: 6px; color: var(--text); }
+.subtopic p { font-size: 0.9rem; color: var(--text-muted); }
+
+.story-box {
+  background: var(--bg-surface); border-radius: var(--radius);
+  padding: 16px 18px; margin: 16px 0;
+}
+.story-box .story-label {
+  font-size: 0.66rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.12em; color: var(--accent); display: block; margin-bottom: 6px;
+}
+.story-box h5 { font-family: var(--font-heading); font-size: 1rem; margin-bottom: 6px; }
+.story-box p { font-size: 0.88rem; color: var(--text-muted); }
+
+/* Maryādā Puruṣottama marker */
+.rama-marker {
+  background: linear-gradient(135deg, #FDF8E7 0%, #FBF3D9 100%);
+  border: 1px solid #EBDCA8; border-left: 4px solid #C9A227;
+  border-radius: var(--radius); padding: 14px 18px; margin: 16px 0;
+}
+.rama-marker .rama-label {
+  font-size: 0.66rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.12em; color: #8A6D1C; display: block; margin-bottom: 6px;
+}
+.rama-marker .rama-label::before { content: '❖ '; }
+.rama-marker p { font-size: 0.87rem; color: #57492A; line-height: 1.65; }
+.rama-marker p strong, .rama-marker p em { color: #3E3115; }
+
+.kamba-note {
+  background: #F3F6F0; border: 1px solid #DDE6D6;
+  border-left: 4px solid #6E9160; border-radius: var(--radius);
+  padding: 14px 18px; margin: 16px 0;
+}
+.kamba-note .kamba-label {
+  font-size: 0.66rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.12em; color: #4A7043; display: block; margin-bottom: 6px;
+}
+.kamba-note p { font-size: 0.87rem; color: #44503E; line-height: 1.65; }
+
+.verse-card {
+  border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 22px 24px; margin: 20px 0;
+  background: linear-gradient(160deg, var(--bg-card) 65%, var(--accent-light) 180%);
+}
+.verse-ref {
+  font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.12em; color: var(--accent); margin-bottom: 12px; display: block;
+}
+.verse-dev {
+  font-family: 'Noto Serif Devanagari', serif;
+  font-size: 1.22rem; line-height: 2; color: var(--text); margin-bottom: 10px;
+}
+.verse-iast {
+  font-family: var(--font-heading); font-style: italic;
+  font-size: 0.98rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 16px;
+}
+.word-meanings {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 6px 20px; margin-bottom: 16px;
+  padding: 14px 16px; background: var(--bg-surface); border-radius: var(--radius);
+}
+.word-meanings div { font-size: 0.82rem; color: var(--text-muted); }
+.word-meanings b { color: var(--text); font-weight: 600; font-style: italic; font-family: var(--font-heading); }
+.verse-expl { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
+.verse-expl strong { color: var(--text); }
+
+/* Guna grid for Narada's sixteen */
+.guna-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 10px; margin: 16px 0;
+}
+.guna-item {
+  background: var(--bg-surface); border-radius: var(--radius);
+  padding: 12px 14px; font-size: 0.84rem; color: var(--text-muted);
+}
+.guna-item b {
+  font-family: var(--font-heading); font-style: italic; font-weight: 600;
+  color: var(--text); display: block; margin-bottom: 2px; font-size: 0.92rem;
+}
+
+/* Roles table */
+.roles-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.87rem; }
+.roles-table th, .roles-table td {
+  text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border-light);
+  vertical-align: top; color: var(--text-muted);
+}
+.roles-table th {
+  font-family: var(--font-heading); font-style: italic; font-weight: 600;
+  color: var(--text); white-space: nowrap; width: 190px;
+}
+.roles-table tr:last-child td, .roles-table tr:last-child th { border-bottom: none; }
+
+.topic.hidden-by-filter { display: none; }
+.kanda-section.all-hidden { display: none; }
+.no-results { display: none; text-align: center; padding: 60px 0; color: var(--text-muted); }
+.no-results.visible { display: block; }
+.no-results h3 { font-size: 1.2rem; margin-bottom: 8px; }
+
+@media (max-width: 768px) {
+  .controls { top: 0; }
+  .kanda-section { scroll-margin-top: 240px; }
+  .topic-toggle { padding: 15px 16px; }
+  .topic-body { padding: 2px 16px 20px; }
+  .topic-tags { display: none; }
+  .word-meanings { grid-template-columns: 1fr; }
+  .roles-table th { width: auto; display: block; padding-bottom: 2px; border: none; }
+  .roles-table td { display: block; padding-top: 2px; }
+}
+</style>
+  <link rel="stylesheet" href="../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+<body><!-- ── Announcement Bar ─────────────────────────────── -->
+<div class="announcement-bar" id="announcementBar">
+  <span>&#x1F514; Online Vedanta Classes Now Enrolling &mdash;
+    <a href="#" onclick="openModal(); return false;">Know More &rarr;</a>
+  </span>
+  <button class="announcement-close" onclick="closeAnnouncement()" aria-label="Close announcement">&#x2715;</button>
+</div>
+
+<!-- ── Header ──────────────────────────────────────── -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="../research.html" class="nav-link active" data-nav="research">Research</a>
+      <a href="../activity.html" class="nav-link" data-nav="activity">Activity</a>
+      <a href="../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Breathing room below the sticky header before page content begins -->
+<div class="header-spacer" aria-hidden="true"></div>
+
+<div class="page-subnav">
+  <div class="container page-subnav-inner">
+    <span class="page-subnav-crumb"><a href="../research.html">Research</a> / <span>Vālmīki Rāmāyaṇa</span></span>
+  </div>
+</div>
+<section class="rama-hero">
+  <div class="container">
+    <span class="hero-label">Ādi Kāvya · The First Poem</span>
+    <h1>Vālmīki Rāmāyaṇa</h1>
+    <p class="hero-excerpt">A complete background companion for reading the epic: every kāṇḍa opened out into its stories and incidents in narrative order with sarga references, the great verses in Devanāgarī and IAST with word-by-word glosses, side-notes marking where Kambar's Tamil Rāmāyaṇam tells it differently — and, running through everything, golden markers tracing <strong>Rāma as Maryādā Puruṣottama</strong>: his identity, his obligations, and the principles he never breaks.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>7</strong>Kāṇḍas</div>
+      <div class="hero-stat"><strong>~500</strong>Sargas</div>
+      <div class="hero-stat"><strong>~24,000</strong>Ślokas</div>
+      <div class="hero-stat"><strong>❖</strong>Maryādā markers throughout</div>
+    </div>
+    <div class="edition-note">
+      <strong>How to use this page.</strong> Read the <a href="#maryada" style="color:var(--accent); text-decoration:underline;">Maryādā Puruṣottama framework</a> first — it gives you the lens. Then take each kāṇḍa's topics in order alongside your reading of the text; the sarga ranges follow the Gita Press / vulgate numbering. Golden ❖ boxes flag the moments that define Rāma's character; green boxes flag Kamba Rāmāyaṇam divergences; verse cards give the ślokas worth memorizing. Search folds diacritics, so "Vali" finds "Vāli".
+    </div>
+  </div>
+</section>
+
+<div class="controls">
+  <div class="container">
+    <div class="controls-row">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" id="searchInput" placeholder="Search stories, verses, concepts… (e.g. Vāli, śaraṇāgati, Trishanku)" aria-label="Search the companion">
+      </div>
+      <span class="search-count" id="searchCount"></span>
+      <div class="controls-actions">
+        <button class="mini-btn" id="expandAll">Expand all</button>
+        <button class="mini-btn" id="collapseAll">Collapse all</button>
+      </div>
+    </div>
+    <div class="tag-row" id="tagRow">
+      <button class="tag-chip active" data-tag="all">All</button>
+      <button class="tag-chip" data-tag="rama">❖ Maryādā moments</button>
+      <button class="tag-chip" data-tag="story">Stories</button>
+      <button class="tag-chip" data-tag="philosophy">Philosophy</button>
+      <button class="tag-chip" data-tag="verse">Verses</button>
+      <button class="tag-chip" data-tag="kamba">Kamba variants</button>
+      <button class="tag-chip" data-tag="dharma">Dharma &amp; ethics</button>
+      <button class="tag-chip" data-tag="bhakti">Bhakti &amp; śaraṇāgati</button>
+    </div>
+    <div class="kanda-nav">
+      <a class="kanda-pill" href="#maryada">❖ The Framework</a>
+      <a class="kanda-pill" href="#balakanda">1 · Bāla</a>
+      <a class="kanda-pill" href="#ayodhyakanda">2 · Ayodhyā</a>
+      <a class="kanda-pill" href="#aranyakanda">3 · Araṇya</a>
+      <a class="kanda-pill" href="#kishkindhakanda">4 · Kiṣkindhā</a>
+      <a class="kanda-pill" href="#sundarakanda">5 · Sundara</a>
+      <a class="kanda-pill" href="#yuddhakanda">6 · Yuddha</a>
+      <a class="kanda-pill" href="#uttarakanda">7 · Uttara</a>
+      <a class="kanda-pill" href="#philosophy">Philosophical currents</a>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<!-- ═══════════ MARYĀDĀ PURUṢOTTAMA FRAMEWORK ═══════════ -->
+<section class="kanda-section" id="maryada">
+  <div class="container">
+    <div class="kanda-head">
+      <span class="kanda-index">upodghātaḥ — the lens</span>
+      <h2>Rāma as Maryādā Puruṣottama — The Framework</h2>
+      <div class="kanda-meta">Read this before the kāṇḍas · the epic's own definition of its hero</div>
+      <p class="kanda-essence"><em>Maryādā</em> means a boundary, a limit, the line that must not be crossed — the shoreline that holds the ocean. <em>Puruṣottama</em> is the highest among persons. Maryādā Puruṣottama therefore names a very specific kind of greatness: not the greatness that transcends limits (that is Kṛṣṇa, the <em>līlā-puruṣottama</em>) but the greatness that <strong>submits to limits perfectly</strong> — the supreme person who, having every power to break the rules, keeps every one of them, at any personal cost, so that the world has a standard to live by. The whole Rāmāyaṇa is the biography of this single idea.</p>
+    </div>
+
+    <div class="topic" data-tags="rama verse philosophy">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>The Sixteen Guṇas — Nārada's Portrait</h3><span class="sarga-range">Bāla Kāṇḍa, sarga 1</span></div>
+        <div class="topic-tags"><span class="topic-tag t-rama">❖ Maryādā</span><span class="topic-tag t-verse">Verse</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>The epic opens with Vālmīki asking Nārada whether a man of sixteen specific qualities exists in the world <em>now</em> — not in myth, not in heaven. Nārada answers: yes, and his name is Rāma. These sixteen are the epic's table of contents for its hero; every kāṇḍa demonstrates several of them under pressure.</p>
+        <div class="verse-card">
+          <span class="verse-ref">Bāla Kāṇḍa 1.2–3 — the founding question</span>
+          <div class="verse-dev">को न्वस्मिन् साम्प्रतं लोके गुणवान् कश्च वीर्यवान् ।<br>धर्मज्ञश्च कृतज्ञश्च सत्यवाक्यो दृढव्रतः ॥<br>चारित्रेण च को युक्तः सर्वभूतेषु को हितः ।<br>विद्वान् कः कः समर्थश्च कश्चैकप्रियदर्शनः ॥</div>
+          <div class="verse-iast">ko nv asmin sāmprataṁ loke guṇavān kaś ca vīryavān |<br>dharmajñaś ca kṛtajñaś ca satyavākyo dṛḍhavrataḥ ||<br>cāritreṇa ca ko yuktaḥ sarva-bhūteṣu ko hitaḥ |<br>vidvān kaḥ kaḥ samarthaś ca kaś caika-priya-darśanaḥ ||</div>
+          <div class="word-meanings">
+            <div><b>kaḥ nu asmin sāmpratam loke</b> — who, indeed, in this world right now</div>
+            <div><b>guṇavān</b> — is possessed of virtue</div>
+            <div><b>vīryavān</b> — possessed of valour</div>
+            <div><b>dharmajñaḥ</b> — a knower of dharma</div>
+            <div><b>kṛtajñaḥ</b> — grateful, mindful of what is done for him</div>
+            <div><b>satyavākyaḥ</b> — true of speech</div>
+            <div><b>dṛḍhavrataḥ</b> — firm in vows</div>
+            <div><b>cāritreṇa yuktaḥ</b> — endowed with good conduct</div>
+            <div><b>sarva-bhūteṣu hitaḥ</b> — a well-wisher of all beings</div>
+            <div><b>vidvān</b> — learned</div>
+            <div><b>samarthaḥ</b> — capable in all things</div>
+            <div><b>eka-priya-darśanaḥ</b> — uniquely pleasing to behold</div>
+          </div>
+          <p class="verse-expl">The verses that follow complete the sixteen: <em>ātmavān</em> (self-possessed), <em>jita-krodhaḥ</em> (having conquered anger), <em>dyutimān</em> (radiant), <em>anasūyakaḥ</em> (free of envy), and finally <em>kasya bibhyati devāś ca jāta-roṣasya saṁyuge</em> — one whose battle-wrath even the gods fear. Note the architecture: fourteen qualities of restraint and goodness, crowned by one of terrifying power. The maryādā ideal is not gentleness for lack of strength; it is infinite strength that has chosen the fence.</p>
+        </div>
+        <div class="guna-grid">
+          <div class="guna-item"><b>guṇavān</b>virtuous — the sum announced first</div>
+          <div class="guna-item"><b>vīryavān</b>valorous — tested at Tāṭakā, Khara, Rāvaṇa</div>
+          <div class="guna-item"><b>dharmajñaḥ</b>knower of dharma — the Jābāli &amp; Vāli debates</div>
+          <div class="guna-item"><b>kṛtajñaḥ</b>grateful — Guha, Jaṭāyu, Śabarī, Hanumān</div>
+          <div class="guna-item"><b>satyavākyaḥ</b>true of speech — the exile itself</div>
+          <div class="guna-item"><b>dṛḍhavrataḥ</b>firm in vows — fourteen years to the day</div>
+          <div class="guna-item"><b>cāritravān</b>of clean conduct — even enemies attest it</div>
+          <div class="guna-item"><b>sarvabhūtahitaḥ</b>well-wisher of all — spares spies, mourns foes</div>
+          <div class="guna-item"><b>vidvān</b>learned — scripture, statecraft, astras</div>
+          <div class="guna-item"><b>samarthaḥ</b>capable — never fails a task undertaken</div>
+          <div class="guna-item"><b>priyadarśanaḥ</b>beautiful to all — citizens cannot look away</div>
+          <div class="guna-item"><b>ātmavān</b>self-possessed — the calm at the exile news</div>
+          <div class="guna-item"><b>jitakrodhaḥ</b>anger conquered — wrath only ever on leash</div>
+          <div class="guna-item"><b>dyutimān</b>radiant — tejas that Paraśurāma yields to</div>
+          <div class="guna-item"><b>anasūyakaḥ</b>without envy — crowns Vibhīṣaṇa, honours rivals</div>
+          <div class="guna-item"><b>bibhyati devāḥ</b>whose roused wrath gods fear — the ocean learns this</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="rama philosophy dharma">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>His Identities — One Man, Every Relationship Perfected</h3><span class="sarga-range">The whole epic as a table of roles</span></div>
+        <div class="topic-tags"><span class="topic-tag t-rama">❖ Maryādā</span><span class="topic-tag">Philosophy</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>The tradition's claim is not that Rāma was a great king who happened to have a family, but that he is the perfection of <em>every</em> role a human being can occupy — and that when the roles conflicted, he absorbed the cost himself rather than shortchange any duty. Use this table as a running index while reading: each row is demonstrated in specific, findable scenes.</p>
+        <table class="roles-table">
+          <tr><th>As son</th><td>Accepts fourteen years of exile to keep a promise his father cannot even bring himself to speak; refuses Bharata's plea because returning would falsify Daśaratha's word posthumously; performs Jaṭāyu's cremation with a son's hands when denied his own father's.</td></tr>
+          <tr><th>As brother</th><td>To Lakṣmaṇa: the grief-mad lament of Yuddha 101 — "wives may be found in every land, but not a womb-brother." To Bharata: hands over the kingdom's symbols without a flicker of suspicion, twice. To Śatrughna: entrusts what he cannot oversee. And extends brotherhood outward — Guha, Sugrīva, Vibhīṣaṇa each adopted as brother.</td></tr>
+          <tr><th>As husband</th><td>Eka-patnī-vrata — the vow of one wife, unusual for an ancient king and kept absolutely; wages the war of an age for her; and yet, as king, subordinates even this bond to public duty — the epic's deepest wound and its most debated maryādā.</td></tr>
+          <tr><th>As friend</th><td>Sugrīva's cause taken up before his own; the vow to Sugrīva discharged at the price of the Vāli controversy; Hanumān repaid with an embrace Rāma names as his entire wealth.</td></tr>
+          <tr><th>As enemy</th><td>Sends the defeated, disarmed Rāvaṇa home to rest and return; releases captured spies with courtesy; forbids rejoicing at Rāvaṇa's death — "hostility ends with death; he is now mine as much as yours."</td></tr>
+          <tr><th>As king</th><td>Rāma-rājya: the ruler as the standard others copy (yad yad ācarati śreṣṭhaḥ — the Gītā's principle lived a yuga earlier); accepts that a king's private life is public property; the paduka interregnum honoured to the day.</td></tr>
+          <tr><th>As disciple</th><td>Obeys Viśvāmitra against his own scruple at Tāṭakā; receives Agastya's weapons and Vasiṣṭha's counsel with the same bowed head after conquering the three worlds' conqueror.</td></tr>
+          <tr><th>As refuge</th><td>Śaraṇāgata-vatsala — the vow of Yuddha 18.33: refuge asked once is protection granted forever, "even if it is Rāvaṇa himself."</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="rama verse dharma philosophy">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>His Principles — the Vows That Never Break</h3><span class="sarga-range">The code, with its charter verses</span></div>
+        <div class="topic-tags"><span class="topic-tag t-rama">❖ Maryādā</span><span class="topic-tag t-verse">Verse</span><span class="topic-tag">Dharma</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Tradition compresses Rāma's code into a set of famous "singles" — one word, one arrow, one wife — plus the master-principles of satya and abhaya. Watch for each of these operating in the kāṇḍas below; the golden ❖ markers point them out in place.</p>
+        <div class="subtopic"><h4>1 · Eka-vacana — the word given once is final</h4>
+          <p>Announced by Rāma himself to Kaikeyī, before he even knows what she will ask — the promise precedes its content, which is the whole point.</p></div>
+        <div class="verse-card">
+          <span class="verse-ref">Ayodhyā Kāṇḍa 18.30 — Rāma to Kaikeyī</span>
+          <div class="verse-dev">तद् ब्रूहि वचनं देवि राज्ञो यदभिकाङ्क्षितम् ।<br>करिष्ये प्रतिजाने च रामो द्विर्नाभिभाषते ॥</div>
+          <div class="verse-iast">tad brūhi vacanaṁ devi rājño yad abhikāṅkṣitam |<br>kariṣye pratijāne ca rāmo dvir nābhibhāṣate ||</div>
+          <div class="word-meanings">
+            <div><b>tat brūhi vacanam devi</b> — so speak the word, O queen</div>
+            <div><b>rājñaḥ yat abhikāṅkṣitam</b> — whatever the king desires</div>
+            <div><b>kariṣye</b> — I shall do it</div>
+            <div><b>pratijāne ca</b> — and I promise it now</div>
+            <div><b>rāmaḥ</b> — Rāma</div>
+            <div><b>dviḥ na abhibhāṣate</b> — does not speak twice</div>
+          </div>
+          <p class="verse-expl">Spoken with the preceding verse still in the air — "at the king's word I would leap into fire, drink sharp poison, fall into the sea." Rāma signs a blank contract because the signature, not the terms, is what a son owes. <em>Rāmo dvir nābhibhāṣate</em> became proverbial for irrevocable speech; the parallel formula <em>dviḥ śaraṁ nābhisandhatte</em> — he never notches an arrow twice — extends it to action: no second attempts because the first is total.</p>
+        </div>
+        <div class="subtopic"><h4>2 · Eka-patnī-vrata — one wife, absolutely</h4>
+          <p>No ancient Indian king-hero shares this vow. Its narrative proof: offered the widowed Mandodarī's Laṅkā, surrounded by decades of royal precedent for polygamy, Rāma's fidelity is never even tested as a temptation — Vālmīki treats it as constitutional. Its costliest proof: in the Uttara, rather than remarry for the aśvamedha (which ritually requires a wife), Rāma has a golden image of Sītā made to sit beside him. The vow outlasts the marriage.</p></div>
+        <div class="subtopic"><h4>3 · Satya above everything, including happiness</h4>
+          <p>The charter is the Jābāli reply (2.109, verse card in Ayodhyā below): truth is the root of all things; there is no station above it. Rāma's operating rule follows: any conflict between satya and sukha is decided for satya before deliberation begins. This is why he can hear the exile calmly — the decision procedure has no variables left.</p></div>
+        <div class="subtopic"><h4>4 · Śaraṇāgata-rakṣā — the surrendered are protected, unconditionally</h4>
+          <p>The vow of Yuddha 18.33 (verse card below): refuge sought once with "I am yours" binds Rāma totally — extended in the same breath to Rāvaṇa himself, hypothetically, and honoured toward spies, deserters and enemies throughout.</p></div>
+        <div class="subtopic"><h4>5 · Strength on a leash — jita-krodha, not a-krodha</h4>
+          <p>Rāma is not anger-free; he is anger-<em>mastered</em>. Three times the leash shows: the cosmic rage after Sītā's abduction (calmed by Lakṣmaṇa), the three days of scorned prayer to the ocean (ended by the bow that terrifies creation — then instantly sheathed when the ocean submits), and the battle-wrath "even gods fear." The maryādā ideal needs the fury to be real; a fence around nothing protects nothing.</p></div>
+        <div class="subtopic"><h4>6 · The ruler is the copybook — conduct as public property</h4>
+          <p>Rāma to Bharata and again in the Uttara: whatever the best man does, the people do after him. Hence his hardest principle — a king's private exoneration (he knows Sītā is pure; Agni has testified) does not discharge his public one (the people must never learn cynicism from the throne). Whether the Uttara's application of this was right is the tradition's longest argument; that it was <em>his</em> principle, consistently held from Ayodhyā onward, is not in doubt.</p></div>
+        <div class="rama-marker"><span class="rama-label">Reading key</span>
+          <p>Wherever a golden box like this appears in the kāṇḍas below, one of these six principles is operating on screen. Collect them as you read: by Yuddha Kāṇḍa you will find the "plot" is simply these vows colliding with circumstances engineered to make each one maximally expensive.</p></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ BĀLA KĀṆḌA ═══════════ -->
+<section class="kanda-section" id="balakanda">
+  <div class="container">
+    <div class="kanda-head">
+      <span class="kanda-index">prathamaḥ kāṇḍaḥ</span>
+      <h2>Bāla Kāṇḍa — The Book of Childhood</h2>
+      <div class="kanda-meta">77 sargas · From the birth of the poem to the wedding at Mithilā</div>
+      <p class="kanda-essence">Three frames nested: the poem's own origin (sargas 1–4), the births and boyhood of the princes (5–18), and Viśvāmitra's journey — a moving school in which every stop teaches through a story, ending in the marriage that joins the epic's two protagonists. Nearly half the kāṇḍa is upākhyāna — inset legends — making it a miniature purāṇa; the reading skill it teaches is to ask of every inset story: why is Rāma being told <em>this</em>, <em>here</em>?</p>
+    </div>
+
+    <div class="topic" data-tags="story verse philosophy">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>The Birth of the Poem — Nārada, the Krauñca Birds, Lava-Kuśa</h3><span class="sarga-range">sargas 1–4</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-verse">Verse</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Sarga 1: Vālmīki's sixteen-guṇa question and Nārada's answer — the <em>saṁkṣepa-rāmāyaṇa</em>, the whole epic in a hundred verses (studied above in the Framework). Sarga 2: the krauñca birds. Sarga 3: Vālmīki, granted yogic sight, sees the entire story "like a fruit in the palm." Sarga 4: the finished poem is taught to two matchless young singers in his āśrama — Lava and Kuśa, whom the first-time reader does not yet know are Rāma's sons. The epic thus begins at its own end: the frame will close in the Uttara when the boys sing this very poem before their father.</p>
+        <div class="story-box"><span class="story-label">Story</span><h5>Krauñca-vadha — grief becomes metre</h5>
+          <p>By the Tamasā, Vālmīki watches a pair of krauñca birds in love. A hunter's arrow kills the male; the hen's wailing pierces the sage, and a curse bursts from him in perfect metre — śoka become śloka. Brahmā appears and commissions the grief itself: compose Rāma's story in this metre, and it will live as long as mountains stand and rivers flow.</p></div>
+        <div class="verse-card">
+          <span class="verse-ref">Bāla Kāṇḍa 2.15 — the first śloka</span>
+          <div class="verse-dev">मा निषाद प्रतिष्ठां त्वमगमः शाश्वतीः समाः ।<br>यत्क्रौञ्चमिथुनादेकमवधीः काममोहितम् ॥</div>
+          <div class="verse-iast">mā niṣāda pratiṣṭhāṁ tvam agamaḥ śāśvatīḥ samāḥ |<br>yat krauñca-mithunād ekam avadhīḥ kāma-mohitam ||</div>
+          <div class="word-meanings">
+            <div><b>mā</b> — never</div>
+            <div><b>niṣāda</b> — O hunter</div>
+            <div><b>pratiṣṭhām agamaḥ</b> — may you attain standing / repose</div>
+            <div><b>śāśvatīḥ samāḥ</b> — for everlasting years</div>
+            <div><b>yat</b> — since</div>
+            <div><b>krauñca-mithunāt</b> — from the pair of krauñca birds</div>
+            <div><b>ekam</b> — the one</div>
+            <div><b>avadhīḥ</b> — you slew</div>
+            <div><b>kāma-mohitam</b> — while lost in love</div>
+          </div>
+          <p class="verse-expl">The commentators' double reading: with <em>mā</em> as Mā (Lakṣmī), <em>mā-niṣāda</em> = "abode of Lakṣmī" — Viṣṇu — and the curse becomes benediction: "O Lord, be glorified forever, for You slew the one of the (rākṣasa) pair who was maddened by desire." Curse and blessing, grief and glory in one utterance: the seed-syllable of the epic.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story kamba bhakti">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Ayodhyā, Ṛśyaśṛṅga &amp; the Putrakāmeṣṭi</h3><span class="sarga-range">sargas 5–14</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-kamba">Kamba</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Sargas 5–7 paint Kosala and its capital as dharma made urban planning — moats, mango groves, truthful citizens, ministers who read faces. The shadow: Daśaratha, sixty thousand years old by epic count, is sonless. Sumantra recalls a prophecy: sons will come through Ṛśyaśṛṅga.</p>
+        <div class="story-box"><span class="story-label">Inset story</span><h5>Ṛśyaśṛṅga — the innocent who ended a drought</h5>
+          <p>Sargas 9–11: the sage's son raised so purely in the forest that he has never seen a woman. When Aṅga kingdom's sins bring drought, courtesans are sent to charm the boy — who takes them for radiant ascetics — and his mere arrival in Aṅga brings rain. King Romapāda gives him Śāntā (in this tradition, Daśaratha's daughter given in adoption) in marriage. The innocent rain-bringer now presides over Daśaratha's rites: the aśvamedha (sargas 13–14, described with ritual precision) and then the putreṣṭi.</p></div>
+        <div class="subtopic"><h4>The heavenly frame</h4>
+          <p>Sargas 15–16: during the rite the devas petition Viṣṇu — Rāvaṇa, invulnerable to gods, gandharvas, yakṣas and rākṣasas by Brahmā's boon, has in his contempt omitted <em>men and animals</em>. Viṣṇu chooses birth as Daśaratha's four sons. From the sacrificial fire rises a colossal being with a golden vessel of pāyasa: half to Kausalyā, and quarters divided so that Sumitrā receives two shares — hence Rāma, Bharata, and the twins Lakṣmaṇa-Śatrughna, with Lakṣmaṇa attaching himself to Rāma and Śatrughna to Bharata "from the breast."</p></div>
+        <div class="kamba-note"><span class="kamba-label">Kamba Rāmāyaṇam differs</span>
+          <p>Kambar frames Rāma explicitly as the avatāra of Tirumāl from his opening cantos — characters perceive and address the divinity throughout. Vālmīki's Rāma will insist to the end that he is "a man, son of Daśaratha"; his divinity is structural (the boon's loophole) but experientially veiled. Keep this axis in mind at every Kamba note below — most differences flow from it.</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story rama dharma">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Viśvāmitra's Claim &amp; the Slaying of Tāṭakā</h3><span class="sarga-range">sargas 18–30</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-rama">❖ Maryādā</span><span class="topic-tag">Dharma</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Sarga 18: the births, the naming (Vasiṣṭha: Rāma, "he in whom all delight"), the boyhood — Rāma walking ahead, Lakṣmaṇa his outer breath (<em>bahiḥ prāṇaḥ</em>), refusing even sleep and food unless Rāma shares it. Sargas 19–22: Viśvāmitra arrives like a thunderclap demanding the sixteen-year-old for ten days of yajña-protection. Daśaratha offers armies, offers himself, refuses his child — and is nearly cursed before Vasiṣṭha counsels surrender: this sage knows what this boy is. The princes leave on foot behind the ṛṣi.</p>
+        <div class="subtopic"><h4>The road as curriculum</h4>
+          <p>Balā and Atibalā conferred at the Sarayū confluence (no hunger, thirst or fatigue — the vidyās that make the exile survivable, given fourteen years early). Kāma's body-loss legend at Kāmāśrama; the confluence-crossing; the terrible forest that was once two flourishing kingdoms — every landscape has a story, and each story is chosen for what the boy is about to need.</p></div>
+        <div class="story-box"><span class="story-label">Story &amp; ethical hinge</span><h5>Tāṭakā-vadha</h5>
+          <p>Sargas 24–26: the yakṣiṇī Tāṭakā — Suketu's daughter, crushed into monstrosity by Agastya's curse after her husband Sunda's death — devastates the land. Viśvāmitra commands her death. Rāma hesitates: a woman? The sage cites precedent and principle: protection of the many is the kṣatriya's first duty, and the guardian's hand may not be squeamish. Rāma first tries maiming; when dusk (rākṣasa hour) nears, he kills. Indra and the gods applaud; Viśvāmitra, next morning, transmits the entire arsenal of divine astras (sargas 27–28) — and, unasked, the mantras for their <em>withdrawal</em> (upasaṁhāra).</p></div>
+        <div class="rama-marker"><span class="rama-label">Maryādā Puruṣottama — obedience above scruple, weapons with brakes</span>
+          <p>Two foundations are laid here. First: the disciple's dharma — Rāma's private moral instinct (never harm a woman) yields to the guru's command grounded in a wider dharma (protect the innocent), establishing that maryādā means submitting one's own conscience to legitimately constituted authority, the hardest discipline of all. Second: Rāma receives the power to end worlds together with the discipline to sheathe it — the astras come <em>with their recall mantras</em>. Strength on a leash, from day one.</p></div>
+        <div class="subtopic"><h4>Siddhāśrama &amp; the yajña defended</h4>
+          <p>Sargas 29–30: Siddhāśrama, sanctified as Viṣṇu's Vāmana-site (the dwarf who measured the cosmos — told to the boy who is that Viṣṇu, unknowing). Six days of vigil; on the last, Mārīca and Subāhu rain blood on the altar. Rāma's response is exact, not symmetrical: Subāhu, the mere brute, is killed with the āgneyāstra; Mārīca is struck with the blunt mānavāstra and hurled a hundred yojanas into the sea — alive. That calibrated mercy will return with interest: the spared Mārīca becomes the golden deer, and also the epic's great witness (<em>rāmo vigrahavān dharmaḥ</em>).</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>The Road to Mithilā — Gaṅgā's Descent &amp; the Inset Legends</h3><span class="sarga-range">sargas 31–46</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Viśvāmitra now leads the princes to Janaka's yajña at Mithilā, and the road becomes a river of stories: Kuśa's line and Kuśanābha's hundred daughters (who chose disfigurement by the wind-god over dishonour, and were healed by marriage to Brahmadatta); the birth of Gādhi, Viśvāmitra's father; the legend of Gaṅgā and her sister Umā; the birth of Kārttikeya.</p>
+        <div class="story-box"><span class="story-label">The great set-piece</span><h5>Gaṅgā-avataraṇa — sixty thousand sons and one river</h5>
+          <p>Sargas 38–44: King Sagara's sixty thousand sons, digging the earth for the stolen sacrificial horse, insult the meditating Kapila and are burnt to ash by his glance. Generations labour for their redemption until Bhagīratha's tapas persuades Gaṅgā to descend — and Śiva to catch her fall in his matted hair, lest the earth shatter. She follows Bhagīratha's chariot to the sea and down to the ashes; the sons rise to heaven. The parable given to Rāma before Mithilā: a single descendant's unrelenting effort can redeem an entire ruined lineage — a template for what Rāma's own descent is to accomplish for the world.</p></div>
+        <div class="subtopic"><h4>The churning, and Diti's broken embryo</h4>
+          <p>Sarga 45: at Viśālā, the churning of the ocean — amṛta, Dhanvantari, the apsaras, Lakṣmī — and Diti's tapas for a son to kill Indra, ended when Indra enters her womb and cuts the embryo into the forty-nine Maruts ("mā ruda" — do not weep). The pattern of these insets: cosmic order maintained through drastic, morally jagged interventions — the world Rāma is being prepared to repair by cleaner means.</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story kamba philosophy">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Ahalyā's Deliverance</h3><span class="sarga-range">sargas 48–49</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-kamba">Kamba</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>At a deserted āśrama outside Mithilā, Viśvāmitra tells of Gautama's wife Ahalyā, seduced by Indra wearing her husband's form (Vālmīki adds the unsettling half-line that she recognized the disguise — <em>devarāja-kutūhalāt</em>, curiosity about the king of gods). Gautama's double curse: Indra loses his testicles (restored with a ram's — the gods need their general); Ahalyā becomes invisible, living on air in ash, unseen by all beings, until Rāma's arrival. The princes reverently touch her feet; she and Gautama are reunited; the gods rain flowers.</p>
+        <div class="kamba-note"><span class="kamba-label">Kamba Rāmāyaṇam differs</span>
+          <p>In Kambar — as in most later pan-Indian telling — Ahalyā is turned to <em>stone</em>, restored by the dust of Rāma's feet. Kambar's theology: insentient matter quickens at the Lord's mere contact; grace requires nothing of the recipient. Vālmīki's version keeps Ahalyā a conscious penitent whose long unseen tapas <em>earns</em> the deliverance that Rāma's arrival occasions. Grace crowning effort, versus grace replacing it — the two Rāmāyaṇas in one episode.</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story philosophy">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Viśvāmitra's Own Story — the King Who Became Brahmarṣi</h3><span class="sarga-range">sargas 51–65 (narrated by Śatānanda)</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag">Philosophy</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>In Mithilā, the priest Śatānanda (Ahalyā's son) rejoices at his mother's redemption and narrates to Rāma the colossal biography of his guide — the longest inset of the kāṇḍa, and its philosophical heart.</p>
+        <div class="subtopic"><h4>The arc in stations</h4>
+          <p>King Viśvāmitra covets Vasiṣṭha's wish-cow Śabalā; his hundred armies and hundred sons are annihilated by her yogic legions — <em>kṣātra brute force loses to brahma-tejas</em>. Millennia of tapas win him weapons; the weapons break on Vasiṣṭha's staff. He creates a rival heaven for the outcaste Triśaṅku (who hangs head-down in the southern sky still — willpower can build, but not legitimize). He loses everything to Menakā's beauty; masters desire only to fall to <em>anger</em> at Rambhā (cursing her to stone — spending in one syllable the tapas of centuries). Finally: thousands of years of breathless trance until desire and anger are not suppressed but extinct — and it is <em>Vasiṣṭha himself</em> who pronounces him Brahmarṣi.</p></div>
+        <div class="subtopic"><h4>Why Rāma hears this now</h4>
+          <p>On the eve of winning Sītā, Rāma is shown the anatomy of self-conquest: that force cannot take what only surrender receives; that tapas leaks through the twin holes of kāma and krodha; and that the title one fights for is real only when conferred by the rival one fought. The maryādā ideal Rāma will embody is here displayed in its costliest possible acquisition — what Rāma has by nature, Viśvāmitra clawed from nature over ten thousand years. The teacher's whole life is the lesson.</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story kamba bhakti rama verse">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>The Bow, the Wedding &amp; Paraśurāma</h3><span class="sarga-range">sargas 66–77</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-kamba">Kamba</span><span class="topic-tag t-rama">❖ Maryādā</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Sarga 66: Janaka tells the bow's history — Śiva's own, left in Devarāta's line after the Dakṣa-yajña fury — and Sītā's: risen from the furrow (<em>sītā</em>) as he ploughed the yajña ground, <em>ayonijā</em>, and declared <em>vīrya-śulkā</em>: her bride-price is valour alone. Kings who failed besieged Mithilā for a year in spite. Sarga 67: five thousand men wheel the bow in on an eight-wheeled iron case; Rāma strings it and it breaks with a crash that fells every man but four. Daśaratha is summoned; sargas 70–73 settle the four marriages — Sītā to Rāma, Ūrmilā to Lakṣmaṇa, and Janaka's nieces Māṇḍavī and Śrutakīrti to Bharata and Śatrughna — solemnized around the fire with Janaka's words: <em>iyaṁ sītā mama sutā saha-dharma-carī tava</em>, "this is Sītā, my daughter, your companion in dharma."</p>
+        <div class="story-box"><span class="story-label">Story</span><h5>Paraśurāma at the pass</h5>
+          <p>Sargas 74–76: the wedding party's road home is blocked by omens and then by Paraśurāma, axe on shoulder, the annihilator of twenty-one generations of kṣatriyas, carrying the <em>Vaiṣṇava</em> bow (twin to the broken Śaiva one): "String this, and I will grant you single combat." Rāma — courteous to a brāhmaṇa, immovable as a kṣatriya — takes the bow, strings and draws it in a motion, and asks where the inescapable arrow should fall. Paraśurāma, his tejas already draining into Rāma, yields his accumulated worlds as the target and recognizes the Lord of his own vanished mission. One avatāra's era closes as the next opens; Rāma the ideal <em>householder</em>-hero succeeds the celibate scourge.</p></div>
+        <div class="rama-marker"><span class="rama-label">Maryādā Puruṣottama — power that never postures</span>
+          <p>Note what Rāma does <em>not</em> do at either bow: no boast before stringing Śiva's bow (he asks Viśvāmitra's permission merely to <em>touch</em> it), and no harm to Paraśurāma when annihilation is in his hand — the arrow is spent on the sage's tapas-worlds, sparing his person and his pride's minimum. Vālmīki's formula for the ideal man: maximum capability, minimum display, zero cruelty in victory.</p></div>
+        <div class="kamba-note"><span class="kamba-label">Kamba Rāmāyaṇam differs — the celebrated first sight</span>
+          <p>Kambar's most loved invention: before the bow ceremony, Rāma walking through Mithilā's streets meets Sītā's eyes at her palace window — <em>aṇṇalum nōkkiṉāṉ, avaḷum nōkkiṉāḷ</em>, "he looked, and she looked" — and both spend the night in longing without knowing each other's names. Vālmīki has no prior meeting: Sītā is won sight-unseen by the vow of valour. Kambar, heir to Tamil akam poetics, will not join the divine couple by contract alone; and since they are Viṣṇu and Lakṣmī eternally united, recognition properly precedes introduction. The bow merely ratifies what the eyes accomplished.</p></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ AYODHYĀ KĀṆḌA ═══════════ -->
+<section class="kanda-section" id="ayodhyakanda">
+  <div class="container">
+    <div class="kanda-head">
+      <span class="kanda-index">dvitīyaḥ kāṇḍaḥ</span>
+      <h2>Ayodhyā Kāṇḍa — The Book of Ayodhyā</h2>
+      <div class="kanda-meta">119 sargas · From the coronation announcement to Bharata's rule-by-pādukā</div>
+      <p class="kanda-essence">The moral centre of the epic and the making of the Maryādā Puruṣottama. No rākṣasas, no astras — only human beings colliding over a throne, and one man refusing every honourable exit from a promise. Four answers to power are staged against each other: Rāma's (renounce it for truth), Bharata's (refuse it for love), Lakṣmaṇa's (seize it for justice — overruled), and Kaikeyī's (grasp it and lose everything). Read slowly; this kāṇḍa is where the golden markers cluster thickest.</p>
+    </div>
+
+    <div class="topic" data-tags="story rama">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>The Coronation Announced — Rāma as the City Sees Him</h3><span class="sarga-range">sargas 1–6</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-rama">❖ Maryādā</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Sarga 1 is the epic's fullest prose-portrait of Rāma's character and belongs beside Nārada's sixteen guṇas: he speaks first and gently (<em>pūrvābhāṣī</em>, <em>smita-pūrvābhibhāṣī</em>); remembers one service and forgets a hundred injuries; visits elders and citizens in their homes; is learned in Veda and Vedāṅga, master of the bow, but "never spoke an untruth even in jest." The aging Daśaratha, reading omens, convenes the assembly; kings and citizens acclaim Rāma with a spontaneity that startles the king into asking why they are so eager while he still reigns — and their answer is the portrait repeated back. The consecration is fixed for the very next day (Puṣya), pointedly while Bharata is away at his uncle Yudhājit's in Kekaya.</p>
+        <div class="rama-marker"><span class="rama-label">Maryādā Puruṣottama — greatness as others' testimony</span>
+          <p>Vālmīki's method throughout: Rāma's virtues are almost always reported by <em>others</em> — citizens, ministers, enemies — rather than displayed by authorial assertion. The ideal man is a public fact before he is a private consciousness. Note also Daśaratha's counsel to Rāma in sarga 3 (humility, sense-control, accessibility to the people): the father hands over a code the son will keep more perfectly than the father himself managed.</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story kamba dharma">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Manthara's Poison &amp; the Two Boons</h3><span class="sarga-range">sargas 7–14</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-kamba">Kamba</span><span class="topic-tag">Dharma</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Sargas 7–9: Manthara, Kaikeyī's hunchbacked nurse, sees the festive city from the terrace and converts joy to catastrophe in three speeches — Bharata will be Rāma's servant, you will be Kausalyā's; strike now. Kaikeyī's first response is to reward her with a jewel for the "good news" of Rāma's coronation — Vālmīki insists her corruption is manufactured, not native. Manthara supplies the weapon: the two boons promised in the Sambara war when Kaikeyī saved the wounded king. Sargas 10–14: the krodhāgāra (chamber of anger) — Kaikeyī on the bare floor, ornaments scattered; Daśaratha's tender arrival; the trap sprung with an oath extracted first; the demands — Bharata crowned, Rāma exiled fourteen years as a matted-haired forest ascetic. The king faints, pleads, offers his life; bound by <em>satya</em>, he can neither refuse nor pronounce it. Dawn comes with the coronation materials ready and the sentence unspoken.</p>
+        <div class="story-box"><span class="story-label">Study note</span><h5>The machinery of satya</h5>
+          <p>Watch the transfer of Rāma's exile through three keepings of word: Daśaratha's boons to Kaikeyī (a warrior's gratitude), his oath to her before hearing the demand (uxorious folly — and the epic knows it), and Rāma's blank promise before hearing anything at all (filial perfection). Same instrument — the irrevocable word — held by weakness, by malice, and by dharma. The kāṇḍa is a controlled experiment on one variable.</p></div>
+        <div class="kamba-note"><span class="kamba-label">Kamba Rāmāyaṇam differs</span>
+          <p>Kambar labours to keep the royal house untarnished: Kaikeyī's fall is dramatized as almost wholly Kūṉi's (Manthara's) achievement, an extended verse-by-verse seduction of a loving stepmother out of her own nature; and his Daśaratha rages and threatens where Vālmīki's king mostly collapses. The Tamil epic protects everyone's dignity a shade more; Vālmīki is the colder anatomist of how good people are talked into evil.</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story rama verse dharma">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Rāma Receives the Sentence — the Unmoved Face</h3><span class="sarga-range">sargas 15–22</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-rama">❖ Maryādā</span><span class="topic-tag t-verse">Verse</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Summoned at dawn for anointing, Rāma finds his father speechless, ruined, able only to say "Rāma" — and Kaikeyī crisp as a clerk: the king has promised; will you make his word true? Rāma's distress is for one thing only — that his father doubted him enough to grieve. The reply comes before the terms are finished:</p>
+        <div class="verse-card">
+          <span class="verse-ref">Ayodhyā Kāṇḍa 18.28–30 — the blank promise</span>
+          <div class="verse-dev">अहं हि वचनाद् राज्ञः पतेयमपि पावके ।<br>भक्षयेयं विषं तीक्ष्णं पतेयमपि चार्णवे ॥<br>तद् ब्रूहि वचनं देवि राज्ञो यदभिकाङ्क्षितम् ।<br>करिष्ये प्रतिजाने च रामो द्विर्नाभिभाषते ॥</div>
+          <div class="verse-iast">ahaṁ hi vacanād rājñaḥ pateyam api pāvake |<br>bhakṣayeyaṁ viṣaṁ tīkṣṇaṁ pateyam api cārṇave ||<br>tad brūhi vacanaṁ devi rājño yad abhikāṅkṣitam |<br>kariṣye pratijāne ca rāmo dvir nābhibhāṣate ||</div>
+          <div class="word-meanings">
+            <div><b>aham hi vacanāt rājñaḥ</b> — for at the king's word I</div>
+            <div><b>pateyam api pāvake</b> — would fall even into fire</div>
+            <div><b>bhakṣayeyam viṣam tīkṣṇam</b> — would swallow sharp poison</div>
+            <div><b>pateyam api ca arṇave</b> — would fall even into the sea</div>
+            <div><b>tat brūhi vacanam devi</b> — so speak the word, O queen</div>
+            <div><b>kariṣye pratijāne ca</b> — I shall do it, and I promise it now</div>
+            <div><b>rāmaḥ dviḥ na abhibhāṣate</b> — Rāma does not speak twice</div>
+          </div>
+          <p class="verse-expl">The promise is signed before the terms are read — because for Rāma the father's word <em>is</em> the term. When the exile is then pronounced, Vālmīki gives the epic's most studied line: <em>na vanaṁ gantukāmasya tyajato vasudhām imām | sarvalokātigasyeva lakṣyate citta-vikriyā</em> — "no disturbance of mind was seen in him, like one beyond all the world, as he gave up the earth and set out for the forest." He asks only for speed: let Bharata be fetched, let me leave today.</p>
+        </div>
+        <div class="rama-marker"><span class="rama-label">Maryādā Puruṣottama — the samatva scene</span>
+          <p>This is the ur-scene of Rāma's <em>ātmavān</em> and <em>dṛḍhavrata</em> guṇas, and Vālmīki's proto-Gītā: identical countenance for coronation and exile because his inner state was never mortgaged to outcomes. Crucially, Rāma also refuses every technicality offered him for the rest of the kāṇḍa — that Daśaratha never actually spoke the sentence, that a coerced boon doesn't bind, that the people's will overrides — because maryādā keeps the <em>spirit</em> of the bond, not merely its letter. The fence is only a fence if it holds when no one would blame you for stepping over.</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story rama dharma philosophy">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>The Three Protests — Kausalyā, Lakṣmaṇa, Sītā</h3><span class="sarga-range">sargas 20–30</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-rama">❖ Maryādā</span><span class="topic-tag">Philosophy</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Three loves now assault the decision, each with a real argument, and Rāma's three answers map his code precisely.</p>
+        <div class="subtopic"><h4>Kausalyā — the mother's claim</h4>
+          <p>"A mother's word outranks a father's extracted by a co-wife; I command you to stay — or take me with you." Rāma: a wife's place is with her husband, especially a broken one; and a son has no authority to weigh parents against each other — he can only obey the one whose word is in play. He asks her blessing, not her permission. (Her eventual blessing, sarga 25, is one of the epic's tenderest passages — every deity and element invoked over her departing son.)</p></div>
+        <div class="subtopic"><h4>Lakṣmaṇa — the revolutionary's claim</h4>
+          <p>Fury itself: the king is senile and infatuated; Kaikeyī's plot deserves resistance, not reverence; "with my arrows I will empty Ayodhyā of opposition — let me make you king today." Rāma's answer defines the book: kingship taken by breaking a father's word is not kingship but theft with ceremony; dharma is the root of everything (<em>dharmo hi paramo loke</em>); and destiny (<em>daiva</em>) has spoken through Kaikeyī — against which mere prowess is a child's fist. Lakṣmaṇa is not convinced; he is <em>overruled</em> — and then converts wholly: if Rāma goes, he goes, walking ahead with bow strung, serving both while they sleep. Rāma accepts the companion having refused the coup.</p></div>
+        <div class="subtopic"><h4>Sītā — the wife's claim (and victory)</h4>
+          <p>Sargas 26–30: told to remain and honour the new regime, Sītā deploys every register — doctrine (a wife shares the husband's fate as the shadow the body: <em>chāyeva anugatā</em>), childhood prophecy (astrologers foretold her a forest-dwelling), tenderness ("grass-blades and thorns will feel like cotton with you"), and finally the barb that breaks him: "did my father knowingly give his daughter to a woman in a man's form?" Rāma yields — the sole argument he loses in the kāṇḍa, and pointedly it is Sītā's. She distributes her wealth and dresses in bark over silk, the court weeping as she ties it.</p></div>
+        <div class="rama-marker"><span class="rama-label">Maryādā Puruṣottama — which claims bind, and which don't</span>
+          <p>The triptych teaches Rāma's hierarchy of obligations: the father's <em>word-in-play</em> binds absolutely; the mother's countermand cannot (obedience is not a menu); the brother's force-solution is rejected on principle (right ends never launder wrong means); the wife's claim to <em>share</em> the duty — not cancel it — is the only one granted, because it asks him to widen the vow, not break it.</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story rama bhakti">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Leaving Ayodhyā — the Citizens, Guha &amp; the Crossing</h3><span class="sarga-range">sargas 31–52</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-rama">❖ Maryādā</span><span class="topic-tag">Bhakti</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Rāma gives away his wealth to brāhmaṇas, dependents and friends (the Trijaṭa episode: a poor brāhmaṇa told to throw his staff — cows to fill the distance it lands; it flies across the Sarayū). Kaikeyī herself brings the bark garments; Vasiṣṭha explodes that Sītā at least shall go adorned as a queen. The chariot leaves through a city hanging from rooftops; Daśaratha collapses in the road watching the dust; the citizens follow to the Tamasā, resolved to share the exile. In the night, Rāma has the chariot loop and cover its tracks, and leaves his people asleep on the riverbank — the kindest deception in the epic. Then: the auspicious Vedaśrutī, Gomatī crossings; the southern edge of Kosala, where Rāma turns and salutes his homeland with joined palms.</p>
+        <div class="story-box"><span class="story-label">Story</span><h5>Guha at Śṛṅgaverapura</h5>
+          <p>Sargas 50–52: the Niṣāda chieftain Guha — hunter-king of the Gaṅgā crossing, Rāma's old friend — arrives with his people and every comfort. Rāma declines all but water and fodder for the horses (an ascetic now, he may accept nothing more), sleeps on spread grass while Guha and Lakṣmaṇa keep armed watch and talk through the night of Daśaratha's grief. At dawn the brothers mat their hair with banyan sap — the outward seal of the vow — and Guha ferries them across; mid-river Sītā prays to Gaṅgā for a safe return. Sumantra the charioteer is sent back with messages, watching until the figures vanish.</p></div>
+        <div class="rama-marker"><span class="rama-label">Maryādā Puruṣottama — precision of the vow</span>
+          <p>Two calibrations to note. The vow's terms are kept to the letter <em>against his own comfort</em>: hospitality refused, hair matted, forest-diet only — Rāma polices the boundary no one else would check. And the vow is kept <em>against others' love</em>: the citizens' devotion, which would have turned exile into a royal progress, is gently defeated by stealth, because their suffering was never part of the sentence. Maryādā includes not letting others pay your debts.</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Citrakūṭa — and Death in Ayodhyā</h3><span class="sarga-range">sargas 54–65</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Bharadvāja at Prayāga directs them to Citrakūṭa; the trio build (Lakṣmaṇa builds — Rāma performs the vāstu rites) a leaf-thatched cottage above the Mandākinī, and Vālmīki grants them a brief, real happiness — sargas of Rāma showing Sītā the mountain like a man with nowhere better to be. Meanwhile Ayodhyā: Sumantra returns to a city like an eclipsed moon; Daśaratha, hearing the report, remembers the sin that has found him.</p>
+        <div class="story-box"><span class="story-label">Backstory</span><h5>The curse of Śravaṇa's parents</h5>
+          <p>Sargas 63–64: as a young prince hunting by sound (śabda-vedhī), Daśaratha loosed an arrow at what he took for an elephant drinking — and killed a hermit boy filling a pitcher for his blind, aged parents. Carrying water to them, confessing, he heard the father's curse through the father's grief: "As we die of sorrow for our son, so shall you." The old couple died on their son's pyre. Now, in the night of the ninth day of exile, telling Kausalyā the story, Daśaratha feels his sight withdraw, calls "Rāma, Rāma," and dies of the wound he inflicted sixty years before. The epic's causality is long and exact.</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story rama dharma">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Bharata's Refusal &amp; the March to Citrakūṭa</h3><span class="sarga-range">sargas 66–93</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-rama">❖ Maryādā</span><span class="topic-tag">Dharma</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>A kingless kingdom (sarga 67 is a famous meditation on anarchy — "in a land without a king, the rain does not…"), messengers ride to Kekaya with sealed lips. Bharata returns through a silent city to his mother's triumphant news, delivered as good tidings — and Vālmīki gives him one of the epic's great scenes of moral fury: he curses her, disowns her act, swears the full fourteen-fold oath ("may the sin of the cow-killer, the poisoner, the ingrate fall on him by whose counsel Rāma went") and refuses the throne outright before the assembly. He performs his father's funeral rites, endures Kausalyā's initial suspicion, and marches the entire population — army, elders, mothers, artisans — to bring Rāma home. Guha's suspicion of the host melts into alliance; Bharadvāja tests Bharata's heart, then feasts the whole army by miracle (sarga 91, a beloved set-piece of divine hospitality).</p>
+        <div class="rama-marker"><span class="rama-label">Maryādā Puruṣottama — mirrored in a brother</span>
+          <p>Bharata is Rāma's maryādā refracted: he refuses a throne that is legally his (the boon was valid!) because it is morally poisoned — right title, wrong root. Tradition ranks his renunciation above Rāma's: Rāma gave up a kingdom he was ordered to leave; Bharata one pressed on him by mother, ministers and law alike. Vālmīki is building the case that the Ikṣvāku greatness is a <em>culture</em>, not one man's genius — and that maryādā is contagious.</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story rama verse dharma philosophy kamba">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>The Great Debate — Bharata, Jābāli, Vasiṣṭha &amp; the Pādukā</h3><span class="sarga-range">sargas 94–115</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-rama">❖ Maryādā</span><span class="topic-tag t-verse">Verse</span><span class="topic-tag t-kamba">Kamba</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>The armies' dust reaches Citrakūṭa; Lakṣmaṇa, sighting Bharata's banner, erupts — treachery! — and is rebuked by Rāma with total confidence in Bharata (a quiet ❖ moment: Rāma's refusal to suspect a brother even circumstantially). The meeting: Bharata and Śatrughna fall at Rāma's feet; Rāma's first questions are a manual of statecraft (the famous <em>kaccit</em>-sarga, 100 — "do you honour the ministers? pay the army on time? trust one wise man over a thousand fools?") — asked of the brother he believes has come as king. Then the news of Daśaratha's death fells him mid-sentence; the brothers offer piṇḍa and libations to the father at the riverside.</p>
+        <div class="subtopic"><h4>The arguments, in ascending order</h4>
+          <p><strong>Bharata:</strong> the kingdom is yours by primogeniture and by everyone's will — including Kaikeyī's, now repentant; my accepting it destroys me. <strong>Rāma:</strong> both of us are owned by the father's word — you were given the kingdom, I the forest; each must honour his allotment or the word dies with the dead. <strong>Jābāli</strong> (sarga 108) — the priest tries nāstika shock therapy: the dead are nothing, kinship is a travellers' halt, ritual is clever men's invention; eat well and take the throne. <strong>Rāma's reply</strong> (sarga 109) is the epic's confession of faith — anger first (that such counsel sat in his father's court), then the doctrine:</p></div>
+        <div class="verse-card">
+          <span class="verse-ref">Ayodhyā Kāṇḍa 109.13 — satya, the ground of everything</span>
+          <div class="verse-dev">सत्यमेवेश्वरो लोके सत्यं धर्मः सदाश्रितः ।<br>सत्यमूलानि सर्वाणि सत्यान्नास्ति परं पदम् ॥</div>
+          <div class="verse-iast">satyam eveśvaro loke satyaṁ dharmaḥ sadāśritaḥ |<br>satya-mūlāni sarvāṇi satyān nāsti paraṁ padam ||</div>
+          <div class="word-meanings">
+            <div><b>satyam eva</b> — truth alone</div>
+            <div><b>īśvaraḥ loke</b> — is the lord in the world</div>
+            <div><b>satyam</b> — upon truth</div>
+            <div><b>dharmaḥ sadā āśritaḥ</b> — dharma ever rests</div>
+            <div><b>satya-mūlāni sarvāṇi</b> — all things are rooted in truth</div>
+            <div><b>satyāt</b> — than truth</div>
+            <div><b>na asti param padam</b> — there is no higher station</div>
+          </div>
+          <p class="verse-expl">Rāma's argument to Jābāli is not that materialism miscalculates pleasure but that it dissolves the <em>load-bearing wall</em>: if the king's word is negotiable, every word is, and the world runs on words. Read with Vedāntic eyes, satya shades from truth-telling into Truth-being — the <em>satyasya satyam</em> of the Bṛhadāraṇyaka; the ethical vow participates in the ontological fact. (Jābāli then discloses he spoke as devil's advocate to turn Rāma home — Vālmīki lets the nāstika case be heard at full strength, then reabsorbed.)</p>
+        </div>
+        <div class="subtopic"><h4>The resolution</h4>
+          <p>Vasiṣṭha's genealogical appeal (the eldest reigns — a recital of the whole solar line) also fails against the fixed vow. The pādukā compromise: Bharata places gold-worked sandals on Rāma's feet and takes them back as the throne's occupant; he will rule from the village of Nandigrāma, outside the capital, in bark and matted hair, an ascetic regent — with a vow of his own: if Rāma is not back the day the fourteen years end, "I enter the fire." Sarga 115: the sandals enthroned, the white umbrella held over them, all business reported to them daily.</p></div>
+        <div class="rama-marker"><span class="rama-label">Maryādā Puruṣottama — authority without occupancy</span>
+          <p>The pādukā-rājya is the kāṇḍa's summarizing image: legitimate authority separated from personal enjoyment of it. Rāma rules while renouncing; Bharata governs while refusing; the throne holds only the <em>sign</em> of the rightful king. Fourteen years of a kingdom administered in trust for a word — the political philosophy of maryādā in a single tableau.</p></div>
+        <div class="kamba-note"><span class="kamba-label">Kamba Rāmāyaṇam differs</span>
+          <p>Kambar hugely expands Guha's adoption — Rāma embracing the hunter-chief and declaring Daśaratha now has five sons — beginning the Tamil epic's signature theme of the family widened past caste and species (Guha, then Sugrīva, then Vibhīṣaṇa each welcomed as "brother"). His Bharata scenes are likewise heightened into pure bhakti: Bharata as the archetypal devotee whose separation-tapas outweighs ritual by orders of magnitude.</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Leaving Citrakūṭa — Atri &amp; Anasūyā</h3><span class="sarga-range">sargas 116–119</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Citrakūṭa, now trampled by armies and grief, and troubled by rākṣasa harassment of the local ascetics, is left behind. The trio come to Atri's āśrama, where the aged Anasūyā — whose tapas once made the Gaṅgā flow and ten nights of drought into fruit — receives Sītā as a daughter. Their exchange (sarga 117–118) is a locus classicus of strī-dharma discussed woman to woman: Sītā recounts her svayaṁvara and her view of a wife's vocation; Anasūyā gifts her celestial garments, ornaments and cosmetics that never fade — the finery Sītā will be wearing when Rāvaṇa comes, and shedding over Kiṣkindhā as a trail. The kāṇḍa closes at the forest's true edge: ahead, the Daṇḍaka.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ ARAṆYA KĀṆḌA ═══════════ -->
+<section class="kanda-section" id="aranyakanda">
+  <div class="container">
+    <div class="kanda-head">
+      <span class="kanda-index">tṛtīyaḥ kāṇḍaḥ</span>
+      <h2>Araṇya Kāṇḍa — The Book of the Forest</h2>
+      <div class="kanda-meta">75 sargas · Ten years among the ṛṣis, Pañcavaṭī, the abduction, and the road to Pampā</div>
+      <p class="kanda-essence">The forest tests what Ayodhyā proclaimed. Rāma's vow to the sages collides with Sītā's gentle warning about weapons; a single indulged desire (a golden deer) and a single transgressed boundary unravel everything. The kāṇḍa ends with the epic's deepest grief — and with the ideal man's one near-breaking, when even Rāma must be talked back inside his own maryādā.</p>
+    </div>
+
+    <div class="topic" data-tags="story rama dharma">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Entering Daṇḍaka — Virādha, Śarabhaṅga &amp; the Vow to the Sages</h3><span class="sarga-range">sargas 1–10</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-rama">❖ Maryādā</span><span class="topic-tag">Dharma</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Sargas 2–4: the forest's welcome is Virādha — a boon-armoured giant who seizes Sītā and shoulders both brothers to carry them off. Weapons failing against his boon, the brothers break his arms and bury him alive at his own request; from the pit rises the gandharva Tumburu, freed from a curse, who directs them to Śarabhaṅga. Sarga 5: they arrive to see Indra's chariot leaving — Śarabhaṅga has declined heaven until he has seen Rāma; having seen him, he enters the fire and ascends. Sarga 6: the assembled ascetics show Rāma the ground truth of Daṇḍaka — mounds of bones, munis slain mid-rite by rākṣasas — and claim his protection as subjects claim a king's (a king's duty, they argue, does not lapse with exile: they pay him "tax" in tapas).</p>
+        <div class="rama-marker"><span class="rama-label">Maryādā Puruṣottama — the vow that cannot be unmade</span>
+          <p>Rāma's pledge to the sages (sarga 6, reaffirmed in 10 against Sītā's caution) is total: he would sooner give up his life, or Lakṣmaṇa, or Sītā, than a promise made — above all one made to brāhmaṇas. Mark the ordering he himself states: the vow outranks everything he loves. The entire remaining epic is the invoice for this sentence.</p></div>
+        <div class="subtopic"><h4>Sītā's objection — the kāṇḍa's thesis stated in advance</h4>
+          <p>Sarga 9: Sītā, with all disclaimers of wifely diffidence, names three vices born of desire — false speech, other men's wives, and <em>cruelty without enmity</em> — and fears the third: carrying weapons among peaceful woods breeds the itch to use them, as fire near dry wood must catch; let the bow be for defence, not for a standing war on rākṣasas who have not harmed <em>us</em>. Rāma's reply honours her and overrules her: the sages' plea and his own word have already decided it. Vālmīki thus stages, through the epic's two most dharmic voices, the unresolved question of righteous violence — and lets the plot adjudicate.</p></div>
+        <div class="subtopic"><h4>Sutīkṣṇa and the ten years</h4>
+          <p>Sargas 7, 11: at Sutīkṣṇa's āśrama the years begin to compress — Vālmīki covers the first ten years of exile in a montage of āśrama-circuits, the trio living as protectors-in-residence of the muni community.</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Agastya — Ilvala &amp; Vātāpi, the Gift of Weapons, Pañcavaṭī</h3><span class="sarga-range">sargas 11–15</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Sargas 11–13: to the great southern sage — Agastya, who once made the Vindhya bow and drank the ocean dry.</p>
+        <div class="story-box"><span class="story-label">Inset story</span><h5>Ilvala and Vātāpi — the guest-killers digested</h5>
+          <p>The demon Ilvala would invite brāhmaṇas to a śrāddha feast, cook his shape-shifting brother Vātāpi as the meal, then call "Vātāpi, come out!" — and the brother would burst laughing through the guest's body. Agastya accepted the invitation, ate, and rubbed his stomach: "Vātāpi is digested" (<em>jīrṇo'si</em>). Ilvala's attack ended in ash. The story told at the threshold of the deep south: this ground was cleared for dharma by exactly such implacable sages — whose protector Rāma now is.</p></div>
+        <div class="subtopic"><h4>The armament and the address</h4>
+          <p>Agastya, who "knows the world of gods and men," gifts Rāma Viṣṇu's own bow made by Viśvakarman, Brahmā's inexhaustible quivers, and a sun-bright sword — the tools of the endgame handed over years early, by the one sage who plainly knows who Rāma is. He assigns them Pañcavaṭī on the Godāvarī: fertile, beautiful, and (he does not say) within Śūrpaṇakhā's range. Sarga 14: en route, the mountain-huge, ancient Jaṭāyu introduces himself — Daśaratha's friend, of the line of Vinatā (his genealogy sarga is a capsule cosmogony of the bird-races) — and appoints himself Sītā's guardian. Sarga 15: Lakṣmaṇa builds the parṇaśālā; the winter-idyll sarga (16) that follows, with Lakṣmaṇa's hymn to the season at dawn on the Godāvarī, is the last unbroken peace in the epic.</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story kamba">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Śūrpaṇakhā &amp; the Annihilation of Khara's Fourteen Thousand</h3><span class="sarga-range">sargas 17–30</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-kamba">Kamba</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Sargas 17–18: Rāvaṇa's widowed sister, roaming Daṇḍaka at will, sees Rāma and proposes on the spot — offering, as courtship, to eat Sītā and Lakṣmaṇa. The brothers deflect her with irony (a passage whose mockery the tradition itself debates — the one lapse of courtesy in Rāma's record, and it prices out at a world war); when she lunges at Sītā, Rāma orders her stopped and Lakṣmaṇa cuts off her ears and nose. Bleeding, she raises her brother Khara at Janasthāna: first fourteen champions (sarga 20), then the full fourteen thousand with Khara, Dūṣaṇa and Triśiras (21–30). Rāma sends Lakṣmaṇa to guard Sītā in a cave and stands alone — and Vālmīki writes his greatest pure-battle sequence: the arrow-storm in which the whole host "found no more space to flee than a hand's breadth," Dūṣaṇa's fall, Triśiras's, and the long single combat with Khara ending under the shattered war-axe. The devas rain flowers; the sages' fourteen-year siege of terror ends in ninety minutes.</p>
+        <div class="kamba-note"><span class="kamba-label">Kamba Rāmāyaṇam differs</span>
+          <p>Vālmīki's Śūrpaṇakhā arrives undisguised and grotesque, a comic-horrific foil. Kambar instead gives her a ravishing assumed form and a genuine, doomed infatuation, approaching Rāma when he is alone — a temptation scene of real poetic weight and pathos. The change perfects the epic's symmetry: each royal house is approached through beautiful māyā (as Rāvaṇa will come to Sītā disguised), and only one household proves impenetrable. Tamil tradition also savours her as the akam-heroine gone monstrous — desire itself given a case study.</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story verse kamba philosophy">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Rāvaṇa Resolves — Akampana, Mārīca's Two Refusals</h3><span class="sarga-range">sargas 31–41</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-verse">Verse</span><span class="topic-tag">Philosophy</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Two reports reach Laṅkā. Akampana, the survivor, counsels that Rāma cannot be beaten in battle — but might be destroyed through Sītā: "deprived of her he will not live." Rāvaṇa flies to Mārīca (sarga 31), who talks him out of it once: you are being handed a suicide, go home. He goes. Then Śūrpaṇakhā arrives mutilated (32–34) and works on the precise lever: shame, and a connoisseur's description of Sītā. Rāvaṇa returns to Mārīca (35–40) — this time as king commanding vassal: become the golden deer. Mārīca's reply spans five sargas of the epic's most quoted testimony: he alone has felt Rāma's arrow (the Siddhāśrama shot), sees Rāma in every tree since, and warns that this abduction kills Rāvaṇa, Laṅkā and the race.</p>
+        <div class="verse-card">
+          <span class="verse-ref">Araṇya Kāṇḍa 37.13 — Mārīca to Rāvaṇa</span>
+          <div class="verse-dev">रामो विग्रहवान् धर्मः साधुः सत्यपराक्रमः ।<br>राजा सर्वस्य लोकस्य देवानामिव वासवः ॥</div>
+          <div class="verse-iast">rāmo vigrahavān dharmaḥ sādhuḥ satya-parākramaḥ |<br>rājā sarvasya lokasya devānām iva vāsavaḥ ||</div>
+          <div class="word-meanings">
+            <div><b>rāmaḥ</b> — Rāma</div>
+            <div><b>vigrahavān dharmaḥ</b> — is dharma with a body, dharma embodied</div>
+            <div><b>sādhuḥ</b> — righteous, good</div>
+            <div><b>satya-parākramaḥ</b> — whose valour is truth, unfailing in prowess</div>
+            <div><b>rājā sarvasya lokasya</b> — king of the entire world</div>
+            <div><b>devānām iva vāsavaḥ</b> — as Indra is of the gods</div>
+          </div>
+          <p class="verse-expl">Not "Rāma follows dharma" but "dharma, wishing to be visible, took Rāma's shape" — and spoken by an enemy with every incentive to say otherwise, which is Vālmīki's evidentiary method for his hero's greatness. Mārīca's final position makes him the epic's strangest proto-devotee: forced to choose his killer, he chooses Rāma — death by that arrow being, he reasons, the better destination. He goes to the deer-role as to an execution he has signed.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story kamba rama dharma">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>The Golden Deer &amp; the Abduction</h3><span class="sarga-range">sargas 42–49</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-kamba">Kamba</span><span class="topic-tag">Dharma</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Sargas 42–44: the impossible deer — gold hide, silver spots, jewelled antlers — grazes past the āśrama. Lakṣmaṇa says at once: this is Mārīca (no such deer exists; he has done this trick before). Sītā's desire — to keep it living, or failing that its skin — overrides; Rāma, half-knowing (he tells Lakṣmaṇa that if it <em>is</em> a demon it must die anyway), pursues. The chase is long and taunting; the arrow at last; and dying, Mārīca performs his final treachery perfectly — in Rāma's own voice: <em>hā sīte, hā lakṣmaṇa!</em> Sarga 45: the words' work — Sītā, terror-struck, turns on the immovable Lakṣmaṇa with the cruellest speech of her life (he covets her, she charges; he wants his brother dead). Pierced beyond endurance, invoking the forest deities to guard her, he goes.</p>
+        <div class="subtopic"><h4>The saṁnyāsī at the door</h4>
+          <p>Sargas 46–49: Rāvaṇa in the guise most protected by dharma — the mendicant reciting Veda — is received with the hospitality owed the robe (the tradition's grim lesson on the costs of unconditional courtesies). His self-disclosure and proposal; Sītā's refusal in fury and metaphor (she a haṁsī, he a water-crow; the she-jackal wooing the lion); the transformation, the seizure, the rise of the chariot. Her cries name every tree and the river as witnesses; Jaṭāyu wakes.</p></div>
+        <div class="kamba-note"><span class="kamba-label">Kamba Rāmāyaṇam differs — the untouched Sītā</span>
+          <p>Vālmīki's Rāvaṇa seizes Sītā bodily — hair and thigh — and hauls her through the sky. For Kambar this is theologically impossible: none may touch Lakṣmī against her will. His Rāvaṇa therefore uproots the entire hermitage — Sītā, cottage and the block of earth beneath — and flies off carrying the ground itself. (Vālmīki's own Uttara Kāṇḍa supplies the supporting logic later tradition uses: Nalakūbara's curse that Rāvaṇa's head shatters if he forces an unwilling woman.)</p></div>
+        <div class="kamba-note"><span class="kamba-label">A note on the Lakṣmaṇa-rekhā</span>
+          <p>The protective line is in <em>neither</em> Vālmīki nor Kambar's core narrative: in Vālmīki, Lakṣmaṇa simply departs after Sītā's unbearable words, and Rāvaṇa needs no threshold-trick. The rekhā belongs to later and folk tellings (one late reference retrofits it into some Yuddha recensions) — a textbook case of the tradition's accretive growth, worth flagging whenever "the" Rāmāyaṇa is discussed.</p></div>
+        <div class="rama-marker"><span class="rama-label">Maryādā Puruṣottama — the anatomy of the one breach</span>
+          <p>Note precisely how the catastrophe is engineered: not by defeating Rāma's strength but by routing around it through the bonds of his household — Sītā's one aesthetic desire, her one unjust speech, Lakṣmaṇa's one overridden judgment, Rāma's one indulgence of a wish against his own suspicion. Maryādā's teaching by negative: the fence fails at its most loving gate. No one sins greatly; everyone bends slightly; the sum is Laṅkā.</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story rama">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Jaṭāyu's Last Battle &amp; the Trail of Ornaments</h3><span class="sarga-range">sargas 50–54</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-rama">❖ Maryādā</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Sargas 50–51: the ancient vulture-king rises against the chariot — talons and beak against sword — shattering the vehicle, killing the mules, forcing Rāvaṇa to ground; until, aged past his strength, his wings are cut. Sītā mourns him as a father. Sargas 52–54: carried south in Rāvaṇa's arms, she sees five great monkeys on a mountaintop and drops her jewels and upper cloth among them — the message in the only medium left her. In Laṅkā: the aśoka grove, the twelve-month ultimatum, the rākṣasī guard.</p>
+        <div class="rama-marker"><span class="rama-label">Maryādā Puruṣottama — kṛtajñatā at the pyre</span>
+          <p>When the brothers find the dying Jaṭāyu (sargas 67–68, after the grief-sargas below), Rāma receives from him the abductor's name and direction — and then performs, with his own hands, full funeral rites for a bird: "Go, by my leave, to the unsurpassed worlds" (<em>gaccha lokān anuttamān</em>). The exile denied his own father's cremation gives a father's cremation to his father's friend. Gratitude (<em>kṛtajñatā</em>, Nārada's fourth guṇa) in Rāma is not sentiment but liturgy — it performs the honours.</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story rama philosophy">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Rāma's Grief &amp; the Leashed Apocalypse</h3><span class="sarga-range">sargas 58–66</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-rama">❖ Maryādā</span><span class="topic-tag">Philosophy</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>The return to the violated āśrama and the search are Vālmīki's study of the ideal man <em>breaking</em>: Rāma interrogates trees and the river by name, sees Sītā in the kadamba's swaying, laughs and weeps in alternation — the poet withholds nothing of the madness of loss. Then the turn (sargas 64–65): grief becomes cosmic rage. Rāma strings the bow to unmake the worlds — "I will empty the sky of sun and moon, crush the mountains, dry the seas" — the sixteenth guṇa (the wrath gods fear) slipping its leash.</p>
+        <div class="subtopic"><h4>Lakṣmaṇa's counsel — the roles reversed</h4>
+          <p>Sarga 66: the disciple becomes the teacher. Lakṣmaṇa — the epic's hothead — delivers to Rāma the sermon on restraint Rāma has always delivered to him: the world has done you no wrong; one being has; punish the guilty one after due search; abandoning your own nature (<em>svabhāva</em>), you abandon the world's model. "Others' calamities are the occasions on which men like you are the measure." Rāma, recalled to himself, lowers the bow — and asks, with the simplicity that is his greatness, "what then shall we do? tell me." The maryādā holds because it is held <em>communally</em>: when the boundary-keeper staggers, the brother props the fence.</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story bhakti">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Kabandha &amp; Śabarī — the Road Turns Toward Allies</h3><span class="sarga-range">sargas 69–75</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag">Bhakti</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Sargas 69–73: deep in Krauñca forest the brothers are caught by Kabandha — a headless barrel of a being, mouth in belly, arms a yojana long — and sever both arms in a coordinated instant. Freed by cremation into his gandharva form (Danu, cursed by Indra's vajra that drove head and thighs into the trunk), he pays for release with the epic's hinge-advice: your grief needs a fellow-sufferer — seek Sugrīva, the exiled, wife-robbed monkey king at Pampā; ally with him. Sargas 74–75: Śabarī.</p>
+        <div class="story-box"><span class="story-label">Story</span><h5>Śabarī — devotion as the sole qualification</h5>
+          <p>The aged śramaṇī of Mataṅga's now-empty āśrama has outlived her gurus for one purpose their parting words assigned her: Rāma will come; serve him, then ascend. She shows the brothers the grove where her masters' austerities still hang in the air as garlands that never fade, offers fruits gathered with devotion, and — mission complete — enters fire before them and rises luminous to join her teachers. (The beloved detail of her <em>tasting</em> each berry first is later tradition, not Vālmīki; his Śabarī needs no embroidery — a woman of the humblest birth whose service is received by Rāma as a right she has earned, not a favour he grants.) The kāṇḍa closes at Pampā's shore in spring — beauty everywhere, and every blossom a wound to the bereaved. Ahead: a monkey watching from Ṛṣyamūka.</p></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ KIṢKINDHĀ KĀṆḌA ═══════════ -->
+<section class="kanda-section" id="kishkindhakanda">
+  <div class="container">
+    <div class="kanda-head">
+      <span class="kanda-index">caturthaḥ kāṇḍaḥ</span>
+      <h2>Kiṣkindhā Kāṇḍa — The Book of Kiṣkindhā</h2>
+      <div class="kanda-meta">67 sargas · The vānara alliance, Vāli's death, the monsoon, and the great search</div>
+      <p class="kanda-essence">The most morally contested book. Rāma, himself betrayed by palace intrigue, takes the side of a brother in a fraternal war — and executes the other brother from concealment. Vālmīki gives Vāli the full strength of his indictment and lets the debate stand. The kāṇḍa also gives the epic Hanumān, its finest monsoon poetry, and the despair-to-resolve arc that launches the Sundara.</p>
+    </div>
+
+    <div class="topic" data-tags="story verse">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Pampā &amp; the Embassy of Hanumān</h3><span class="sarga-range">sargas 1–4</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-verse">Verse</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Sarga 1: Rāma at Pampā in spring — a hundred verses in which every mating bird and flowering branch is read through absence; the epic's great essay on how beauty tortures the bereaved. Sargas 2–3: Sugrīva, watching in terror from Ṛṣyamūka (are these Vāli's assassins?), sends his wisest minister down in a mendicant's form. Hanumān's opening address — its courtesy, its precision, its perfect reading of who these strangers must be — moves Rāma to the epic's famous digression on speech:</p>
+        <div class="verse-card">
+          <span class="verse-ref">Kiṣkindhā Kāṇḍa 3.28 — Rāma on Hanumān's speech</span>
+          <div class="verse-dev">नानृग्वेदविनीतस्य नायजुर्वेदधारिणः ।<br>नासामवेदविदुषः शक्यमेवं विभाषितुम् ॥</div>
+          <div class="verse-iast">nānṛg-veda-vinītasya nāyajur-veda-dhāriṇaḥ |<br>nāsāma-veda-viduṣaḥ śakyam evaṁ vibhāṣitum ||</div>
+          <div class="word-meanings">
+            <div><b>na a-ṛgveda-vinītasya</b> — not for one untrained in the Ṛgveda</div>
+            <div><b>na a-yajurveda-dhāriṇaḥ</b> — nor for one not bearing the Yajurveda</div>
+            <div><b>na a-sāmaveda-viduṣaḥ</b> — nor for one unversed in the Sāmaveda</div>
+            <div><b>śakyam</b> — is it possible</div>
+            <div><b>evam vibhāṣitum</b> — to speak in this way</div>
+          </div>
+          <p class="verse-expl">Rāma continues: the whole grammar traversed, nothing inauspicious in face or gesture, speech unhurried, from the chest, in measured cadence — "even an enemy with sword raised would relent." The first thing the epic tells us about Hanumān is that his Sanskrit is perfect: cultivated speech as the audible form of a cultivated self, and the foundation of his traditional role as the ideal minister and patron of grammarians. On his shoulders — literally, in the next scene — the alliance is carried up the mountain.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story rama">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>The Pact by Fire &amp; Sugrīva's Story</h3><span class="sarga-range">sargas 5–13</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-rama">❖ Maryādā</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Sarga 5: friendship circumambulated around kindled fire — Sītā's recovery for Sugrīva's restoration. Sarga 6: Sugrīva produces the bundle dropped from the sky — Sītā's ornaments — and Vālmīki gives Rāma's tears, and Lakṣmaṇa's devastating line: "I do not know the bracelets or the earrings, but I know the anklets, from bowing daily to her feet" (<em>nāhaṁ jānāmi keyūre… pāda-vandanāt</em>). Sargas 9–12: Sugrīva's history — the demon Māyāvin chased into a cave; Vāli's year inside; blood at the mouth and a boulder rolled by a frightened brother assuming the worst; the kingdom assumed, Vāli's return and unforgiving fury; exile to Ṛṣyamūka (safe by Mataṅga's curse on Vāli) and the seizure of Sugrīva's wife Rumā — the last item converting fraternal grievance, in Rāma's stated judgment, into capital crime. Sugrīva's doubts about Rāma's adequacy against Vāli are settled by exhibition: the skeleton of Dundubhi (the buffalo-demon Vāli killed and hurled a yojana) kicked ten yojanas; seven sāla trees drilled through with a single arrow that returns to the quiver.</p>
+        <div class="rama-marker"><span class="rama-label">Maryādā Puruṣottama — the friend's cause before his own</span>
+          <p>Note the sequencing Rāma insists on: Sugrīva's restoration <em>first</em>, the search for Sītā after — the newly sworn friend's need given precedence over the consuming urgency of his own. Mitra-dharma in Rāma is not reciprocity-accounting but adoption: your problem is now mine, and mine waits.</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story kamba rama dharma philosophy">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Vāli-vadha — the Epic's Hardest Ethics</h3><span class="sarga-range">sargas 14–26</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-kamba">Kamba</span><span class="topic-tag t-rama">❖ Maryādā</span><span class="topic-tag">Dharma</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Sarga 14–15: the first challenge-duel — Rāma cannot loose: the brothers, identical in the melee, cannot be told apart (so he says; the tradition adds that he would not risk the error). Sugrīva, mauled, flees and reproaches him; a garland of gajapuṣpī marks him for the second bout. Sarga 16: Tārā's counsel to Vāli — do not go; Sugrīva returning so soon means backing, and the backing is Rāma, of whom the reports are terrible; make Sugrīva yuvarāja instead. Vāli's reply is his epitaph: he cannot refuse a challenge, and Rāma, being dharma itself, will do him no wrong. He goes. The arrow takes him in the chest mid-grapple.</p>
+        <div class="subtopic"><h4>The indictment and the defense</h4>
+          <p>Sarga 17, Vāli dying: a prosecution in full form — I was in combat with <em>another</em>; you struck unseen, unprovoked, unannounced; kings hunt with proclamation, kṣatriyas duel face to face; you wear dharma as a grass-covered well. Sarga 18, Rāma's answer: this land is Ikṣvāku jurisdiction under Bharata, and we execute its law; your crime — living in your brother's wife Rumā as in a daughter-in-law — is capital under that law (<em>aurasīṁ bhaginīṁ vāpi…</em>); judgment is not a duel, and the executioner owes the condemned no face; further, you are a branch-ranging creature whom kings take by snare and concealment without adharma — and I had given Sugrīva my word. Sarga 19–26: Vāli accepts the verdict wholly, asks protection for Aṅgada and pardon for Tārā, and dies at peace; Tārā's lament (sargas 19–24 passim) is among Vālmīki's greatest women's speeches; Sugrīva is crowned, Aṅgada made yuvarāja, and Rāma — keeping his own exile's maryādā — will not enter the city, wintering instead on Prasravaṇa.</p></div>
+        <div class="rama-marker"><span class="rama-label">Maryādā Puruṣottama — read both briefs, then note the frame</span>
+          <p>Vālmīki refuses to make this easy: Vāli's speech is written at full strength and never rebutted line-by-line. Rāma's position reduces to rājadharma (magistrate, not duellist — the condemned has no claim on the executioner's frontality) plus satya (the vow to Sugrīva). The deliberate mirror is the study-key: Rāma punishes in Vāli exactly the offence — a brother's wife appropriated — that Rāvaṇa is committing against <em>him</em>; Kiṣkindhā is Laṅkā's dress rehearsal, and the sentence passed here is the sentence coming there. Whether the concealment was maryādā or its breach is the argument Vālmīki bequeaths, unresolved, to every generation of readers — perhaps deliberately: a tradition that must keep arguing about dharma is a tradition in which dharma stays alive.</p></div>
+        <div class="kamba-note"><span class="kamba-label">Kamba Rāmāyaṇam differs</span>
+          <p>Kambar cannot leave the wound open. His Vāli-vadhaip paṭalam expands the debate and resolves it devotionally: Vāli comes to <em>recognize</em> the archer as the Lord, and the arrow in his chest as grace — death at that hand being liberation. Tamil tradition reads Vāli's end as a mokṣa-scene; Vālmīki's Vāli dies a satisfied litigant, Kambar's a realized devotee. Same arrow, two theologies.</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story philosophy">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>The Monsoon on Prasravaṇa &amp; Lakṣmaṇa's Embassy</h3><span class="sarga-range">sargas 27–38</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag">Philosophy</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Sargas 27–28: four months of rain in the mountain cave — Vālmīki's monsoon sargas are the model for a millennium of Sanskrit season-poetry, every image double-exposed with viraha: the sky's lightning like Sītā struggling in Rāvaṇa's lap; the rivers rushing seaward like his own hopes. Sargas 29–34: the rains end; Kiṣkindhā drowns in wine and Sugrīva in Tārā and Rumā; nothing moves. Hanumān's quiet warning to the king goes half-heard; Rāma's patience snaps and Lakṣmaṇa is sent with a message whose menace is remembered from Vāli: "the road Vāli went is not closed." Lakṣmaṇa at the gates in fury; Tārā (again the epic's best diplomat) sent to receive him — her frank defence (desire is strong; the king erred as kings do; the muster is already ordered) disarms him. Sargas 35–38: Sugrīva's apology accepted with embrace, and the muster: hundreds of millions of vānaras from every mountain and forest of the earth, arriving in tides.</p>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>The Four Directions &amp; the Southern Party</h3><span class="sarga-range">sargas 40–52</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Sargas 40–43: Sugrīva's dispatch-orders are a geography of the epic world — east to the sunrise mountains and the ocean of milk, north to the golden Uttarakuru silence, west to the sunset waters — each party given one month. The south — the direction omens have always pointed — gets the picked team: Aṅgada leading, Jāmbavān, Nīla, and Hanumān, to whom alone Rāma gives his signet ring: <em>she will know by this that you come from me</em>. (Note what the ring means: Rāma has already read which searcher will succeed.) Sargas 48–52: the southern party's ordeals — the waterless Vindhya wastes, the demon mistaken for Rāvaṇa and slain, and the enchanted cavern of Svayamprabhā: an underground paradise built by Maya, kept by a yoginī who feeds and frees them by yogic transport — but outside, the month has expired.</p>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story rama philosophy">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Despair by the Sea, Sampāti &amp; the Waking of Hanumān</h3><span class="sarga-range">sargas 53–67</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag">Philosophy</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Sargas 53–55: deadline blown, mission failed, Aṅgada counsels the fast unto death on the southern shore — better darbha-grass and starvation than Sugrīva's justice. They sit down to die, retelling the whole story so far as their own funeral oration. Sargas 56–63: the retelling saves them — the name "Jaṭāyu" reaches the ears of the huge broken bird watching from the cliff: Sampāti, his brother.</p>
+        <div class="story-box"><span class="story-label">Inset story</span><h5>Sampāti — the wings burnt for a brother</h5>
+          <p>In their youth the two vulture-brothers raced toward the sun; when the fire began to take Jaṭāyu, Sampāti covered him with his own wings and fell, wingless, on this shore — where the sage Niśākara long ago foretold both his crippled centuries and this exact day: monkeys will come seeking Rāma's Sītā; tell them what you see. And Sampāti's vulture-sight sees across the hundred yojanas: Sītā, in the aśoka grove of Laṅkā, alive. As he speaks, the prophecy completes — his wings grow back. The bird who lost flight shielding a brother regains it serving a brother's avenger.</p></div>
+        <div class="subtopic"><h4>Sarga 66–67: Jāmbavān wakes Hanumān</h4>
+          <p>The leap-audit: each vānara names his maximum — ten yojanas, thirty, Aṅgada perhaps the full hundred but not the return. Then Jāmbavān turns to the one sitting silent and apart, and delivers the speech on which the next kāṇḍa stands: son of Vāyu, Añjanā's child who leapt for the sun at sunrise taking it for a fruit; struck by Indra's vajra, ransomed by the gods with boons (invulnerability, death at own will); cursed by the ṛṣis to <em>forget his strength until another reminds him</em>. "Why do you sit silent? Rise — cross." Hanumān grows to mountain size on Mahendra. Tradition reads the scene inward: the jīva's native power veiled by a forgetting, restored not by effort but by the guru's word of reminder — the whole Sundara Kāṇḍa is what happens after śravaṇa.</p></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ SUNDARA KĀṆḌA ═══════════ -->
+<section class="kanda-section" id="sundarakanda">
+  <div class="container">
+    <div class="kanda-head">
+      <span class="kanda-index">pañcamaḥ kāṇḍaḥ</span>
+      <h2>Sundara Kāṇḍa — The Beautiful Book</h2>
+      <div class="kanda-meta">68 sargas · The leap, the search, the finding of Sītā, the burning of Laṅkā, the report</div>
+      <p class="kanda-essence">The only kāṇḍa named for a quality rather than a place, and the one recited whole (pārāyaṇa) in crisis. Rāma barely appears in person — and is present in every line, as the name carried across the sea. The kāṇḍa's hero is the devotee: Sundara is the epic's map of what faith, intelligence and perseverance do when they are the only resources left.</p>
+    </div>
+
+    <div class="topic" data-tags="story philosophy">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>The Leap — Three Trials over the Sea</h3><span class="sarga-range">sarga 1</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag">Philosophy</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>The launch itself flattens Mahendra's forests; Hanumān crosses with arms forward "like the Lord measuring the worlds" (Vālmīki's own Trivikrama simile). Three encounters structure the sea, each demanding a different virtue. Maināka, the winged mountain hidden in the ocean since Indra clipped the mountains' wings, rises golden to offer rest — a debt to Vāyu repaid in hospitality. Declined with a touch of the hand: courtesy without a moment's delay (the temptation of comfort). Surasā, mother of serpents, sent by the gods themselves to <em>test</em> him, blocks the sky with a mouth that must be entered by boon-logic — he expands to match her gape, then in a flash shrinks to thumb-size, darts in and out, and salutes her: the boon honoured, the mission intact (the trap outwitted, not fought). Siṁhikā, the shadow-seizing rākṣasī, drags him down from below — her he simply enters and destroys from within (the real obstacle, met with force). Decline comfort, outwit the test, kill the actual bond: the tradition reads the triad as the seeker's own crossing.</p>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story rama dharma">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Laṅkā by Night — Laṅkinī &amp; the Search Through the Palaces</h3><span class="sarga-range">sargas 2–10</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag">Dharma</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Sargas 2–3: shrunk to cat-size, Hanumān surveys the impossible city — moats, engines, golden ramparts on Trikūṭa — and enters left-foot-first (the śāstra's gesture for an enemy's door). The city's guardian goddess Laṅkinī bars him in her own form and is felled by one measured blow of his left fist — releasing her memory of Brahmā's prophecy: <em>when a monkey overpowers you, Laṅkā's doom has arrived.</em> The first domino of the fall is knocked over silently, at the gate, before a single prince knows he is there. Sargas 4–10: the moonlit search — mansion by mansion, the Puṣpaka vimāna, and Rāvaṇa's own inner apartments: the sleeping seraglio in disarray, and the great king himself asleep like a dark mountain; for one lurching moment Hanumān mistakes the magnificent Mandodarī for Sītā and leaps for joy — then corrects himself: Sītā, without Rāma, could neither sleep nor eat nor shine.</p>
+        <div class="story-box"><span class="story-label">Study note</span><h5>The scruple in the seraglio</h5>
+          <p>Sarga 11 contains a passage the tradition treasures: Hanumān, having gazed on hundreds of sleeping women in search of one, stops to audit his own dharma — was the looking itself a sin? His self-verdict: the mind determines the act; his mind, fixed wholly on Sītā, registered nothing to covet, and nowhere else could a lost woman be sought but among women. The brahmacārī's conscience runs its own trial mid-mission — ethics as reflex, even inside enemy walls, even alone at night where no one would ever know. This is maryādā's inner face: the boundary kept when the only witness is oneself.</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story verse philosophy">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Anirveda — the Turn from Despair</h3><span class="sarga-range">sargas 11–13</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-verse">Verse</span><span class="topic-tag">Philosophy</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>The search exhausted, the spiral opens: if I return without her, Rāma dies of the news; Lakṣmaṇa follows; Bharata, Śatrughna, the mothers, Sugrīva, the vānaras — the whole chain of lives strung on my answer. Better never to return: become an ascetic here, or fast to death, or burn the city and die fighting. Vālmīki lets the catastrophizing run at full length — and then has Hanumān catch the falling mind by its own hair:</p>
+        <div class="verse-card">
+          <span class="verse-ref">Sundara Kāṇḍa 12.10 — Hanumān to himself</span>
+          <div class="verse-dev">अनिर्वेदः श्रियो मूलमनिर्वेदः परं सुखम् ।<br>अनिर्वेदो हि सततं सर्वार्थेषु प्रवर्तकः ॥</div>
+          <div class="verse-iast">anirvedaḥ śriyo mūlam anirvedaḥ paraṁ sukham |<br>anirvedo hi satataṁ sarvārtheṣu pravartakaḥ ||</div>
+          <div class="word-meanings">
+            <div><b>anirvedaḥ</b> — non-despondency, the refusal of despair</div>
+            <div><b>śriyaḥ mūlam</b> — is the root of prosperity</div>
+            <div><b>param sukham</b> — the highest happiness</div>
+            <div><b>hi satatam</b> — indeed, always</div>
+            <div><b>sarva-artheṣu</b> — in all undertakings</div>
+            <div><b>pravartakaḥ</b> — the driver, that which keeps effort moving</div>
+          </div>
+          <p class="verse-expl">Perseverance defined negatively — <em>a-nirveda</em> — because Vālmīki is precise about how effort actually dies: not by defeat but by the inward verdict that defeat is certain. On this verse alone Hanumān stands up and enters the one place unsearched: the aśoka grove. The pārāyaṇa tradition prescribes this sarga for the hopeless; it is the epic's own instruction for reading the epic — and the working half of Rāma's code (satya governs what may never be surrendered; anirveda, what may never be indulged).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story rama bhakti kamba">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Sītā in the Aśoka Grove — Rāvaṇa's Visit &amp; Trijaṭā's Dream</h3><span class="sarga-range">sargas 14–29</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-rama">❖ Maryādā</span><span class="topic-tag">Bhakti</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Sargas 14–15: from a śiṁśapā tree Hanumān sees her — wasted, in one soiled garment, "like smoke-shrouded flame," "like Rohiṇī harried by a planet" — and knows her by elimination and by love: this grief could only be for Rāma. Sargas 18–22: at dawn Rāvaṇa comes in full splendour with his women, and Vālmīki stages the epic's central moral duel with the two never touching: all his empire laid at her feet against her blade of grass — Sītā places a straw between them (<em>tṛṇam antarataḥ kṛtvā</em>) and addresses the straw, not him: turn your mind home; you cannot hold me any more than one can carry the sun; drag the fangs from a cobra's mouth sooner than touch Rāma's wife and live. His majesty is dismissed as a jackal courting a lioness. Rāvaṇa's deadline: two months, then the breakfast-table. Sargas 23–27: the rākṣasīs' round-the-clock menace; Sītā at the brink — resolving to hang herself with her own braid — when the omens throb. Sarga 27: Trijaṭā's dream, told to terrify the tormentors: Rāma in white on an ivory chariot blazing across the sky, Sītā on a white mountain touching the sun and moon, Rāvaṇa oil-smeared in red, dragged south by a woman; Laṅkā collapsed into the sea — protect this captive, she counsels, and beg her mercy.</p>
+        <div class="rama-marker"><span class="rama-label">Maryādā Puruṣottama — Sītā as the standard's other half</span>
+          <p>The maryādā ideal is a marriage, not a monologue. Sītā's grove-conduct mirrors Rāma's code point for point: the word once given (to Rāma at the fire) held against an empire's worth of pressure; strength on a leash (she tells Rāvaṇa she could burn him to ash by her own tapas — but will not, unordered by Rāma and unwilling to waste her power: the leash is <em>hers</em>); and the boundary kept in its spirit — she will not even address her captor directly. When the tradition says Rāma is dharma embodied, it counts Sītā inside the embodiment.</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story kamba bhakti">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>The Meeting — Rāma's Story from the Branch, the Ring &amp; the Cūḍāmaṇi</h3><span class="sarga-range">sargas 30–40</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-kamba">Kamba</span><span class="topic-tag">Bhakti</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Sargas 30–31: Hanumān's delicate problem, deliberated in full — appear suddenly, and she screams and the guard wakes; speak polished Sanskrit like a brāhmaṇa, and she takes him for Rāvaṇa in a new disguise. His solution is the kāṇḍa's loveliest invention: from the branch above her, softly, he recites the story of Rāma from Daśaratha onward — the name arriving before the messenger, in narrative, the one medium grief trusts. Sargas 32–36: the wonder, the fear (a talking monkey — is this dream? madness? māyā?), his descent and self-introduction, her interrogation — and the ring with Rāma's name, which she receives "as if her husband's hand had reached her." Her questions then are all of Rāma: does he eat? does he grieve? will he come? — and Hanumān's answers are the model of the true messenger, truthful about the grief, absolute about the coming.</p>
+        <div class="subtopic"><h4>The refusal that defines her</h4>
+          <p>Sarga 37: Hanumān offers the shortcut — mount my back; within the hour you are in Rāma's lap. Sītā declines on grounds that define both her and the epic's ethic: fright and frailty aside, she will not <em>willingly</em> touch a male body other than Rāma's (Rāvaṇa's seizure was force; this contact would be choice); and above all, Rāma's honour requires that <em>he</em> defeat the abductor and reclaim her in the open — a smuggled rescue would make her recovery a theft and his glory a fraud. The captive scripts the terms of her own liberation, and they are maryādā's terms. Sarga 38: for a token no impostor could counterfeit she gives the memory of Kākāsura — the crow (Indra's son) who wounded her at Citrakūṭa, against whom Rāma launched the brahmāstra on a blade of grass, sparing him at the cost of one eye when he surrendered — "he who did that for a crow's scratch, why does he tarry now?" — and with it the cūḍāmaṇi from her hair.</p></div>
+        <div class="kamba-note"><span class="kamba-label">Kamba Rāmāyaṇam differs</span>
+          <p>Tamil tradition holds Kambar's Sundara Kāṇḍam in singular reverence — the portion most memorized, most recited, most sung. Kambar heightens Sītā's viraha with the full apparatus of Tamil love-poetics and expands her testing of the messenger; and he sharpens the kāṇḍa's theology of grace with touches like Hanumān's reply to her doubt about monkeys defeating Laṅkā — the armies are nothing, Rāma's arrow is everything. Where Vālmīki's Sundara is the triumph of the devotee's effort, Kambar's tilts the weight wholly onto the Lord's power, with the devotee as its willing channel.</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>The Havoc — from Grove to Court to Burning City</h3><span class="sarga-range">sargas 41–54</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Mission accomplished, Hanumān reasons like a general: an envoy who has come this far should also price the enemy — by provocation. Sarga 41–47: he wrecks the aśoka grove to a splinter (sparing only Sītā's śiṁśapā), then works up the chain of response — the eighty thousand kiṅkaras, the general Jambumālin, the seven ministers' sons, the five army-chiefs, and prince Akṣa, Rāvaṇa's beloved son, whose valour Hanumān genuinely salutes before killing him. Sargas 48–49: Indrajit himself, and the brahmāstra — which binds Hanumān for exactly as long as he chooses to honour it (he reveres Brahmā's weapon, and wants the throne-room interview); the rope-binding that follows unwittingly releases the astra. Sargas 50–52: before Rāvaṇa's blazing court, the ambassador delivers Rāma's terms standing on a seat of his own coiled tail — return Sītā or the race dies; even your boon does not cover monkeys and men. Rāvaṇa orders death; Vibhīṣaṇa saves the law (envoys are inviolate — mark him: the one jurist in Laṅkā); the tail is fired instead. Sargas 53–54: Sītā's prayer keeps the fire cool to him (<em>śīto bhava hanūmataḥ</em>); cat-small he slips his bonds, mountain-vast he leaps the rooftops, and Laṅkā — wind-fanned, ghee-fed by its own opulence — burns. One stab of horror (did Sītā burn?) is answered by the cāraṇas' voices: she is untouched. Farewell taken, ocean recrossed in a roar.</p>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story rama verse">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>The Return — Madhuvana &amp; "Dṛṣṭā Sītā"</h3><span class="sarga-range">sargas 55–68</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-rama">❖ Maryādā</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Sargas 57–63: the southern party, whole again, storms Sugrīva's cherished Madhuvana honey-grove in celebration — a riot Sugrīva hears of and correctly decodes: only success would make them this fearless. Sarga 64–65: before Rāma, Hanumān's report opens with the two words the tradition holds up as the model of all reporting — <em>dṛṣṭā sītā</em>, "Seen: Sītā" — the conclusion first, the anxiety ended in the first breath, details after. He renders her state, her message, the Kākāsura token, the cūḍāmaṇi — which Rāma presses to his heart, weeping. Sarga 66–68: Rāma's response to the messenger is the kāṇḍa's closing summit: "What Hanumān has done, none other could — crossing the ocean of a hundred yojanas... I grieve that I cannot repay him; this embrace is all my present fortune holds — let it be his everything" (<em>eṣa sarvasva-bhūtas tu pariṣvaṅgo hanūmataḥ / mayā kāla imaṁ prāptaḥ</em>) — and he embraces him.</p>
+        <div class="rama-marker"><span class="rama-label">Maryādā Puruṣottama — kṛtajñatā without exchange-rate</span>
+          <p>Nārada's fourth guṇa, kṛtajñaḥ, receives its defining scene. Rāma names the debt unpayable, refuses to pretend otherwise, and gives the whole of what he actually possesses — himself. The gratitude of the ideal man neither inflates (no empty titles) nor discounts (no "you only did your duty"); it prices the service truly and pays in the only honest currency available. Tradition holds that Hanumān asked nothing further, ever — the embrace closed all accounts and opened his immortal service.</p></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ YUDDHA KĀṆḌA ═══════════ -->
+<section class="kanda-section" id="yuddhakanda">
+  <div class="container">
+    <div class="kanda-head">
+      <span class="kanda-index">ṣaṣṭhaḥ kāṇḍaḥ</span>
+      <h2>Yuddha Kāṇḍa — The Book of War</h2>
+      <div class="kanda-meta">128 sargas · Vibhīṣaṇa's refuge, the bridge, the ten great duels, the fire-ordeal, the coronation</div>
+      <p class="kanda-essence">The longest kāṇḍa and doctrinally the richest: śaraṇāgati receives its charter here, the ocean learns the sequence of Rāma's patience and wrath, and the war is framed throughout as dharma's due process — ultimatums served, spies released, funerals granted the enemy. It ends with the revelation Rāma declines to be impressed by, and the coronation the whole epic has withheld.</p>
+    </div>
+
+    <div class="topic" data-tags="story rama verse bhakti kamba philosophy">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Vibhīṣaṇa-Śaraṇāgati — the Charter of Refuge</h3><span class="sarga-range">sargas 1–19</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-verse">Verse</span><span class="topic-tag t-rama">❖ Maryādā</span><span class="topic-tag">Bhakti</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Sargas 6–16, Laṅkā's councils: the sycophants promise easy victory; Kumbhakarṇa tells his brother the truth and pledges his life anyway; Vibhīṣaṇa alone argues policy — return Sītā, for this Rāma is beyond us — and persists through insult until Rāvaṇa's foot answers his counsel. Sarga 17: Vibhīṣaṇa with four companions crosses the sea and stands <em>in the air</em> above the vānara camp — refuge sought from a hover, submission without surrender of dignity — "I have abandoned Laṅkā, kingdom and friends; my life and welfare now rest on Rāma." Sarga 17–18, the council: Sugrīva votes execution (a rākṣasa, a brother-deserter, a probable spy); others propose tests; Hanumān argues from voice, face and circumstance that the refugee is genuine. Rāma's ruling ends the debate and founds a theology: friend or spy, he cannot be refused — I could no more turn away one come as a friend than the ocean refuse rivers; and then the vow:</p>
+        <div class="verse-card">
+          <span class="verse-ref">Yuddha Kāṇḍa 18.33 — the Rāma-carama-śloka</span>
+          <div class="verse-dev">सकृदेव प्रपन्नाय तवास्मीति च याचते ।<br>अभयं सर्वभूतेभ्यो ददाम्येतद् व्रतं मम ॥</div>
+          <div class="verse-iast">sakṛd eva prapannāya tavāsmīti ca yācate |<br>abhayaṁ sarva-bhūtebhyo dadāmy etad vrataṁ mama ||</div>
+          <div class="word-meanings">
+            <div><b>sakṛt eva</b> — even once, just once</div>
+            <div><b>prapannāya</b> — to one who has taken refuge</div>
+            <div><b>tava asmi iti</b> — "I am yours" — with these words</div>
+            <div><b>ca yācate</b> — and who so entreats</div>
+            <div><b>abhayam</b> — fearlessness, protection</div>
+            <div><b>sarva-bhūtebhyaḥ</b> — from all beings</div>
+            <div><b>dadāmi</b> — I give</div>
+            <div><b>etat vratam mama</b> — this is my vow</div>
+          </div>
+          <p class="verse-expl">Śrī Vaiṣṇava tradition counts this the epic's parallel to the Gītā's <em>sarva-dharmān parityajya</em>: refuge sought once, in the bare formula "I am yours," obligates the Lord totally — no qualification, no repetition, no merit required. And Rāma extends it past all prudence in the same breath: "bring him — even were it Rāvaṇa himself, I would not turn him away." Then the act that outruns even the vow: sea-water is brought, and Vibhīṣaṇa is consecrated <em>king of Laṅkā on the spot</em> — the refugee crowned before the war for his kingdom has begun. Refuge, in Rāma's hands, is not shelter but coronation.</p>
+        </div>
+        <div class="rama-marker"><span class="rama-label">Maryādā Puruṣottama — the calculus he refuses</span>
+          <p>Every realist argument (Sugrīva's) is strategically sound, and Rāma does not rebut it — he overrules it: the śaraṇāgata-rakṣā vow is not subject to risk-assessment, because a protection contingent on the protector's convenience is not protection. He adds the seal of self-reference: "I would not abandon one come in friendship even if he bore a fault — the good would blame me" (<em>mitrabhāvena samprāptaṁ na tyajeyaṁ kathañcana / doṣo yady api tasya syāt satām etad agarhitam</em>). The boundary that defines him here is drawn around the <em>other's</em> safety, at his own risk — maryādā's most generous geometry.</p></div>
+        <div class="kamba-note"><span class="kamba-label">Kamba Rāmāyaṇam differs</span>
+          <p>Kambar, writing where prapatti doctrine was crystallizing, expands the scene enormously — his Rāma declares that had Rāvaṇa himself come, he would have received back Laṅkā and Ayodhyā besides. Kambar also inserts into Laṅkā's councils the story of Prahlāda and Hiraṇyaṉ (Iraṇiyaṉ vataip paṭalam), absent from Vālmīki: a prior tyrant who denied the Lord, held up as a mirror to Rāvaṇa — making Vibhīṣaṇa a second Prahlāda and binding the Rāma story into the larger avatāra cycle.</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story rama philosophy">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>The Ocean &amp; the Bridge — Patience, Wrath, Engineering</h3><span class="sarga-range">sargas 19–22</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-rama">❖ Maryādā</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>On Vibhīṣaṇa's counsel Rāma seeks passage from the ocean-god by the gentle road first: three days and nights of darbha-grass fasting supplication on the shore — ignored. Sarga 21: the sequence reverses — "the world honours the insolent and slights the mild; I will dry you to sand and the army will walk" — and the bow that terrifies creation bends; the sea boils, creatures blaze, the vaḍavā-fire gapes. Samudra rises, jewelled and contrite, pleads his constitution (depth and immovability are his svabhāva) and offers the alternative: I will bear a bridge and hold it; and the drawn arrow, which cannot return unspent, is redirected at his own request to the marauders of Drumakulya. Sarga 22: Nala, Viśvakarman's son, engineers the setu — a hundred yojanas in five days, mountains and trees streaming from the vānara chains into the sea.</p>
+        <div class="rama-marker"><span class="rama-label">Maryādā Puruṣottama — the ordering of means</span>
+          <p>The template scene for Rāma's use of force: courtesy first, exhaustively (three full days — the patience is not token); wrath second, sufficient and terrifying (the sixteenth guṇa displayed, so that its earlier restraint is revealed as choice, not incapacity); and the instant the object submits, the wrath is re-sheathed and even the loosed arrow is bent to a lawful target. Power in Rāma is a court of appeals: mildness, then force, then mercy — in that order, always, and never skipping the first step.</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story rama">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Overtures &amp; Ultimatums — Spies Released, Śuka-Sāraṇa, Aṅgada's Embassy</h3><span class="sarga-range">sargas 20, 25–29, 41</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-rama">❖ Maryādā</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Interleaved with the crossing, Vālmīki runs a study in belligerents' law. Rāvaṇa's spies Śuka and Sāraṇa, caught walking the vānara camp in monkey-form, are seized by the troops — and released by Rāma with a message: "You have seen our forces; look again if anything remains unseen; tell Rāvaṇa what you saw" (sargas 25–26; their honest report home nearly costs them their heads). A second spy-ring under Śārdūla, likewise caught, likewise freed. Rāvaṇa meanwhile fights with illusions: the sorcerer Vidyujjihva conjures Rāma's severed head and bow before Sītā (sargas 31–32) — grief interrupted, pointedly, by a war-summons; Sītā is saved from despair by the guard Saramā, Vibhīṣaṇa's wife, the grove's one kind spy. And on the brink of battle Rāma serves final process: Aṅgada goes as herald (sarga 41) — return Sītā and seek pardon, or the throne of Laṅkā attends your funeral. Rāvaṇa's answer is to order the envoy seized; Aṅgada shakes off four captors, stamps the palace roof to splinters, and returns.</p>
+        <div class="rama-marker"><span class="rama-label">Maryādā Puruṣottama — war as due process</span>
+          <p>Count the steps Rāma will not skip even against the abductor of his wife: spies fed and freed (twice), intelligence gifted to the enemy, a formal last offer of peace delivered after the army stands on Laṅkā's soil. The contrast is the argument — Rāvaṇa's side fights with disguises, illusions and seized envoys; Rāma's fights on the record. Dharma-yuddha is not naivety here but identity: he would rather lengthen the war than shorten the standard.</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story kamba">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>The Ten Great Duels — from Nāga-pāśa to Kumbhakarṇa</h3><span class="sarga-range">sargas 42–68</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-kamba">Kamba</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>The war proper is an escalating sequence of set-piece reversals. Sargas 44–50: Indrajit's first triumph — invisible from the sky, he binds both brothers in the serpent-arrows (nāga-pāśa); the army despairs over the fallen princes until Garuḍa's unsummoned advent (the serpents' ancient enemy — the snakes flee at his approach) frees and heals them. Sargas 51–58: the generals' ladder — Dhūmrākṣa falls to Hanumān, Vajradaṁṣṭra to Aṅgada, Akampana to Hanumān, and the marshal Prahasta to Nīla. Sargas 59: Rāvaṇa himself takes the field — his śakti fells Lakṣmaṇa (lifted away by Hanumān, healed by his own divine substance); and then the moment studied below at "the humiliation": Rāma, afoot, against Rāvaṇa charioted — and Rāvaṇa disarmed, crownless, spared. Sargas 60–68: the waking of Kumbhakarṇa.</p>
+        <div class="story-box"><span class="story-label">Story</span><h5>Kumbhakarṇa — the clear head, the doomed heart</h5>
+          <p>Woken from cursed sleep by drums, tusked elephants walking on him, and mountains of food, the colossus hears the situation and tells Rāvaṇa the plain truth: you were counselled rightly and did wrong; Sītā should go home. Then he fights — because a brother is not deserted in war — devouring vānaras by the fistful, felling Sugrīva, shrugging off Hanumān, until Rāma dismantles him arrow by arrow (arms, legs, and the vast head last, rolling into the sea). Vālmīki's tragedy of loyalty: the one Laṅkān who sees clearly, spending his sight on the wrong side knowingly.</p></div>
+        <div class="kamba-note"><span class="kamba-label">Kamba Rāmāyaṇam differs</span>
+          <p>Kambar raises Kumbhakarṇa into one of his noblest figures — the counsel and death scenes are among the most quoted Tamil verses, the giant dying with the Lord in mind. His Rāvaṇa too is granted tragic grandeur: Śiva-bhakta, scholar, vīṇā-master, ten heads of accomplishment ruined by one appetite — a fallen hero more than a monster. The Tamil epic lights its villains from within, so that the Lord's victory reads as their rescue too.</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story verse rama">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Indrajit's War of Māyā — and Lakṣmaṇa's Oath</h3><span class="sarga-range">sargas 69–91</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-verse">Verse</span><span class="topic-tag t-rama">❖ Maryādā</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>After the princes Narāntaka, Devāntaka, Triśiras and the mountainous Atikāya fall (Atikāya to Lakṣmaṇa's brahmāstra — Vāyu having whispered the one weapon his armour respects), Indrajit returns as the war's terror: sargas 73–74, his second invisible assault with the brahmāstra levels the entire army — the two brothers among sixty-seven crores down — and only Hanumān, Vibhīṣaṇa and a handful stand. Jāmbavān, half-conscious, asks first not for Rāma but for Hanumān — "if he lives, the slain army lives" — and sends him north: the first flight to the Himālaya for Mount Droṇa's healing herbs; the herbs hide; Hanumān brings the peak entire. Sargas 80–84: Indrajit's cruellest stroke — before Hanumān's eyes he butchers an illusory Sītā, and the news guts the army and fells Rāma into a faint — until Vibhīṣaṇa decodes it: a feint to buy time for the Nikumbhilā sacrifice which, completed, makes Indrajit invincible. The counter is immediate: Lakṣmaṇa, with Vibhīṣaṇa guiding and Hanumān's shoulders for a chariot, interrupts the rite (sargas 85–90) and fights the war's longest duel. At its crisis, Lakṣmaṇa fits the aindra-astra and stakes the shot on a proposition:</p>
+        <div class="verse-card">
+          <span class="verse-ref">Yuddha Kāṇḍa 91.73 (vulgate) — Lakṣmaṇa's oath</span>
+          <div class="verse-dev">धर्मात्मा सत्यसन्धश्च रामो दाशरथिर्यदि ।<br>पौरुषे चाप्रतिद्वन्द्वः शरैनं जहि रावणिम् ॥</div>
+          <div class="verse-iast">dharmātmā satya-sandhaś ca rāmo dāśarathir yadi |<br>pauruṣe cāpratidvandvaḥ śaraiṇaṁ jahi rāvaṇim ||</div>
+          <div class="word-meanings">
+            <div><b>dharmātmā</b> — of dharma-souled nature</div>
+            <div><b>satya-sandhaḥ ca</b> — and true to his bond</div>
+            <div><b>rāmaḥ dāśarathiḥ yadi</b> — if Rāma, Daśaratha's son, is such</div>
+            <div><b>pauruṣe ca apratidvandvaḥ</b> — and matchless in manliness</div>
+            <div><b>śara</b> — O arrow</div>
+            <div><b>enam jahi rāvaṇim</b> — slay this son of Rāvaṇa</div>
+          </div>
+          <p class="verse-expl">The satya-kriyā — the act of truth — in its purest epic form: the arrow's warhead is a <em>fact about Rāma's character</em>, staked publicly, falsifiable in flight. It flies true and takes Indrajit's head, and the tradition reads the physics plainly: in this universe, Rāma's dharma is a force-carrying field. That his brother could bet a war on it, and win, is the epic's own verdict on the Maryādā Puruṣottama — sworn testimony, tested under fire.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story rama verse kamba">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Rāvaṇa's Endgame — the Śakti, the Brothers' Bond, the Final Duel</h3><span class="sarga-range">sargas 92–111</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-verse">Verse</span><span class="topic-tag t-rama">❖ Maryādā</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Indrajit's death breaks Rāvaṇa: grief becomes a rush at Sītā with drawn sword, stopped at the last instant by the minister Supārśva's counsel (kill a woman, and become forever what your enemies say you are — even Laṅkā's court has a maryādā-keeper). Sargas 96–101: the final sorties. Rāvaṇa's dart aimed at Vibhīṣaṇa — the traitor first — is intercepted by Lakṣmaṇa's body: the invincible śakti, Maya's masterwork, drops him apparently dead. Rāma's lament over his brother is the epic's charter of fraternal love:</p>
+        <div class="verse-card">
+          <span class="verse-ref">Yuddha Kāṇḍa 101 (vulgate) — Rāma over the fallen Lakṣmaṇa</span>
+          <div class="verse-dev">देशे देशे कलत्राणि देशे देशे च बान्धवाः ।<br>तं तु देशं न पश्यामि यत्र भ्राता सहोदरः ॥</div>
+          <div class="verse-iast">deśe deśe kalatrāṇi deśe deśe ca bāndhavāḥ |<br>taṁ tu deśaṁ na paśyāmi yatra bhrātā sahodaraḥ ||</div>
+          <div class="word-meanings">
+            <div><b>deśe deśe</b> — in land after land</div>
+            <div><b>kalatrāṇi</b> — wives (may be found)</div>
+            <div><b>bāndhavāḥ ca</b> — and kinsmen too</div>
+            <div><b>tam tu deśam na paśyāmi</b> — but that land I do not see</div>
+            <div><b>yatra</b> — where (one might find)</div>
+            <div><b>bhrātā sahodaraḥ</b> — a brother born of the same womb</div>
+          </div>
+          <p class="verse-expl">"What is Sītā to me, what is victory, what is life itself, with you lying here?" — the man who has waged the war of an age for his wife declares, over his brother's body, that the brother is the irreplaceable one. The verse must be held together with its rescue: Hanumān's second Himālayan flight (the physician Suṣeṇa names the herbs; the mountain comes again), Lakṣmaṇa restored — and his first words a rebuke to Rāma's despair: your vow stands; grieve later, fight now. The bond runs both ways: each brother is the other's keeper of the code.</p>
+        </div>
+        <div class="subtopic"><h4>The duel of the age</h4>
+          <p>Sargas 102–111: Indra sends his own chariot and charioteer Mātali — heaven balancing the field. (In the vulgate's cherished sarga 105, Agastya arrives mid-battle to teach Rāma the Āditya-hṛdayam, the sun-hymn of victory; its recension status varies, its recitation tradition does not.) The duel outruns all similes — "the sky is like the sky, the ocean like the ocean, and the Rāma-Rāvaṇa war like the Rāma-Rāvaṇa war" (<em>gaganaṁ gaganākāraṁ sāgaraḥ sāgaropamaḥ / rāma-rāvaṇayor yuddhaṁ rāma-rāvaṇayor iva</em>). Heads cut regrow; the arsenal empties; until Mātali reminds Rāma of the brahmāstra Agastya gave — wind in its feathers, sun and fire in its head, Meru's mass in its weight — and Rāma sends it not at the heads but the heart, where the boon never applied. The world exhales; flowers rain on the chariot.</p></div>
+        <div class="rama-marker"><span class="rama-label">Maryādā Puruṣottama — the two mercies</span>
+          <p>Hold the endgame's two ❖ moments together. First, the earlier humiliation-mercy (sarga 59): Rāvaṇa disarmed, chariot smashed, crown struck off — and Rāma lowers the bow: "You are tired. Go home, rest, return tomorrow with fresh weapons and chariot, and see my strength then." Vālmīki's fighters know this is worse than death — and it is also exactly the fence: the unarmed are not killed, even this unarmed man. Second, the victory-mercy: rejoicing is forbidden (<em>maraṇāntāni vairāṇi</em> — "enmities end at death; he is now ours as much as yours"), and Vibhīṣaṇa is ordered to give his brother the full royal funeral. The war's last command is a cremation performed with honour for the man who caused it all.</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story rama philosophy kamba">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Agni-parīkṣā, the Revelation &amp; the Return</h3><span class="sarga-range">sargas 112–127</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-rama">❖ Maryādā</span><span class="topic-tag">Philosophy</span><span class="topic-tag t-kamba">Kamba</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Sargas 112–118: Vibhīṣaṇa crowned in Laṅkā (the vow of sarga 19 redeemed to the letter); Hanumān carries the news to Sītā — and asks leave to slaughter her tormentor-rākṣasīs, which she refuses with the epic's great verse of clemency: servants act under orders; my own karma, not they, earned my suffering; and "the noble deal compassionately even with the wicked, for no one is guiltless" (<em>na kaścin nāparādhyati</em>). Then the reunion Vālmīki refuses to soften: Sītā, bathed and adorned at Rāma's insistence, is received before the whole army with a public coldness that stuns it — the war was for honour, not for you; twelve months in another man's house end my claim; go where you will. Her reply cuts to the bone — "you speak like a common man to a common woman... my birth from the Earth you never weighed; the heart that never left you, you never knew" — and she orders the pyre from Lakṣmaṇa, whose eyes ask Rāma and receive silence. She circles her husband, invokes Agni as witness of her purity, and enters.</p>
+        <div class="subtopic"><h4>The testimony of fire, and the reply to Brahmā</h4>
+          <p>Sargas 117–120: the gods descend in a body — this of all things cannot stand — and Brahmā speaks the revelation: you are Nārāyaṇa, the imperishable; Sītā is Lakṣmī; the abduction was the device of your descent. Rāma's answer first (117.11), before any acceptance: <em>ātmānaṁ mānuṣaṁ manye rāmaṁ daśarathātmajam</em> — "I hold myself a man, Rāma, Daśaratha's son; who I am, and whence, let the Lord himself say." Then Agni rises from the pyre bearing Sītā untouched, testifying on oath to her absolute purity in thought, word and glance — and Rāma receives her with the tradition's key gloss: he never doubted; but the world would not have believed his private knowledge, and the queen of the standard-bearer must be vindicated <em>publicly</em> or the standard dies. Vālmīki has arranged that Sītā's exoneration is delivered by god and element, not granted by her husband — her honour owes Rāma nothing. Daśaratha appears from heaven, blesses both, and at Rāma's asking pardons Kaikeyī; Indra revives the fallen vānara host.</p></div>
+        <div class="rama-marker"><span class="rama-label">Maryādā Puruṣottama — the costliest boundary, and the declined divinity</span>
+          <p>Two ❖ readings, held in tension by the tradition itself. The parīkṣā: the king's private certainty may not overrule the public standard — the most expensive application of "the ruler is the copybook," paid for by the two people least deserving of the bill; whether the principle justified the price is the argument Vālmīki deliberately leaves running (and the Uttara will reopen). The revelation: told to his face that he is God, Rāma declines to be relieved of his humanity — the maryādā holds even against Brahmā, for an ideal man who knew himself divine would be no ideal for men. The fence's last test is flattery from heaven, and it holds.</p></div>
+        <div class="subtopic"><h4>The return — the road home replayed</h4>
+          <p>Sargas 121–127: fourteen years expire the next morning; the Puṣpaka vimāna (Vibhīṣaṇa's gift of Kubera's stolen craft) carries the whole company north as Rāma narrates the entire journey to Sītā in reverse — setu, Kiṣkindhā (where the vānara wives join at Sītā's asking), Ṛṣyamūka, Pañcavaṭī, the āśramas, Citrakūṭa, the rivers — the epic recapitulating itself from the air. At Bharadvāja's, Hanumān is sent ahead to Nandigrāma in human form on the mission the tradition loves: <em>watch Bharata's face</em> as the news lands — if the regent flinches at losing the regency, say nothing and return. Bharata, matted-haired, emaciated beside the enthroned sandals, hears — and floods with joy. Sarga 127: the reunion of the four brothers; the sandals restored to Rāma's feet by Bharata's own hands with the kingdom "returned with interest — its treasuries and armies tenfold."</p></div>
+        <div class="kamba-note"><span class="kamba-label">Kamba Rāmāyaṇam differs — where the epic ends</span>
+          <p>Kambar's epic concludes with the paṭṭābhiṣeka: no rumour, no second exile, no final separation — the traditional Tamil Uttara Kāṇḍam is attributed to Oṭṭakkūttar, not Kambar. The devotional logic is exact: an epic of the Lord's saving descent properly ends in enthronement and union, Lakṣmī and Nārāyaṇa restored, the world set right. The tragic coda belongs to Vālmīki's colder and vaster design — see the Uttara below.</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story rama">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Paṭṭābhiṣeka — the Coronation &amp; Rāma-Rājya</h3><span class="sarga-range">sarga 128</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-rama">❖ Maryādā</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Vasiṣṭha and the sages consecrate Rāma on the ancestral throne with the waters of the four seas and five hundred rivers; Sugrīva, Vibhīṣaṇa, Aṅgada, Hanumān and the allies are honoured with gifts fitting an age's gratitude. The beloved detail: Sītā, unclasping her pearl necklace, looks at Rāma; reading her, he says "give it to the one with whom you are most pleased" — and it goes to Hanumān, who (in the tradition's cherished elaboration) bites each pearl seeking Rāma inside. The kāṇḍa closes on Rāma-rājya, the eleven thousand years the phrase still names: no widows' grief, no disease, no famine; rains in season; each order in its dharma; "all creatures delighted, all intent on dharma, looking to Rāma alone" — the ruler as copybook, at last with a kingdom copying. The phala-śruti that follows reads like the epic's original ending — which, many scholars hold, it once was.</p>
+        <div class="rama-marker"><span class="rama-label">Maryādā Puruṣottama — the point of the whole exercise</span>
+          <p>Rāma-rājya is what the maryādā was <em>for</em>. Every boundary kept in exile — the word, the vow, the discipline of force, the refusal of shortcuts — is now revealed as statecraft in advance: a people will keep limits only for a king who visibly kept his own when keeping them cost everything. The fourteen-year detour was the constitution being written in conduct. This is the note to carry into a first reading: the epic is not about a throne lost and regained, but about what has to be true of a man before a golden age can be true of his kingdom.</p></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ UTTARA KĀṆḌA ═══════════ -->
+<section class="kanda-section" id="uttarakanda">
+  <div class="container">
+    <div class="kanda-head">
+      <span class="kanda-index">saptamaḥ kāṇḍaḥ</span>
+      <h2>Uttara Kāṇḍa — The Later Book</h2>
+      <div class="kanda-meta">~100+ sargas · The prehistories of Rāvaṇa and Hanumān; Sītā's exile; Lava-Kuśa; the departures</div>
+      <p class="kanda-essence">The epic's epilogue and its open wound. Much of the tradition and most scholarship treat the Uttara (like parts of the Bāla) as a later stratum — the Yuddha's phala-śruti reads like an original ending. Yet the received Rāmāyaṇa is unthinkable without it: the backstories that explain the boons and curses, the frame-closure of Lava-Kuśa singing the poem, and the final, harshest testing of the maryādā ideal — where keeping the standard costs the standard-keeper everything, again.</p>
+    </div>
+
+    <div class="topic" data-tags="story">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>The Prehistories — Rāvaṇa's Rise &amp; the Curses that Guarded Sītā</h3><span class="sarga-range">sargas 1–34</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Sages led by Agastya visit the new court, and Rāma asks the natural question: who <em>was</em> this enemy? The answer is a rākṣasa Mahābhārata in miniature. The lineages from Pulastya; Viśravas fathering both Kubera (Laṅkā's first, righteous lord) and — through the rākṣasī Kaikasī, who chose her twilight hour badly — Rāvaṇa, Kumbhakarṇa and Vibhīṣaṇa, with Śūrpaṇakhā. The brothers' tapas and boons: Rāvaṇa's invulnerability-list that omits men and monkeys; Kumbhakarṇa's tongue twisted by Sarasvatī so that "Indrāsana" (Indra's seat) came out "nidrāsana" (a bed of sleep); Vibhīṣaṇa asking only that his mind never leave dharma — three prayers that are the whole Yuddha Kāṇḍa in seed. Then the conquests: Kubera evicted, Laṅkā and Puṣpaka seized; Śiva's Kailāsa lifted and the name "Rāvaṇa" (he who makes the worlds wail) earned under the mountain's crushing weight; Yama fought to a stalemate, the serpents and daityas subdued.</p>
+        <div class="story-box"><span class="story-label">The pattern in the backstories</span><h5>The curses that pre-wrote the epic</h5>
+          <p>Vālmīki structures the villain's biography as a slow accumulation of the constraints that will kill him: Vedavatī, tapas-maiden assaulted at her fire, enters it cursing him — "I shall be reborn as your death" (the tradition names her rebirth: Sītā). King Anaraṇya of the solar line, dying under his mace, promises a scion of Ikṣvāku will kill him. Nandīśvara, mocked at Kailāsa, promises monkeys as his doom. And after the rape of Rambhā, her betrothed Nalakūbara pronounces the curse that silently guards the aśoka grove: force an unwilling woman, and your head bursts. By the time Rāvaṇa meets Rāma, his destruction is a completed legal document awaiting signature. The prehistories also cover Hanumān's childhood — the leap at the sun, Indra's vajra, Vāyu's world-stopping protest, the gods' boons, and the ṛṣis' curse of forgetting — the file Jāmbavān reopened on the seashore.</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story rama dharma philosophy">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>The Rumour &amp; Sītā's Exile</h3><span class="sarga-range">sargas 42–50</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-rama">❖ Maryādā</span><span class="topic-tag">Dharma</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>The kingdom is at peace; Sītā is pregnant, and asks a boon of Rāma: to visit the tapovana āśramas on the Gaṅgā once more. That night, Rāma asks his informants for the unvarnished street: what do the people say of us? The report: everything glorious — and one strand of tavern-talk about the queen who lived a year in Rāvaṇa's grove, and what husbands will now have to tolerate, "since our king tolerated it." Rāma's decision comes overnight, delivered to his brothers with a face they have never seen: the Ikṣvāku name and the standard it must set outweigh his life's happiness; Lakṣmaṇa will take Sītā tomorrow — under cover of her own wished-for pilgrimage — and leave her near Vālmīki's āśrama. No counsel is invited; Lakṣmaṇa's protest breaks against the fixed vow as Bharata's once did. The scene at the river, when Lakṣmaṇa must finally speak the truth, is Vālmīki at his most unsparing — and Sītā's response defines her final greatness: grief without a syllable of reproach. Her message back to Rāma: "I do not grieve for myself — the body is meant for sorrow; I grieve that the people speak so. Guard your fame; the husband is the deity, and the standard must stand." She is received by Vālmīki with full honour, on his own testimony of her purity, into the women's āśrama.</p>
+        <div class="rama-marker"><span class="rama-label">Maryādā Puruṣottama — the principle at its terminus</span>
+          <p>Read this with the framework's sixth principle and refuse the easy verdicts. The logic is Rāma's own, held since Ayodhyā: the king's conduct is the people's copybook; a court that keeps its queen against the people's settled doubt teaches every household that the throne's private convictions outrank public trust. The costs are also Vālmīki's own accounting: the doubt was <em>false</em>, publicly refuted once already by Agni; the person paying is innocent; and Rāma sentences himself alongside her — no second marriage ever, the golden Sītā at every rite, a king thereafter described as joyless. The tradition's long argument — was this maryādā's perfection or its idolatry? — is the Uttara's deliberate bequest. What is not arguable is the consistency: the man who would not keep a kingdom against his father's word does not keep his own happiness against his people's — the same fence, at the most terrible gate.</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story dharma">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Episodes of the Reign — Śatrughna &amp; Lavaṇa, Śambūka, the Dog at the Gate</h3><span class="sarga-range">sargas 51–76</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag">Dharma</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>The middle Uttara is a portfolio of governance cases. Śatrughna — the epic's quiet fourth — finally gets his campaign: the demon Lavaṇa of Madhuvana, invincible while holding his Śiva-trident, is met at his gate <em>before</em> he can fetch it (dharma-yuddha includes tactics) and slain; Śatrughna founds Mathurā and rules it twelve years, and it is in <em>his</em> overnight halts at Vālmīki's āśrama that the twins' birth-nights fall — the uncle asleep next door as Lava and Kuśa are born. The Śambūka episode: a brāhmaṇa's son dies untimely; the sages diagnose adharma somewhere in the realm; Rāma finds a śūdra performing tapas contrary to the yuga's order and beheads him, and the boy revives. Read it whole and honestly: the episode belongs to the Uttara's yuga-dharma frame (varṇa rules presented as cosmic mechanics), and it is the passage the later tradition — and any modern reader — struggles with hardest; note that the Uttara itself is the epic's most contested stratum, and that the episode sits in open tension with Guha, Śabarī and the epic's earlier boundary-crossing embraces. A study companion should mark the tension, not dissolve it. Gentler cases balance the file: the aged dog who comes to the palace gate for justice against a mendicant who struck him — heard personally by the king (the gate, tradition notes, was open to a dog), judged with irony worthy of a kōan (the assailant is "punished" with a monastic headship — power, says the dog, being the surest ruin of the undisciplined); the hundred-year-old debate of Yayāti retold; the visit of Bhārgava Cyavana and the account of Kārtavīrya.</p>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story rama verse bhakti">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>The Aśvamedha — Lava-Kuśa Sing the Rāmāyaṇa</h3><span class="sarga-range">sargas 84–97</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag t-rama">❖ Maryādā</span><span class="topic-tag">Bhakti</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Rāma undertakes the aśvamedha — and here the eka-patnī vow performs its most eloquent act: the rite requires a wife beside the sacrificer, and rather than remarry, Rāma has a golden image of Sītā (<em>kāñcanī sītā</em>) made for every ceremony. The kingdom reads the message precisely: the exile was policy; the marriage is intact. Into this sacrificial assembly walk two beautiful boy-ascetics, sent by Vālmīki with instructions — sing the poem everywhere, take no payment, and if the king asks whose sons you are, say only: disciples of Vālmīki. Sargas 93–94: over days, before its own protagonist, the Rāmāyaṇa is performed — the frame of Bāla sargas 1–4 closing at last; the court weeps; Rāma, hearing his own life with the anonymity of art, recognizes what the audience already has. He sends for Sītā, asking one more public oath. Vālmīki himself leads her in and stakes his millennia of tapas on her purity — the poet testifying inside his own poem.</p>
+        <div class="subtopic"><h4>Sītā's last word</h4>
+          <p>Sarga 97: asked to attest herself a third time, Sītā makes the oath on her own terms, and its terms are final: "If I have never thought of any man but Rāma — Mādhavī, goddess Earth, receive me." The ground opens; her mother rises on a jewelled throne borne by nāgas, takes her daughter in her arms, and descends. No fire this time, no restoration. Rāma's grief turns for once to fury at the Earth itself before Brahmā stills him: she is not lost, but gone home; you will be reunited in heaven. The epic's deepest symmetry: the furrow-born returns to the furrow, and the third ordeal is answered not with vindication but with departure — the one reply to which no further test can be put.</p></div>
+        <div class="rama-marker"><span class="rama-label">Maryādā Puruṣottama — the vow that outlasted the marriage</span>
+          <p>The golden Sītā is the Uttara's counter-image to the exile: the same king who could not keep his queen against the people's doubt will not replace her for the gods' own ritual. Between those two facts lies Vālmīki's final portrait — a man whose boundaries cost him everything they protected, kept anyway. The tradition calls him Puruṣottama not because the story ends happily but because it doesn't, and he never once renegotiated.</p></div>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="story philosophy kamba">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>The Departures — Time's Embassy, Lakṣmaṇa's Exit, the Walk into the Sarayū</h3><span class="sarga-range">sargas 103–110</span></div>
+        <div class="topic-tags"><span class="topic-tag">Story</span><span class="topic-tag">Philosophy</span><span class="topic-tag t-kamba">Kamba</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Years later — the mothers dead, the brothers' sons established in kingdoms — Time (Kāla) comes as an ascetic with a message for Rāma alone: their conference must be private on pain of death to any intruder; Lakṣmaṇa is set at the door. The message: Brahmā recalls Viṣṇu — the descent's term is complete. As if on cue, the irascible Durvāsas arrives demanding immediate audience, threatening to curse the whole lineage; Lakṣmaṇa, weighing his own life against the dynasty, walks in. The word must be kept: Rāma must "abandon" him — and on Vasiṣṭha's counsel, abandonment (for the righteous, exile equals death) is pronounced instead of execution. Lakṣmaṇa goes to the Sarayū, suspends his breath in yoga, and is taken up bodily by Indra — the first departure, and the epic's last keeping of a terrible word: the brother who joined the exile unasked leaves first, by the door of the very satya he served.</p>
+        <div class="subtopic"><h4>Mahāprasthāna</h4>
+          <p>Rāma divides the empire — Kuśa and Lava enthroned in Kosala's halves; Bharata's and Śatrughna's sons established — and walks out of Ayodhyā for the last time, Vibhīṣaṇa charged to remain Laṅkā's king while the sun endures, Hanumān blessed to live as long as the Rāma-story is told (the boon under every Rāmāyaṇa recitation since), and Jāmbavān till the next yuga's need. Behind him come the brothers, the court, the citizens down to the animals — an entire civilization declining to survive its king. At the Sarayū, Brahmā's voice from heaven: "Enter, Viṣṇu, with your brothers — your forms of glory await." Rāma walks into the water and resumes Viṣṇu-hood; the people who followed rise with him. The epic that began with grief become verse ends with a world unable to remain behind its Rāma — and with the poem itself, in Vālmīki's last frame, left as what remains of him on earth.</p></div>
+        <div class="kamba-note"><span class="kamba-label">Kamba Rāmāyaṇam differs</span>
+          <p>None of the Uttara exists in Kambar's hand — his Irāmāvatāram has already ended in coronation joy (the Tamil Uttara Kāṇḍam being attributed to Oṭṭakkūttar). The comparative lesson is the two epics' final theologies: Vālmīki's frame treats dharma as tragic — its perfect servant loses everything to it, twice — while Kambar's treats the descent as saving līlā, properly ending where salvation completes. Which ending one holds determines which Rāmāyaṇa one has read; a full study should hold both.</p></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ PHILOSOPHICAL CURRENTS ═══════════ -->
+<section class="kanda-section" id="philosophy">
+  <div class="container">
+    <div class="kanda-head">
+      <span class="kanda-index">tattva-vicāraḥ</span>
+      <h2>Philosophical Currents</h2>
+      <div class="kanda-meta">Cross-cutting themes for study and contemplation, with pointers to their anchor scenes</div>
+      <p class="kanda-essence">Threads that run through all seven books, gathered for cross-referenced study. Each names its anchor episodes so the theme can be traced in sequence through a reading.</p>
+    </div>
+
+    <div class="topic" data-tags="philosophy rama dharma">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Maryādā as the Epic's Master-Theme — Dharma Under Maximum Load</h3><span class="sarga-range">every kāṇḍa's ❖ markers, in sequence</span></div>
+        <div class="topic-tags"><span class="topic-tag">Philosophy</span><span class="topic-tag t-rama">❖ Maryādā</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>The Rāmāyaṇa never defines dharma; it stress-tests it and publishes the strain gauges. Trace the ❖ markers in order and a curriculum emerges: obedience above private scruple (Tāṭakā) → the word kept blind (the blank promise) → which loves may bind and which may not (the three protests) → the vow policed against one's own comfort (Guha's refused feast) → the vow's terrible price (the Araṇya breach) → the boundary held communally (Lakṣmaṇa reeling Rāma back) → the contested application (Vāli) → the boundary kept unseen (the seraglio scruple) → refuge above risk (Vibhīṣaṇa) → force as a court of appeals (the ocean) → war as due process (the spies, the embassy) → mercy in victory (the two mercies) → the standard above the self (parīkṣā, exile) → the vow outlasting its object (the golden Sītā). Vālmīki's honesty is that the curriculum includes its own hard cases — Vāli, the parīkṣā, Śambūka — argued by his own characters at full strength and left standing. A tradition that must keep arguing about dharma is one in which dharma is still alive; the epic is built to keep the argument going.</p>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="philosophy bhakti">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Śaraṇāgati — the Ladder of Refuge</h3><span class="sarga-range">Guha → Śabarī → Sugrīva → Vibhīṣaṇa → the ocean</span></div>
+        <div class="topic-tags"><span class="topic-tag">Philosophy</span><span class="topic-tag">Bhakti</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Trace the sequence as a graded doctrine: Guha (friendship across birth — refuge as embrace), Śabarī (devotion as the sole qualification — refuge as darśana earned by service), Sugrīva (alliance of the broken — refuge as mutual rescue), Vibhīṣaṇa (refuge across enemy lines — the carama-śloka: once, with "I am yours," is enough, "even were it Rāvaṇa"), and finally the ocean — which teaches the doctrine's other face: refuge is offered to the surrendered and <em>enforced</em> upon the obstinate. The Śrī Vaiṣṇava ācāryas mined this ladder into full prapatti-śāstra; Kambar, their Tamil-country contemporary-heir, wrote it back into the epic at triple length. Read this way, the Rāmāyaṇa is not a war story with devotional interludes but a taxonomy of the ways a soul may arrive.</p>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="philosophy">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Nara &amp; Nārāyaṇa — the Veiled Avatāra Across Three Rāmāyaṇas</h3><span class="sarga-range">Bāla 15–16 · Yuddha 117 · the retellings</span></div>
+        <div class="topic-tags"><span class="topic-tag">Philosophy</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>Vālmīki's distinctive theology: divinity structurally necessary (the boon's human-shaped loophole) yet experientially absent — Rāma grieves, errs, rages and mourns as a man, and answers Brahmā's own revelation with <em>ātmānaṁ mānuṣaṁ manye</em>. Compare the three great tellings as three positions on one axis: Vālmīki (divinity veiled until the end — the ideal is usable by humans because its bearer works under human constraints); Kambar (divinity manifest throughout — humanity as gracious costume, the epic as bhakti's theatre); and the Adhyātma Rāmāyaṇa (the narrative sublimated into Advaita — Rāma as nirguṇa Brahman, Sītā as māyā-śakti, an illusory Sītā abducted while the real one waits in the fire). For the Vedāntin the three jointly enact adhyāropa-apavāda across a millennium of retelling: humanity superimposed, then progressively sublated. The study question the axis poses: is the Maryādā Puruṣottama diminished or completed by knowing himself Nārāyaṇa? Vālmīki's answer is the veil itself.</p>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="philosophy verse">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>Satya &amp; Anirveda — the Two Working Instructions</h3><span class="sarga-range">Ayodhyā 109 · Sundara 12</span></div>
+        <div class="topic-tags"><span class="topic-tag">Philosophy</span><span class="topic-tag t-verse">Verse</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>If the epic's metaphysics is the veiled avatāra, its practical teaching compresses into two verses: <em>satyān nāsti paraṁ padam</em> (2.109) — truth as the load-bearing wall of world and self, kept when it costs a kingdom — and <em>anirvedaḥ śriyo mūlam</em> (5.12) — despair, not failure, as the true enemy of any undertaking. One governs what may never be surrendered; the other, what may never be indulged. Between them stand the epic's two exemplars, Rāma and Hanumān — the master of the first vow and the master of the second — and a complete, portable sādhana for the reader: hold to satya, refuse nirveda, and let results be what they are. Note how the pair maps onto the Gītā's karma-yoga a yuga later: adherence to dharma without bargaining for outcomes, effort without the right to despair.</p>
+      </div>
+    </div>
+
+    <div class="topic" data-tags="philosophy story">
+      <button class="topic-toggle"><div class="topic-title-wrap"><h3>The Frame — a Poem That Contains Its Own Origin</h3><span class="sarga-range">Bāla 1–4 · Uttara 93–97</span></div>
+        <div class="topic-tags"><span class="topic-tag">Philosophy</span><span class="topic-tag">Story</span></div>
+        <span class="chev">▾</span></button>
+      <div class="topic-body">
+        <p>The Rāmāyaṇa opens with its own composition (grief become metre, Brahmā's commission, the poem taught to two unnamed boys) and closes with its own first performance — those boys, revealed as Rāma's sons, singing his life to his face. The epic thus enacts its deepest claim about itself: that Rāma survives as <em>story</em> — Hanumān's immortality is indexed to the tale's recitation; the citizens who cannot outlive Rāma are outlived by the poem about him. For the student of Vedānta the frame is a meditation on śabda: the ideal man becomes transmissible only as word, and the word, properly received (Rāma weeping at his own biography, the model listener), completes the life it tells. Every subsequent Rāmāyaṇa — Kambar's included — is this frame still working.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="no-results container" id="noResults">
+  <h3>Nothing found</h3>
+  <p>No topics match your search. Try a different term — names work in IAST (Vāli) or plain form (Vali).</p>
+</div>
+
+</main><!-- ── Footer ───────────────────────────────────────── -->
+<footer class="footer" id="contact" aria-label="Site footer">
+  <div class="container">
+
+    <!-- Contact Form -->
+    <div class="footer-form-section fade-up">
+      <h3>Get in Touch</h3>
+      <p>
+        Interested in classes, speaking engagements,
+        or just want to connect? Would love to hear from you.
+      </p>
+
+      <form
+        class="contact-form"
+        id="footerContactForm"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+        method="POST"
+        target="hidden_iframe_footer"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="footerName">Name</label>
+          <input type="text" id="footerName" name="entry.1359782157" class="form-input" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMobile">Mobile</label>
+          <input type="tel" id="footerMobile" name="entry.868180908" class="form-input" placeholder="+91 00000 00000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerEmail">Email</label>
+          <input type="email" id="footerEmail" name="entry.1850310232" class="form-input" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMessage">Message</label>
+          <textarea id="footerMessage" name="entry.1412291420" class="form-input" placeholder="Write your message" rows="2" style="resize:vertical;padding-top:12px;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="sr-only" for="footerSubmit">Submit</label>
+          <button type="submit" id="footerSubmit" class="btn btn-accent" style="height:44px;border-radius:8px;white-space:nowrap;">Send Message</button>
+        </div>
+      </form>
+
+      <iframe name="hidden_iframe_footer" style="display:none;"></iframe>
+
+      <div id="footerSuccessMessage" style="display:none;margin-top:16px;">
+        <div style="background:#ecfdf3;color:#027a48;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;">
+          &#10003; Thank you! Your message has been submitted successfully.
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Grid -->
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" aria-label="Vedanta Study">
+          <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+        </a>
+        <p>
+          Bringing the timeless wisdom of Vedanta to modern life. Explore ancient philosophy
+          through writings, lectures, and interactive online classes.
+        </p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="mailto:info.vedanta.study@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../blog.html">Blogs</a></li>
+          <li><a href="../research.html">Research</a></li>
+          <li><a href="../activity.html">Activity</a></li>
+          <li><a href="../about.html">About Sekharendu</a></li>
+          <li><a href="../index.html#classes" onclick="openModal(); return false;">Online Classes</a></li>
+          <li><a href="#" onclick="openLoginModal(); return false;">Login</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
+          <li><a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer">Instagram Reels</a></li>
+          <li><a href="https://vedantaworld.org" target="_blank" rel="noopener noreferrer">Vedanta World</a></li>
+          <li><a href="mailto:info.vedanta.study@gmail.com">info.vedanta.study@gmail.com</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div style="display:flex;gap:20px;">
+        <a href="../privacy.html">Privacy Policy</a>
+          <a href="../cookies.html">Cookie Policy</a>
+        <a href="../terms.html">Terms of Use</a><a href="../sitemap.html">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Modal: Online Class Enquiry ──────────────── -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div class="modal-badge">Online Classes</div>
+    <h3 id="modalTitle">Know More About Classes</h3>
+    <p>Fill in your details and we&rsquo;ll reach out with class schedule, fees, and more.</p>
+
+    <form
+      class="modal-form"
+      id="enquiryForm"
+      action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+      method="POST"
+      target="hidden_iframe"
+    >
+      <input type="text" name="entry.1359782157" placeholder="Your Full Name *" required autocomplete="name">
+      <input type="email" name="entry.1850310232" placeholder="Email Address *" required autocomplete="email">
+      <input type="tel" name="entry.868180908" placeholder="Phone Number *" required autocomplete="tel">
+      <select name="entry.318502905" required aria-label="How did you come to know about us?">
+        <option value="" disabled selected>How did you come to know about us?</option>
+        <option value="Google Ads / Search">Google Ads / Search</option>
+        <option value="Social Media">Social Media</option>
+        <option value="Word-of-mouth">Word-of-mouth</option>
+      </select>
+      <button type="submit" class="btn btn-accent">Submit Enquiry</button>
+    </form>
+
+    <iframe name="hidden_iframe" style="display:none;"></iframe>
+
+    <div class="modal-success" id="successMessage" style="display:none;">
+      <div class="modal-success-icon">&#10003;</div>
+      <h4>Thank you!</h4>
+      <p>We&rsquo;ve received your enquiry and will get back to you within 24 hours.</p>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  document.querySelectorAll('.topic-toggle').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      btn.parentElement.classList.toggle('open');
+    });
+  });
+
+  var topics = Array.prototype.slice.call(document.querySelectorAll('.topic'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.kanda-section'));
+  var searchInput = document.getElementById('searchInput');
+  var searchCount = document.getElementById('searchCount');
+  var noResults = document.getElementById('noResults');
+  var activeTag = 'all';
+
+  function normalize(s){
+    return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+      .replace(/sh/g,'s').replace(/aa/g,'a').replace(/ii/g,'i')
+      .replace(/uu/g,'u').replace(/ee/g,'i').replace(/oo/g,'u');
+  }
+
+  function applyFilters(){
+    var q = normalize(searchInput.value.trim());
+    var visible = 0;
+    topics.forEach(function(t){
+      var tagOk = (activeTag === 'all') || (t.dataset.tags || '').split(' ').indexOf(activeTag) !== -1;
+      var textOk = !q || normalize(t.textContent).indexOf(q) !== -1;
+      var show = tagOk && textOk;
+      t.classList.toggle('hidden-by-filter', !show);
+      if (show) {
+        visible++;
+        if (q) t.classList.add('open');
+      }
+    });
+    sections.forEach(function(sec){
+      var any = sec.querySelectorAll('.topic:not(.hidden-by-filter)').length > 0;
+      sec.classList.toggle('all-hidden', !any);
+    });
+    searchCount.textContent = (q || activeTag !== 'all') ? (visible + ' topic' + (visible === 1 ? '' : 's')) : '';
+    noResults.classList.toggle('visible', visible === 0);
+  }
+
+  searchInput.addEventListener('input', applyFilters);
+
+  document.querySelectorAll('.tag-chip').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      document.querySelectorAll('.tag-chip').forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeTag = chip.dataset.tag;
+      applyFilters();
+    });
+  });
+
+  document.getElementById('expandAll').addEventListener('click', function(){
+    topics.forEach(function(t){ if(!t.classList.contains('hidden-by-filter')) t.classList.add('open'); });
+  });
+  document.getElementById('collapseAll').addEventListener('click', function(){
+    topics.forEach(function(t){ t.classList.remove('open'); });
+  });
+
+  if (location.hash) {
+    var target = document.querySelector(location.hash);
+    if (target) {
+      var first = target.querySelector('.topic');
+      if (first) first.classList.add('open');
+    }
+  }
+
+  var menuToggle = document.getElementById('menuToggle');
+  if (menuToggle) menuToggle.addEventListener('click', function(){
+    document.getElementById('nav').classList.toggle('open');
+  });
+
+  var header = document.querySelector('.header');
+  window.addEventListener('scroll', function(){
+    header.classList.toggle('scrolled', window.scrollY > 8);
+  }, { passive: true });
+})();
+</script>
+<script src="../common/js/cookieconsent.umd.js"></script>
+<script src="../common/js/cookieconsent-init.js"></script>
+<script src="../common/js/main.js"></script>
+<script src="../common/js/formguard.js" defer></script>
+</body>
+</html>

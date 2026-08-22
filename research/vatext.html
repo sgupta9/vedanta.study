@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Bhagavad Gita &amp; Vedanta Library — vedanta.study</title>
+<link rel="stylesheet" href="../common/css/styles.css">
+<link rel="stylesheet" href="../common/css/reader.css">
+  <link rel="stylesheet" href="../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+<body>
+
+  <!-- ── Header ──────────────────────────────────────── -->
+  <header class="header" id="header">
+  <div class="container">
+    <a href="../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="../research.html" class="nav-link active" data-nav="research">Research</a>
+      <a href="../activity.html" class="nav-link" data-nav="activity">Activity</a>
+      <a href="../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+  
+  <!-- Breathing room below the sticky header before page content begins -->
+  <div class="header-spacer" aria-hidden="true"></div>
+  
+  <div class="page-subnav">
+    <div class="container page-subnav-inner">
+      <span class="page-subnav-crumb"><a href="../research.html">Research</a> / <span>Text Summary</span></span>
+      <nav class="nav" id="nav">
+        <a class="nav-link" href="#">Library</a>
+        <a class="nav-link nav-topics-link" onclick="location.hash='#/topics';return false;">Browse by Topic</a>
+      </nav>
+      <button class="btn btn-ghost sidebar-toggle" id="sidebarToggle">☰ Contents</button>
+    </div>
+  </div>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+<div class="reader-shell">
+  <aside class="reader-sidebar" id="sidebar">
+    <div class="sidebar-search">
+      <input type="text" id="searchInput" placeholder="Search verses &amp; notes…">
+    </div>
+    <div id="sidebarNav"></div>
+  </aside>
+
+  <main class="reader-main" id="main">
+    <!-- rendered by JS -->
+  </main>
+</div>
+
+<script src="../common/js/vatextdata.js"></script>
+<script>
+// ---------- Setup ----------
+const CATEGORY_ORDER = ['Bhagavad Gita','Upanishads','Classical Texts','Study Notes & Essays','Other'];
+const byCode = {};
+GITA_BOOKS.forEach(b => byCode[b.code] = b);
+
+function shortTitle(book){
+  let t = book.title.split(':')[0].split('  ')[0].trim();
+  t = t.replace(/\s{2,}/g,' ');
+  return t;
+}
+
+function countLeaves(nodes){
+  let n = 0;
+  nodes.forEach(node => {
+    if(node.t === 'verse' || node.t === 'note') n++;
+    else if(node.t === 'group') n += countLeaves(node.children);
+  });
+  return n;
+}
+function countKind(nodes, kind){
+  let n = 0;
+  nodes.forEach(node => {
+    if(node.t === 'group'){
+      if(node.kind === kind) n++;
+      n += countKind(node.children, kind);
+    }
+  });
+  return n;
+}
+function verseCount(book){
+  let n = 0;
+  const walk = nodes => nodes.forEach(node => {
+    if(node.t === 'verse') n++;
+    else if(node.t === 'group') walk(node.children);
+  });
+  walk(book.tree);
+  return n;
+}
+function bookSubtitle(book){
+  const chapters = countKind(book.tree, 'chapter');
+  if(chapters > 0){
+    const unit = book.code === 'SEP' ? 'Poem' : 'Chapter';
+    return `${chapters} ${unit}${chapters===1?'':'s'}`;
+  }
+  const vc = verseCount(book);
+  if(vc > 0) return `${vc} verse${vc===1?'':'s'}`;
+  const total = countLeaves(book.tree);
+  return `${total} entr${total===1?'y':'ies'}`;
+}
+
+// ---------- Sidebar ----------
+function buildSidebar(){
+  const nav = document.getElementById('sidebarNav');
+  nav.innerHTML = '';
+  const grouped = {};
+  GITA_BOOKS.forEach(b => {
+    grouped[b.category] = grouped[b.category] || [];
+    grouped[b.category].push(b);
+  });
+  CATEGORY_ORDER.forEach(cat => {
+    if(!grouped[cat]) return;
+    const details = document.createElement('details');
+    details.className = 'sidebar-category';
+    details.dataset.category = cat;
+
+    const summary = document.createElement('summary');
+    const titleSpan = document.createElement('span');
+    titleSpan.className = 'sidebar-category-title';
+    titleSpan.innerHTML = `${esc(cat)}<span class="sidebar-category-count">${grouped[cat].length}</span>`;
+    summary.appendChild(titleSpan);
+    details.appendChild(summary);
+
+    const body = document.createElement('div');
+    body.className = 'sidebar-category-body';
+    grouped[cat].forEach(b => {
+      const btn = document.createElement('button');
+      btn.className = 'sidebar-book';
+      btn.dataset.code = b.code;
+      btn.innerHTML = `${esc(shortTitle(b))}<span class="count">${esc(bookSubtitle(b))}</span>`;
+      btn.onclick = () => { location.hash = '#/' + b.code; closeSidebarMobile(); };
+      body.appendChild(btn);
+    });
+    details.appendChild(body);
+    nav.appendChild(details);
+  });
+}
+
+function setActiveSidebar(code){
+  document.querySelectorAll('.sidebar-book').forEach(el => {
+    el.classList.toggle('active', el.dataset.code === code);
+  });
+  if(code){
+    const book = byCode[code];
+    if(book){
+      document.querySelectorAll('.sidebar-category').forEach(d => {
+        if(d.dataset.category === book.category) d.open = true;
+      });
+    }
+  }
+}
+
+// ---------- Helpers ----------
+function esc(s){
+  const d = document.createElement('div');
+  d.textContent = s || '';
+  return d.innerHTML;
+}
+
+function tagPills(tags){
+  if(!tags || !tags.length) return '';
+  const catSet = new Set(GITA_TAGS.filter(t=>t.source==='category').map(t=>t.tag));
+  return `<div class="tag-pills">${tags.map(t =>
+    `<span class="tag-pill${catSet.has(t)?' category':''}" onclick="event.stopPropagation();location.hash='#/topic/${encodeURIComponent(t)}'">${esc(t)}</span>`
+  ).join('')}</div>`;
+}
+
+// ---------- Tree rendering (collapsible, multi-level) ----------
+function renderNode(node){
+  if(node.t === 'group'){
+    if(node.level === 1){
+      return `<details class="tree-chapter">
+        <summary class="chapter-summary">${esc(node.text)}</summary>
+        <div class="chapter-body">${node.children.map(renderNode).join('')}</div>
+      </details>`;
+    }
+    if(node.level === 2){
+      return `<details class="tree-topic">
+        <summary class="topic-summary">${esc(node.text)}</summary>
+        <div class="topic-body">${node.children.map(renderNode).join('')}</div>
+      </details>`;
+    }
+    return `<details class="tree-subtopic">
+      <summary class="subtopic-summary">${esc(node.text)}</summary>
+      <div class="subtopic-body">${node.children.map(renderNode).join('')}</div>
+    </details>`;
+  }
+  if(node.t === 'verse'){
+    return `<div class="verse-card">
+      <div class="verse-label">${esc(node.label)}</div>
+      <div class="verse-sanskrit">${esc(node.sa)}</div>
+      ${node.en ? `<div class="verse-translation">${esc(node.en)}</div>` : ''}
+      ${tagPills(node.tags)}
+    </div>`;
+  }
+  if(node.t === 'note'){
+    return `<div class="note-card">
+      ${node.title ? `<div class="note-title">${esc(node.title)}</div>` : ''}
+      <div class="note-text">${esc(node.text)}</div>
+      ${tagPills(node.tags)}
+    </div>`;
+  }
+  return '';
+}
+
+function renderBook(code){
+  const book = byCode[code];
+  const main = document.getElementById('main');
+  if(!book){ renderHome(); return; }
+  setActiveSidebar(code);
+
+  const idx = GITA_BOOKS.indexOf(book);
+  const prev = GITA_BOOKS[idx - 1];
+  const next = GITA_BOOKS[idx + 1];
+  const hasCollapsibles = book.tree.some(n => n.t === 'group');
+
+  let html = `<div class="reader-crumb">${esc(book.category)}</div>
+    <h1 class="reader-title">${esc(shortTitle(book))}</h1>`;
+
+  if(/[\u0900-\u097F]/.test(book.title)){
+    html += `<div class="reader-subtitle">${esc(book.title.match(/\(([^)]*[\u0900-\u097F][^)]*)\)/)?.[0] || '')}</div>`;
+  }
+
+  if(hasCollapsibles){
+    html += `<div class="tree-toolbar">
+      <button class="btn btn-outline" onclick="toggleAll(true)">Expand all</button>
+      <button class="btn btn-outline" onclick="toggleAll(false)">Collapse all</button>
+    </div>`;
+  }
+
+  html += book.tree.map(renderNode).join('');
+
+  html += `<div class="chapter-nav">
+    ${prev ? `<a class="chapter-nav-btn prev" href="#/${prev.code}">
+        <span class="chapter-nav-label">← Previous</span>
+        <span class="chapter-nav-title">${esc(shortTitle(prev))}</span>
+      </a>` : '<span></span>'}
+    ${next ? `<a class="chapter-nav-btn next" href="#/${next.code}">
+        <span class="chapter-nav-label">Next →</span>
+        <span class="chapter-nav-title">${esc(shortTitle(next))}</span>
+      </a>` : ''}
+  </div>`;
+
+  main.innerHTML = html;
+  main.scrollTop = 0;
+  window.scrollTo(0,0);
+}
+
+function toggleAll(open){
+  document.querySelectorAll('#main details').forEach(d => d.open = open);
+}
+
+function renderHome(){
+  setActiveSidebar(null);
+  const main = document.getElementById('main');
+  const totalVerses = GITA_BOOKS.reduce((s,b)=>s+verseCount(b),0);
+  main.innerHTML = `
+    <div class="reader-crumb">Welcome</div>
+    <h1 class="reader-title">The Bhagavad Gita &amp; Vedanta Library</h1>
+    <p class="verse-translation" style="max-width:640px;margin-bottom:32px;">
+      A study collection of the Bhagavad Gita, principal Upanishads, classical texts and study notes —
+      digitised with Sanskrit verses, translation and commentary. Choose a text from the sidebar,
+      browse by topic, or search across all ${esc(totalVerses)}+ verses and notes.
+    </p>
+    <h2 class="item-head-2">Begin reading</h2>
+    <div class="verse-card">
+      <div class="verse-label">Recommended</div>
+      <div class="verse-translation">Start with the <a href="#/DS" style="color:var(--accent);font-weight:600;">Dhyana Shlokas</a>,
+      the invocatory verses of the Gita, then continue chapter by chapter beginning with
+      <a href="#/BG1" style="color:var(--accent);font-weight:600;">Chapter I</a>.</div>
+    </div>
+    <h2 class="item-head-2">Or browse by topic</h2>
+    <div class="tag-cloud">
+      ${GITA_TAGS.slice(0,18).map(t => `<span class="tag-pill${t.source==='category'?' category':''}" onclick="location.hash='#/topic/${encodeURIComponent(t.tag)}'">${esc(t.tag)}<span class="tag-count">${t.count}</span></span>`).join('')}
+    </div>
+    <p style="margin-top:16px;"><a href="#/topics" style="color:var(--accent);font-weight:600;font-size:0.9rem;">See all topics →</a></p>`;
+}
+
+// ---------- Topic browser ----------
+function renderTopicsIndex(){
+  setActiveSidebar(null);
+  const main = document.getElementById('main');
+  const cats = GITA_TAGS.filter(t=>t.source==='category');
+  const concepts = GITA_TAGS.filter(t=>t.source==='concept');
+  let html = `<div class="reader-crumb">Browse</div>
+    <h1 class="reader-title">Topics</h1>
+    <p class="verse-translation" style="max-width:640px;margin-bottom:20px;">
+      Verses and notes tagged by theme, drawn from the collection's concept and category tags.
+      Tap any topic to see everything linked to it.
+    </p>`;
+
+  if(cats.length){
+    html += `<div class="topic-group-title">By life theme</div>
+      <div class="tag-cloud">${cats.map(t => `<span class="tag-pill category" onclick="location.hash='#/topic/${encodeURIComponent(t.tag)}'">${esc(t.tag)}<span class="tag-count">${t.count}</span></span>`).join('')}</div>`;
+  }
+  html += `<div class="topic-group-title">By concept &amp; teaching device</div>
+    <div class="tag-cloud">${concepts.map(t => `<span class="tag-pill" onclick="location.hash='#/topic/${encodeURIComponent(t.tag)}'">${esc(t.tag)}<span class="tag-count">${t.count}</span></span>`).join('')}</div>`;
+
+  main.innerHTML = html;
+  window.scrollTo(0,0);
+}
+
+function collectByTag(tag){
+  const results = [];
+  GITA_BOOKS.forEach(b => {
+    const walk = nodes => nodes.forEach(node => {
+      if((node.t === 'verse' || node.t === 'note') && node.tags && node.tags.includes(tag)){
+        const text = node.t === 'verse' ? node.en : (node.title ? node.title + ' — ' : '') + node.text;
+        results.push({ book: b, node, text });
+      } else if(node.t === 'group'){
+        walk(node.children);
+      }
+    });
+    walk(b.tree);
+  });
+  return results;
+}
+
+function renderTopic(tag){
+  setActiveSidebar(null);
+  const main = document.getElementById('main');
+  const results = collectByTag(tag);
+  let html = `<div class="reader-crumb"><a href="#/topics" style="color:var(--text-light);">Topics</a></div>
+    <h1 class="reader-title">${esc(tag)}</h1>
+    <div class="search-results-info">${results.length} result${results.length===1?'':'s'}</div>`;
+  if(results.length === 0){
+    html += `<div class="reader-empty"><h2>Nothing tagged yet</h2></div>`;
+  } else {
+    results.forEach(r => {
+      html += `<div class="search-result" onclick="location.hash='#/${r.book.code}'">
+        <div class="search-result-source">${esc(shortTitle(r.book))}${r.node.label ? ' · ' + esc(r.node.label) : ''}</div>
+        <div class="search-result-text">${esc((r.text||'').slice(0,220))}${(r.text||'').length>220?'…':''}</div>
+        ${tagPills(r.node.tags)}
+      </div>`;
+    });
+  }
+  main.innerHTML = html;
+  window.scrollTo(0,0);
+}
+
+// ---------- Search ----------
+let searchIndex = null;
+function buildSearchIndex(){
+  searchIndex = [];
+  GITA_BOOKS.forEach(b => {
+    const walk = nodes => nodes.forEach(node => {
+      if(node.t === 'verse'){
+        if(node.en) searchIndex.push({ book:b, node, text: node.en });
+      } else if(node.t === 'note'){
+        const text = (node.title ? node.title + ' — ' : '') + node.text;
+        if(text) searchIndex.push({ book:b, node, text });
+      } else if(node.t === 'group'){
+        walk(node.children);
+      }
+    });
+    walk(b.tree);
+  });
+}
+
+function highlight(text, q){
+  const i = text.toLowerCase().indexOf(q.toLowerCase());
+  if(i === -1) return esc(text.slice(0,180));
+  const start = Math.max(0, i - 60);
+  const end = Math.min(text.length, i + q.length + 120);
+  let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+  const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')', 'ig');
+  return esc(snippet).replace(re, m => `<mark>${m}</mark>`);
+}
+
+function runSearch(q){
+  if(!searchIndex) buildSearchIndex();
+  const main = document.getElementById('main');
+  setActiveSidebar(null);
+  q = q.trim();
+  if(q.length < 2){
+    main.innerHTML = `<div class="reader-empty"><h2>Keep typing…</h2><p>Enter at least 2 characters to search.</p></div>`;
+    return;
+  }
+  const ql = q.toLowerCase();
+  const results = searchIndex.filter(r => r.text.toLowerCase().includes(ql)).slice(0, 80);
+
+  let html = `<div class="reader-crumb">Search</div>
+    <h1 class="reader-title">"${esc(q)}"</h1>
+    <div class="search-results-info">${results.length} result${results.length===1?'':'s'} found</div>`;
+
+  if(results.length === 0){
+    html += `<div class="reader-empty"><h2>No matches</h2><p>Try a different word or phrase, or <a href="#/topics" style="color:var(--accent);">browse by topic</a> instead.</p></div>`;
+  } else {
+    results.forEach(r => {
+      html += `<div class="search-result" onclick="location.hash='#/${r.book.code}'">
+        <div class="search-result-source">${esc(shortTitle(r.book))}${r.node.label ? ' · ' + esc(r.node.label) : ''}</div>
+        <div class="search-result-text">${highlight(r.text, q)}</div>
+      </div>`;
+    });
+  }
+  main.innerHTML = html;
+}
+
+// ---------- Router ----------
+function route(){
+  const hash = location.hash.replace(/^#\/?/, '');
+  if(!hash){ renderHome(); return; }
+  if(hash === 'topics'){ renderTopicsIndex(); return; }
+  if(hash.startsWith('topic/')){ renderTopic(decodeURIComponent(hash.slice(6))); return; }
+  renderBook(hash);
+}
+window.addEventListener('hashchange', route);
+
+function goHome(){ location.hash = ''; }
+
+// ---------- Search input wiring ----------
+let searchTimer;
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  clearTimeout(searchTimer);
+  const val = e.target.value;
+  searchTimer = setTimeout(() => {
+    if(val.trim().length === 0){ route(); return; }
+    runSearch(val);
+  }, 200);
+});
+
+// ---------- Mobile sidebar ----------
+const sidebar = document.getElementById('sidebar');
+const backdrop = document.getElementById('sidebarBackdrop');
+document.getElementById('sidebarToggle').onclick = () => {
+  sidebar.classList.add('open');
+  backdrop.classList.add('open');
+};
+backdrop.onclick = closeSidebarMobile;
+function closeSidebarMobile(){
+  sidebar.classList.remove('open');
+  backdrop.classList.remove('open');
+}
+
+// ---------- Init ----------
+buildSidebar();
+route();
+</script>
+<div class="footer-bottom" style="padding:24px;text-align:center;font-size:14px;"><div class="footer-legal" style="display:flex;gap:20px;flex-wrap:wrap;"><a href="../privacy.html">Privacy Policy</a>
+          <a href="../cookies.html">Cookie Policy</a><a href="../terms.html">Terms of Use</a><a href="../sitemap.html">Sitemap</a></div></div>
+<script src="../common/js/cookieconsent.umd.js"></script>
+<script src="../common/js/cookieconsent-init.js"></script>
+<script src="../common/js/main.js"></script>
+</body>
+</html>

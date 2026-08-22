@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A study companion to Nān Yār? (Who am I?) by Bhagavan Sri Ramana Maharshi — background, all 28 questions grouped into six movements, the analogies he uses, and a searchable concept index.">
+  <meta name="keywords" content="Who am I, Nan Yar, Ramana Maharshi, atma vichara, self-enquiry, Arunachala, Tiruvannamalai, Advaita, Vedanta Study, Sivaprakasam Pillai">
+  <meta property="og:title" content="Who am I? (Nān Yār?) — Ramana Maharshi | Vedanta Study">
+  <meta property="og:description" content="All 28 questions of Nān Yār with detailed explanation, the analogies Ramana uses, and a searchable concept index.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://vedanta.study/research/ramana.html">
+  <meta property="og:image" content="/common/images/og_image2.jpg">
+
+  <title>Who am I? (N&#257;n Y&#257;r?) &mdash; Ramana Maharshi | Vedanta Study</title>
+
+  <link rel="stylesheet" href="../common/css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+/* ============================================================
+   Nān Yār — page-scoped styles for research/ramana.html
+   Built on the vedanta.study tokens in common/css/styles.css
+   All selectors namespaced .rm-* to avoid collisions
+============================================================ */
+
+.rm-hero-dev{
+  font-family: var(--font-heading);
+  font-size: clamp(1.15rem, 2.6vw, 1.55rem);
+  color: var(--accent); letter-spacing: .04em; margin-bottom: 12px;
+}
+.page-hero .rm-hero-source{ font-size: .9rem; color: var(--text-light); margin-top: 10px; }
+.rm-stats{
+  display: flex; flex-wrap: wrap; gap: 34px;
+  margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border);
+}
+.rm-stats .num{ font-family: var(--font-heading); font-size: 1.85rem; color: var(--accent); line-height: 1; }
+.rm-stats .lbl{
+  font-size: .74rem; text-transform: uppercase; letter-spacing: .1em;
+  color: var(--text-light); margin-top: 6px;
+}
+
+/* ── Toolbar ─────────────────────────────────────── */
+.rm-toolbar{
+  position: sticky; top: 64px; z-index: 40;
+  background: rgba(250,248,245,.95); backdrop-filter: blur(8px);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+}
+.rm-toolbar-inner{ display: flex; flex-direction: column; gap: 12px; }
+.rm-search-row{ display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.rm-search{ position: relative; flex: 1; min-width: 240px; }
+.rm-search i{
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  color: var(--text-light); font-size: .85rem;
+}
+.rm-search input{
+  width: 100%; padding: 11px 14px 11px 38px;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-card); color: var(--text); font-size: .95rem;
+  transition: var(--transition);
+}
+.rm-search input:focus{ border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+.rm-toolbar .btn{ padding: 9px 18px; font-size: .8rem; }
+
+.rm-chips{
+  display: flex; flex-wrap: nowrap; gap: 6px; align-items: center;
+  overflow-x: auto; padding-bottom: 3px;
+  scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+.rm-chips::-webkit-scrollbar{ height: 5px; }
+.rm-chips::-webkit-scrollbar-thumb{ background: var(--border); border-radius: 3px; }
+.rm-chips-lbl{
+  font-size: .72rem; text-transform: uppercase; letter-spacing: .1em;
+  color: var(--text-light); margin-right: 4px; white-space: nowrap; flex-shrink: 0;
+}
+.rm-chip{
+  font-family: var(--font-body); font-size: .78rem; flex-shrink: 0;
+  padding: 5px 13px; border: 1px solid var(--border);
+  background: var(--bg-card); color: var(--text-muted);
+  border-radius: 100px; transition: var(--transition); white-space: nowrap;
+}
+.rm-chip:hover{ border-color: var(--accent); color: var(--accent); }
+.rm-chip[aria-pressed="true"]{ background: var(--accent); border-color: var(--accent); color: var(--white); }
+.rm-chip .n{ opacity: .65; font-size: .7rem; margin-left: 5px; }
+.rm-count{ font-size: .8rem; color: var(--text-light); }
+
+/* ── Blocks ──────────────────────────────────────── */
+.rm-block{ padding: 56px 0; border-bottom: 1px solid var(--border-light); scroll-margin-top: 190px; }
+.rm-block:last-of-type{ border-bottom: none; }
+.rm-block .section-title{ margin-bottom: 10px; }
+.rm-lede{ color: var(--text-muted); max-width: 720px; margin-bottom: 28px; font-size: 1.02rem; }
+.rm-prose{ max-width: 760px; }
+.rm-prose p{ margin-bottom: 16px; color: var(--text-muted); }
+.rm-prose p b{ color: var(--text); font-weight: 600; }
+.rm-prose ul{ list-style: none; margin-bottom: 16px; }
+.rm-prose ul li{ position: relative; padding-left: 20px; margin-bottom: 9px; color: var(--text-muted); }
+.rm-prose ul li::before{
+  content: ""; position: absolute; left: 0; top: 11px;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--accent-mid);
+}
+.rm-prose h4{ margin: 26px 0 10px; color: var(--text); }
+.rm-prose h4:first-child{ margin-top: 0; }
+
+.rm-pull{
+  border-left: 3px solid var(--accent); background: var(--accent-light);
+  padding: 18px 22px; border-radius: 0 var(--radius) var(--radius) 0; margin: 24px 0;
+}
+.rm-pull .section-label{ display: block; margin-bottom: 6px; }
+.rm-pull p{
+  font-family: var(--font-heading); font-size: 1.12rem; font-style: italic;
+  color: var(--accent-dark); margin: 0; line-height: 1.55;
+}
+.rm-note{
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px 22px; margin: 24px 0;
+  font-size: .92rem; color: var(--text-muted);
+}
+.rm-note b{ color: var(--text); }
+.rm-warn{ border-color: var(--accent-mid); }
+
+/* ── Folds ───────────────────────────────────────── */
+.rm-fold{
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-card); margin-bottom: 10px; overflow: hidden;
+}
+.rm-fold > summary{
+  list-style: none; cursor: pointer; padding: 16px 20px;
+  display: flex; align-items: center; gap: 14px; transition: var(--transition);
+}
+.rm-fold > summary::-webkit-details-marker{ display: none; }
+.rm-fold > summary:hover{ background: var(--bg-surface); }
+.rm-fold > summary:focus-visible{ outline: 2px solid var(--accent); outline-offset: -2px; }
+.rm-fold > summary h3{ flex: 1; font-size: 1.15rem; }
+.rm-fold > summary .rm-chev{ color: var(--accent); font-size: .8rem; transition: transform var(--transition); }
+.rm-fold[open] > summary .rm-chev{ transform: rotate(90deg); }
+.rm-fold[open] > summary{ border-bottom: 1px solid var(--border-light); }
+.rm-fold-body{ padding: 20px 22px 24px; }
+.rm-fold-body p:last-child, .rm-fold-body ul:last-child{ margin-bottom: 0; }
+
+/* ── Chapter ─────────────────────────────────────── */
+.rm-chapter{
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-card); margin-bottom: 14px; overflow: hidden;
+  scroll-margin-top: 190px;
+}
+.rm-chapter > summary{
+  list-style: none; cursor: pointer; padding: 20px 22px;
+  display: flex; align-items: flex-start; gap: 18px; transition: var(--transition);
+}
+.rm-chapter > summary::-webkit-details-marker{ display: none; }
+.rm-chapter > summary:hover{ background: var(--bg-surface); }
+.rm-chapter > summary:focus-visible{ outline: 2px solid var(--accent); outline-offset: -2px; }
+.rm-ch-num{
+  font-family: var(--font-heading); font-size: 1.75rem; color: var(--accent);
+  line-height: 1; min-width: 36px; opacity: .85;
+}
+.rm-ch-head{ flex: 1; }
+.rm-ch-head h3{ font-size: 1.2rem; margin-bottom: 4px; }
+.rm-ch-head p{ font-size: .88rem; color: var(--text-light); line-height: 1.55; }
+.rm-ch-meta{ font-size: .72rem; color: var(--text-light); white-space: nowrap; margin-top: 6px; }
+.rm-chapter > summary .rm-chev{ color: var(--accent); font-size: .82rem; margin-top: 6px; transition: transform var(--transition); }
+.rm-chapter[open] > summary .rm-chev{ transform: rotate(90deg); }
+.rm-chapter[open] > summary{ border-bottom: 1px solid var(--border-light); }
+.rm-ch-body{ padding: 20px 22px 24px; }
+
+.rm-row{ margin-bottom: 16px; max-width: 760px; }
+.rm-row > .section-label{ display: block; margin-bottom: 6px; }
+.rm-idea{ font-size: 1.02rem; color: var(--text); line-height: 1.65; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.rm-detail{ color: var(--text-muted); line-height: 1.78; }
+.rm-msg{
+  background: var(--bg-surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px 18px; max-width: 760px; margin-bottom: 18px;
+}
+.rm-msg .section-label{ display: block; margin-bottom: 5px; }
+.rm-msg p{
+  font-family: var(--font-heading); font-size: 1.12rem; font-style: italic;
+  color: var(--accent-dark); margin: 0; line-height: 1.5;
+}
+.rm-context{
+  background: var(--bg-card); border: 1px solid var(--accent-mid);
+  border-radius: var(--radius); padding: 16px 20px; max-width: 760px; margin-bottom: 18px;
+}
+.rm-context .section-label{ display: block; margin-bottom: 6px; color: var(--accent-dark); }
+.rm-context p{ font-size: .93rem; color: var(--text-muted); line-height: 1.75; margin: 0; }
+
+/* ── Verse ───────────────────────────────────────── */
+.rm-verse{
+  border: 1px solid var(--border); border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--bg); padding: 18px 20px; margin-bottom: 14px; max-width: 760px;
+}
+.rm-verse .section-label{ display: block; margin-bottom: 8px; }
+.rm-dev{
+  font-family: 'Noto Serif Devanagari', var(--font-heading), serif;
+  font-size: 1.06rem; line-height: 2; color: var(--text);
+  margin-bottom: 8px; white-space: pre-line;
+}
+.rm-iast{
+  font-size: .87rem; font-style: italic; color: var(--accent-dark);
+  line-height: 1.75; margin-bottom: 10px; white-space: pre-line;
+}
+.rm-vtr{ font-size: .97rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 8px; }
+.rm-vsrc{ font-size: .82rem; color: var(--text-light); line-height: 1.6; font-style: italic; }
+
+.rm-tags{ display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.rm-tag{
+  font-family: var(--font-body); font-size: .71rem;
+  padding: 4px 11px; border: 1px solid var(--border);
+  background: transparent; color: var(--text-light);
+  border-radius: 100px; transition: var(--transition);
+}
+.rm-tag:hover{ border-color: var(--accent); color: var(--accent); }
+
+.rm-hide{ display: none !important; }
+.rm-empty{
+  padding: 48px 0; text-align: center; color: var(--text-light);
+  font-family: var(--font-heading); font-style: italic; font-size: 1.1rem;
+}
+
+/* ── Cards ───────────────────────────────────────── */
+.rm-cgrid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.rm-card{
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px 22px; transition: var(--transition);
+}
+.rm-card:hover{ box-shadow: var(--shadow-sm); border-color: var(--accent-mid); }
+.rm-card h4{ font-size: 1.05rem; margin-bottom: 4px; }
+.rm-card > p{ font-size: .85rem; color: var(--text-light); margin-bottom: 14px; line-height: 1.55; }
+.rm-refs{ display: flex; flex-wrap: wrap; gap: 5px; }
+.rm-refs button{
+  font-family: var(--font-body); font-size: .71rem;
+  padding: 3px 9px; border: 1px solid var(--border); background: var(--bg);
+  color: var(--text-muted); border-radius: var(--radius-sm); transition: var(--transition);
+}
+.rm-refs button:hover{ background: var(--accent); border-color: var(--accent); color: var(--white); }
+
+.rm-timeline{ max-width: 760px; }
+.rm-tl{
+  display: grid; grid-template-columns: 78px 1fr; gap: 4px 18px;
+  padding: 14px 0; border-bottom: 1px solid var(--border-light);
+}
+.rm-tl:last-child{ border-bottom: none; }
+.rm-tl .yr{ font-size: .8rem; font-weight: 600; color: var(--accent); padding-top: 2px; }
+.rm-tl .ev{ font-size: .95rem; color: var(--text-muted); line-height: 1.65; }
+.rm-tl .ev b{ color: var(--text); font-weight: 600; }
+
+.rm-src cite{ font-style: italic; color: var(--text); }
+
+.rm-top{
+  position: fixed; right: 22px; bottom: 22px; z-index: 50;
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--bg-card); border: 1px solid var(--border);
+  color: var(--accent); display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: var(--transition);
+}
+.rm-top.show{ opacity: 1; pointer-events: auto; }
+.rm-top:hover{ background: var(--accent); color: var(--white); border-color: var(--accent); }
+
+/* ── Responsive ──────────────────────────────────── */
+@media (max-width: 860px){
+  .rm-toolbar{ position: static; backdrop-filter: none; }
+  .rm-block, .rm-chapter{ scroll-margin-top: 90px; }
+  .rm-stats{ gap: 24px; }
+}
+@media (max-width: 560px){
+  .rm-block{ padding: 40px 0; }
+  .rm-chapter > summary{ padding: 16px; gap: 14px; flex-wrap: wrap; }
+  .rm-ch-num{ font-size: 1.4rem; min-width: 26px; }
+  .rm-ch-meta{ flex-basis: 100%; white-space: normal; }
+  .rm-ch-body{ padding: 16px; }
+  .rm-cgrid{ grid-template-columns: 1fr; }
+  .rm-tl{ grid-template-columns: 1fr; gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .rm-chev, .rm-top, .rm-card{ transition: none !important; }
+  html{ scroll-behavior: auto !important; }
+}
+@media print{
+  .header, .header-spacer, .page-subnav, .rm-toolbar, .rm-top, .footer{ display: none !important; }
+  .rm-chapter, .rm-fold, .rm-verse{ break-inside: avoid; }
+  .rm-ch-body, .rm-fold-body{ display: block !important; }
+}
+
+
+/* ── Thematic group (movement) ───────────────────── */
+.rm-group{
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-card); margin-bottom: 16px; overflow: hidden;
+  scroll-margin-top: 190px;
+}
+.rm-group > summary{
+  list-style: none; cursor: pointer; padding: 20px 22px;
+  display: flex; align-items: flex-start; gap: 18px; transition: var(--transition);
+}
+.rm-group > summary::-webkit-details-marker{ display: none; }
+.rm-group > summary:hover{ background: var(--bg-surface); }
+.rm-group > summary:focus-visible{ outline: 2px solid var(--accent); outline-offset: -2px; }
+.rm-g-letter{
+  font-family: var(--font-heading); font-size: 1.9rem; color: var(--accent);
+  line-height: 1; min-width: 34px; opacity: .8;
+}
+.rm-g-head{ flex: 1; }
+.rm-g-head h3{ font-size: 1.25rem; margin-bottom: 3px; }
+.rm-g-head p{ font-size: .88rem; color: var(--text-light); line-height: 1.55; }
+.rm-g-meta{ font-size: .72rem; color: var(--text-light); white-space: nowrap; margin-top: 6px; }
+.rm-group > summary .rm-chev{ color: var(--accent); font-size: .82rem; margin-top: 6px; transition: transform var(--transition); }
+.rm-group[open] > summary .rm-chev{ transform: rotate(90deg); }
+.rm-group[open] > summary{ border-bottom: 1px solid var(--border-light); }
+.rm-g-body{ padding: 18px 22px 22px; }
+.rm-g-intro{ max-width: 760px; margin-bottom: 18px; }
+.rm-g-intro p{ color: var(--text-muted); line-height: 1.75; margin-bottom: 14px; }
+
+/* ── Individual question ─────────────────────────── */
+.rm-q{
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg); margin-bottom: 10px; overflow: hidden;
+  scroll-margin-top: 190px;
+}
+.rm-q > summary{
+  list-style: none; cursor: pointer; padding: 14px 18px;
+  display: flex; align-items: flex-start; gap: 15px; transition: var(--transition);
+}
+.rm-q > summary::-webkit-details-marker{ display: none; }
+.rm-q > summary:hover{ background: var(--bg-surface); }
+.rm-q > summary:focus-visible{ outline: 2px solid var(--accent); outline-offset: -2px; }
+.rm-q-num{
+  font-size: .74rem; font-weight: 600; color: var(--accent);
+  min-width: 22px; text-align: right; padding-top: 4px;
+}
+.rm-q-text{
+  flex: 1; font-family: var(--font-heading); font-size: 1.1rem;
+  font-style: italic; color: var(--accent-dark); line-height: 1.45;
+}
+.rm-q > summary .rm-chev{ color: var(--accent); font-size: .74rem; opacity: .6; margin-top: 5px; transition: transform var(--transition); }
+.rm-q[open] .rm-chev{ transform: rotate(90deg); opacity: 1; }
+.rm-q[open] > summary{ background: var(--accent-light); border-bottom: 1px solid var(--border-light); }
+.rm-q-body{ padding: 16px 18px 20px 55px; }
+
+.rm-gist{
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 14px 18px; margin-bottom: 16px; max-width: 720px;
+}
+.rm-gist .section-label{ display: block; margin-bottom: 5px; }
+.rm-gist p{ font-size: 1.02rem; color: var(--text); line-height: 1.65; margin: 0; }
+
+@media (max-width: 560px){
+  .rm-group > summary{ padding: 16px; gap: 13px; flex-wrap: wrap; }
+  .rm-g-letter{ font-size: 1.5rem; min-width: 24px; }
+  .rm-g-meta{ flex-basis: 100%; white-space: normal; }
+  .rm-g-body{ padding: 14px 14px 18px; }
+  .rm-q > summary{ padding: 13px 14px; }
+  .rm-q-body{ padding: 14px 14px 18px; }
+}
+@media print{
+  .rm-group, .rm-q{ break-inside: avoid; }
+  .rm-g-body, .rm-q-body{ display: block !important; }
+}
+
+  </style>
+  <link rel="stylesheet" href="../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+<body>
+
+<!-- ── Header ──────────────────────────────────────── -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="../research.html" class="nav-link active" data-nav="research">Research</a>
+      <a href="../activity.html" class="nav-link" data-nav="activity">Activity</a>
+      <a href="../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="header-spacer" aria-hidden="true"></div>
+
+<div class="page-subnav">
+  <div class="container page-subnav-inner">
+    <span class="page-subnav-crumb"><a href="../research.html">Research</a> / <span>Who am I?</span></span>
+    <div class="page-subnav-links">
+      <a href="#background">Ramana</a>
+      <a href="#text">The 28 Questions</a>
+      <a href="#concepts">Concept Index</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── Page hero ───────────────────────────────────── -->
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero-inner">
+      <span class="section-label">Research &middot; Primary Text Study</span>
+      <div class="rm-hero-dev">&#2984;&#3006;&#2985;&#3021; &#2991;&#3006;&#2992;&#3021;? &middot; &#2325;&#2379;&#2352;&#2381;&#2361;&#2350;&#2381;</div>
+      <h1>Who am I?</h1>
+      <p>N&#257;n Y&#257;r? &mdash; the first and shortest of Bhagavan Sri Ramana Maharshi&rsquo;s written works, and the one that contains the whole of his teaching. All twenty-eight questions set out in order and grouped into six movements, each with its answer explained, the analogy it turns on identified, and the context needed to read it accurately.</p>
+      <p class="rm-hero-source">Sri Ramana Maharshi (1879&ndash;1950) &middot; Recorded c. 1901 at Virūpākṣa Cave, Aruṇācala &middot; Questions put by Sivaprakasam Pillai</p>
+      <div class="rm-stats">
+        <div><div class="num">28</div><div class="lbl">Questions</div></div>
+        <div><div class="num">6</div><div class="lbl">Movements</div></div>
+        <div><div class="num">16</div><div class="lbl">Concepts</div></div>
+        <div><div class="num">13</div><div class="lbl">Analogies</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Toolbar ─────────────────────────────────────── -->
+<div class="rm-toolbar">
+  <div class="container rm-toolbar-inner">
+    <div class="rm-search-row">
+      <div class="rm-search">
+        <i class="fas fa-search" aria-hidden="true"></i>
+        <input id="rmSearch" type="search" placeholder="Search a theme or image &mdash; e.g. vasana, rope, spider, happiness, grace" aria-label="Search the questions">
+      </div>
+      <button class="btn btn-outline" id="rmExpand" type="button">Expand all</button>
+      <button class="btn btn-outline" id="rmCollapse" type="button">Collapse all</button>
+      <button class="btn btn-outline" id="rmReset" type="button">Reset</button>
+    </div>
+    <div class="rm-chips" role="group" aria-label="Filter by concept">
+      <span class="rm-chips-lbl">Filter by concept</span>
+      <button class="rm-chip" type="button" data-tag="vichara" aria-pressed="false">Self-enquiry (ātma-vicāra)<span class="n">19</span></button>
+      <button class="rm-chip" type="button" data-tag="neti" aria-pressed="false">Negation of the sheaths<span class="n">3</span></button>
+      <button class="rm-chip" type="button" data-tag="aham" aria-pressed="false">The ‘I’-thought<span class="n">4</span></button>
+      <button class="rm-chip" type="button" data-tag="manas" aria-pressed="false">Mind &amp; thought<span class="n">14</span></button>
+      <button class="rm-chip" type="button" data-tag="hridaya" aria-pressed="false">The Heart &amp; inwardness<span class="n">2</span></button>
+      <button class="rm-chip" type="button" data-tag="atman" aria-pressed="false">The Self: its nature<span class="n">13</span></button>
+      <button class="rm-chip" type="button" data-tag="jagat" aria-pressed="false">World as appearance<span class="n">8</span></button>
+      <button class="rm-chip" type="button" data-tag="vasana" aria-pressed="false">Residual impressions (vāsanā)<span class="n">5</span></button>
+      <button class="rm-chip" type="button" data-tag="sukha" aria-pressed="false">Happiness<span class="n">2</span></button>
+      <button class="rm-chip" type="button" data-tag="ishvara" aria-pressed="false">God &amp; causation<span class="n">4</span></button>
+      <button class="rm-chip" type="button" data-tag="bhakti" aria-pressed="false">Surrender &amp; devotion<span class="n">3</span></button>
+      <button class="rm-chip" type="button" data-tag="guru" aria-pressed="false">Guru &amp; grace<span class="n">1</span></button>
+      <button class="rm-chip" type="button" data-tag="sadhana" aria-pressed="false">Aids: breath, mantra, diet<span class="n">5</span></button>
+      <button class="rm-chip" type="button" data-tag="avastha" aria-pressed="false">Waking, dream &amp; sleep<span class="n">5</span></button>
+      <button class="rm-chip" type="button" data-tag="sastra" aria-pressed="false">Books &amp; learning<span class="n">2</span></button>
+      <button class="rm-chip" type="button" data-tag="moksha" aria-pressed="false">Release<span class="n">2</span></button>
+    </div>
+    <div class="rm-count" id="rmCount" aria-live="polite">Showing all 28 questions</div>
+  </div>
+</div>
+
+<main>
+  <div class="container">
+
+    <!-- ── Scope note ── -->
+    <section class="rm-block" id="scope">
+      <span class="section-label">Please read first</span>
+      <h2 class="section-title">What this page is, and what it is not</h2>
+      <div class="rm-prose">
+        <div class="rm-note rm-warn">
+          <b>On quotation.</b> The Tamil original of <cite>N&#257;n Y&#257;r?</cite> is Ramana&rsquo;s own and long out of copyright, but the English translations are separate works and are not. The edition supplied here &mdash; <cite>The Spiritual Teaching of Ramana Maharshi</cite> (Shambhala) &mdash; carries &copy; 1972 Sri Ramanasramam, all rights reserved. This page therefore does <b>not</b> reproduce the translated answers. What it gives instead is: the <b>twenty-eight questions</b>, which are short and are the structural skeleton of the work; a close analytical account of each answer in its own order; and the <b>analogies</b> Ramana uses, described rather than transcribed. Sri Ramanasramam makes the complete text freely available on its own website, and anyone studying this seriously should read it there alongside this page.
+        </div>
+        <div class="rm-note">
+          <b>On which version this is.</b> <cite>N&#257;n Y&#257;r?</cite> exists in two forms, and confusion between them is common. The original is the <b>question-and-answer</b> record of Ramana&rsquo;s replies to Sivaprakasam Pillai; Ramana later recast the same material as a continuous <b>essay</b> of some twenty paragraphs, which is the version most often reprinted today. This page follows the question-and-answer form as printed in the supplied edition, which numbers <b>28</b> questions. Other editions give 14 or 30, depending on how the material was grouped by the editor &mdash; the content is substantially the same.
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Introduction ── -->
+    <section class="rm-block" id="introduction">
+      <span class="section-label">Orientation</span>
+      <h2 class="section-title">Introduction</h2>
+      <p class="rm-lede">A young man wrote questions on a slate. The sage, keeping silence, wrote the answers in sand.</p>
+      <div class="rm-prose">
+        <p>Around 1901 a graduate in philosophy named <b>Sivaprakasam Pillai</b>, employed in the Revenue Department of South Arcot, climbed the hill at Tiruvannamalai to put his questions to a young ascetic living in the Virūpākṣa Cave. The ascetic was not speaking. He answered by writing &mdash; on the sand, and on a slate. Pillai kept the record and published it more than twenty years later. That record is <cite>N&#257;n Y&#257;r?</cite>, and it is the first of Ramana&rsquo;s prose works.</p>
+
+        <p>Its shortness is not incidental. The entire teaching for which Ramana became known is contained in a document one can read carefully in half an hour, and there is very little in the vast later literature of recorded conversations that is not already here in compressed form. The reason is that the method has only one move, and the text makes it at question 11: when a thought arises, do not pursue it &mdash; ask instead to whom it has arisen.</p>
+
+        <p>What gives the text its peculiar authority is that Ramana had not read his way to any of it. At sixteen, in his uncle&rsquo;s house at Madurai, he was seized by a sudden violent fear of death, lay down, and deliberately enacted dying &mdash; stiffening the body, holding the breath, pressing the lips together so that no sound could escape. What he found was that the body died and the ‘I&rsquo; did not. He had had no teacher, no scriptural training, and no practice. Everything in this text is that single event described in the vocabulary he acquired afterwards.</p>
+
+        <div class="rm-pull">
+          <span class="section-label">The method, in one instruction &mdash; Question 11</span>
+          <p>When other thoughts arise, do not pursue them. Ask instead: to whom did they arise? The answer will be &lsquo;to me&rsquo;. Thereupon enquire: who am I?</p>
+        </div>
+
+        <p>One further caution about how the text is usually read. &lsquo;Who am I?&rsquo; is widely treated as a phrase to be repeated, a kind of mantra held in the mind. Question 11 describes something quite different &mdash; a two-step procedure in which the intermediate move (‘to whom has this arisen?&rsquo;) does the actual work, and question 27 draws the distinction sharply: if it is being <i>thought</i>, it is meditation, not enquiry. Ramana himself answers the mantra objection directly in <cite>Maharshi&rsquo;s Gospel</cite>, in the same volume as this text.</p>
+      </div>
+    </section>
+
+    <!-- ── Background ── -->
+    <section class="rm-block" id="background">
+      <span class="section-label">Context</span>
+      <h2 class="section-title">Bhagavan Sri Ramana Maharshi</h2>
+      <p class="rm-lede">A boy of sixteen who lay down to die, and never afterwards left the hill.</p>
+
+      <details class="rm-fold" open>
+        <summary><h3>The death experience at Madurai</h3><i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i></summary>
+        <div class="rm-fold-body rm-prose">
+          <p>Born <b>Venkataraman Iyer</b> on 30 December 1879 at Tiruchuzhi in the Madurai district, the second son of Sundaram Iyer, a pleader. His father died when he was twelve, and the boy went to live with an uncle at Madurai. He was an ordinary schoolboy, notable chiefly for an unusually deep sleep and a good memory, and he had read almost nothing of religion &mdash; a copy of the <cite>Periyapur&#257;&#7751;am</cite>, and a little of the Bible at school.</p>
+          <p>In July 1896, aged sixteen, sitting alone in a room on the first floor of the house, he was overwhelmed without warning by a violent fear of death. Rather than consult anyone, he decided to settle the matter on the spot. He lay down, imitated a corpse, held his limbs rigid and his breath suspended, and asked what it was that was dying. The body would be carried out and burnt &mdash; but was he therefore dead? The conclusion was not reasoned so much as seen: the body dies, and the ‘I&rsquo; is not touched.</p>
+          <p>From that afternoon the interest in study, in food, in company, in everything, fell away. Six weeks later, on 29 August 1896, he left a note for his brother, took a few rupees, and went by train and on foot to <b>Aruṇācala</b> &mdash; the hill at Tiruvannamalai, which he had known since childhood only as a name. He arrived on 1 September 1896 and never left it again.</p>
+          <div class="rm-note"><b>Why this matters for reading the text.</b> The realisation came first and complete; the Vedāntic vocabulary came afterwards, from visitors and from books read at their prompting. This is why <cite>N&#257;n Y&#257;r?</cite> can use the standard terms of Advaita with such economy and so little interest in their scholastic elaboration &mdash; and it explains question 21, where the analysis of the categories is dismissed outright, and question 23 on the futility of books.</div>
+        </div>
+      </details>
+
+      <details class="rm-fold">
+        <summary><h3>The years on the hill</h3><i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i></summary>
+        <div class="rm-fold-body rm-prose">
+          <p>For the first years he sat in almost total absorption and near-total neglect of the body &mdash; in the Pāt&#257;la Li&#7749;gam vault beneath the great temple, where vermin fed on his legs unnoticed, and later at Gurumūrtam. He did not speak, and for a long period was assumed to be observing a vow of silence; he said afterwards that he simply had no inclination to talk.</p>
+          <p>From about 1899 he lived on the hill itself, chiefly at the <b>Virūpākṣa Cave</b>, and it was here that <cite>N&#257;n Y&#257;r?</cite> was recorded. In 1907 the Sanskrit scholar and poet <b>Gaṇapati Muni</b> came to him, received the instruction that one should seek the source of the ‘I&rsquo;, and gave him the name by which he has been known since: <b>Bhagavan Sri Ramana Maharshi</b>. In 1916 he moved higher up to Skandāśramam.</p>
+          <p>His mother Alagammal, who had come years earlier to take him home and stayed instead, died on 19 May 1922 with his hand on her heart. Her <span lang="sa">sam&#257;dhi</span> was built at the foot of the hill, and around it grew <b>Sri Ramanasramam</b>, where he lived from 1922 until his death from sarcoma on <b>14 April 1950</b>. He was seventy.</p>
+        </div>
+      </details>
+
+      <details class="rm-fold">
+        <summary><h3>His writings, and where this one sits</h3><i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i></summary>
+        <div class="rm-fold-body rm-prose">
+          <p>Ramana wrote very little, and almost all of it in response to a specific request from a specific person. The prose works are two, and both are early:</p>
+          <ul>
+            <li><b>N&#257;n Y&#257;r?</b> (<i>Who am I?</i>), c. 1901 &mdash; for Sivaprakasam Pillai. The subject of this page.</li>
+            <li><b>Vic&#257;ra Sa&#7749;graham</b> (<i>Self-Enquiry</i>), c. 1901&ndash;02 &mdash; for Gambhiram Seshayya; longer, more discursive, and covering much of the same ground.</li>
+          </ul>
+          <p>The verse works came later and are the heart of what the tradition chants:</p>
+          <ul>
+            <li><b>Upade&#347;a Undiy&#257;r</b> / <cite>Upade&#347;a S&#257;ram</cite> &mdash; thirty verses on karma, bhakti, yoga and j&ntilde;&#257;na, written to complete a poem by Muruganar.</li>
+            <li><b>Ulladu N&#257;rpadu</b> (<i>Forty Verses on Reality</i>) &mdash; the most condensed statement of the philosophy.</li>
+            <li>The five hymns to Aru&#7751;&#257;cala, including the <b>Aksharama&#7751;am&#257;lai</b>, the Marital Garland of Letters &mdash; devotional poetry of great intensity, written by the same man who wrote question 21.</li>
+          </ul>
+          <p>Alongside these stand the recorded conversations, which are not his writing but the work of devotees: <cite>Maharshi&rsquo;s Gospel</cite>, <cite>Talks with Sri Ramana Maharshi</cite>, and Muruganar&rsquo;s <cite>Guru V&#257;caka Kovai</cite>.</p>
+        </div>
+      </details>
+
+      <details class="rm-fold">
+        <summary><h3>Terms you will meet</h3><i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i></summary>
+        <div class="rm-fold-body rm-prose">
+          <ul>
+            <li><b>&#256;tma-vic&#257;ra</b> &mdash; Self-enquiry. Not enquiry <i>about</i> the Self as a topic, but the tracing of the ‘I&rsquo; to its source.</li>
+            <li><b>Aha&#7745;-v&#7771;tti</b> &mdash; the ‘I&rsquo;-thought; the first thought, on which every other thought depends. The target of the enquiry throughout.</li>
+            <li><b>V&#257;san&#257;</b> &mdash; residual impression or latent tendency. Questions 13&ndash;15 are entirely about these.</li>
+            <li><b>Mano-nigraha</b> and <b>mano-n&#257;&#347;a</b> &mdash; restraint of the mind versus destruction of the mind. The distinction on which question 12 turns, and the reason breath-control and mantra are classed as aids rather than means.</li>
+            <li><b>Antar-mukha</b> / <b>bahir-mukha</b> &mdash; inward-turned and outward-turned; the two directions the mind can take from the Heart.</li>
+            <li><b>H&#7771;daya</b> &mdash; the Heart. Not the organ and not a metaphor for emotion, but the place from which the ‘I&rsquo;-thought is said to rise.</li>
+            <li><b>Sat-cit-&#257;nanda</b> &mdash; existence-consciousness-bliss; the nature of awareness, given in question 3 without elaboration.</li>
+            <li><b>J&ntilde;&#257;na-d&#7771;&#7779;&#7789;i</b> &mdash; wisdom-insight; defined in question 25, and there distinguished from every kind of psychic power.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="rm-fold">
+        <summary><h3>A short chronology</h3><i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i></summary>
+        <div class="rm-fold-body rm-timeline">
+          <div class="rm-tl"><span class="yr">1879</span><span class="ev">Born <b>Venkataraman Iyer</b> at Tiruchuzhi, Madurai district, on 30 December.</span></div>
+          <div class="rm-tl"><span class="yr">1892</span><span class="ev">His father Sundaram Iyer dies; the boy moves to an uncle&rsquo;s house at Madurai.</span></div>
+          <div class="rm-tl"><span class="yr">1896</span><span class="ev">July: the <b>death experience</b> at Madurai, aged sixteen. 29 August: leaves home. 1 September: reaches Aru&#7751;&#257;cala.</span></div>
+          <div class="rm-tl"><span class="yr">1896&ndash;99</span><span class="ev">P&#257;t&#257;la Li&#7749;gam and Gurum&#363;rtam. Total absorption; no speech; the body wholly neglected.</span></div>
+          <div class="rm-tl"><span class="yr">c. 1899</span><span class="ev">Settles on the hill at the <b>Vir&#363;p&#257;k&#7779;a Cave</b>, where he will remain some seventeen years.</span></div>
+          <div class="rm-tl"><span class="yr">c. 1901</span><span class="ev"><b>N&#257;n Y&#257;r?</b> recorded &mdash; answers to Sivaprakasam Pillai, written on sand and slate. <cite>Vic&#257;ra Sa&#7749;graham</cite> follows.</span></div>
+          <div class="rm-tl"><span class="yr">1907</span><span class="ev">Ga&#7751;apati Muni names him <b>Bhagavan Sri Ramana Maharshi</b>.</span></div>
+          <div class="rm-tl"><span class="yr">1916</span><span class="ev">Moves to Skand&#257;&#347;ramam, higher on the hill.</span></div>
+          <div class="rm-tl"><span class="yr">1922</span><span class="ev">His mother dies on 19 May. <b>Sri Ramanasramam</b> forms around her sam&#257;dhi at the foot of the hill.</span></div>
+          <div class="rm-tl"><span class="yr">1923</span><span class="ev">Sivaprakasam Pillai publishes the record of his questions &mdash; more than twenty years after they were answered.</span></div>
+          <div class="rm-tl"><span class="yr">1927</span><span class="ev"><cite>Upade&#347;a Undiy&#257;r</cite> and <cite>Ulladu N&#257;rpadu</cite> composed.</span></div>
+          <div class="rm-tl"><span class="yr">1934</span><span class="ev">Paul Brunton&rsquo;s <cite>A Search in Secret India</cite> brings him to Western attention.</span></div>
+          <div class="rm-tl"><span class="yr">1950</span><span class="ev">Dies at the &#257;&#347;ram on 14 April, of sarcoma of the arm.</span></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ── The text ── -->
+    <section class="rm-block" id="text">
+      <span class="section-label">The Text</span>
+      <h2 class="section-title">The Twenty-Eight Questions</h2>
+      <p class="rm-lede">Grouped into six movements, in the order of the text. Each question opens to its gist, a detailed account of the answer, and the analogy it turns on. Search or filter by concept using the toolbar above; every question has its own deep link, such as <code>#q-11</code>.</p>
+
+      <div id="rmEmpty" class="rm-empty rm-hide">No question matches that. Try a broader word, or reset the filters.</div>
+
+      <details class="rm-group" open id="grp-A">
+        <summary>
+          <span class="rm-g-letter">A</span>
+          <div class="rm-g-head">
+            <h3>Negation, and what will not go</h3>
+            <p>Whatever you can list among your contents is not you. Notice what cannot be added to the list.</p>
+          </div>
+          <span class="rm-g-meta">Questions 1–3</span>
+          <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+        </summary>
+        <div class="rm-g-body">
+          <div class="rm-g-intro rm-prose">
+            <p>The enquiry opens by discarding, one by one, everything that can be named — body, senses, vital airs, mind, and even the blankness of deep sleep. What survives the discarding is not something further to be found; it is what has been doing the discarding.</p>
+          </div>
+          <details class="rm-q" id="q-1" data-tags="neti vichara manas avastha" data-text="Who am I? Not the body, not the senses, not the vital airs, not the mind — and not even the blank ignorance of deep sleep. The text opens by working down a list, and the order matters. First the gross body, composed of the seven dhātus — not I. Then the five organs of knowledge, hearing, touch, sight, taste and smell, together with the objects they apprehend — not I. Then the five organs of action, speech, locomotion, grasping, excretion and generation, with their functions — not I. Then the five vital airs beginning with prāṇa, with their five functions — not I. Then the thinking mind itself — not I. And finally, most importantly, the nescience of deep sleep, in which there are no objects and no functions but only the residual impressions of objects — that too is not I. The list is exhaustive by design. It moves from the most obviously other to the most intimately mistaken, and it does not stop at the mind — which is where most enquiries stop. Negation of the sheaths Self-enquiry (ātma-vicāra) Mind &amp; thought Waking, dream &amp; sleep">
+            <summary>
+              <span class="rm-q-num">1</span>
+              <span class="rm-q-text">Who am I?</span>
+              <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="rm-q-body">
+              <div class="rm-gist">
+                <span class="section-label">The answer, in brief</span>
+                <p>Not the body, not the senses, not the vital airs, not the mind — and not even the blank ignorance of deep sleep.</p>
+              </div>
+              <div class="rm-row">
+                <span class="section-label">In detail</span>
+                <p class="rm-detail">The text opens by working down a list, and the order matters. First the gross body, composed of the seven <span lang="sa">dhātus</span> — not I. Then the five organs of knowledge, hearing, touch, sight, taste and smell, together with the objects they apprehend — not I. Then the five organs of action, speech, locomotion, grasping, excretion and generation, with their functions — not I. Then the five vital airs beginning with <span lang="sa">prāṇa</span>, with their five functions — not I. Then the thinking mind itself — not I. And finally, most importantly, the nescience of deep sleep, in which there are no objects and no functions but only the residual impressions of objects — that too is not I.</p>
+              </div>
+              <div class="rm-context">
+                <span class="section-label">The image, and what to notice</span>
+                <p>The list is exhaustive by design. It moves from the most obviously other to the most intimately mistaken, and it does not stop at the mind — which is where most enquiries stop.</p>
+              </div>
+              <div class="rm-tags"><button class="rm-tag" type="button" data-tag="neti">Negation of the sheaths</button><button class="rm-tag" type="button" data-tag="vichara">Self-enquiry (ātma-vicāra)</button><button class="rm-tag" type="button" data-tag="manas">Mind &amp; thought</button><button class="rm-tag" type="button" data-tag="avastha">Waking, dream &amp; sleep</button></div>
+            </div>
+          </details>
+          <details class="rm-q" id="q-2" data-tags="neti atman vichara" data-text="If I am none of these, then who am I? After all of it has been negated as ‘not this, not this’, awareness alone remains — and that is what I am. The answer is two clauses long and contains the whole method. Negation is not preliminary to the answer; the residue of negation is the answer. Nothing new is introduced, nothing added, no further object produced for inspection. What is pointed to is precisely that which could not be included in the list of question 1, for the reason that it was doing the listing. The formula neti neti comes from the Bṛhadāraṇyaka Upaniṣad, but here it is put to work as a procedure rather than quoted as a doctrine. Negation of the sheaths The Self: its nature Self-enquiry (ātma-vicāra)">
+            <summary>
+              <span class="rm-q-num">2</span>
+              <span class="rm-q-text">If I am none of these, then who am I?</span>
+              <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="rm-q-body">
+              <div class="rm-gist">
+                <span class="section-label">The answer, in brief</span>
+                <p>After all of it has been negated as ‘not this, not this’, awareness alone remains — and that is what I am.</p>
+              </div>
+              <div class="rm-row">
+                <span class="section-label">In detail</span>
+                <p class="rm-detail">The answer is two clauses long and contains the whole method. Negation is not preliminary to the answer; the residue of negation <i>is</i> the answer. Nothing new is introduced, nothing added, no further object produced for inspection. What is pointed to is precisely that which could not be included in the list of question 1, for the reason that it was doing the listing.</p>
+              </div>
+              <div class="rm-context">
+                <span class="section-label">The image, and what to notice</span>
+                <p>The formula <span lang="sa">neti neti</span> comes from the Bṛhadāraṇyaka Upaniṣad, but here it is put to work as a procedure rather than quoted as a doctrine.</p>
+              </div>
+              <div class="rm-tags"><button class="rm-tag" type="button" data-tag="neti">Negation of the sheaths</button><button class="rm-tag" type="button" data-tag="atman">The Self: its nature</button><button class="rm-tag" type="button" data-tag="vichara">Self-enquiry (ātma-vicāra)</button></div>
+            </div>
+          </details>
+          <details class="rm-q" id="q-3" data-tags="atman sukha" data-text="What is the nature of Awareness? Existence, consciousness, bliss — sat-cit-ānanda. A single line, and the shortest answer in the text. The classical Vedāntic definition is given without argument or elaboration, because on Ramana&#x27;s account it is not a proposition to be established but a description of what becomes self-evident once question 2 has actually been carried out rather than merely read. Nothing here is unique to Ramana. What is unusual is how little space he gives it — three words, and then straight on to the world. The Self: its nature Happiness">
+            <summary>
+              <span class="rm-q-num">3</span>
+              <span class="rm-q-text">What is the nature of Awareness?</span>
+              <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="rm-q-body">
+              <div class="rm-gist">
+                <span class="section-label">The answer, in brief</span>
+                <p>Existence, consciousness, bliss — sat-cit-ānanda.</p>
+              </div>
+              <div class="rm-row">
+                <span class="section-label">In detail</span>
+                <p class="rm-detail">A single line, and the shortest answer in the text. The classical Vedāntic definition is given without argument or elaboration, because on Ramana's account it is not a proposition to be established but a description of what becomes self-evident once question 2 has actually been carried out rather than merely read.</p>
+              </div>
+              <div class="rm-context">
+                <span class="section-label">The image, and what to notice</span>
+                <p>Nothing here is unique to Ramana. What is unusual is how little space he gives it — three words, and then straight on to the world.</p>
+              </div>
+              <div class="rm-tags"><button class="rm-tag" type="button" data-tag="atman">The Self: its nature</button><button class="rm-tag" type="button" data-tag="sukha">Happiness</button></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="rm-group" id="grp-B">
+        <summary>
+          <span class="rm-g-letter">B</span>
+          <div class="rm-g-head">
+            <h3>The seer and the seen</h3>
+            <p>So long as the world is taken as real, the seer is not seen. Both cannot be foreground at once.</p>
+          </div>
+          <span class="rm-g-meta">Questions 4–7</span>
+          <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+        </summary>
+        <div class="rm-g-body">
+          <div class="rm-g-intro rm-prose">
+            <p>Having located awareness, Ramana immediately connects it to the world. The realisation of the Self and the reality of the world are not two independent questions but one question asked from two ends — and this is where the rope and the snake enter.</p>
+          </div>
+          <details class="rm-q" id="q-4" data-tags="jagat atman vichara" data-text="When will the realization of the Self be gained? When the world, which is what is seen, has been removed, there will be realisation of the Self, which is the seer. The answer introduces the opposition that governs the next four questions: seer and seen. Realisation is not described as an event that happens to a person at a moment in time, but as the consequence of a removal. Something currently occupies the field, and while it does, the seer is not available for seeing. Note the definition smuggled in here. The Self is not described mystically but functionally, as the seer — that which is on the other side of every act of seeing. World as appearance The Self: its nature Self-enquiry (ātma-vicāra)">
+            <summary>
+              <span class="rm-q-num">4</span>
+              <span class="rm-q-text">When will the realization of the Self be gained?</span>
+              <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="rm-q-body">
+              <div class="rm-gist">
+                <span class="section-label">The answer, in brief</span>
+                <p>When the world, which is what is seen, has been removed, there will be realisation of the Self, which is the seer.</p>
+              </div>
+              <div class="rm-row">
+                <span class="section-label">In detail</span>
+                <p class="rm-detail">The answer introduces the opposition that governs the next four questions: <b>seer and seen</b>. Realisation is not described as an event that happens to a person at a moment in time, but as the consequence of a removal. Something currently occupies the field, and while it does, the seer is not available for seeing.</p>
+              </div>
+              <div class="rm-context">
+                <span class="section-label">The image, and what to notice</span>
+                <p>Note the definition smuggled in here. The Self is not described mystically but functionally, as the seer — that which is on the other side of every act of seeing.</p>
+              </div>
+              <div class="rm-tags"><button class="rm-tag" type="button" data-tag="jagat">World as appearance</button><button class="rm-tag" type="button" data-tag="atman">The Self: its nature</button><button class="rm-tag" type="button" data-tag="vichara">Self-enquiry (ātma-vicāra)</button></div>
+            </div>
+          </details>
+          <details class="rm-q" id="q-5" data-tags="jagat atman" data-text="Will there not be realization of the Self even while the world is there — taken as real? There will not be. Four words, and the most uncompromising sentence in the text. Ramana refuses the comfortable middle position in which one might realise the Self and continue to hold the world as independently real. The parenthesis is doing essential work: what is denied is not the world&#x27;s appearance but the belief in its reality. Read carefully, this is not world-denial. The next question makes plain that what must go is a false conviction, not a set of objects. World as appearance The Self: its nature">
+            <summary>
+              <span class="rm-q-num">5</span>
+              <span class="rm-q-text">Will there not be realization of the Self even while the world is there — taken as real?</span>
+              <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="rm-q-body">
+              <div class="rm-gist">
+                <span class="section-label">The answer, in brief</span>
+                <p>There will not be.</p>
+              </div>
+              <div class="rm-row">
+                <span class="section-label">In detail</span>
+                <p class="rm-detail">Four words, and the most uncompromising sentence in the text. Ramana refuses the comfortable middle position in which one might realise the Self and continue to hold the world as independently real. The parenthesis is doing essential work: what is denied is not the world's appearance but the belief in its reality.</p>
+              </div>
+              <div class="rm-context">
+                <span class="section-label">The image, and what to notice</span>
+                <p>Read carefully, this is not world-denial. The next question makes plain that what must go is a false conviction, not a set of objects.</p>
+              </div>
+              <div class="rm-tags"><button class="rm-tag" type="button" data-tag="jagat">World as appearance</button><button class="rm-tag" type="button" data-tag="atman">The Self: its nature</button></div>
+            </div>
+          </details>
+          <details class="rm-q" id="q-6" data-tags="jagat atman neti" data-text="Why? Because the seer and the object seen are like the rope and the snake. The single word of the question and the length of the answer are worth noticing together. The rope and snake is the standard Advaitic illustration, and it is used here exactly: knowledge of the rope, which is the substrate, does not arise so long as the false knowledge of the snake persists. In the same way, realisation of the Self, which is the substrate, is not gained until the belief that the world is real has been removed. The rope and the snake. Nothing is destroyed when the snake goes — there was never a snake. The removal in question is the removal of a mistake, not of an object. World as appearance The Self: its nature Negation of the sheaths">
+            <summary>
+              <span class="rm-q-num">6</span>
+              <span class="rm-q-text">Why?</span>
+              <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="rm-q-body">
+              <div class="rm-gist">
+                <span class="section-label">The answer, in brief</span>
+                <p>Because the seer and the object seen are like the rope and the snake.</p>
+              </div>
+              <div class="rm-row">
+                <span class="section-label">In detail</span>
+                <p class="rm-detail">The single word of the question and the length of the answer are worth noticing together. The rope and snake is the standard Advaitic illustration, and it is used here exactly: knowledge of the rope, which is the substrate, does not arise so long as the false knowledge of the snake persists. In the same way, realisation of the Self, which is the substrate, is not gained until the belief that the world is real has been removed.</p>
+              </div>
+              <div class="rm-context">
+                <span class="section-label">The image, and what to notice</span>
+                <p><b>The rope and the snake.</b> Nothing is destroyed when the snake goes — there was never a snake. The removal in question is the removal of a mistake, not of an object.</p>
+              </div>
+              <div class="rm-tags"><button class="rm-tag" type="button" data-tag="jagat">World as appearance</button><button class="rm-tag" type="button" data-tag="atman">The Self: its nature</button><button class="rm-tag" type="button" data-tag="neti">Negation of the sheaths</button></div>
+            </div>
+          </details>
+          <details class="rm-q" id="q-7" data-tags="manas jagat" data-text="When will the world, which is the object seen, be removed? When the mind, which is the cause of all cognitions and all actions, becomes quiescent. The chain is now complete and can be read backwards: release depends on realising the Self; that depends on removing the world-as-real; that depends on the quiescence of the mind. Every subsequent question in the text is, in one way or another, about that last link. This is the hinge of the enquiry. From here on the subject is the mind — what it is, where it rises, and how it can be made to subside. Mind &amp; thought World as appearance">
+            <summary>
+              <span class="rm-q-num">7</span>
+              <span class="rm-q-text">When will the world, which is the object seen, be removed?</span>
+              <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="rm-q-body">
+              <div class="rm-gist">
+                <span class="section-label">The answer, in brief</span>
+                <p>When the mind, which is the cause of all cognitions and all actions, becomes quiescent.</p>
+              </div>
+              <div class="rm-row">
+                <span class="section-label">In detail</span>
+                <p class="rm-detail">The chain is now complete and can be read backwards: release depends on realising the Self; that depends on removing the world-as-real; that depends on the quiescence of the mind. Every subsequent question in the text is, in one way or another, about that last link.</p>
+              </div>
+              <div class="rm-context">
+                <span class="section-label">The image, and what to notice</span>
+                <p>This is the hinge of the enquiry. From here on the subject is the mind — what it is, where it rises, and how it can be made to subside.</p>
+              </div>
+              <div class="rm-tags"><button class="rm-tag" type="button" data-tag="manas">Mind &amp; thought</button><button class="rm-tag" type="button" data-tag="jagat">World as appearance</button></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="rm-group" id="grp-C">
+        <summary>
+          <span class="rm-g-letter">C</span>
+          <div class="rm-g-head">
+            <h3>The mind, the ‘I’-thought, and the method</h3>
+            <p>Thought is the nature of mind, the ‘I’-thought is the first of them, and enquiry into it is the only direct road.</p>
+          </div>
+          <span class="rm-g-meta">Questions 8–12</span>
+          <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+        </summary>
+        <div class="rm-g-body">
+          <div class="rm-g-intro rm-prose">
+            <p>The doctrinal heart of the text. Mind is defined, its origin located, the method stated in its exact operative form, and every rival method assessed — breath-control, mantra, image, diet — and placed accurately as aid rather than as means.</p>
+          </div>
+          <details class="rm-q" id="q-8" data-tags="manas jagat avastha atman" data-text="What is the nature of the mind? A wondrous power residing in the Self, which causes all thoughts to arise. Apart from thoughts there is no such thing as mind. The definition is deliberately deflationary. Mind is not a thing that has thoughts; thought is its very nature, and remove thoughts and nothing called mind remains behind. The consequence follows at once: apart from thoughts there is no independent entity called the world either. Ramana then appeals to the evidence of the three states — in deep sleep there are no thoughts and there is no world; in waking and dream there are thoughts and there is a world. He adds that the mind always exists in dependence on something gross and cannot stand alone, and that it is what is called the subtle body or the jīva. The spider and its web. Just as the spider emits the thread out of itself and withdraws it again into itself, the mind projects the world out of itself and resolves it back. When the mind comes out of the Self the world appears; when the Self shines, the world does not. Mind &amp; thought World as appearance Waking, dream &amp; sleep The Self: its nature">
+            <summary>
+              <span class="rm-q-num">8</span>
+              <span class="rm-q-text">What is the nature of the mind?</span>
+              <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="rm-q-body">
+              <div class="rm-gist">
+                <span class="section-label">The answer, in brief</span>
+                <p>A wondrous power residing in the Self, which causes all thoughts to arise. Apart from thoughts there is no such thing as mind.</p>
+              </div>
+              <div class="rm-row">
+                <span class="section-label">In detail</span>
+                <p class="rm-detail">The definition is deliberately deflationary. Mind is not a thing that has thoughts; thought is its very nature, and remove thoughts and nothing called mind remains behind. The consequence follows at once: apart from thoughts there is no independent entity called the world either. Ramana then appeals to the evidence of the three states — in deep sleep there are no thoughts and there is no world; in waking and dream there are thoughts and there is a world. He adds that the mind always exists in dependence on something gross and cannot stand alone, and that it is what is called the subtle body or the <span lang="sa">jīva</span>.</p>
+              </div>
+              <div class="rm-context">
+                <span class="section-label">The image, and what to notice</span>
+                <p><b>The spider and its web.</b> Just as the spider emits the thread out of itself and withdraws it again into itself, the mind projects the world out of itself and resolves it back. When the mind comes out of the Self the world appears; when the Self shines, the world does not.</p>
+              </div>
+              <div class="rm-tags"><button class="rm-tag" type="button" data-tag="manas">Mind &amp; thought</button><button class="rm-tag" type="button" data-tag="jagat">World as appearance</button><button class="rm-tag" type="button" data-tag="avastha">Waking, dream &amp; sleep</button><button class="rm-tag" type="button" data-tag="atman">The Self: its nature</button></div>
+            </div>
+          </details>
+          <details class="rm-q" id="q-9" data-tags="aham hridaya manas vichara" data-text="What is the path of inquiry for understanding the nature of the mind? That which rises as ‘I’ in this body is the mind. Enquire where in the body the ‘I’-thought first rises, and it will be found to rise in the Heart. Here the enquiry acquires its target. Of all the thoughts that arise, the ‘I’-thought is the first; only after it do the others arise. The grammatical illustration is exact — it is after the appearance of the first personal pronoun that the second and third appear, and without the first there will be no second and third. Even constant thinking of ‘I, I’ will lead one to that place. The first person. The ‘I’ is not one thought among many but the one on which every other thought is grammatically and existentially parasitic. Cut there, and the rest has nothing to attach to. The ‘I’-thought The Heart &amp; inwardness Mind &amp; thought Self-enquiry (ātma-vicāra)">
+            <summary>
+              <span class="rm-q-num">9</span>
+              <span class="rm-q-text">What is the path of inquiry for understanding the nature of the mind?</span>
+              <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="rm-q-body">
+              <div class="rm-gist">
+                <span class="section-label">The answer, in brief</span>
+                <p>That which rises as ‘I’ in this body is the mind. Enquire where in the body the ‘I’-thought first rises, and it will be found to rise in the Heart.</p>
+              </div>
+              <div class="rm-row">
+                <span class="section-label">In detail</span>
+                <p class="rm-detail">Here the enquiry acquires its target. Of all the thoughts that arise, the ‘I’-thought is the first; only after it do the others arise. The grammatical illustration is exact — it is after the appearance of the first personal pronoun that the second and third appear, and without the first there will be no second and third. Even constant thinking of ‘I, I’ will lead one to that place.</p>
+              </div>
+              <div class="rm-context">
+                <span class="section-label">The image, and what to notice</span>
+                <p><b>The first person.</b> The ‘I’ is not one thought among many but the one on which every other thought is grammatically and existentially parasitic. Cut there, and the rest has nothing to attach to.</p>
+              </div>
+              <div class="rm-tags"><button class="rm-tag" type="button" data-tag="aham">The ‘I’-thought</button><button class="rm-tag" type="button" data-tag="hridaya">The Heart &amp; inwardness</button><button class="rm-tag" type="button" data-tag="manas">Mind &amp; thought</button><button class="rm-tag" type="button" data-tag="vichara">Self-enquiry (ātma-vicāra)</button></div>
+            </div>
+          </details>
+          <details class="rm-q" id="q-10" data-tags="vichara manas aham" data-text="How will the mind become quiescent? By the enquiry ‘Who am I?’ The shortest statement of the method in the text, followed by its most famous image. The thought ‘Who am I?’ destroys all other thoughts, and then — like the stick used for stirring a burning funeral pyre — it is itself in the end consumed. Then, Ramana says, Self-realisation arises. The stick and the pyre. The point is that the enquiry is not a doctrine to be retained. It is an instrument that does its work and is destroyed in the doing. Anyone who ends up holding the question permanently has misunderstood it. Self-enquiry (ātma-vicāra) Mind &amp; thought The ‘I’-thought">
+            <summary>
+              <span class="rm-q-num">10</span>
+              <span class="rm-q-text">How will the mind become quiescent?</span>
+              <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="rm-q-body">
+              <div class="rm-gist">
+                <span class="section-label">The answer, in brief</span>
+                <p>By the enquiry ‘Who am I?’</p>
+              </div>
+              <div class="rm-row">
+                <span class="section-label">In detail</span>
+                <p class="rm-detail">The shortest statement of the method in the text, followed by its most famous image. The thought ‘Who am I?’ destroys all other thoughts, and then — like the stick used for stirring a burning funeral pyre — it is itself in the end consumed. Then, Ramana says, Self-realisation arises.</p>
+              </div>
+              <div class="rm-context">
+                <span class="section-label">The image, and what to notice</span>
+                <p><b>The stick and the pyre.</b> The point is that the enquiry is not a doctrine to be retained. It is an instrument that does its work and is destroyed in the doing. Anyone who ends up holding the question permanently has misunderstood it.</p>
+              </div>
+              <div class="rm-tags"><button class="rm-tag" type="button" data-tag="vichara">Self-enquiry (ātma-vicāra)</button><button class="rm-tag" type="button" data-tag="manas">Mind &amp; thought</button><button class="rm-tag" type="button" data-tag="aham">The ‘I’-thought</button></div>
+            </div>
+          </details>
+          <details class="rm-q" id="q-11" data-tags="vichara hridaya aham manas" data-text="What is the means for constantly holding on to the thought ‘Who am I?’ When other thoughts arise, do not pursue them. Ask instead: to whom did they arise? This is the operative instruction, and it repays slow reading because it is more specific than the popular version of it. One does not sit repeating ‘Who am I?’ as a formula. As each thought arises — and it does not matter how many arise — one asks with diligence to whom this thought has arisen. The answer that emerges is ‘to me’. Thereupon one enquires ‘Who am I?’, the mind returns to its source, and the thought that arose becomes quiescent. With repeated practice the mind develops the skill to stay in its source. Ramana then names the two directions: retaining the mind in the Heart is antar-mukha, inwardness; letting it go out is bahir-mukha, externalisation. He closes with a line about action — whatever one does, one should do without the egoity ‘I’. The two-step. Thought → ‘to whom?’ → ‘to me’ → ‘who am I?’ The intermediate step is what makes this a method rather than a mantra, and it is the step most often dropped. Self-enquiry (ātma-vicāra) The Heart &amp; inwardness The ‘I’-thought Mind &amp; thought">
+            <summary>
+              <span class="rm-q-num">11</span>
+              <span class="rm-q-text">What is the means for constantly holding on to the thought ‘Who am I?’</span>
+              <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="rm-q-body">
+              <div class="rm-gist">
+                <span class="section-label">The answer, in brief</span>
+                <p>When other thoughts arise, do not pursue them. Ask instead: to whom did they arise?</p>
+              </div>
+              <div class="rm-row">
+                <span class="section-label">In detail</span>
+                <p class="rm-detail">This is the operative instruction, and it repays slow reading because it is more specific than the popular version of it. One does not sit repeating ‘Who am I?’ as a formula. As each thought arises — and it does not matter how many arise — one asks with diligence to whom this thought has arisen. The answer that emerges is ‘to me’. Thereupon one enquires ‘Who am I?’, the mind returns to its source, and the thought that arose becomes quiescent. With repeated practice the mind develops the skill to stay in its source. Ramana then names the two directions: retaining the mind in the Heart is <span lang="sa">antar-mukha</span>, inwardness; letting it go out is <span lang="sa">bahir-mukha</span>, externalisation. He closes with a line about action — whatever one does, one should do without the egoity ‘I’.</p>
+              </div>
+              <div class="rm-context">
+                <span class="section-label">The image, and what to notice</span>
+                <p><b>The two-step.</b> Thought → ‘to whom?’ → ‘to me’ → ‘who am I?’ The intermediate step is what makes this a method rather than a mantra, and it is the step most often dropped.</p>
+              </div>
+              <div class="rm-tags"><button class="rm-tag" type="button" data-tag="vichara">Self-enquiry (ātma-vicāra)</button><button class="rm-tag" type="button" data-tag="hridaya">The Heart &amp; inwardness</button><button class="rm-tag" type="button" data-tag="aham">The ‘I’-thought</button><button class="rm-tag" type="button" data-tag="manas">Mind &amp; thought</button></div>
+            </div>
+          </details>
+          <details class="rm-q" id="q-12" data-tags="sadhana manas vichara avastha ishvara" data-text="Are there no other means for making the mind quiescent? Other than enquiry, there are no adequate means. The others quiet the mind; they do not destroy it. The longest answer in the text, and the most useful for anyone with an existing practice. Breath-control does render the mind quiescent — but only so long as the breath remains controlled; when breathing resumes the mind moves again, driven by residual impressions. Ramana grounds this in a shared origin: thought is the nature of mind, the ‘I’-thought is its first thought, and it is from the same source as egoity that breath arises too. Hence when the mind subsides the breath is controlled, and conversely. He notes the exception of deep sleep, where the mind subsides but breathing continues — by God&#x27;s will, so that the body is preserved and others do not take it for dead. The crucial distinction is then made in Sanskrit: breath-control is an aid to mano-nigraha, restraint of the mind; it will not accomplish mano-nāśa, its destruction. Meditation on forms of God, repetition of mantras and restriction of food fall in the same category — genuine aids, not means. The elephant and the chain. Give an elephant a chain to hold in its trunk and it will go along grasping the chain and nothing else; so a mind occupied with a name or form grasps that alone. Ramana adds the mechanics: when the mind expands into countless thoughts each becomes weak, but as thoughts resolve the mind becomes one-pointed and strong — and for such a mind enquiry becomes easy. Of the dietary rules, sāttvic food in moderate quantity is best, since it increases the sāttvic quality of mind. Aids: breath, mantra, diet Mind &amp; thought Self-enquiry (ātma-vicāra) Waking, dream &amp; sleep God &amp; causation">
+            <summary>
+              <span class="rm-q-num">12</span>
+              <span class="rm-q-text">Are there no other means for making the mind quiescent?</span>
+              <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="rm-q-body">
+              <div class="rm-gist">
+                <span class="section-label">The answer, in brief</span>
+                <p>Other than enquiry, there are no adequate means. The others quiet the mind; they do not destroy it.</p>
+              </div>
+              <div class="rm-row">
+                <span class="section-label">In detail</span>
+                <p class="rm-detail">The longest answer in the text, and the most useful for anyone with an existing practice. Breath-control does render the mind quiescent — but only so long as the breath remains controlled; when breathing resumes the mind moves again, driven by residual impressions. Ramana grounds this in a shared origin: thought is the nature of mind, the ‘I’-thought is its first thought, and it is from the same source as egoity that breath arises too. Hence when the mind subsides the breath is controlled, and conversely. He notes the exception of deep sleep, where the mind subsides but breathing continues — by God's will, so that the body is preserved and others do not take it for dead. The crucial distinction is then made in Sanskrit: breath-control is an aid to <span lang="sa">mano-nigraha</span>, restraint of the mind; it will not accomplish <span lang="sa">mano-nāśa</span>, its destruction. Meditation on forms of God, repetition of mantras and restriction of food fall in the same category — genuine aids, not means.</p>
+              </div>
+              <div class="rm-context">
+                <span class="section-label">The image, and what to notice</span>
+                <p><b>The elephant and the chain.</b> Give an elephant a chain to hold in its trunk and it will go along grasping the chain and nothing else; so a mind occupied with a name or form grasps that alone. Ramana adds the mechanics: when the mind expands into countless thoughts each becomes weak, but as thoughts resolve the mind becomes one-pointed and strong — and for such a mind enquiry becomes easy. Of the dietary rules, sāttvic food in moderate quantity is best, since it increases the sāttvic quality of mind.</p>
+              </div>
+              <div class="rm-tags"><button class="rm-tag" type="button" data-tag="sadhana">Aids: breath, mantra, diet</button><button class="rm-tag" type="button" data-tag="manas">Mind &amp; thought</button><button class="rm-tag" type="button" data-tag="vichara">Self-enquiry (ātma-vicāra)</button><button class="rm-tag" type="button" data-tag="avastha">Waking, dream &amp; sleep</button><button class="rm-tag" type="button" data-tag="ishvara">God &amp; causation</button></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="rm-group" id="grp-D">
+        <summary>
+          <span class="rm-g-letter">D</span>
+          <div class="rm-g-head">
+            <h3>Vāsanās, and the length of the work</h3>
+            <p>Do not argue with the doubt. Destroy each thought where it rises, and continue.</p>
+          </div>
+          <span class="rm-g-meta">Questions 13–15</span>
+          <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+        </summary>
+        <div class="rm-g-body">
+          <div class="rm-g-intro rm-prose">
+            <p>The three questions a practitioner actually asks after beginning: the thoughts keep coming; can impressions accumulated over beginningless time really be exhausted; and how long must this go on. The answers are practical and notably gentle.</p>
+          </div>
+          <details class="rm-q" id="q-13" data-tags="vasana vichara manas" data-text="The residual impressions of objects appear unending, like the waves of an ocean. When will all of them be removed? As meditation on the Self rises higher and higher, the thoughts will be destroyed. One line, and it answers a question that is really a complaint. The questioner&#x27;s image — waves without end — expects either a technique or a timetable. Ramana gives neither. He offers only a proportionality: the destruction of thoughts is a function of the depth of the meditation, not of any separate operation performed on the thoughts themselves. The brevity is the teaching. The question assumes thoughts are the problem to be solved; the answer redirects attention to what one is doing rather than to what one is contending with. Residual impressions (vāsanā) Self-enquiry (ātma-vicāra) Mind &amp; thought">
+            <summary>
+              <span class="rm-q-num">13</span>
+              <span class="rm-q-text">The residual impressions of objects appear unending, like the waves of an ocean. When will all of them be removed?</span>
+              <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="rm-q-body">
+              <div class="rm-gist">
+                <span class="section-label">The answer, in brief</span>
+                <p>As meditation on the Self rises higher and higher, the thoughts will be destroyed.</p>
+              </div>
+              <div class="rm-row">
+                <span class="section-label">In detail</span>
+                <p class="rm-detail">One line, and it answers a question that is really a complaint. The questioner's image — waves without end — expects either a technique or a timetable. Ramana gives neither. He offers only a proportionality: the destruction of thoughts is a function of the depth of the meditation, not of any separate operation performed on the thoughts themselves.</p>
+              </div>
+              <div class="rm-context">
+                <span class="section-label">The image, and what to notice</span>
+                <p>The brevity is the teaching. The question assumes thoughts are the problem to be solved; the answer redirects attention to what one is doing rather than to what one is contending with.</p>
+              </div>
+              <div class="rm-tags"><button class="rm-tag" type="button" data-tag="vasana">Residual impressions (vāsanā)</button><button class="rm-tag" type="button" data-tag="vichara">Self-enquiry (ātma-vicāra)</button><button class="rm-tag" type="button" data-tag="manas">Mind &amp; thought</button></div>
+            </div>
+          </details>
+          <details class="rm-q" id="q-14" data-tags="vasana vichara bhakti manas" data-text="Is it possible for the residual impressions of objects that come from beginningless time to be resolved, and for one to remain as the pure Self? Without yielding to the doubt whether it is possible or not, one should persistently hold on to meditation on the Self. The most humane passage in the text. Ramana instructs the questioner not to entertain the doubt at all — and then, unprompted, addresses the reader who believes himself disqualified: even a great sinner should not sit weeping ‘I am a sinner, how can I be saved?’ but should renounce that very thought and concentrate on meditation on the Self; then he would surely succeed. He follows with a clarification of some consequence: there are not two minds, one good and one evil. The mind is one. It is the impressions that are of two kinds, auspicious and inauspicious, and the mind is called good or evil according to which it is under the influence of. The answer closes with ethics — the mind should not wander toward worldly objects or the affairs of others; however bad others may be, one should bear no hatred; both desire and hatred are to be given up. All that one gives to others, one gives to oneself. This is offered not as a moral maxim but as a consequence of the enquiry&#x27;s conclusion — and Ramana adds that when one&#x27;s self arises, all arises, and when one&#x27;s self becomes quiescent, all becomes quiescent. Residual impressions (vāsanā) Self-enquiry (ātma-vicāra) Surrender &amp; devotion Mind &amp; thought">
+            <summary>
+              <span class="rm-q-num">14</span>
+              <span class="rm-q-text">Is it possible for the residual impressions of objects that come from beginningless time to be resolved, and for one to remain as the pure Self?</span>
+              <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="rm-q-body">
+              <div class="rm-gist">
+                <span class="section-label">The answer, in brief</span>
+                <p>Without yielding to the doubt whether it is possible or not, one should persistently hold on to meditation on the Self.</p>
+              </div>
+              <div class="rm-row">
+                <span class="section-label">In detail</span>
+                <p class="rm-detail">The most humane passage in the text. Ramana instructs the questioner not to entertain the doubt at all — and then, unprompted, addresses the reader who believes himself disqualified: even a great sinner should not sit weeping ‘I am a sinner, how can I be saved?’ but should renounce that very thought and concentrate on meditation on the Self; then he would surely succeed. He follows with a clarification of some consequence: <b>there are not two minds, one good and one evil</b>. The mind is one. It is the impressions that are of two kinds, auspicious and inauspicious, and the mind is called good or evil according to which it is under the influence of. The answer closes with ethics — the mind should not wander toward worldly objects or the affairs of others; however bad others may be, one should bear no hatred; both desire and hatred are to be given up.</p>
+              </div>
+              <div class="rm-context">
+                <span class="section-label">The image, and what to notice</span>
+                <p><b>All that one gives to others, one gives to oneself.</b> This is offered not as a moral maxim but as a consequence of the enquiry's conclusion — and Ramana adds that when one's self arises, all arises, and when one's self becomes quiescent, all becomes quiescent.</p>
+              </div>
+              <div class="rm-tags"><button class="rm-tag" type="button" data-tag="vasana">Residual impressions (vāsanā)</button><button class="rm-tag" type="button" data-tag="vichara">Self-enquiry (ātma-vicāra)</button><button class="rm-tag" type="button" data-tag="bhakti">Surrender &amp; devotion</button><button class="rm-tag" type="button" data-tag="manas">Mind &amp; thought</button></div>
+            </div>
+          </details>
+          <details class="rm-q" id="q-15" data-tags="vichara vasana sadhana" data-text="How long should inquiry be practiced? As long as there are impressions of objects in the mind. The answer is a criterion rather than a duration, and it declines the question&#x27;s assumption that there is a quantity of practice to be completed. Thoughts are to be destroyed then and there, in the very place of their origin, as they arise. Ramana adds that if one could resort to contemplation of the Self unintermittently until the Self was gained, that alone would suffice. The fortress and the enemies. As long as there are enemies within the fortress they will continue to sally forth; if each is destroyed as it emerges, the fortress will fall into our hands. The image locates the work precisely: not at the walls, and not afterwards, but at the point of emergence. Self-enquiry (ātma-vicāra) Residual impressions (vāsanā) Aids: breath, mantra, diet">
+            <summary>
+              <span class="rm-q-num">15</span>
+              <span class="rm-q-text">How long should inquiry be practiced?</span>
+              <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="rm-q-body">
+              <div class="rm-gist">
+                <span class="section-label">The answer, in brief</span>
+                <p>As long as there are impressions of objects in the mind.</p>
+              </div>
+              <div class="rm-row">
+                <span class="section-label">In detail</span>
+                <p class="rm-detail">The answer is a criterion rather than a duration, and it declines the question's assumption that there is a quantity of practice to be completed. Thoughts are to be destroyed then and there, in the very place of their origin, as they arise. Ramana adds that if one could resort to contemplation of the Self unintermittently until the Self was gained, that alone would suffice.</p>
+              </div>
+              <div class="rm-context">
+                <span class="section-label">The image, and what to notice</span>
+                <p><b>The fortress and the enemies.</b> As long as there are enemies within the fortress they will continue to sally forth; if each is destroyed as it emerges, the fortress will fall into our hands. The image locates the work precisely: not at the walls, and not afterwards, but at the point of emergence.</p>
+              </div>
+              <div class="rm-tags"><button class="rm-tag" type="button" data-tag="vichara">Self-enquiry (ātma-vicāra)</button><button class="rm-tag" type="button" data-tag="vasana">Residual impressions (vāsanā)</button><button class="rm-tag" type="button" data-tag="sadhana">Aids: breath, mantra, diet</button></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="rm-group" id="grp-E">
+        <summary>
+          <span class="rm-g-letter">E</span>
+          <div class="rm-g-head">
+            <h3>The Self, God, the devotee, and grace</h3>
+            <p>Surrender and enquiry are the same movement. Grace shows the way; it does not carry you along it.</p>
+          </div>
+          <span class="rm-g-meta">Questions 16–20</span>
+          <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+        </summary>
+        <div class="rm-g-body">
+          <div class="rm-g-intro rm-prose">
+            <p>The enquiry widens. The Self is defined positively for the first time; God is described as acting by mere presence without resolve; the greatest devotee turns out to be identical with the deepest enquirer; and the exact limit of what grace can do is stated.</p>
+          </div>
+          <details class="rm-q" id="q-16" data-tags="atman jagat ishvara aham" data-text="What is the nature of the Self? What exists in truth is the Self alone. World, soul and God are appearances in it, like silver in mother-of-pearl. The first positive definition in the text, and it is uncompromising. The three — world, individual soul and God — are not ranked and are not partially real; they appear together and disappear together. Ramana then gives the definition most quoted since: the Self is that where there is absolutely no ‘I’-thought, and that is what is called Silence. The answer closes by collapsing the distinctions it began with: the Self itself is the world, the Self itself is ‘I’, the Self itself is God. Silver in mother-of-pearl. The nacre is not damaged by the mistake and is not improved by its correction. What appeared was never separately there; what is there was never absent. The Self: its nature World as appearance God &amp; causation The ‘I’-thought">
+            <summary>
+              <span class="rm-q-num">16</span>
+              <span class="rm-q-text">What is the nature of the Self?</span>
+              <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="rm-q-body">
+              <div class="rm-gist">
+                <span class="section-label">The answer, in brief</span>
+                <p>What exists in truth is the Self alone. World, soul and God are appearances in it, like silver in mother-of-pearl.</p>
+              </div>
+              <div class="rm-row">
+                <span class="section-label">In detail</span>
+                <p class="rm-detail">The first positive definition in the text, and it is uncompromising. The three — world, individual soul and God — are not ranked and are not partially real; they appear together and disappear together. Ramana then gives the definition most quoted since: the Self is that where there is absolutely no ‘I’-thought, and <b>that is what is called Silence</b>. The answer closes by collapsing the distinctions it began with: the Self itself is the world, the Self itself is ‘I’, the Self itself is God.</p>
+              </div>
+              <div class="rm-context">
+                <span class="section-label">The image, and what to notice</span>
+                <p><b>Silver in mother-of-pearl.</b> The nacre is not damaged by the mistake and is not improved by its correction. What appeared was never separately there; what is there was never absent.</p>
+              </div>
+              <div class="rm-tags"><button class="rm-tag" type="button" data-tag="atman">The Self: its nature</button><button class="rm-tag" type="button" data-tag="jagat">World as appearance</button><button class="rm-tag" type="button" data-tag="ishvara">God &amp; causation</button><button class="rm-tag" type="button" data-tag="aham">The ‘I’-thought</button></div>
+            </div>
+          </details>
+          <details class="rm-q" id="q-17" data-tags="ishvara atman" data-text="Is not everything the work of God? God acts by mere presence — without desire, resolve or effort — and no karma attaches to Him. The question invites either a determinism that would make enquiry pointless or a theism that would make it secondary. Ramana&#x27;s answer does neither. God is the cause of all activity, but in the manner of a presence rather than an agent: without desire, resolve or effort the sun rises, and in its mere presence the sun-stone emits fire, the lotus blooms, water evaporates, people perform their functions and then rest. Souls act according to their respective karmas by virtue of God&#x27;s mere presence. God has no resolve, and no karma attaches to Him — as worldly actions do not affect the sun, and the merits and demerits of the elements do not affect all-pervading ether. The magnet and the needle. The needle moves in the presence of the magnet, which neither wills the motion nor is altered by it. This is Ramana&#x27;s model of divine causality throughout, and it is why his theism never becomes a doctrine of divine intervention. God &amp; causation The Self: its nature">
+            <summary>
+              <span class="rm-q-num">17</span>
+              <span class="rm-q-text">Is not everything the work of God?</span>
+              <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="rm-q-body">
+              <div class="rm-gist">
+                <span class="section-label">The answer, in brief</span>
+                <p>God acts by mere presence — without desire, resolve or effort — and no karma attaches to Him.</p>
+              </div>
+              <div class="rm-row">
+                <span class="section-label">In detail</span>
+                <p class="rm-detail">The question invites either a determinism that would make enquiry pointless or a theism that would make it secondary. Ramana's answer does neither. God is the cause of all activity, but in the manner of a presence rather than an agent: without desire, resolve or effort the sun rises, and in its mere presence the sun-stone emits fire, the lotus blooms, water evaporates, people perform their functions and then rest. Souls act according to their respective karmas by virtue of God's mere presence. God has no resolve, and no karma attaches to Him — as worldly actions do not affect the sun, and the merits and demerits of the elements do not affect all-pervading ether.</p>
+              </div>
+              <div class="rm-context">
+                <span class="section-label">The image, and what to notice</span>
+                <p><b>The magnet and the needle.</b> The needle moves in the presence of the magnet, which neither wills the motion nor is altered by it. This is Ramana's model of divine causality throughout, and it is why his theism never becomes a doctrine of divine intervention.</p>
+              </div>
+              <div class="rm-tags"><button class="rm-tag" type="button" data-tag="ishvara">God &amp; causation</button><button class="rm-tag" type="button" data-tag="atman">The Self: its nature</button></div>
+            </div>
+          </details>
+          <details class="rm-q" id="q-18" data-tags="bhakti vichara ishvara atman" data-text="Of the devotees, who is the greatest? He who gives himself up to the Self that is God. This is the passage that dissolves the supposed opposition between the path of enquiry and the path of surrender — and it does so by definition rather than by concession. Giving oneself up to God means remaining constantly in the Self, giving no room for the rise of any thought other than the thought of the Self. The devotee and the enquirer are performing the same act under two descriptions. Ramana adds the consolation: whatever burdens are thrown on God, He bears them — so why, since the supreme power moves all things, should we constantly worry about what should be done and how? The luggage on the train. We know the train carries all loads; having boarded it, why carry our small bundle on our head to our own discomfort instead of setting it down? The image is homely and exact, and it is aimed at the practitioner who has surrendered in principle and continues to worry in fact. Surrender &amp; devotion Self-enquiry (ātma-vicāra) God &amp; causation The Self: its nature">
+            <summary>
+              <span class="rm-q-num">18</span>
+              <span class="rm-q-text">Of the devotees, who is the greatest?</span>
+              <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="rm-q-body">
+              <div class="rm-gist">
+                <span class="section-label">The answer, in brief</span>
+                <p>He who gives himself up to the Self that is God.</p>
+              </div>
+              <div class="rm-row">
+                <span class="section-label">In detail</span>
+                <p class="rm-detail">This is the passage that dissolves the supposed opposition between the path of enquiry and the path of surrender — and it does so by definition rather than by concession. Giving oneself up to God <i>means</i> remaining constantly in the Self, giving no room for the rise of any thought other than the thought of the Self. The devotee and the enquirer are performing the same act under two descriptions. Ramana adds the consolation: whatever burdens are thrown on God, He bears them — so why, since the supreme power moves all things, should we constantly worry about what should be done and how?</p>
+              </div>
+              <div class="rm-context">
+                <span class="section-label">The image, and what to notice</span>
+                <p><b>The luggage on the train.</b> We know the train carries all loads; having boarded it, why carry our small bundle on our head to our own discomfort instead of setting it down? The image is homely and exact, and it is aimed at the practitioner who has surrendered in principle and continues to worry in fact.</p>
+              </div>
+              <div class="rm-tags"><button class="rm-tag" type="button" data-tag="bhakti">Surrender &amp; devotion</button><button class="rm-tag" type="button" data-tag="vichara">Self-enquiry (ātma-vicāra)</button><button class="rm-tag" type="button" data-tag="ishvara">God &amp; causation</button><button class="rm-tag" type="button" data-tag="atman">The Self: its nature</button></div>
+            </div>
+          </details>
+          <details class="rm-q" id="q-19" data-tags="vasana vichara sadhana" data-text="What is nonattachment? Destroying thoughts utterly, without any residue, in the very place of their origin. The definition is worth setting beside the ordinary sense of the word. Non-attachment here is not an emotional distance from objects, nor a manner of living, nor an inventory of things given up. It is an operation performed on thoughts at the moment of their arising — which makes it identical in practice with the enquiry as described at question 15. The pearl-diver. As the diver ties a stone to his waist, sinks to the bottom of the sea and takes the pearls, so each of us should be endowed with non-attachment, dive within, and obtain the Self-pearl. Note what the stone is for: the weight is not a hardship but the very thing that makes the descent possible. Residual impressions (vāsanā) Self-enquiry (ātma-vicāra) Aids: breath, mantra, diet">
+            <summary>
+              <span class="rm-q-num">19</span>
+              <span class="rm-q-text">What is nonattachment?</span>
+              <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="rm-q-body">
+              <div class="rm-gist">
+                <span class="section-label">The answer, in brief</span>
+                <p>Destroying thoughts utterly, without any residue, in the very place of their origin.</p>
+              </div>
+              <div class="rm-row">
+                <span class="section-label">In detail</span>
+                <p class="rm-detail">The definition is worth setting beside the ordinary sense of the word. Non-attachment here is not an emotional distance from objects, nor a manner of living, nor an inventory of things given up. It is an operation performed on thoughts at the moment of their arising — which makes it identical in practice with the enquiry as described at question 15.</p>
+              </div>
+              <div class="rm-context">
+                <span class="section-label">The image, and what to notice</span>
+                <p><b>The pearl-diver.</b> As the diver ties a stone to his waist, sinks to the bottom of the sea and takes the pearls, so each of us should be endowed with non-attachment, dive within, and obtain the Self-pearl. Note what the stone is for: the weight is not a hardship but the very thing that makes the descent possible.</p>
+              </div>
+              <div class="rm-tags"><button class="rm-tag" type="button" data-tag="vasana">Residual impressions (vāsanā)</button><button class="rm-tag" type="button" data-tag="vichara">Self-enquiry (ātma-vicāra)</button><button class="rm-tag" type="button" data-tag="sadhana">Aids: breath, mantra, diet</button></div>
+            </div>
+          </details>
+          <details class="rm-q" id="q-20" data-tags="guru bhakti vichara moksha" data-text="Is it not possible for God and the Guru to effect the release of a soul? God and the Guru will only show the way to release; they will not by themselves take the soul to that state. The most precisely bounded answer in the text, and the one most often misread in both directions. Ramana affirms grace unambiguously — those who have come within the ambit of the Guru&#x27;s gracious look will be saved and will not get lost, as certainly as prey fallen into a tiger&#x27;s jaws has no escape. And in the same breath he states its limit: each one should by his own effort pursue the path shown and gain release. He adds that in truth God and the Guru are not different. Does Rāma need a mirror to know he is Rāma? One can know oneself only with one&#x27;s own eye of knowledge, and not with somebody else&#x27;s. The argument is not that help is unavailable, but that this particular knowledge is not the sort of thing that can be received from outside. Guru &amp; grace Surrender &amp; devotion Self-enquiry (ātma-vicāra) Release">
+            <summary>
+              <span class="rm-q-num">20</span>
+              <span class="rm-q-text">Is it not possible for God and the Guru to effect the release of a soul?</span>
+              <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="rm-q-body">
+              <div class="rm-gist">
+                <span class="section-label">The answer, in brief</span>
+                <p>God and the Guru will only show the way to release; they will not by themselves take the soul to that state.</p>
+              </div>
+              <div class="rm-row">
+                <span class="section-label">In detail</span>
+                <p class="rm-detail">The most precisely bounded answer in the text, and the one most often misread in both directions. Ramana affirms grace unambiguously — those who have come within the ambit of the Guru's gracious look will be saved and will not get lost, as certainly as prey fallen into a tiger's jaws has no escape. And in the same breath he states its limit: each one should by his own effort pursue the path shown and gain release. He adds that in truth God and the Guru are not different.</p>
+              </div>
+              <div class="rm-context">
+                <span class="section-label">The image, and what to notice</span>
+                <p><b>Does Rāma need a mirror to know he is Rāma?</b> One can know oneself only with one's own eye of knowledge, and not with somebody else's. The argument is not that help is unavailable, but that this particular knowledge is not the sort of thing that can be received from outside.</p>
+              </div>
+              <div class="rm-tags"><button class="rm-tag" type="button" data-tag="guru">Guru &amp; grace</button><button class="rm-tag" type="button" data-tag="bhakti">Surrender &amp; devotion</button><button class="rm-tag" type="button" data-tag="vichara">Self-enquiry (ātma-vicāra)</button><button class="rm-tag" type="button" data-tag="moksha">Release</button></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="rm-group" id="grp-F">
+        <summary>
+          <span class="rm-g-letter">F</span>
+          <div class="rm-g-head">
+            <h3>What follows in practice</h3>
+            <p>There is nothing further to acquire, and a great deal to put down.</p>
+          </div>
+          <span class="rm-g-meta">Questions 21–28</span>
+          <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+        </summary>
+        <div class="rm-g-body">
+          <div class="rm-g-intro rm-prose">
+            <p>The closing section clears away what the seeker might otherwise take up: analysis of the categories, the study of texts, the pursuit of powers. It defines happiness, wisdom, desirelessness and release, and it ends in a single sentence.</p>
+          </div>
+          <details class="rm-q" id="q-21" data-tags="sastra jagat vichara" data-text="Is it necessary for one who longs for release to inquire into the nature of the categories (tattvas)? No. One who wants to know the Self has no need to count the categories or investigate their characteristics. A pointed dismissal of exactly the kind of scholastic apparatus that fills much of the Vedāntic and Sāṅkhya literature. What the seeker has to do is reject altogether the categories that hide the Self — not enumerate them. Ramana closes with the instruction that the world should be considered like a dream, which sets up the next question. The garbage. One who wants to throw away garbage has no need to analyse it and see what it is. The image is deliberately unflattering to a whole genre of philosophical labour. Books &amp; learning World as appearance Self-enquiry (ātma-vicāra)">
+            <summary>
+              <span class="rm-q-num">21</span>
+              <span class="rm-q-text">Is it necessary for one who longs for release to inquire into the nature of the categories (tattvas)?</span>
+              <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="rm-q-body">
+              <div class="rm-gist">
+                <span class="section-label">The answer, in brief</span>
+                <p>No. One who wants to know the Self has no need to count the categories or investigate their characteristics.</p>
+              </div>
+              <div class="rm-row">
+                <span class="section-label">In detail</span>
+                <p class="rm-detail">A pointed dismissal of exactly the kind of scholastic apparatus that fills much of the Vedāntic and Sāṅkhya literature. What the seeker has to do is reject altogether the categories that hide the Self — not enumerate them. Ramana closes with the instruction that the world should be considered like a dream, which sets up the next question.</p>
+              </div>
+              <div class="rm-context">
+                <span class="section-label">The image, and what to notice</span>
+                <p><b>The garbage.</b> One who wants to throw away garbage has no need to analyse it and see what it is. The image is deliberately unflattering to a whole genre of philosophical labour.</p>
+              </div>
+              <div class="rm-tags"><button class="rm-tag" type="button" data-tag="sastra">Books &amp; learning</button><button class="rm-tag" type="button" data-tag="jagat">World as appearance</button><button class="rm-tag" type="button" data-tag="vichara">Self-enquiry (ātma-vicāra)</button></div>
+            </div>
+          </details>
+          <details class="rm-q" id="q-22" data-tags="avastha jagat manas" data-text="Is there no difference between waking and dream? Waking is long and a dream short; other than this there is no difference. The argument is compressed but complete. Waking happenings seem real while one is awake, exactly as dream happenings seem real while one is dreaming; in dream the mind takes on another body; and in both states thoughts, names and forms occur simultaneously. Duration is the only distinguishing feature offered — and duration is not a criterion of reality. This is the argument from the three states, used as evidence rather than asserted as doctrine. It works only if the reader actually consults his own dreaming, which is presumably why it is put as a question. Waking, dream &amp; sleep World as appearance Mind &amp; thought">
+            <summary>
+              <span class="rm-q-num">22</span>
+              <span class="rm-q-text">Is there no difference between waking and dream?</span>
+              <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="rm-q-body">
+              <div class="rm-gist">
+                <span class="section-label">The answer, in brief</span>
+                <p>Waking is long and a dream short; other than this there is no difference.</p>
+              </div>
+              <div class="rm-row">
+                <span class="section-label">In detail</span>
+                <p class="rm-detail">The argument is compressed but complete. Waking happenings seem real while one is awake, exactly as dream happenings seem real while one is dreaming; in dream the mind takes on another body; and in both states thoughts, names and forms occur simultaneously. Duration is the only distinguishing feature offered — and duration is not a criterion of reality.</p>
+              </div>
+              <div class="rm-context">
+                <span class="section-label">The image, and what to notice</span>
+                <p>This is the argument from the three states, used as evidence rather than asserted as doctrine. It works only if the reader actually consults his own dreaming, which is presumably why it is put as a question.</p>
+              </div>
+              <div class="rm-tags"><button class="rm-tag" type="button" data-tag="avastha">Waking, dream &amp; sleep</button><button class="rm-tag" type="button" data-tag="jagat">World as appearance</button><button class="rm-tag" type="button" data-tag="manas">Mind &amp; thought</button></div>
+            </div>
+          </details>
+          <details class="rm-q" id="q-23" data-tags="sastra vichara manas" data-text="Is it any use reading books for those who long for release? All the texts say that to gain release one should render the mind quiescent. Once that has been understood, there is no need for endless reading. The argument is not anti-intellectual but structural. Texts converge on a single conclusive teaching; once that conclusion has been grasped, further reading adds nothing that bears on the task. And the task itself cannot be performed in a book: to quiet the mind one has only to enquire within oneself what one&#x27;s Self is, and this search cannot be conducted between covers. Ramana puts it in terms of the sheaths — the Self is within the five sheaths, while books are outside them; since the Self is to be enquired into by discarding the sheaths, searching for it in books is futile. There will come a time when one will have to forget all that one has learned. Ramana himself had read almost nothing before his realisation at sixteen, and the remark should be read with that in view — as his own case generalised, rather than as a prohibition. Books &amp; learning Self-enquiry (ātma-vicāra) Mind &amp; thought">
+            <summary>
+              <span class="rm-q-num">23</span>
+              <span class="rm-q-text">Is it any use reading books for those who long for release?</span>
+              <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="rm-q-body">
+              <div class="rm-gist">
+                <span class="section-label">The answer, in brief</span>
+                <p>All the texts say that to gain release one should render the mind quiescent. Once that has been understood, there is no need for endless reading.</p>
+              </div>
+              <div class="rm-row">
+                <span class="section-label">In detail</span>
+                <p class="rm-detail">The argument is not anti-intellectual but structural. Texts converge on a single conclusive teaching; once that conclusion has been grasped, further reading adds nothing that bears on the task. And the task itself cannot be performed in a book: to quiet the mind one has only to enquire within oneself what one's Self is, and this search cannot be conducted between covers. Ramana puts it in terms of the sheaths — the Self is <i>within</i> the five sheaths, while books are <i>outside</i> them; since the Self is to be enquired into by discarding the sheaths, searching for it in books is futile.</p>
+              </div>
+              <div class="rm-context">
+                <span class="section-label">The image, and what to notice</span>
+                <p><b>There will come a time when one will have to forget all that one has learned.</b> Ramana himself had read almost nothing before his realisation at sixteen, and the remark should be read with that in view — as his own case generalised, rather than as a prohibition.</p>
+              </div>
+              <div class="rm-tags"><button class="rm-tag" type="button" data-tag="sastra">Books &amp; learning</button><button class="rm-tag" type="button" data-tag="vichara">Self-enquiry (ātma-vicāra)</button><button class="rm-tag" type="button" data-tag="manas">Mind &amp; thought</button></div>
+            </div>
+          </details>
+          <details class="rm-q" id="q-24" data-tags="sukha manas atman avastha" data-text="What is happiness? Happiness is the very nature of the Self. Happiness and the Self are not different; there is no happiness in any object. The fullest of the later answers, and the one with the most immediate application. We imagine through ignorance that we derive happiness from objects. What actually happens, on Ramana&#x27;s analysis, is this: when the mind goes out it experiences misery; when a desire is fulfilled the mind returns to its own place and enjoys the happiness that is the Self. The same return occurs in sleep, in samādhi, in fainting, and when a disliked object is removed. The satisfaction we credit to the object belongs entirely to the momentary inward turn that getting it permits. The shade and the sun. Under the tree the shade is pleasant; out in the open the heat scorches. Someone who keeps going from shade into sun and back into shade is a fool; a wise man stays permanently in the shade. Ramana applies it exactly: the mind of the knower does not leave Brahman, while the mind of the ignorant revolves in the world in misery and returns for a little time to experience happiness. Happiness Mind &amp; thought The Self: its nature Waking, dream &amp; sleep">
+            <summary>
+              <span class="rm-q-num">24</span>
+              <span class="rm-q-text">What is happiness?</span>
+              <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="rm-q-body">
+              <div class="rm-gist">
+                <span class="section-label">The answer, in brief</span>
+                <p>Happiness is the very nature of the Self. Happiness and the Self are not different; there is no happiness in any object.</p>
+              </div>
+              <div class="rm-row">
+                <span class="section-label">In detail</span>
+                <p class="rm-detail">The fullest of the later answers, and the one with the most immediate application. We imagine through ignorance that we derive happiness from objects. What actually happens, on Ramana's analysis, is this: when the mind goes out it experiences misery; when a desire is fulfilled the mind returns to its own place and enjoys the happiness that is the Self. The same return occurs in sleep, in <span lang="sa">samādhi</span>, in fainting, and when a disliked object is removed. The satisfaction we credit to the object belongs entirely to the momentary inward turn that getting it permits.</p>
+              </div>
+              <div class="rm-context">
+                <span class="section-label">The image, and what to notice</span>
+                <p><b>The shade and the sun.</b> Under the tree the shade is pleasant; out in the open the heat scorches. Someone who keeps going from shade into sun and back into shade is a fool; a wise man stays permanently in the shade. Ramana applies it exactly: the mind of the knower does not leave Brahman, while the mind of the ignorant revolves in the world in misery and returns for a little time to experience happiness.</p>
+              </div>
+              <div class="rm-tags"><button class="rm-tag" type="button" data-tag="sukha">Happiness</button><button class="rm-tag" type="button" data-tag="manas">Mind &amp; thought</button><button class="rm-tag" type="button" data-tag="atman">The Self: its nature</button><button class="rm-tag" type="button" data-tag="avastha">Waking, dream &amp; sleep</button></div>
+            </div>
+          </details>
+          <details class="rm-q" id="q-25" data-tags="vichara manas sadhana" data-text="What is wisdom-insight (jñāna-dṛṣṭi)? Remaining quiet. To remain quiet is to resolve the mind in the Self. Two sentences, and then a flat denial that will disappoint a certain kind of seeker: telepathy, knowledge of past, present and future happenings, and clairvoyance do not constitute wisdom-insight. The siddhis are not disparaged as false; they are simply excluded from the definition. It is worth noticing what Ramana does not do here. He does not warn that powers are dangerous or that they will delay one&#x27;s progress — the standard cautions. He says only that they are not this. Self-enquiry (ātma-vicāra) Mind &amp; thought Aids: breath, mantra, diet">
+            <summary>
+              <span class="rm-q-num">25</span>
+              <span class="rm-q-text">What is wisdom-insight (jñāna-dṛṣṭi)?</span>
+              <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="rm-q-body">
+              <div class="rm-gist">
+                <span class="section-label">The answer, in brief</span>
+                <p>Remaining quiet. To remain quiet is to resolve the mind in the Self.</p>
+              </div>
+              <div class="rm-row">
+                <span class="section-label">In detail</span>
+                <p class="rm-detail">Two sentences, and then a flat denial that will disappoint a certain kind of seeker: telepathy, knowledge of past, present and future happenings, and clairvoyance do not constitute wisdom-insight. The <span lang="sa">siddhis</span> are not disparaged as false; they are simply excluded from the definition.</p>
+              </div>
+              <div class="rm-context">
+                <span class="section-label">The image, and what to notice</span>
+                <p>It is worth noticing what Ramana does <i>not</i> do here. He does not warn that powers are dangerous or that they will delay one's progress — the standard cautions. He says only that they are not this.</p>
+              </div>
+              <div class="rm-tags"><button class="rm-tag" type="button" data-tag="vichara">Self-enquiry (ātma-vicāra)</button><button class="rm-tag" type="button" data-tag="manas">Mind &amp; thought</button><button class="rm-tag" type="button" data-tag="sadhana">Aids: breath, mantra, diet</button></div>
+            </div>
+          </details>
+          <details class="rm-q" id="q-26" data-tags="vasana atman vichara" data-text="What is the relation between desirelessness and wisdom? They are not different; they are the same. The identification is then unpacked with precision. Desirelessness is refraining from driving the mind toward any object; wisdom is the appearance of no object. Put the other way round: not seeking what is other than the Self is detachment, and not leaving the Self is wisdom. The two are one state described from its outward and its inward face. This is the answer that prevents the whole teaching from being read as a technique. Desirelessness is not a prerequisite one must satisfy before wisdom can be attempted; it is what wisdom looks like from outside. Residual impressions (vāsanā) The Self: its nature Self-enquiry (ātma-vicāra)">
+            <summary>
+              <span class="rm-q-num">26</span>
+              <span class="rm-q-text">What is the relation between desirelessness and wisdom?</span>
+              <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="rm-q-body">
+              <div class="rm-gist">
+                <span class="section-label">The answer, in brief</span>
+                <p>They are not different; they are the same.</p>
+              </div>
+              <div class="rm-row">
+                <span class="section-label">In detail</span>
+                <p class="rm-detail">The identification is then unpacked with precision. Desirelessness is refraining from driving the mind toward any object; wisdom is the appearance of no object. Put the other way round: not seeking what is other than the Self is detachment, and not leaving the Self is wisdom. The two are one state described from its outward and its inward face.</p>
+              </div>
+              <div class="rm-context">
+                <span class="section-label">The image, and what to notice</span>
+                <p>This is the answer that prevents the whole teaching from being read as a technique. Desirelessness is not a prerequisite one must satisfy before wisdom can be attempted; it is what wisdom looks like from outside.</p>
+              </div>
+              <div class="rm-tags"><button class="rm-tag" type="button" data-tag="vasana">Residual impressions (vāsanā)</button><button class="rm-tag" type="button" data-tag="atman">The Self: its nature</button><button class="rm-tag" type="button" data-tag="vichara">Self-enquiry (ātma-vicāra)</button></div>
+            </div>
+          </details>
+          <details class="rm-q" id="q-27" data-tags="vichara sadhana manas atman" data-text="What is the difference between inquiry and meditation? Enquiry consists in retaining the mind in the Self. Meditation consists in thinking that one&#x27;s self is Brahman. The distinction is small in words and decisive in practice. Meditation, as defined here, is an act of thought — holding the idea that one is Brahman, existence-consciousness-bliss. Enquiry is not an act of thought at all but a retention of the mind in its source. This is why question 12 could say that other means quiet the mind without destroying it: they all operate with thought, and thought is precisely what is at issue. The clearest single sentence for anyone trying to establish whether what they are doing is ātma-vicāra or something else. If it is being thought, it is meditation. Self-enquiry (ātma-vicāra) Aids: breath, mantra, diet Mind &amp; thought The Self: its nature">
+            <summary>
+              <span class="rm-q-num">27</span>
+              <span class="rm-q-text">What is the difference between inquiry and meditation?</span>
+              <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="rm-q-body">
+              <div class="rm-gist">
+                <span class="section-label">The answer, in brief</span>
+                <p>Enquiry consists in retaining the mind in the Self. Meditation consists in thinking that one's self is Brahman.</p>
+              </div>
+              <div class="rm-row">
+                <span class="section-label">In detail</span>
+                <p class="rm-detail">The distinction is small in words and decisive in practice. Meditation, as defined here, is an act of thought — holding the idea that one is Brahman, existence-consciousness-bliss. Enquiry is not an act of thought at all but a retention of the mind in its source. This is why question 12 could say that other means quiet the mind without destroying it: they all operate <i>with</i> thought, and thought is precisely what is at issue.</p>
+              </div>
+              <div class="rm-context">
+                <span class="section-label">The image, and what to notice</span>
+                <p>The clearest single sentence for anyone trying to establish whether what they are doing is <span lang="sa">ātma-vicāra</span> or something else. If it is being thought, it is meditation.</p>
+              </div>
+              <div class="rm-tags"><button class="rm-tag" type="button" data-tag="vichara">Self-enquiry (ātma-vicāra)</button><button class="rm-tag" type="button" data-tag="sadhana">Aids: breath, mantra, diet</button><button class="rm-tag" type="button" data-tag="manas">Mind &amp; thought</button><button class="rm-tag" type="button" data-tag="atman">The Self: its nature</button></div>
+            </div>
+          </details>
+          <details class="rm-q" id="q-28" data-tags="moksha vichara atman" data-text="What is release? Enquiring into the nature of one&#x27;s self that is in bondage, and realising one&#x27;s true nature. The text ends in one sentence, and the sentence contains no new term. Release is not described as an attainment, a destination or a state distinct from the enquiry that reaches it; it is the enquiry carried through. The definition also quietly disposes of the question of who is bound — the self that is in bondage is the very thing to be enquired into, and the enquiry does not find it. Nothing is promised beyond what has already been described. Whoever has followed the twenty-seven preceding answers has already been told everything the twenty-eighth contains. Release Self-enquiry (ātma-vicāra) The Self: its nature">
+            <summary>
+              <span class="rm-q-num">28</span>
+              <span class="rm-q-text">What is release?</span>
+              <i class="fas fa-chevron-right rm-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="rm-q-body">
+              <div class="rm-gist">
+                <span class="section-label">The answer, in brief</span>
+                <p>Enquiring into the nature of one's self that is in bondage, and realising one's true nature.</p>
+              </div>
+              <div class="rm-row">
+                <span class="section-label">In detail</span>
+                <p class="rm-detail">The text ends in one sentence, and the sentence contains no new term. Release is not described as an attainment, a destination or a state distinct from the enquiry that reaches it; it is the enquiry carried through. The definition also quietly disposes of the question of who is bound — the self that is in bondage is the very thing to be enquired into, and the enquiry does not find it.</p>
+              </div>
+              <div class="rm-context">
+                <span class="section-label">The image, and what to notice</span>
+                <p>Nothing is promised beyond what has already been described. Whoever has followed the twenty-seven preceding answers has already been told everything the twenty-eighth contains.</p>
+              </div>
+              <div class="rm-tags"><button class="rm-tag" type="button" data-tag="moksha">Release</button><button class="rm-tag" type="button" data-tag="vichara">Self-enquiry (ātma-vicāra)</button><button class="rm-tag" type="button" data-tag="atman">The Self: its nature</button></div>
+            </div>
+          </details>
+        </div>
+      </details>
+    </section>
+
+    <!-- ── Concept index ── -->
+    <section class="rm-block" id="concepts">
+      <span class="section-label">Reference</span>
+      <h2 class="section-title">Index of Concepts</h2>
+      <p class="rm-lede">Sixteen threads running through the twenty-eight questions. Click a number to open that question; use the toolbar chips above to filter.</p>
+      <div class="rm-cgrid">
+        <div class="rm-card">
+          <h4>Self-enquiry (ātma-vicāra)</h4>
+          <p>The one direct method: turning the question back on the questioner</p>
+          <div class="rm-refs"><button type="button" data-q="1">Q1</button><button type="button" data-q="2">Q2</button><button type="button" data-q="4">Q4</button><button type="button" data-q="9">Q9</button><button type="button" data-q="10">Q10</button><button type="button" data-q="11">Q11</button><button type="button" data-q="12">Q12</button><button type="button" data-q="13">Q13</button><button type="button" data-q="14">Q14</button><button type="button" data-q="15">Q15</button><button type="button" data-q="18">Q18</button><button type="button" data-q="19">Q19</button><button type="button" data-q="20">Q20</button><button type="button" data-q="21">Q21</button><button type="button" data-q="23">Q23</button><button type="button" data-q="25">Q25</button><button type="button" data-q="26">Q26</button><button type="button" data-q="27">Q27</button><button type="button" data-q="28">Q28</button></div>
+        </div>
+        <div class="rm-card">
+          <h4>Negation of the sheaths</h4>
+          <p>‘Not this, not this’ — what is discarded before anything is found</p>
+          <div class="rm-refs"><button type="button" data-q="1">Q1</button><button type="button" data-q="2">Q2</button><button type="button" data-q="6">Q6</button></div>
+        </div>
+        <div class="rm-card">
+          <h4>The ‘I’-thought</h4>
+          <p>Ahaṁ-vṛtti as the first thought, on which all others depend</p>
+          <div class="rm-refs"><button type="button" data-q="9">Q9</button><button type="button" data-q="10">Q10</button><button type="button" data-q="11">Q11</button><button type="button" data-q="16">Q16</button></div>
+        </div>
+        <div class="rm-card">
+          <h4>Mind &amp; thought</h4>
+          <p>Thought as the very substance of mind; no mind apart from it</p>
+          <div class="rm-refs"><button type="button" data-q="1">Q1</button><button type="button" data-q="7">Q7</button><button type="button" data-q="8">Q8</button><button type="button" data-q="9">Q9</button><button type="button" data-q="10">Q10</button><button type="button" data-q="11">Q11</button><button type="button" data-q="12">Q12</button><button type="button" data-q="13">Q13</button><button type="button" data-q="14">Q14</button><button type="button" data-q="22">Q22</button><button type="button" data-q="23">Q23</button><button type="button" data-q="24">Q24</button><button type="button" data-q="25">Q25</button><button type="button" data-q="27">Q27</button></div>
+        </div>
+        <div class="rm-card">
+          <h4>The Heart &amp; inwardness</h4>
+          <p>Antar-mukha and bahir-mukha; where the ‘I’ rises and subsides</p>
+          <div class="rm-refs"><button type="button" data-q="9">Q9</button><button type="button" data-q="11">Q11</button></div>
+        </div>
+        <div class="rm-card">
+          <h4>The Self: its nature</h4>
+          <p>Sat-cit-ānanda; the sole reality in which all else appears</p>
+          <div class="rm-refs"><button type="button" data-q="2">Q2</button><button type="button" data-q="3">Q3</button><button type="button" data-q="4">Q4</button><button type="button" data-q="5">Q5</button><button type="button" data-q="6">Q6</button><button type="button" data-q="8">Q8</button><button type="button" data-q="16">Q16</button><button type="button" data-q="17">Q17</button><button type="button" data-q="18">Q18</button><button type="button" data-q="24">Q24</button><button type="button" data-q="26">Q26</button><button type="button" data-q="27">Q27</button><button type="button" data-q="28">Q28</button></div>
+        </div>
+        <div class="rm-card">
+          <h4>World as appearance</h4>
+          <p>Seer and seen, rope and snake, the world as thought</p>
+          <div class="rm-refs"><button type="button" data-q="4">Q4</button><button type="button" data-q="5">Q5</button><button type="button" data-q="6">Q6</button><button type="button" data-q="7">Q7</button><button type="button" data-q="8">Q8</button><button type="button" data-q="16">Q16</button><button type="button" data-q="21">Q21</button><button type="button" data-q="22">Q22</button></div>
+        </div>
+        <div class="rm-card">
+          <h4>Residual impressions (vāsanā)</h4>
+          <p>The waves that keep returning, and how they are exhausted</p>
+          <div class="rm-refs"><button type="button" data-q="13">Q13</button><button type="button" data-q="14">Q14</button><button type="button" data-q="15">Q15</button><button type="button" data-q="19">Q19</button><button type="button" data-q="26">Q26</button></div>
+        </div>
+        <div class="rm-card">
+          <h4>Happiness</h4>
+          <p>Why happiness is never in the object, and always in the turning inward</p>
+          <div class="rm-refs"><button type="button" data-q="3">Q3</button><button type="button" data-q="24">Q24</button></div>
+        </div>
+        <div class="rm-card">
+          <h4>God &amp; causation</h4>
+          <p>The Lord acting by mere presence, without resolve or karma</p>
+          <div class="rm-refs"><button type="button" data-q="12">Q12</button><button type="button" data-q="16">Q16</button><button type="button" data-q="17">Q17</button><button type="button" data-q="18">Q18</button></div>
+        </div>
+        <div class="rm-card">
+          <h4>Surrender &amp; devotion</h4>
+          <p>Śaraṇāgati as the twin of enquiry, not its alternative</p>
+          <div class="rm-refs"><button type="button" data-q="14">Q14</button><button type="button" data-q="18">Q18</button><button type="button" data-q="20">Q20</button></div>
+        </div>
+        <div class="rm-card">
+          <h4>Guru &amp; grace</h4>
+          <p>What grace can do — and what it cannot do for you</p>
+          <div class="rm-refs"><button type="button" data-q="20">Q20</button></div>
+        </div>
+        <div class="rm-card">
+          <h4>Aids: breath, mantra, diet</h4>
+          <p>Prāṇāyāma, japa and sāttvic food as helps that quiet but do not destroy</p>
+          <div class="rm-refs"><button type="button" data-q="12">Q12</button><button type="button" data-q="15">Q15</button><button type="button" data-q="19">Q19</button><button type="button" data-q="25">Q25</button><button type="button" data-q="27">Q27</button></div>
+        </div>
+        <div class="rm-card">
+          <h4>Waking, dream &amp; sleep</h4>
+          <p>The three states as evidence, and the argument from deep sleep</p>
+          <div class="rm-refs"><button type="button" data-q="1">Q1</button><button type="button" data-q="8">Q8</button><button type="button" data-q="12">Q12</button><button type="button" data-q="22">Q22</button><button type="button" data-q="24">Q24</button></div>
+        </div>
+        <div class="rm-card">
+          <h4>Books &amp; learning</h4>
+          <p>Why the Self cannot be found between covers</p>
+          <div class="rm-refs"><button type="button" data-q="21">Q21</button><button type="button" data-q="23">Q23</button></div>
+        </div>
+        <div class="rm-card">
+          <h4>Release</h4>
+          <p>Bondage and liberation defined in a single sentence</p>
+          <div class="rm-refs"><button type="button" data-q="20">Q20</button><button type="button" data-q="28">Q28</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Sources ── -->
+    <section class="rm-block" id="sources" style="padding-bottom:56px">
+      <span class="section-label">Reference</span>
+      <h2 class="section-title">Sources &amp; Further Reading</h2>
+      <div class="rm-prose rm-src">
+        <h4>The text</h4>
+        <ul>
+          <li><cite>N&#257;n Y&#257;r?</cite> (<i>Who am I?</i>), Sri Ramanasramam, Tiruvannamalai. The &#257;&#347;ram publishes the complete text and makes it freely available; this is the edition to read alongside this page.</li>
+          <li><cite>The Spiritual Teaching of Ramana Maharshi</cite> (Shambhala) &mdash; the volume supplied here, collecting <cite>Who Am I?</cite>, <cite>Spiritual Instruction</cite> and <cite>Maharshi&rsquo;s Gospel</cite>, with a foreword by C. G. Jung. &copy; 1972 Sri Ramanasramam.</li>
+          <li><cite>The Collected Works of Ramana Maharshi</cite>, ed. Arthur Osborne &mdash; the prose and verse together, and the standard single volume.</li>
+        </ul>
+
+        <h4>Recorded conversations</h4>
+        <ul>
+          <li><cite>Maharshi&rsquo;s Gospel</cite> &mdash; in the same volume as this text. Its section on Self-Enquiry answers directly the objection that ‘Who am I?&rsquo; is an empty formula repeated like a mantra, and is the natural companion to question 11 here.</li>
+          <li><cite>Talks with Sri Ramana Maharshi</cite>, recorded by Munagala Venkataramiah &mdash; four years of daily conversation; exhaustive, and best used as a reference rather than read through.</li>
+          <li><cite>Day by Day with Bhagavan</cite>, A. Devaraja Mudaliar; and Muruganar&rsquo;s <cite>Guru V&#257;caka Kovai</cite>, the most doctrinally precise of the compilations.</li>
+        </ul>
+
+        <h4>Life</h4>
+        <ul>
+          <li>Arthur Osborne, <cite>Ramana Maharshi and the Path of Self-Knowledge</cite> &mdash; the standard biography in English.</li>
+          <li><cite>Self-Realization</cite>, B. V. Narasimha Swami &mdash; the earliest life, written while Ramana was living and able to correct it.</li>
+          <li>David Godman, <cite>Be As You Are</cite> &mdash; a thematic arrangement of the teachings, useful for seeing how the material of these 28 questions recurs across fifty years of conversation.</li>
+        </ul>
+
+        <h4>Read alongside</h4>
+        <ul>
+          <li>&#346;a&#7749;kara, <cite>D&#7771;g-D&#7771;&#347;ya-Viveka</cite> &mdash; the seer/seen discrimination that questions 4&ndash;7 compress into four exchanges.</li>
+          <li><cite>A&#7779;&#7789;&#257;vakra G&#299;t&#257;</cite> &mdash; similarly indifferent to graded method, and a useful contrast: where Ramana gives a procedure, A&#7779;&#7789;&#257;vakra declines to.</li>
+          <li>Nisargadatta Maharaj, <cite>I Am That</cite> &mdash; the closest modern parallel, working from the same starting point (the sense ‘I am&rsquo;) by a different route.</li>
+        </ul>
+
+        <div class="rm-note">
+          <b>On this page.</b> The questions are given as they stand in the supplied edition. The gists, explanations, contextual notes and the identification of the analogies are original editorial work prepared for vedanta.study, based on a close reading of the text; they are <b>not</b> a translation and do not reproduce the copyrighted English of the answers. Where an image is described &mdash; the spider, the pyre-stick, the pearl-diver, the shade and the sun &mdash; the description is written afresh rather than transcribed. Verse and question numbering follows the 28-question arrangement of this edition; readers using an edition with 14 or 30 divisions will find the same material differently grouped.
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<button class="rm-top" type="button" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
+
+<!-- ── Footer (shared site footer) ── -->
+<footer class="footer" id="contact" aria-label="Site footer">
+  <div class="container">
+
+    <!-- Contact Form -->
+    <div class="footer-form-section fade-up">
+      <h3>Get in Touch</h3>
+      <p>
+        Interested in classes, speaking engagements,
+        or just want to connect? Would love to hear from you.
+      </p>
+
+      <form
+        class="contact-form"
+        id="footerContactForm"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+        method="POST"
+        target="hidden_iframe_footer"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="footerName">Name</label>
+          <input type="text" id="footerName" name="entry.1359782157" class="form-input" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMobile">Mobile</label>
+          <input type="tel" id="footerMobile" name="entry.868180908" class="form-input" placeholder="+91 00000 00000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerEmail">Email</label>
+          <input type="email" id="footerEmail" name="entry.1850310232" class="form-input" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMessage">Message</label>
+          <textarea id="footerMessage" name="entry.1412291420" class="form-input" placeholder="Write your message" rows="2" style="resize:vertical;padding-top:12px;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="sr-only" for="footerSubmit">Submit</label>
+          <button type="submit" id="footerSubmit" class="btn btn-accent" style="height:44px;border-radius:8px;white-space:nowrap;">Send Message</button>
+        </div>
+      </form>
+
+      <iframe name="hidden_iframe_footer" style="display:none;"></iframe>
+
+      <div id="footerSuccessMessage" style="display:none;margin-top:16px;">
+        <div style="background:#ecfdf3;color:#027a48;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;">
+          &#10003; Thank you! Your message has been submitted successfully.
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Grid -->
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" aria-label="Vedanta Study">
+          <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+        </a>
+        <p>
+          Bringing the timeless wisdom of Vedanta to modern life. Explore ancient philosophy
+          through writings, lectures, and interactive online classes.
+        </p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="mailto:info.vedanta.study@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../blog.html">Blogs</a></li>
+          <li><a href="../research.html">Research</a></li>
+          <li><a href="../activity.html">Activity</a></li>
+          <li><a href="../about.html">About Sekharendu</a></li>
+          <li><a href="../index.html#classes">Online Classes</a></li>
+          <li><a href="../index.html">Login</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
+          <li><a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer">Instagram Reels</a></li>
+          <li><a href="https://vedantaworld.org" target="_blank" rel="noopener noreferrer">Vedanta World</a></li>
+          <li><a href="mailto:info.vedanta.study@gmail.com">info.vedanta.study@gmail.com</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div style="display:flex;gap:20px;">
+        <a href="../privacy.html">Privacy Policy</a>
+          <a href="../cookies.html">Cookie Policy</a>
+        <a href="../terms.html">Terms of Use</a><a href="../sitemap.html">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var input    = document.getElementById('rmSearch');
+  var chips    = [].slice.call(document.querySelectorAll('.rm-chip'));
+  var chapters = [].slice.call(document.querySelectorAll('.rm-q'));
+  var groups   = [].slice.call(document.querySelectorAll('.rm-group'));
+  var count    = document.getElementById('rmCount');
+  var empty    = document.getElementById('rmEmpty');
+  var active   = {};
+
+  function norm(s){
+    return (s||'').toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+      .replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"');
+  }
+
+  chapters.forEach(function(c){ c.dataset.hay = norm(c.dataset.text || ''); });
+
+  function apply(){
+    var terms = norm(input.value.trim());
+    terms = terms ? terms.split(/\s+/) : [];
+    var keys = Object.keys(active);
+    var filtering = terms.length || keys.length;
+    var shown = 0;
+
+    chapters.forEach(function(c){
+      var tags = (c.dataset.tags || '').split(' ');
+      var tagOk = keys.length === 0 || keys.some(function(k){ return tags.indexOf(k) !== -1; });
+      var textOk = terms.every(function(t){ return c.dataset.hay.indexOf(t) !== -1; });
+      var ok = tagOk && textOk;
+      c.classList.toggle('rm-hide', !ok);
+      if(ok){ shown++; if(filtering) c.open = true; }
+      else { c.open = false; }
+    });
+
+    groups.forEach(function(g){
+      var any = g.querySelectorAll('.rm-q:not(.rm-hide)').length;
+      g.classList.toggle('rm-hide', filtering && any === 0);
+      if(any && filtering) g.open = true;
+    });
+
+    count.textContent = filtering
+      ? shown + ' of 28 questions match'
+      : 'Showing all 28 questions';
+    empty.classList.toggle('rm-hide', shown !== 0);
+  }
+
+  var t;
+  input.addEventListener('input', function(){ clearTimeout(t); t = setTimeout(apply, 120); });
+
+  chips.forEach(function(ch){
+    ch.addEventListener('click', function(){
+      var k = ch.dataset.tag;
+      if(active[k]){ delete active[k]; ch.setAttribute('aria-pressed','false'); }
+      else { active[k] = 1; ch.setAttribute('aria-pressed','true'); }
+      apply();
+    });
+  });
+
+  document.getElementById('rmReset').addEventListener('click', function(){
+    input.value = ''; active = {};
+    chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+    chapters.forEach(function(c){ c.open = false; });
+    groups.forEach(function(g,i){ g.open = (i === 0); });
+    apply();
+  });
+  document.getElementById('rmExpand').addEventListener('click', function(){
+    groups.forEach(function(g){ if(!g.classList.contains('rm-hide')) g.open = true; });
+    chapters.forEach(function(c){ if(!c.classList.contains('rm-hide')) c.open = true; });
+  });
+  document.getElementById('rmCollapse').addEventListener('click', function(){
+    chapters.forEach(function(c){ c.open = false; });
+    groups.forEach(function(g){ g.open = false; });
+  });
+
+  function openQ(n){
+    var c = document.getElementById('q-' + n);
+    if(!c) return;
+    input.value = ''; active = {};
+    chips.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+    apply();
+    var g = c.closest('.rm-group'); if(g) g.open = true;
+    c.open = true;
+    setTimeout(function(){ c.scrollIntoView({ block: 'center' }); }, 60);
+  }
+
+  document.addEventListener('click', function(e){
+    if(!e.target.closest) return;
+    var el = e.target.closest('.rm-tag');
+    if(el){
+      var k = el.dataset.tag;
+      input.value = ''; active = {}; active[k] = 1;
+      chips.forEach(function(c){ c.setAttribute('aria-pressed', c.dataset.tag === k ? 'true' : 'false'); });
+      apply();
+      document.getElementById('text').scrollIntoView({ block: 'start' });
+      return;
+    }
+    var b = e.target.closest('[data-q]');
+    if(b) openQ(b.dataset.q);
+  });
+
+  function openHash(){
+    var m = /^#q-(\d+)$/.exec(location.hash);
+    if(m) openQ(m[1]);
+  }
+  window.addEventListener('hashchange', openHash);
+
+  var top = document.querySelector('.rm-top');
+  window.addEventListener('scroll', function(){
+    top.classList.toggle('show', window.scrollY > 800);
+  }, { passive: true });
+
+  var header = document.getElementById('header');
+  window.addEventListener('scroll', function(){
+    header.classList.toggle('scrolled', window.scrollY > 10);
+  });
+  var mt = document.getElementById('menuToggle'), nav = document.getElementById('mainNav');
+  if(mt) mt.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    mt.setAttribute('aria-expanded', open);
+  });
+
+  var fades = [].slice.call(document.querySelectorAll('.fade-up'));
+  if(fades.length){
+    if('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){ en.target.classList.add('visible'); io.unobserve(en.target); }
+        });
+      }, { rootMargin: '0px 0px -40px 0px' });
+      fades.forEach(function(el){ io.observe(el); });
+    } else { fades.forEach(function(el){ el.classList.add('visible'); }); }
+  }
+
+  var ff = document.getElementById('footerContactForm');
+  if(ff) ff.addEventListener('submit', function(){
+    setTimeout(function(){
+      ff.reset();
+      var ok = document.getElementById('footerSuccessMessage');
+      if(ok) ok.style.display = 'block';
+    }, 600);
+  });
+
+  apply();
+  openHash();
+})();
+
+</script>
+<script src="../common/js/formguard.js" defer></script>
+<script src="../common/js/cookieconsent.umd.js"></script>
+<script src="../common/js/cookieconsent-init.js"></script>
+<script src="../common/js/main.js"></script>
+</body>
+</html>

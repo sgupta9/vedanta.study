@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Ascent — A Vedanta Journey | vedanta.study</title>
+<meta name="description" content="An interactive game on the Vedantic path of shreya and preya — navigate ten crossroads of life toward Self-realisation.">
+<link rel="stylesheet" href="../common/css/styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  /* ── Game-specific additions (reuse site tokens) ── */
+  .game-hero {
+    padding: 56px 0 32px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-surface);
+  }
+  .game-hero .hero-label { margin-bottom: 16px; }
+  .game-hero h1 { margin-bottom: 14px; }
+  .game-hero p {
+    max-width: 620px;
+    margin: 0 auto;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+  }
+
+  .game-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  .stat-row { display: flex; gap: 16px; margin-bottom: 28px; }
+  .stat-card {
+    flex: 1;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .stat-card .label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-light);
+    margin-bottom: 4px;
+  }
+  .stat-card .value {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .stat-track {
+    height: 8px;
+    background: var(--bg-surface);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .stat-fill { height: 100%; border-radius: 100px; transition: width 0.5s ease; }
+  .fill-altitude { background: var(--sattva-color); }
+  .fill-desire { background: var(--rajas-color); }
+
+  .mountain-wrap {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px 8px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+  }
+  .mountain-wrap svg { width: 100%; display: block; }
+  .zone-label { font-size: 11px; fill: var(--text-light); font-family: var(--font-body); }
+  .self-label { font-size: 11px; fill: var(--accent); font-family: var(--font-body); font-weight: 600; }
+
+  .stage-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    box-shadow: var(--shadow);
+  }
+  .stage-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .stage-card h2 {
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+  }
+  .stage-text {
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.75;
+    margin-bottom: 24px;
+  }
+
+  .choice-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.95rem;
+    line-height: 1.55;
+    transition: var(--transition);
+  }
+  .choice-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--accent-light);
+  }
+  .choice-btn:disabled { cursor: default; }
+  .choice-btn.dimmed { opacity: 0.4; }
+  .choice-btn.picked { border-color: var(--accent); background: var(--accent-light); opacity: 1; }
+
+  .teaching {
+    margin-top: 18px;
+    padding: 4px 0 4px 18px;
+    border-left: 3px solid var(--sattva-color);
+  }
+  .teaching.preya { border-left-color: var(--rajas-color); }
+  .teaching p { margin-bottom: 6px; font-size: 0.95rem; }
+  .teaching .delta { font-size: 0.82rem; color: var(--text-light); font-weight: 500; }
+
+  .continue-wrap { margin-top: 24px; }
+
+  .footer-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 600px) {
+    .stage-card { padding: 22px; }
+    .stat-row { flex-direction: column; }
+  }
+</style>
+  <link rel="stylesheet" href="../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+<body><!-- ── Announcement Bar ─────────────────────────────── -->
+<div class="announcement-bar" id="announcementBar">
+  <span>&#x1F514; Online Vedanta Classes Now Enrolling &mdash;
+    <a href="#" onclick="openModal(); return false;">Know More &rarr;</a>
+  </span>
+  <button class="announcement-close" onclick="closeAnnouncement()" aria-label="Close announcement">&#x2715;</button>
+</div>
+
+<!-- ── Header ──────────────────────────────────────── -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="../research.html" class="nav-link" data-nav="research">Research</a>
+      <a href="../activity.html" class="nav-link active" data-nav="activity">Activity</a>
+      <a href="../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Breathing room below the sticky header before page content begins -->
+<div class="header-spacer" aria-hidden="true"></div>
+
+<div class="page-subnav">
+  <div class="container page-subnav-inner">
+    <span class="page-subnav-crumb"><a href="../activity.html">Activity</a> / <span>The Ascent (Game)</span></span>
+  </div>
+</div>
+<section class="game-hero">
+  <div class="container">
+    <span class="hero-label">Interactive · Bhagavad Gita &amp; Vedanta</span>
+    <h1>The Ascent</h1>
+    <p>Vedanta teaches that the world you take to be solid is an imaginary projection upon Brahman — mithy&#257;, not to be clung to. The human birth alone carries the freedom of self-effort: to know your own nature (svadharma), and at every turn choose the higher good (&#347;reya) over the merely pleasant (preya), until desire itself is exhausted and only the Self remains. Ten crossroads. Every choice bends the path.</p>
+  </div>
+</section>
+
+<div class="game-wrap">
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="label">Altitude of consciousness</div>
+      <div class="value" id="altVal">20</div>
+      <div class="stat-track"><div class="stat-fill fill-altitude" id="altBar" style="width:20%;"></div></div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Desire-load (v&#257;san&#257;s)</div>
+      <div class="value" id="vasVal">50</div>
+      <div class="stat-track"><div class="stat-fill fill-desire" id="vasBar" style="width:50%;"></div></div>
+    </div>
+  </div>
+
+  <div class="mountain-wrap">
+    <svg viewBox="0 0 640 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mountain of evolution from tamas to Self-realisation">
+      <path d="M10 108 L200 68 L360 84 L520 28 L628 10" fill="none" stroke="#D8CFC3" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <text x="10" y="103" class="zone-label">tamas</text>
+      <text x="228" y="94" class="zone-label">rajas</text>
+      <text x="448" y="54" class="zone-label">sattva</text>
+      <text x="558" y="9" class="self-label">Self</text>
+      <circle id="pilgrim" cx="130" cy="84" r="7" fill="#B5621D"/>
+    </svg>
+  </div>
+
+  <div class="stage-card">
+    <div class="stage-label" id="stageLabel">The beginning</div>
+    <h2 id="qTitle">The rare human birth</h2>
+    <p class="stage-text" id="qText">Every other creature treads a pre-ordained path — a tiger cannot turn vegetarian, a cow cannot hunt. You alone hold the choice of action, the power of self-effort to evolve or devolve. Ten crossroads lie ahead. At each, the good and the pleasant will both call to you.</p>
+
+    <div id="choices">
+      <button class="choice-btn" onclick="start()">Begin the ascent</button>
+    </div>
+
+    <div class="teaching" id="teaching" style="display:none;">
+      <p id="teachText"></p>
+      <p class="delta" id="deltaText"></p>
+    </div>
+
+    <div class="continue-wrap" id="nextWrap" style="display:none;">
+      <button class="btn btn-primary" onclick="nextStage()">Continue the journey →</button>
+    </div>
+  </div>
+
+  <div class="footer-actions">
+    <button class="btn btn-outline" onclick="resetGame()">↺ Take rebirth (restart)</button>
+    <a class="btn btn-ghost" href="../blog.html">Read: Shreya vs preya, in depth</a>
+  </div>
+
+</div>
+
+<script>
+let alt = 20, vas = 50, idx = -1, answered = false;
+
+const START_TITLE = "The rare human birth";
+const START_TEXT = "Every other creature treads a pre-ordained path — a tiger cannot turn vegetarian, a cow cannot hunt. You alone hold the choice of action, the power of self-effort to evolve or devolve. Ten crossroads lie ahead. At each, the good and the pleasant will both call to you.";
+
+const Q = [
+{label:"Crossroad 1 · Career", title:"Svadharma or paradharma?", text:"Your family runs a thriving business and expects you to inherit it. But since childhood your nature pulls you toward teaching and study. The family path promises wealth and approval; your own nature promises struggle at first.", choices:[
+  {t:"Take the family business — it is secure, lucrative, everyone approves.", a:-8, v:8, teach:"You chose paradharma — a field alien to your nature. You may even do well in it, yet it works against your inherent v&#257;san&#257;s, breeding agitation. The Gita warns: better your own duty devoid of merit than another's duty well performed. Paradharma is fraught with fear."},
+  {t:"Follow your nature into teaching, accepting modest beginnings.", a:10, v:-6, teach:"Svadharma. Work consistent with your own nature lets your personality blossom materially and spiritually. Even death in svadharma is better, says Krishna — for action aligned with your v&#257;san&#257;s exhausts them; action against them multiplies agitation."},
+  {t:"Do the business for money now; follow your nature 'someday'.", a:-3, v:5, teach:"The classic postponement. Desire-prompted compromise generates further desires; 'someday' recedes as the desire-load grows. The pleasant path always argues that the good path can wait."}
+]},
+{label:"Crossroad 2 · Wealth", title:"The windfall", text:"An unexpected sum lands in your hands. The senses immediately draft a shopping list. The intellect suggests other uses.", choices:[
+  {t:"Indulge — luxury, gadgets, upgrade everything at once.", a:-7, v:9, teach:"Gratifying a desire does not extinguish it; it feeds it. Like ghee poured on fire, indulgence makes craving blaze higher. Objects of the world are mithy&#257; — pursuing them is chasing water in a mirage; the thirst remains."},
+  {t:"Use part for genuine needs, part for growth and giving.", a:8, v:-5, teach:"This is the s&#257;ttvika handling of wealth — d&#257;na given as duty, to the right person and time, without expectation. Unselfish use of resources thins the ego and reduces desires; the same money that binds one person frees another."},
+  {t:"Hoard all of it anxiously against an uncertain future.", a:-4, v:6, teach:"Fear is also attachment — attachment to security. The hoarder is possessed by the possession. Peace does not come from what is stored outside but from what is reduced inside: desire."}
+]},
+{label:"Crossroad 3 · Relationship", title:"Attachment or love?", text:"Someone dear wishes to make a choice you disagree with — a city, a career, a way of life. Your mind protests: after all I have done for them.", choices:[
+  {t:"Pressure them; they owe you compliance for your sacrifices.", a:-8, v:8, teach:"That is attachment wearing the mask of love. Attachment is desire directed at a person — it takes, possesses, expects returns. It is the holocaust that burns down every relationship. Where there is expectation, there is inevitable disappointment."},
+  {t:"Offer your wisdom fully, then release them to their own path.", a:10, v:-6, teach:"Love gives and asks nothing back. To guide without binding is the mark of an evolved relationship. You did your duty in advising; the fruit of their choice was never yours. This is detachment — not indifference, but love minus demand."},
+  {t:"Withdraw coldly: 'do what you want, I don't care.'", a:-4, v:4, teach:"Indifference is not detachment. The mind has merely swung from clinging to sulking — both are agitation. True detachment remains warm, engaged, dutiful, yet free of demand."}
+]},
+{label:"Crossroad 4 · Success", title:"Applause arrives", text:"Your work succeeds publicly. Praise pours in. Something in you swells and whispers: I did this, I am special, I must protect this image.", choices:[
+  {t:"Claim it fully — build the brand of 'I', guard the reputation.", a:-7, v:8, teach:"Ego has annexed the action. Now every future act must defend an image, and fear enters where peace lived. The doer-ship is itself part of the projection — the wave claiming credit for the ocean's swell."},
+  {t:"Accept graciously, credit the whole field of causes, keep working.", a:9, v:-5, teach:"Skill in action: act with excellence, surrender anxiety for the fruit. Equanimity in success is rarer than equanimity in failure. He who is the same in honour and dishonour crosses beyond both."},
+  {t:"Deflect all praise with theatrical humility.", a:-2, v:3, teach:"Ostentatious humility is r&#257;jasika austerity — done for show, seeking a subtler applause. The ego is fed through the back door. Simply being unmoved needs no performance."}
+]},
+{label:"Crossroad 5 · Insult", title:"The public slight", text:"In a gathering, someone belittles you unfairly. Heat rises through the body. The mind demands immediate retaliation.", choices:[
+  {t:"Strike back sharply — dignity must be defended now.", a:-8, v:7, teach:"From anger comes delusion, from delusion loss of memory, from loss of memory destruction of the intellect — and one perishes. You handed the remote control of your mind to the insulter. The reaction bound you more than the insult did."},
+  {t:"Pause. Let the intellect hold the mind. Respond, if at all, later and calmly.", a:9, v:-5, teach:"This is the whole art: the intellect governing the mind rather than the mind stampeding the intellect. The insult belongs to the projected world; the Self it aimed at was never touched. What is burned in the fire of objectivity leaves no v&#257;san&#257; behind."},
+  {t:"Say nothing but replay the scene resentfully for weeks.", a:-5, v:6, teach:"Suppression is not sublimation. The action was withheld but the agitation was banked, compounding interest as resentment. An unexhausted reaction is a v&#257;san&#257; in storage."}
+]},
+{label:"Crossroad 6 · Loss", title:"What was given is taken", text:"Something you built or someone you cherished is gone. Grief arrives with its heavy proof that the world is solid and its wounds are real.", choices:[
+  {t:"Collapse into it — the loss becomes your identity.", a:-7, v:7, teach:"The dreamer weeps over dream losses; the waker knows nothing was truly lost. The waking world differs from dream only in degree, not in kind. To mourn without end is to swear the mirage held real water."},
+  {t:"Grieve honestly, then locate what change cannot touch.", a:10, v:-6, teach:"Everything constituted must dissolve — bodies, fortunes, forms. The wise grieve neither for the living nor the dead, for the Self is never born and never dies. Loss, seen through, is the greatest teacher of the Real."},
+  {t:"Numb it fast — distraction, entertainment, noise.", a:-4, v:5, teach:"Escape is tamas dressed as relief. The mind that will not face impermanence will be ambushed by it again. What is not understood must be repeated."}
+]},
+{label:"Crossroad 7 · Pleasure", title:"The senses hold a festival", text:"A long weekend. Every screen, feast and comfort beckons. 'You have earned this,' says the mind. And rest is indeed legitimate.", choices:[
+  {t:"Total indulgence — sleep, binge, scroll, repeat.", a:-6, v:7, teach:"Sense objects are like whirlpools drawing the boat off course. Pleasure taken as the goal, not as rest, deposits fresh v&#257;san&#257;s. Note the aftermath: the peculiar emptiness after indulgence is the mind reporting that no object ever fills it."},
+  {t:"Rest well, enjoy moderately, keep one hour for study and silence.", a:9, v:-5, teach:"Yoga is not for one who eats too much nor too little, sleeps too much nor too little. Moderation with a thread of daily reflection — this is the sustainable ascent. The good path is not grim; it is measured."},
+  {t:"Punish the body — fast harshly to prove control.", a:-3, v:3, teach:"Torturing the body is t&#257;masika austerity, born of a foolish notion. Violence toward yourself is still violence, and the ego enjoys its own mortification. The middle path is subtler than both feast and famine."}
+]},
+{label:"Crossroad 8 · Escape", title:"The temptation to renounce", text:"Weary of duties, a thought glows attractively: abandon everything, retreat to the mountains, be 'spiritual' full-time. It feels like the highest choice.", choices:[
+  {t:"Walk out on your duties for the forest — freedom at last.", a:-6, v:5, teach:"A trap wearing ochre robes. Renunciation of action without renunciation of desire is escape, and the v&#257;san&#257;s travel with you in your own mind. Krishna sent Arjuna back into battle, not away from it. Act, exhaust, then transcend."},
+  {t:"Stay in the field; act on, surrendering anxiety for results.", a:10, v:-6, teach:"Karma yoga: the world is the gymnasium where desires are worked off. Established in equanimity, perform action — that very marketplace becomes the monastery. Detachment is an inner altitude, not a postal address."},
+  {t:"Stay, but resentfully, doing duty as a slow martyrdom.", a:-3, v:4, teach:"Action performed grudgingly binds like action refused. The Gita asks for yajna spirit — work as offering, not as sentence. The attitude, not the act, decides whether karma liberates or shackles."}
+]},
+{label:"Crossroad 9 · Knowledge", title:"The one hour", text:"Life is full. Between work, family and rest, where does the systematic study of Vedanta fit? The mind says: I already know the gist.", choices:[
+  {t:"Skip study — good intentions are surely enough.", a:-5, v:4, teach:"Without daily study and reflection, the intellect starves and the mind resumes command — the fall of the human intellect. Knowledge unrenewed evaporates; the world's hypnosis reasserts itself every morning."},
+  {t:"Fix a daily hour: study, then reflect until it becomes your own.", a:10, v:-6, teach:"Sravana, manana, nididhy&#257;sana — hear, reflect, meditate. Vedanta is the lion in the dream: itself part of the projection, yet the one part able to wake the dreamer. Reflection converts borrowed philosophy into personal conviction."},
+  {t:"Collect rituals and lectures endlessly, reflecting on none.", a:-2, v:3, teach:"Mechanical religion follows the letter and misses the spirit — merit perhaps, liberation no. A thousand hours of hearing without one hour of thinking leaves the knowledge on the shelf, not in the bloodstream."}
+]},
+{label:"Crossroad 10 · The summit approach", title:"Single-pointedness", text:"The desires have thinned. The world's grip has loosened. What remains is the final, subtlest choice: where does the freed attention now flow?", choices:[
+  {t:"Relax — enjoy the hard-won peace as a pleasant plateau.", a:-4, v:3, teach:"Even sattva binds — with silken threads of happiness and knowledge. The plateau of peace is the last resort of the ego. Contentment with the foothill forfeits the summit."},
+  {t:"Turn the whole being, single-pointed, toward the Self alone.", a:12, v:-8, teach:"The one-resolved intellect: vyavas&#257;y&#257;tmik&#257; buddhi. All rivers of desire now merge into the single longing for Reality — and that master-desire, once fulfilled, consumes itself like the dream-lion swallowing the dream."},
+  {t:"Use your attainment to gather admirers and followers.", a:-6, v:6, teach:"The subtlest fall: spiritual wealth converted to spiritual ego. Austerity practised for name and fame is r&#257;jasika — unstable, transitory. Many climb high only to build a throne on the ledge."}
+]}
+];
+
+function $(id){ return document.getElementById(id); }
+
+function paint(){
+  alt = Math.max(0, Math.min(100, alt));
+  vas = Math.max(0, Math.min(100, vas));
+  $('altVal').textContent = Math.round(alt);
+  $('vasVal').textContent = Math.round(vas);
+  $('altBar').style.width = alt + '%';
+  $('vasBar').style.width = vas + '%';
+
+  const t = alt / 100;
+  const px = 10 + t * 618;
+  let py;
+  if (t < 0.31) { py = 108 - (t/0.31) * 40; }
+  else if (t < 0.56) { py = 68 + ((t-0.31)/0.25) * 16; }
+  else if (t < 0.81) { py = 84 - ((t-0.56)/0.25) * 56; }
+  else { py = 28 - ((t-0.81)/0.19) * 18; }
+  $('pilgrim').setAttribute('cx', Math.round(px));
+  $('pilgrim').setAttribute('cy', Math.round(py - 6));
+}
+
+function start(){ idx = -1; nextStage(); }
+
+function nextStage(){
+  idx++; answered = false;
+  $('teaching').style.display = 'none';
+  $('nextWrap').style.display = 'none';
+  if (idx >= Q.length) { return finish(); }
+  const q = Q[idx];
+  $('stageLabel').textContent = q.label;
+  $('qTitle').textContent = q.title;
+  $('qText').textContent = q.text;
+  const c = $('choices');
+  c.innerHTML = '';
+  q.choices.map((ch,i)=>({ch,r:Math.random()})).sort((a,b)=>a.r-b.r).forEach(o => {
+    const b = document.createElement('button');
+    b.className = 'choice-btn';
+    b.innerHTML = o.ch.t;
+    b.onclick = () => choose(o.ch, b);
+    c.appendChild(b);
+  });
+}
+
+function choose(ch, btn){
+  if (answered) return;
+  answered = true;
+  alt += ch.a; vas += ch.v; paint();
+  Array.from($('choices').children).forEach(b => {
+    b.disabled = true;
+    if (b === btn) { b.classList.add('picked'); }
+    else { b.classList.add('dimmed'); }
+  });
+  $('teachText').innerHTML = ch.teach;
+  const dir = ch.a > 0 ? "&#346;reya &mdash; the path of the good. " : "Preya &mdash; the path of the pleasant. ";
+  $('deltaText').textContent = dir + 'Altitude ' + (ch.a>0?'+':'') + ch.a + ' \u00b7 desire-load ' + (ch.v>0?'+':'') + ch.v;
+  const teaching = $('teaching');
+  teaching.className = 'teaching' + (ch.a <= 0 ? ' preya' : '');
+  teaching.style.display = 'block';
+  $('nextWrap').style.display = 'block';
+}
+
+function finish(){
+  $('stageLabel').textContent = 'The journey concludes';
+  let title, body;
+  if (alt >= 85 && vas <= 20) {
+    title = 'The summit — Self-realisation beckons';
+    body = "Desires exhausted, intellect single-pointed, the projection grows transparent. You stand where the dream-lion pounces: the seeker, the seeking and the world dissolve into the one Reality that was never absent. This alone, the texts declare, is the purpose of the human birth.";
+  } else if (alt >= 60) {
+    title = 'The s&#257;ttvika seeker';
+    body = "You live in the world but the world lives less and less in you. Peace outweighs agitation; study and reflection are steady. The remaining desires are few and fading. Continue &mdash; from here, the texts promise, the fall is unlikely and the summit is a matter of persistence, in this life or a birth among the wise.";
+  } else if (alt >= 35) {
+    title = 'The r&#257;jasika striver';
+    body = "Dynamic, achieving, but agitated &mdash; gaining the world while peace slips through the fingers. The desires answered have bred new desires. The good news of Vedanta: self-effort can redirect the pattern at any moment. The next crossroad is always available.";
+  } else {
+    title = 'Bound in the pleasant';
+    body = "Preya chosen repeatedly has thickened the hypnosis; the projection now feels utterly solid, and its whirlpools pull hard. Yet no fall is final &mdash; the same choice of action that led down can lead up. The human birth, with its freedom of self-effort, remains the rarest of privileges. Take rebirth and choose again.";
+  }
+  $('qTitle').innerHTML = title;
+  $('qText').innerHTML = body;
+  $('choices').innerHTML = '';
+  $('teaching').style.display = 'none';
+  const c = $('choices');
+  const b1 = document.createElement('button');
+  b1.className = 'btn btn-primary';
+  b1.style.marginBottom = '10px';
+  b1.innerHTML = '&#8635; Live another life';
+  b1.onclick = resetGame;
+  c.appendChild(b1);
+}
+
+function resetGame(){
+  alt = 20; vas = 50; idx = -1; answered = false;
+  paint();
+  $('stageLabel').textContent = 'The beginning';
+  $('qTitle').textContent = START_TITLE;
+  $('qText').textContent = START_TEXT;
+  $('choices').innerHTML = '<button class="choice-btn" onclick="start()">Begin the ascent</button>';
+  $('teaching').style.display = 'none';
+  $('nextWrap').style.display = 'none';
+}
+
+paint();
+</script><!-- ── Footer ───────────────────────────────────────── -->
+<footer class="footer" id="contact" aria-label="Site footer">
+  <div class="container">
+
+    <!-- Contact Form -->
+    <div class="footer-form-section fade-up">
+      <h3>Get in Touch</h3>
+      <p>
+        Interested in classes, speaking engagements,
+        or just want to connect? Would love to hear from you.
+      </p>
+
+      <form
+        class="contact-form"
+        id="footerContactForm"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+        method="POST"
+        target="hidden_iframe_footer"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="footerName">Name</label>
+          <input type="text" id="footerName" name="entry.1359782157" class="form-input" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMobile">Mobile</label>
+          <input type="tel" id="footerMobile" name="entry.868180908" class="form-input" placeholder="+91 00000 00000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerEmail">Email</label>
+          <input type="email" id="footerEmail" name="entry.1850310232" class="form-input" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMessage">Message</label>
+          <textarea id="footerMessage" name="entry.1412291420" class="form-input" placeholder="Write your message" rows="2" style="resize:vertical;padding-top:12px;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="sr-only" for="footerSubmit">Submit</label>
+          <button type="submit" id="footerSubmit" class="btn btn-accent" style="height:44px;border-radius:8px;white-space:nowrap;">Send Message</button>
+        </div>
+      </form>
+
+      <iframe name="hidden_iframe_footer" style="display:none;"></iframe>
+
+      <div id="footerSuccessMessage" style="display:none;margin-top:16px;">
+        <div style="background:#ecfdf3;color:#027a48;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;">
+          &#10003; Thank you! Your message has been submitted successfully.
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Grid -->
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" aria-label="Vedanta Study">
+          <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+        </a>
+        <p>
+          Bringing the timeless wisdom of Vedanta to modern life. Explore ancient philosophy
+          through writings, lectures, and interactive online classes.
+        </p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="mailto:info.vedanta.study@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../blog.html">Blogs</a></li>
+          <li><a href="../research.html">Research</a></li>
+          <li><a href="../activity.html">Activity</a></li>
+          <li><a href="../about.html">About Sekharendu</a></li>
+          <li><a href="../index.html#classes" onclick="openModal(); return false;">Online Classes</a></li>
+          <li><a href="#" onclick="openLoginModal(); return false;">Login</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
+          <li><a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer">Instagram Reels</a></li>
+          <li><a href="https://vedantaworld.org" target="_blank" rel="noopener noreferrer">Vedanta World</a></li>
+          <li><a href="mailto:info.vedanta.study@gmail.com">info.vedanta.study@gmail.com</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div style="display:flex;gap:20px;">
+        <a href="../privacy.html">Privacy Policy</a>
+          <a href="../cookies.html">Cookie Policy</a>
+        <a href="../terms.html">Terms of Use</a><a href="../sitemap.html">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Modal: Online Class Enquiry ──────────────── -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div class="modal-badge">Online Classes</div>
+    <h3 id="modalTitle">Know More About Classes</h3>
+    <p>Fill in your details and we&rsquo;ll reach out with class schedule, fees, and more.</p>
+
+    <form
+      class="modal-form"
+      id="enquiryForm"
+      action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+      method="POST"
+      target="hidden_iframe"
+    >
+      <input type="text" name="entry.1359782157" placeholder="Your Full Name *" required autocomplete="name">
+      <input type="email" name="entry.1850310232" placeholder="Email Address *" required autocomplete="email">
+      <input type="tel" name="entry.868180908" placeholder="Phone Number *" required autocomplete="tel">
+      <select name="entry.318502905" required aria-label="How did you come to know about us?">
+        <option value="" disabled selected>How did you come to know about us?</option>
+        <option value="Google Ads / Search">Google Ads / Search</option>
+        <option value="Social Media">Social Media</option>
+        <option value="Word-of-mouth">Word-of-mouth</option>
+      </select>
+      <button type="submit" class="btn btn-accent">Submit Enquiry</button>
+    </form>
+
+    <iframe name="hidden_iframe" style="display:none;"></iframe>
+
+    <div class="modal-success" id="successMessage" style="display:none;">
+      <div class="modal-success-icon">&#10003;</div>
+      <h4>Thank you!</h4>
+      <p>We&rsquo;ve received your enquiry and will get back to you within 24 hours.</p>
+    </div>
+  </div>
+</div>
+<script src="../common/js/cookieconsent.umd.js"></script>
+<script src="../common/js/cookieconsent-init.js"></script>
+<script src="../common/js/main.js"></script>
+<script src="../common/js/formguard.js" defer></script>
+</body>
+</html>

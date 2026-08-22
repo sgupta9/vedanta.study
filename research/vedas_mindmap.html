@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vedic Literature — A Mindmap | vedanta.study</title>
+<link rel="stylesheet" href="../common/css/styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+
+  :root {
+    --bg:           #FAF8F5;
+    --bg-surface:   #F0EDE7;
+    --bg-card:      #FFFFFF;
+    --border:       #E0D9D0;
+    --border-light: #EDE8E2;
+    --text:         #362C24;
+    --text-muted:   #6B6560;
+    --text-light:   #9B9590;
+    --accent:       #B5621D;
+    --accent-dark:  #8F4A10;
+    --accent-light: #FDF0E3;
+    --accent-mid:   #E8923A;
+    --white:        #FFFFFF;
+
+    --accent2:      #7C6A9C;
+    --accent2-dark: #5E4F7C;
+    --accent2-light:#F1EEF7;
+
+    --accent3:      #4C7A63;
+    --accent3-dark: #345C4A;
+    --accent3-light:#EAF3EE;
+
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-body:    'Inter', system-ui, sans-serif;
+
+    --radius-sm: 4px;
+    --radius:    8px;
+    --radius-lg: 16px;
+
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow:    0 4px 16px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+
+    --transition: 0.25s ease;
+    --container: 960px;
+  }
+
+  * , *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+  html { scroll-behavior: smooth; font-size:16px; }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  ul { list-style: none; }
+  button { cursor:pointer; border:none; background:none; font-family: var(--font-body); }
+
+  .container { width:100%; max-width: var(--container); margin:0 auto; padding: 0 20px; }
+
+  h1,h2,h3,h4 { font-family: var(--font-heading); font-weight:500; line-height:1.25; }
+
+  /* ── Header / Hero ── */
+  .hero { padding: 52px 0 26px; text-align:center; border-bottom: 1px solid var(--border); }
+  .hero-label {
+    display:inline-block; font-size:0.72rem; font-weight:700; text-transform:uppercase;
+    letter-spacing:0.14em; color:var(--accent); background:var(--accent-light);
+    padding:4px 14px; border-radius:100px; margin-bottom:18px;
+  }
+  .hero h1 { font-size: clamp(1.9rem, 4.4vw, 2.8rem); margin-bottom:12px; }
+  .hero .excerpt { color: var(--text-muted); font-size:1.02rem; max-width:640px; margin:0 auto 14px; line-height:1.75; }
+  .hero .note { color: var(--text-light); font-size:0.84rem; max-width:620px; margin:0 auto 22px; font-style:italic; line-height:1.6; }
+  .legend { display:flex; justify-content:center; gap:20px; flex-wrap:wrap; font-size:0.82rem; color:var(--text-muted); margin-bottom:20px; }
+  .legend span { display:inline-flex; align-items:center; gap:7px; }
+  .swatch { width:11px; height:11px; border-radius:3px; display:inline-block; }
+
+  .controls { display:flex; justify-content:center; gap:10px; margin-bottom:6px; }
+  .btn-outline {
+    background:transparent; color:var(--text); border:1.5px solid var(--border);
+    padding:9px 20px; border-radius:100px; font-size:0.82rem; font-weight:500;
+    letter-spacing:0.01em; transition: var(--transition);
+  }
+  .btn-outline:hover { border-color: var(--text); background: var(--bg-surface); }
+
+  /* ── Root card ── */
+  .section { padding: 34px 0; }
+  .root-card {
+    max-width:560px; margin:0 auto 8px; text-align:center; background: var(--bg-card);
+    border:1px solid var(--border); border-radius: var(--radius-lg); padding:20px 26px;
+    box-shadow: var(--shadow-sm);
+  }
+  .root-card b { font-family: var(--font-heading); font-size:1.2rem; }
+  .root-card p { font-size:0.85rem; font-style:italic; color: var(--text-muted); margin-top:6px; line-height:1.6; }
+  .stem { width:1px; height:26px; background: var(--border); margin:0 auto; }
+
+  /* ── Purva/Anta comparison ── */
+  .pv-wrap { max-width:800px; margin:0 auto 8px; }
+  .pv-head {
+    text-align:center; font-size:0.9rem; color:var(--text-muted); margin-bottom:14px; font-style:italic;
+  }
+  .pv-grid { display:flex; gap:16px; flex-wrap:wrap; justify-content:center; }
+  .pv-card {
+    flex:1 1 320px; max-width:380px; background:var(--bg-card); border:1px solid var(--border-light);
+    border-radius: var(--radius); padding:16px 18px; box-shadow: var(--shadow-sm);
+  }
+  .pv-card h4 { font-size:1.02rem; margin-bottom:4px; }
+  .pv-card.purva h4 { color: var(--accent-dark); }
+  .pv-card.anta h4 { color: var(--accent2-dark); }
+  .pv-card .pv-sub { font-size:0.78rem; font-style:italic; color:var(--text-light); margin-bottom:10px; }
+  .pv-card ul { display:flex; flex-direction:column; gap:6px; }
+  .pv-card li { font-size:0.83rem; color:var(--text-muted); line-height:1.55; padding-left:14px; position:relative; }
+  .pv-card li::before { content:"—"; position:absolute; left:0; color:var(--text-light); }
+
+  /* ── Branch columns ── */
+  .branches { display:flex; gap:24px; flex-wrap:wrap; justify-content:center; align-items:flex-start; margin-top:10px; }
+  .branch-col { flex:1 1 400px; min-width:290px; max-width:480px; }
+
+  .branch-head {
+    display:flex; align-items:flex-start; gap:12px; cursor:pointer; user-select:none;
+    padding:16px 18px; border-radius: var(--radius); margin-bottom:12px;
+    box-shadow: var(--shadow-sm); border:1px solid var(--border-light); background: var(--bg-card);
+    transition: box-shadow var(--transition);
+  }
+  .branch-head:hover { box-shadow: var(--shadow); }
+  .branch-head .icon-bar { width:4px; align-self:stretch; border-radius:3px; flex:0 0 auto; }
+  .shruti .icon-bar { background: var(--accent); }
+  .smriti .icon-bar { background: var(--accent2); }
+  .vidya  .icon-bar { background: var(--accent3); }
+  .branch-head .tag { font-family: var(--font-heading); font-size:1.15rem; display:block; margin-bottom:3px; }
+  .shruti .tag { color: var(--accent-dark); }
+  .smriti .tag { color: var(--accent2-dark); }
+  .vidya  .tag { color: var(--accent3-dark); }
+  .branch-head .desc { font-size:0.86rem; color: var(--text-muted); line-height:1.55; }
+  .branch-head .car { margin-left:auto; font-size:1rem; color: var(--text-light); transition: transform .2s; flex:0 0 auto; }
+  .branch-head.open .car { transform: rotate(90deg); }
+
+  /* ── Tree ── */
+  ul.tree { padding: 0 0 0 18px; position:relative; }
+  ul.tree.top { padding-left:2px; }
+  ul.tree li { position:relative; padding: 4px 0 4px 20px; }
+  ul.tree li::before { content:""; position:absolute; left:0; top:0; bottom:0; width:1px; background: var(--border); }
+  ul.tree li:last-child::before { bottom:auto; height:19px; }
+  ul.tree li::after { content:""; position:absolute; left:0; top:19px; width:14px; height:1px; background: var(--border); }
+
+  .node {
+    display:flex; align-items:baseline; gap:8px; padding:6px 10px; border-radius: var(--radius-sm);
+    transition: background var(--transition); flex-wrap:wrap;
+  }
+  .node.has-body { cursor:pointer; }
+  .node.has-body:hover { background: var(--bg-surface); }
+  .node .toggle {
+    display:inline-block; width:14px; text-align:center; font-size:0.72rem; flex:0 0 auto;
+    transition: transform .2s; color: var(--text-light);
+  }
+  .shruti .node .toggle { color: var(--accent); }
+  .smriti .node .toggle { color: var(--accent2); }
+  .vidya  .node .toggle { color: var(--accent3); }
+  .node.open > .toggle { transform: rotate(90deg); }
+  .node:not(.has-body) .toggle { visibility:hidden; }
+  .node .ttl { font-weight:600; font-size:0.97rem; }
+  .node .en { font-size:0.8rem; font-style:italic; color: var(--text-light); }
+  .node .stat {
+    font-size:0.7rem; font-weight:600; color: var(--accent-dark); background: var(--accent-light);
+    padding:1px 8px; border-radius:100px; margin-left:2px;
+  }
+  .smriti .node .stat { color: var(--accent2-dark); background: var(--accent2-light); }
+  .vidya  .node .stat { color: var(--accent3-dark); background: var(--accent3-light); }
+
+  .body-wrap { overflow:hidden; max-height:0; transition: max-height .3s ease; }
+  .body-wrap.expanded { max-height:12000px; transition: max-height .7s ease; }
+
+  .desc-p { font-size:0.86rem; color: var(--text-muted); line-height:1.6; padding:2px 10px 8px 22px; max-width:680px; }
+  .detail-p { font-size:0.82rem; color: var(--text-light); line-height:1.55; padding:0 10px 8px 22px; max-width:680px; }
+  .detail-p b { color: var(--text-muted); font-weight:600; }
+
+  .depth-1 > .node { background: var(--bg-surface); border-radius: var(--radius-sm); }
+
+  /* Vidyasthana / info cards */
+  .vidya-cards { display:flex; gap:18px; flex-wrap:wrap; justify-content:center; }
+  .vidya-card {
+    flex:1 1 260px; max-width:340px; background: var(--bg-card); border:1px solid var(--border-light);
+    border-radius: var(--radius); padding:16px 18px; box-shadow: var(--shadow-sm);
+  }
+  .vidya-card h4 { font-size:1rem; color: var(--accent3-dark); margin-bottom:6px; }
+  .vidya-card p { font-size:0.84rem; color: var(--text-muted); line-height:1.6; }
+  .vidya-note { text-align:center; font-size:0.8rem; color:var(--text-light); font-style:italic; margin-top:14px; max-width:640px; margin-left:auto; margin-right:auto; }
+
+  @media (max-width:640px){
+    .branches { flex-direction:column; }
+    .branch-col { max-width:100%; }
+  }
+</style>
+  <link rel="stylesheet" href="../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+<body><!-- ── Announcement Bar ─────────────────────────────── -->
+<div class="announcement-bar" id="announcementBar">
+  <span>&#x1F514; Online Vedanta Classes Now Enrolling &mdash;
+    <a href="#" onclick="openModal(); return false;">Know More &rarr;</a>
+  </span>
+  <button class="announcement-close" onclick="closeAnnouncement()" aria-label="Close announcement">&#x2715;</button>
+</div>
+
+<!-- ── Header ──────────────────────────────────────── -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="../research.html" class="nav-link active" data-nav="research">Research</a>
+      <a href="../activity.html" class="nav-link" data-nav="activity">Activity</a>
+      <a href="../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Breathing room below the sticky header before page content begins -->
+<div class="header-spacer" aria-hidden="true"></div>
+
+<div class="page-subnav">
+  <div class="container page-subnav-inner">
+    <span class="page-subnav-crumb"><a href="../research.html">Research</a> / <span>Vedic Literature</span></span>
+  </div>
+</div>
+<div class="hero">
+  <div class="container">
+    <span class="hero-label">vedanta.study — reference chart</span>
+    <h1>Vedic Literature</h1>
+    <p class="excerpt">An interactive map of Sanātana Dharma's knowledge system — Śruti and Smṛti, down to the Vedāṅgas, Upavedas, Darśanas, Purāṇas, Itihāsas and Āgamas — each with a brief explanation.</p>
+    <p class="note">"Ananta vai vedāḥ" — the systems of knowledge are infinite. <br>Śruti is <i>apaurusheya</i> (not authored by any person); it was perceived by sages, then classified into the four Vedas by Kṛṣṇa Dvaipāyana (Veda Vyāsa), and has been preserved through inscriptions, manuscripts, and above all the oral Guru-Śiṣya Paramparā. </p>
+    <div class="legend">
+      <span><i class="swatch" style="background:var(--accent)"></i> Śruti — heard, eternal</span>
+      <span><i class="swatch" style="background:var(--accent2)"></i> Smṛti — remembered</span>
+      <span><i class="swatch" style="background:var(--accent3)"></i> Vidyāsthāna — classification systems</span>
+    </div>
+    <div class="controls">
+      <button class="btn-outline" id="expandAll">Expand all</button>
+      <button class="btn-outline" id="collapseAll">Collapse all</button>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container">
+
+    <div class="root-card">
+      <b>Vedic Literature</b>
+      <p>Śruti is authoritative in itself; Smṛti is authoritative only insofar as it doesn't contradict Śruti. Where the two conflict, Śruti prevails.</p>
+    </div>
+    <div class="stem"></div>
+
+    <!-- ===== Veda Purva vs Vedanta ===== -->
+    <div class="pv-wrap">
+      <p class="pv-head">Every Veda itself splits into two aspects </br>
+        <b>Veda Pūrva</b> (the "doing" portion: Saṁhitā + Brāhmaṇa + Āraṇyaka) and </br>
+        <b>Vedānta</b> / Veda Anta (the "remembering" portion: Upaniṣad) </br>
+        Presented tersely and non-sequentially by Śruti, and elaborated by Smṛti.</p>
+      <div class="pv-grid">
+        <div class="pv-card purva">
+          <h4>Veda Pūrva</h4>
+          <div class="pv-sub">about doing · Karma Kāṇḍa · Pravṛtti Mārga</div>
+          <ul>
+            <li>Based on self-purification, Citta Śuddhi</li>
+            <li> Preparing oneself to receive the knowledge.</li>
+            <li>Integrates Karma (action) and Bhakti (devotion) as the means.</li>
+            <li>Brahma-anubhava (experience of Brahman) is worked toward through Citta Śuddhi.</li>
+            <li>Caters to a life of activity </li>
+            <li>the progressive, world-engaging path.</li>
+            <li>Smṛti elaborates this portion at length and does not ridicule it; Śruti, by contrast, does — not the rituals themselves, but a doer who gets stuck seeking results (e.g. attachment to Brahma Loka), and favours immediate Jīvan Mukti over gradual Krama Mukti.</li>
+          </ul>
+        </div>
+        <div class="pv-card anta">
+          <h4>Vedānta (Veda Anta)</h4>
+          <div class="pv-sub">about remembering · Jñāna Kāṇḍa · Nivṛtti Mārga</div>
+          <ul>
+            <li>Knowledge of the Self </li>
+            <li>One is already pure; nothing needs to be added.</li>
+            <li>No other Sādhanā is required beyond knowing itself </li>
+            <li>Śravaṇa (hearing the truth).</li>
+            <li>Brahma-anubhava is ever-present; the task is only to remember what was forgotten.</li>
+            <li>Caters to a life of renunciation </li>
+            <li> The resolving, withdrawing path.</li>
+            <li>The Upaniṣads make direct statements rather than following a logical sequence, which is what makes them difficult; the Bhagavad Gītā (Brahma-vidyā and Yoga Śāstra) and the Brahma Sūtra (a purely systematic treatise) later sequentialise this same thought.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="stem"></div>
+
+    <div class="branches">
+
+      <div class="branch-col shruti">
+        <div class="branch-head open" data-target="shruti-body">
+          <span class="icon-bar"></span>
+          <div>
+            <span class="tag">Śruti - That which was heard</span>
+            <span class="desc">
+            Apaurusheya knowledge perceived by Mantra-draṣṭā seers in deep meditation, not authored by any person, hence faultless and applied since the beginning of creation. Final authority, applicable to all people, everywhere, for all time; presented poetically and cryptically, without any sequential order.</span>
+          </div>
+          <span class="car">▸</span>
+        </div>
+        <div id="shruti-body" class="body-wrap expanded"></div>
+      </div>
+
+      <div class="branch-col smriti">
+        <div class="branch-head open" data-target="smriti-body">
+          <span class="icon-bar"></span>
+          <div>
+            <span class="tag">Smṛti - That which is remembered</span>
+            <span class="desc">
+              Authored by sages who mastered Śruti and applied its principles, through their own experience, to a given people, place and period. Being man-made it can carry the flaws of its author, and — since Śruti proved hard to grasp — it simplifies and elaborates the same guidance for the masses, in a logical, sequential form.</span>
+          </div>
+          <span class="car">▸</span>
+        </div>
+        <div id="smriti-body" class="body-wrap expanded"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="section" style="padding-top:4px;">
+  <div class="container vidya">
+    <div class="branch-head open" data-target="vidya-body" style="max-width:100%;">
+      <span class="icon-bar"></span>
+      <div>
+        <span class="tag">Vidyāsthāna</span>
+        <span class="desc">Literally "seats of learning" — traditional systems classifying the whole body of sacred knowledge into a fixed number of core subjects, mentioned in texts like the Mahābhārata and the Purāṇas. <br> A student who masters the six Vedāṅgas is called <b><i>Śrotriyam</i></b>; <br> one established in both Veda Pūrva and Vedānta is called <b><i>Brahma-niṣṭham</i></b>.</span>
+      </div>
+      <span class="car">▸</span>
+    </div>
+    <div id="vidya-body" class="body-wrap expanded">
+      <div class="vidya-cards">
+        <div class="vidya-card">
+          <h4>14 Vidyāsthānas <span style="font-size:0.75rem;color:var(--text-light);">(Chaturdaśa)</span></h4>
+          <p>The <b>4 Vedas</b> + the <b>6 Vedāṅgas</b> + <b>4 Upāṅgas</b> (Mīmāṁsā, Nyāya, Purāṇa, and Dharma Śāstra)</p>
+        </div>
+        <div class="vidya-card">
+          <h4>18 Vidyāsthānas <span style="font-size:0.75rem;color:var(--text-light);">(Aṣṭādaśa)</span></h4>
+          <p>The <b>4 Vedas</b> + the <b>6 Vedāṅgas</b> + <b>4 Upāṅgas</b> (Mīmāṁsā, Nyāya, Purāṇa, and Dharma Śāstra)  + <b>4 Upavedas</b> (Āyurveda, Dhanurveda, Gāndharvaveda, Arthaśāstra)</p>
+        </div>
+      </div>
+      <p class="vidya-note">A related, separate count: sage Nārada is said to have enumerated 64 Kalās (arts/skills) — practical and artistic accomplishments distinct from, but complementary to, the Vidyāsthānas.</p>
+    </div>
+  </div>
+</div>
+
+
+<script>
+/* ---------------- DATA ---------------- */
+
+function vedaLayers(veda){
+  return [
+    { t:"Saṁhitā", en:"mantra collection · Karma Kāṇḍa",
+      desc:"The realised hymns and mantras themselves — the oldest core layer. Traditionally studied during the Brahmacharya Āśrama (student stage).",
+      detail: veda.samhita },
+    { t:"Brāhmaṇa", en:"ritual commentary · Karma Kāṇḍa",
+      desc:"Explains how to put the hymns and mantras to practical use in various Yajñas and rituals. Traditionally applied during the Gṛhastha Āśrama (householder stage).",
+      detail: veda.brahmana },
+    { t:"Āraṇyaka", en:"forest treatise",
+      desc:"Explains the philosophical meaning behind the mantras and rituals of the Saṁhitā and Brāhmaṇa. Meant to be practiced during the Vānaprastha Āśrama (withdrawal stage).",
+      detail: veda.aranyaka },
+    { t:"Upaniṣad", en:"philosophy · Jñāna Kāṇḍa",
+      desc:"The 'footnotes' capturing the essence of the whole Veda — discussing the soul, the Supreme Soul (Parabrahma), and life's mysteries. This section is also called Vedānta, and is meant for the Sannyāsa Āśrama (renunciation stage).",
+      detail: veda.upanishad },
+
+  ];
+}
+
+const shrutiData = [
+  {
+    t:"The Vedas", en:"classified by Veda Vyāsa", stat:"4",
+    desc:"Each Veda is organised in the same four-fold structure — Saṁhitā and Brāhmaṇa (Karma Kāṇḍa, action), Āraṇyaka (bridging into Upāsanā Kāṇḍa, worship/meditation), and Upaniṣad (Jñāna Kāṇḍa, knowledge).",
+    children:[
+      { t:"Ṛg Veda", en:"hymns of praise", stat:"10,789 mantras",
+        desc:"'Ṛk' means descriptive words of praise. A compilation of hymns describing and praising the properties of natural elements and the cosmos, giving them personified forms. <hr>Aphorism : <b>Prajñānaṁ Brahma</b> — \"Consciousness is Brahman\" (Aitareya Up.)<hr>",
+        detail:"Tradition holds the Ṛg Veda was composed in Chandas Bhāṣā, an archaic form of Sanskrit, and places its origin in deep antiquity; comparative-linguistic scholarship instead dates its hymns to roughly 1500–1200 BCE. The two views come from different methods of dating and are presented here side by side. ",
+
+        children: vedaLayers({
+          samhita:"Arranged in Maṇḍala (books), Sūkta (hymns) and Mantra (verses) — 10,789 mantras in all. E.g. the Caraka Saṁhitā of Āyurveda follows a similar 'Saṁhitā' structure.",
+          brahmana:"Aitareya Brāhmaṇa, Kauṣītaki Brāhmaṇa …",
+          aranyaka:"Aitareya Āraṇyaka, Kauṣītaki Āraṇyaka",
+          upanishad:"Aitareya Upaniṣad — meant for Brahmacāris.",
+          
+        })
+      },
+      { t:"Sāma Veda", en:"knowledge of melodies", stat:"1875 mantras",
+        desc:"Verses drawn mostly from the Ṛg Veda, set to musical chant and sung by the Udgātṛ priest during the soma sacrifice. <hr> Aphorism:<b>Tat Tvam Asi</b> — \"That Thou Art\" (Chāndogya Up.)<hr>",
+        children: vedaLayers({
+          samhita:"Śākhās (Jaimini, Bhāguri …); Mantras arranged as Pūrvārcika &amp; Uttarārcika.",
+          brahmana:"Jaiminīya Brāhmaṇa, Vaṁśa Brāhmaṇa …",
+          aranyaka:"Āraṇyaka Saṁhitā",
+          upanishad:"Kena Upaniṣad, Chāndogya Upaniṣad — meant for Gṛhasthas.",
+        })
+      },
+      { t:"Yajur Veda", en:"sacrificial formulas", stat:"1975 mantras",
+        desc:"Prose mantras and formulas recited by the Adhvaryu priest to accompany the physical actions of a sacrifice. <hr> Aphorism: <b>Ahaṁ Brahmāsmi</b> — \"I am Brahman\" (Bṛhadāraṇyaka Up.)<hr>",
+        children: vedaLayers({
+          samhita:"Kṛṣṇa — Taittirīya Saṁhitā; Śukla — Vājasaneyi Saṁhitā.",
+          brahmana:"Kṛṣṇa — Kapiṣṭhala-Kaṭha …; Śukla — Kāṇva Śākhā. Meant for those who took to a life of recluse (Vānaprastha).",
+          aranyaka:"Taittirīya, Kaṭha, Bṛhadāraṇyaka Āraṇyaka — intended for Ascetics &amp; Rishis.",
+          upanishad:"Kṛṣṇa — Kaṭha, Taittirīya, Garbha; Śukla — Bṛhadāraṇyaka, Īśāvāsya (the 40th chapter of the Śukla Yajur Veda), Yājñavalkya.",
+        })
+      },
+      { t:"Atharva Veda", en:"magical &amp; practical formulas", stat:"5987 mantras",
+        desc:"Charms, spells and household rites, closer to folk practice than the ritual focus of the other three Vedas. <hr> Aphorism : <b>Ayam Ātmā Brahma</b> — \"This Self is Brahman\" (Māṇḍūkya Up.)<hr>",
+        children: vedaLayers({
+          samhita:"Sūktas and Mantras.",
+          brahmana:"Śaunaka, Pippalāda Śākhās …",
+          aranyaka:"None preserved.",
+          upanishad:"Garuḍa, Praśna, Muṇḍaka, Māṇḍūkya Upaniṣad — Veda + Anta, philosophy in the concluding portion.",
+          aphorism:""
+        })
+      }
+    ]
+  },
+  {
+    t:"Vedāṅga", en:"six auxiliary subjects", stat:"6",
+    desc:"'Śāstra' means precept, rule, manual or treatise on a field of knowledge; the six Vedāṅgas exist to interpret the Vedic mantras correctly. Vedic Sanskrit differs from Laukika (spoken/classical) Sanskrit, and meanings drift over time — the Vedāṅgas are a fool-proof, scientific method to keep the message intact across generations, without addition or deletion of a single word.",
+    children:[
+      {t:"Śikṣā", en:"phonetics", desc:"Study of the phonetics and accents of Vedic chants — pronunciation is critically important in Sanskrit."},
+      {t:"Vyākaraṇa", en:"grammar", desc:"Study of grammatical rules and linguistic analysis. Pāṇini's grammar remains in huge demand today for its application in natural-language processing; Patañjali is another celebrated grammarian."},
+      {t:"Chandas", en:"metre", desc:"Study of poetic metre and linguistic rhythm — acts as a self-correcting mechanism for preserving the Vedas, involving mathematics and binary calculation."},
+      {t:"Nirukta", en:"etymology", desc:"Study of the intuitive etymology of Sanskrit words, helping one understand meaning through every letter — a contextual Vedic dictionary."},
+      {t:"Jyotiṣa", en:"astronomy", desc:"Study of light and celestial objects, originally used to fix the correct time for Vedic rituals. Favoured by astronomers such as Āryabhaṭa, Varāhamihira and Bhāskarācārya."},
+      { t:"Kalpa", en:"ritual procedure",
+        desc:"Study of practices and proper application of chants in rituals, detailing ritualistic procedure — contains mathematics, especially geometry. The Kalpa-sūtras divide into four types.",
+        children:[
+          {t:"Śrauta-sūtra", desc:"Establishes the rules for performing the more complex, large-scale Vedic rituals."},
+          {t:"Gṛhya-sūtra", desc:"Details the domestic religious ceremonies performed by householders."},
+          {t:"Dharma-sūtra", desc:"Deals with rules of conduct and spiritual law."},
+          {t:"Śulba-sūtra", desc:"Shows the geometric calculations needed for the proper construction of the ritual arena."}
+        ]
+      }
+    ]
+  },
+  {
+    t:"Upaveda", en:"applied branches", stat:"4",
+    desc:"Four sub-systems of knowledge born out of the revelations of each Veda — specific, practical applications of Vedic teaching, technically not part of the Veda proper (e.g. Āyurveda makes no direct mention of Citta Śuddhi).",
+    children:[
+      {t:"Āyurveda", en:"science of life &amp; health", desc:"Ascribed to the Ṛg Veda."},
+      {t:"Gāndharvaveda", en:"aesthetics, music, art, dance", desc:"Ascribed to the Sāma Veda."},
+      {t:"Dhanurveda", en:"archery, warfare, weaponry", desc:"Involves metallurgy science. Ascribed to the Yajur Veda."},
+      {t:"Arthaśāstra", en:"wealth, economics, administration", desc:"The pursuit of prosperity, management and public administration. Ascribed to the Atharva Veda."}
+    ]
+  },
+  {
+    t:"Darśana Śāstra", en:"schools of philosophy",
+    desc:"'Darśana' comes from the root 'dṛś', to see — a science that helps one see the truth (tattva) about the world, oneself, and creation, aimed ultimately at Puruṣārtha Siddhi and Mokṣa. Darśanas investigate the knower (pramātā), the object of knowledge (prameya), and the means of knowledge (pramāṇa), and are classified by whether they accept the Vedas as authoritative.",
+    children:[
+      { t:"Āstika Darśanas", en:"accept Vedic authority", stat:"6 schools",
+        desc:"The six classical schools that consider the Vedas authoritative.",
+        children:[
+          {t:"Nyāya", en:"logic — Gautama", desc:"Focuses on the means of knowledge (pramāṇa); emphasises a scientific, logical approach to attaining knowledge."},
+          {t:"Vaiśeṣika", en:"atomism — Kaṇāda", desc:"Holds that all objects in the material world are ultimately made of atoms, with Parabrahma as the operating consciousness behind them. Focuses on the object of knowledge (prameya) and its categories (padārthas)."},
+          {t:"Sāṅkhya", en:"analytics — Kapila", desc:"Considered the oldest Darśana of all. Holds that reality arises from Puruṣa (unchanging consciousness) and Prakṛti (changing matter). Focuses on the knower (pramātā)."},
+          {t:"Yoga", en:"body-mind discipline — Patañjali", desc:"The most popular Darśana, based on the Yoga Sūtras — a complete description of attaining liberation through Aṣṭāṅga (eight-limbed) Yoga."},
+          {t:"Pūrva Mīmāṁsā", en:"analysis of Karma — Jaimini", desc:"Takes the Karma Kāṇḍa section of the Vedas as final authority, emphasising the performance of action (karma) and duty (dharma)."},
+          {
+            t:"Uttara Mīmāṁsā (Vedānta)", en:"analysis of the Upaniṣads",
+            desc:"Based on the Upaniṣads (Jñāna Kāṇḍa), focused on knowledge (jñāna) for liberation — considered the primary authority. Gives rise to six major sub-schools.",
+            children:[
+              {t:"Advaita", en:"non-dualism — Ādi Śaṅkarācārya", desc:"The individual Self and Brahman are non-different in essence; difference is due to ignorance."},
+              {t:"Viśiṣṭādvaita", en:"qualified non-dualism — Rāmānujācārya", desc:"The soul and world are real modes or attributes within the one Brahman."},
+              {t:"Dvaita", en:"dualism — Madhvācārya", desc:"The individual soul and Brahman are eternally, irreducibly distinct."},
+              {t:"Dvaitādvaita", en:"dual-nondualism — Nimbārkācārya", desc:"The soul and world are simultaneously one with, and different from, Brahman."},
+              {t:"Śuddhādvaita", en:"pure non-dualism — Vallabhācārya", desc:"Brahman manifests as the world and souls without being contaminated by māyā."},
+              {t:"Achintya Bhedābheda", en:"inconceivable oneness-and-difference — Chaitanya Mahāprabhu", desc:"Jīva and Brahman are simultaneously and inconceivably one and different."}
+            ]
+          }
+        ]
+      },
+      { t:"Nāstika Darśanas", en:"reject Vedic authority", stat:"3 named",
+        desc:"Schools that do not consider the Vedas authoritative — regarded by the Āstika schools as subject matter the Vedas do not deal with directly.",
+        children:[
+          {t:"Jainism", en:"Jaina Darśana", desc:"Centres on non-violence (ahiṁsā), a many-sided theory of truth (anekāntavāda), and liberation through the soul's own effort rather than a creator God."},
+          {t:"Buddhism", en:"nihilistic siddhānta, per this tradition's framing", desc:"Teaches the Four Noble Truths and dependent origination; the source text here characterises its core teaching as a 'nothingness' (śūnyatā) doctrine — that at the core there is nothing, and salvation lies in that nothingness. (Buddhist schools themselves describe this more precisely as śūnyatā / dependent origination rather than plain nihilism.)"},
+          {t:"Chārvāka (Lokāyata)", en:"materialism", desc:"Accepts only what is directly perceived as truth: one birth, to be enjoyed to the fullest, with no acceptance of God or the Devatās."}
+        ]
+      }
+    ]
+  }
+];
+
+const smritiData = [
+  {
+    t:"Dharma Śāstra", en:"codes of conduct", stat:"~18 Smṛtis",
+    desc:"Authored by different Rishis who mastered Śruti and applied it, through their own experience, as laws, rules and codes of conduct for the <i>Varṇa-Āśrama</i> system and society — up to twelve differing views were considered and analysed on a given point. <hr>Smṛtis are specific to a society and can change over time, but remain fundamentally grounded in the Vedas, and yield to Śruti wherever the two conflict.",
+    children:[
+      {t:"Manu Smṛti", desc:"The oldest and most influential Dharma Śāstra (c. 200 BCE–100 CE, ~2,700 verses across 12 chapters), attributed to Manu, the first law-giver — covering varṇa and āśrama duties, inheritance, and the duties of kings."},
+      {t:"Yājñavalkya Smṛti", desc:"A more concise, systematically organised code (c. 1st c. BCE–2nd c. CE) named for sage Yājñavalkya, notably giving women a clearer legal basis for inheritance."},
+      {t:"Parāśara Smṛti", desc:"Also called Parāśara Dharma-saṁhitā — traditionally regarded as the code specifically suited to conduct in the present Kali Yuga."},
+      {t:"Nārada Smṛti", desc:"Distinctive for being framed almost purely as law — procedure and litigation — with comparatively little on ritual or religious duty."},
+      {t:"Viṣṇu Smṛti", desc:"A Vaiṣṇava-oriented code closely related to the Kāṭhaka school of the Black Yajur Veda, discussing (among other topics) the practice of Satī."},
+      {t:"Āpastamba Smṛti", desc:"One of the oldest Dharma-sūtra style texts, from the Āpastamba school of the Black Yajur Veda, covering everyday conduct and rites in sūtra form."},
+      {t:"Gautama Smṛti", desc:"Among the earliest Dharma-sūtras, laying out duties by class and stage of life in terse aphoristic style."},
+      {t:"Vasiṣṭha Smṛti", desc:"An early Dharma-sūtra attributed to sage Vasiṣṭha, covering ritual law and social conduct, later expanded with metrical verses."}
+    ]
+  },
+  {
+    t:"Purāṇas", en:"historical &amp; cosmological record", stat:"18",
+    desc:"Often mistaken for mythology, but regarded in the tradition as historical narrative told through characters — with a five-fold classical scope <i>(Pañca Lakṣaṇa)</i>: creation <i>(sarga)</i>, re-creation after dissolution <i>(pratisarga)</i>, genealogy of gods and sages <i>(vaṁśa)</i>, the ages of the Manus <i>(manvantara)</i>, and dynastic history <i>(vaṁśānucarita)</i>. <hr> The Bhāgavata Purāṇa itself claims a fuller ten-fold scope (Daśa Lakṣaṇa). Written by Rishi Vyāsa, the Purāṇas elaborate on and hint at the deeper, coded truths of the Vedas — voicing opposing views (Pūrvapakṣa) through different characters — making them accessible to the general public in engaging story form. <hr>Together the 18 Mahāpurāṇas run to roughly 400,000 verses.",
+    children:[
+      {t:"1. Viṣṇu Purāṇa", stat:"~23,000 verses", desc:"One of the oldest and most model-example Purāṇas of the Pañca-Lakṣaṇa form; centres on Viṣṇu's supremacy, cosmology and the genealogies of solar and lunar dynasties."},
+      {t:"2. Bhāgavata Purāṇa", stat:"~18,000 verses", desc:"The most studied and beloved Purāṇa, often called the 'Fifth Veda' — devoted to Kṛṣṇa's and Viṣṇu's avatāras and the path of Bhakti."},
+      {t:"3. Nārada Purāṇa", stat:"~25,000 verses", desc:"A Vaiṣṇava text structured as Nārada's dialogue with the sages, heavy on pilgrimage sites (tīrthas) and ritual instruction."},
+      {t:"4. Garuḍa Purāṇa", stat:"~19,000 verses", desc:"Best known for its teachings on death, the afterlife, and funerary rites — traditionally read in the days following a death."},
+      {t:"5. Padma Purāṇa", stat:"~55,000 verses", desc:"One of the largest Purāṇas, in five sections; centres on Vishnu-bhakti and the Rāma and Kṛṣṇa avatāras."},
+      {t:"6. Varāha Purāṇa", stat:"~24,000 verses", desc:"Framed as Viṣṇu's teaching in his Varāha (boar) avatāra form, covering holy places and ritual observances."},
+      {t:"7. Brahmāṇḍa Purāṇa", stat:"~12,000 verses", desc:"One of the earliest composed Purāṇas; includes the celebrated Lalitā Sahasranāma and material on governance and dynastic genealogy."},
+      {t:"8. Brahmavaivarta Purāṇa", stat:"~18,000 verses", desc:"Centres on Kṛṣṇa, Rādhā, Devī and Gaṇeśa, with extensive devotional narrative."},
+      {t:"9. Mārkaṇḍeya Purāṇa", stat:"~9,000 verses", desc:"Contains the Devī Māhātmya (Durgā Saptaśatī), the foundational scripture of Goddess worship."},
+      {t:"10. Bhaviṣya Purāṇa", stat:"~14,500 verses", desc:"Framed as an account of future events; also covers festivals, vows (vratas) and social custom."},
+      {t:"11. Vāmana Purāṇa", stat:"~10,000 verses", desc:"Named for Viṣṇu's Vāmana (dwarf) avatāra; doubles as a guide to Śiva-related pilgrimage sites."},
+      {t:"12. Vāyu Purāṇa", stat:"~24,000 verses", desc:"One of the oldest Purāṇas, Śiva-oriented, with extensive cosmology and genealogy; closely related to the Brahmāṇḍa Purāṇa."},
+      {t:"13. Matsya Purāṇa", stat:"~14,000 verses", desc:"Framed around Viṣṇu's Matsya (fish) avatāra and the great flood; covers kingship, temple-building and iconography."},
+      {t:"14. Kūrma Purāṇa", stat:"~17,000 verses", desc:"Named for the tortoise avatāra; unusually even-handed toward Viṣṇu, Śiva and Śakti alike, and contains the Īśvara-gītā."},
+      {t:"15. Liṅga Purāṇa", stat:"~11,000 verses", desc:"Centres on the symbolism and worship of the Śiva Liṅga."},
+      {t:"16. Śiva Purāṇa", stat:"~24,000 verses", desc:"A major Śaiva text on the glory, mythology and worship of Śiva."},
+      {t:"17. Skanda Purāṇa", stat:"~81,000 verses", desc:"The longest of all Purāṇas, an immense collection of regional pilgrimage-site (sthala) legends centred on Skanda/Kārtikeya."},
+      {t:"18. Agni Purāṇa", stat:"~15,400 verses", desc:"An encyclopedic text covering statecraft, medicine, grammar, architecture and rites, framed as Agni's teaching to sage Vasiṣṭha."}
+    ]
+  },
+  {
+    t:"Upa-Purāṇas", en:"minor Purāṇas", stat:"18",
+    desc:"A secondary set of eighteen Purāṇas — more than a hundred texts have carried this title across different traditional lists, of which around eighteen are usually counted as the core set. Generally later or more sectarian in focus than the Mahā-Purāṇas.",
+    children:[
+      {t:"Sāmba Purāṇa", desc:"A Saura (sun-worship) text centred on Sāmba, Kṛṣṇa's son, who is cured of leprosy through worship of Sūrya; covers solar cosmology and ritual."},
+      {t:"Devī Bhāgavata Purāṇa", stat:"~18,000 verses", desc:"A major Śākta text (some traditions rank it as a Mahāpurāṇa) glorifying the Goddess as the supreme reality, blending Sāṅkhya and Advaita ideas."},
+      {t:"Kālikā Purāṇa", desc:"A Śākta text (98 chapters) centred on the worship of Kālī/Kāmākhyā, including Tantric ritual detail."},
+      {t:"Bṛhannāradīya Purāṇa", desc:"An expanded companion to the Nārada Purāṇa, Vaiṣṇava in orientation, emphasising Bhakti and the chanting of the divine name."},
+      {t:"Harivaṁśa", desc:"Technically an appendix to the Mahābhārata rather than a Purāṇa proper, it narrates Kṛṣṇa's genealogy, birth and early life in detail."},
+      {t:"Viṣṇudharmottara Purāṇa", desc:"An encyclopedic Vaiṣṇava text covering cosmology, medicine, law, and the arts — its Citrasūtra section is the most-cited classical Indian treatise on painting."},
+      {t:"Kalki Purāṇa", desc:"Narrates the story of Kalki, the prophesied future avatāra of Viṣṇu who appears at the end of the Kali Yuga."},
+      {t:"Mudgala Purāṇa", desc:"A Gaṇapatya text glorifying Gaṇeśa through his eight principal incarnations."},
+      {t:"Ādi Purāṇa", desc:"A name used for more than one text in different traditions; in the Purāṇic list it denotes an early or foundational account of creation (also a name sometimes applied to the Brahma Purāṇa)."},
+      {t:"Ātma Purāṇa", desc:"A lesser-known, less widely preserved text concerned with the nature of the individual Self (Ātman)."},
+      {t:"Viṣṇudharma", desc:"A Vaiṣṇava text on duties (dharma), vows and worship centred on Viṣṇu, closely related to the Viṣṇudharmottara."},
+      {t:"Narasiṁha Purāṇa", desc:"Centred on Viṣṇu's Narasiṁha (man-lion) avatāra, including one of the three surviving versions of the Yama Gītā."},
+      {t:"Kriyā Yoga-sāra", desc:"A Vaiṣṇava manual on ritual practice (kriyā) and its inner, yogic significance, especially in relation to pilgrimage at Gayā."},
+      {t:"Sūrya Purāṇa", desc:"A Saura text devoted to the worship and glory of the sun-god Sūrya."},
+      {t:"Bṛhat Nāradīya Purāṇa", desc:"A further, larger recension in the Nāradīya group, again emphasising Vaiṣṇava Bhakti."},
+      {t:"Puruṣottama Purāṇa", desc:"Centred on Puruṣottama (Viṣṇu-Jagannātha) and the sacred geography of Puri."},
+      {t:"Bṛhat Purāṇa", desc:"A general/umbrella name occasionally used in traditional lists for an enlarged Purāṇic compilation; the exact independent text is not well preserved."},
+      {t:"Brahma Purāṇa (Upa)", desc:"Not to be confused with the Mahāpurāṇa of the same name; some traditional lists include a shorter Brahma-titled text among the Upa-Purāṇas."}
+    ]
+  },
+  {
+    t:"Itihāsa", en:"\"this is how it happened\"", stat:"iti + ha + āsa",
+    desc:"Epic history — 'Iti-ha-āsa' — communicating values through structured narrative rather than direct instruction. Regarded as shaping India's ethos and among the highest scriptures for defining human values. India's own traditional name, Bhārata, comes from Emperor Bharata — son of King Duṣyanta and Śakuntalā (herself the daughter of sage Viśvāmitra).",
+    children:[
+      {t:"Rāmāyaṇa", desc:"The story of Rāma, prince of Ayodhyā — an exemplar of ideal conduct in every relationship of life."},
+      {t:"Mahābhārata", desc:"The epic of the Kuru dynasty's succession war. Contains the Bhagavad Gītā, regarded as the epitome of sacred scripture and the essence of the Upaniṣads."},
+      {t:"Yogavāsiṣṭha", desc:"A dialogue between sage Vasiṣṭha and the young Rāma on the nature of mind, consciousness and liberation."},
+      {t:"Harivaṁśa", desc:"A supplement to the Mahābhārata detailing the life and lineage of Kṛṣṇa."}
+    ]
+  },
+  {
+    t:"Āgama / Ālaya (Tantra)", en:"treatises on temple &amp; practice",
+    desc:"<i>'Tantra'</i> literally means loom, warp, weave — a 'system', 'doctrine' or 'method'; because these traditions centre on the use of mantras they are also called <i>Mantramārga</i> ('Path of Mantra').<br> <i>'Ālaya'</i> is where the mind goes to rest (hence, a temple; laya = a restful place). <hr>The Āgamas are treatises on theology, epistemology and the architectural principles of temple-building — the rule books for constructing temples and organising worship within them — describing Tantra, Mantra and Yantra, and providing the practical means to meditation, Kriyā Yoga, devotion (bhakti) and liberation (mukti). <br>Technically not part of the Veda proper, and regarded by some in the tradition as dealing with subject matter the Vedas consider secondary — but temples were not always the norm, and much of this material was formalised later, once temple worship had become widespread.",
+    children:[
+      { t:"Vaiṣṇava Tantra", en:"related to Viṣṇu", desc:"Temple and worship traditions centred on Viṣṇu — comparatively the most accessible of the three branches." },
+      { t:"Śaiva Tantra", en:"related to Śiva", desc:"Traditions centred on Śiva worship, spread across both northern (e.g. Kashmir) and southern India (e.g. Tamil Nadu, Rameshwaram)." },
+      { t:"Śākta Tantra", en:"related to the Goddess", desc:"Considered the most difficult of the three, historically concentrated in regions like Bengal; the Goddess (Śakti) is central, and the feminine is regarded as the head of practice." },
+      { t:"Ācāras", en:"paths of Tantric practice",
+        desc:"Different Siddhāntas, principles and ways of life within Tantra, segregated in part by geography.",
+        children:[
+          {t:"Vaiṣṇavācāra"}, {t:"Śaivācāra"}, {t:"Siddhāntācāra"}, {t:"Dakṣiṇācāra"},
+          {t:"Rāmācāra"}, {t:"Kaulācāra"}, {t:"Āgamācāra"}
+        ]
+      },
+      { t:"Sampradāya &amp; lineage systems", en:"how the knowledge is transmitted",
+        desc:"Several parallel systems exist for transmitting this knowledge across generations.",
+        children:[
+          {t:"Rishi Kula – Gotra System", desc:"Gotra means 'family'; a Rishi (not a Sanyāsi) who is married and has children, with lineage continuing through the family. Rishi paramparās are grounded in the Vedas."},
+          {t:"Nātha Sampradāya", en:"Nātha Paramparā", desc:"Lineages found across different parts of the country, grounded in the Āgamas rather than the Vedas; membership does not depend on Jāti or Varṇa."},
+          {t:"Saṅgha System", desc:"A monastic-community model of transmission, as seen for example in Buddhist monasticism."},
+          {t:"Sanyāsi System", desc:"Transmission through renunciate teacher-disciple lines rather than family lineage."}
+        ]
+      }
+    ]
+  }
+];
+
+/* ---------------- RENDER ---------------- */
+function renderNode(item, depth){
+  const li = document.createElement('li');
+  li.className = 'depth-'+depth;
+  const hasChildren = item.children && item.children.length;
+  const hasBody = hasChildren || item.desc || item.detail;
+
+  const node = document.createElement('div');
+  node.className = 'node' + (hasBody ? ' has-body' : '');
+  node.innerHTML = `<span class="toggle">▸</span><span class="ttl">${item.t}</span>` +
+                   (item.en ? `<span class="en">— ${item.en}</span>` : '') +
+                   (item.stat ? `<span class="stat">${item.stat}</span>` : '');
+  li.appendChild(node);
+
+  let bodyWrap = null;
+  if (hasBody){
+    bodyWrap = document.createElement('div');
+    bodyWrap.className = 'body-wrap';
+
+    if (item.desc){
+      const p = document.createElement('p');
+      p.className = 'desc-p';
+      p.innerHTML = item.desc;
+      bodyWrap.appendChild(p);
+    }
+    if (item.detail){
+      const p = document.createElement('p');
+      p.className = 'detail-p';
+      p.innerHTML = item.detail;
+      bodyWrap.appendChild(p);
+    }
+    if (hasChildren){
+      const ul = document.createElement('ul');
+      ul.className = 'tree';
+      item.children.forEach(c => ul.appendChild(renderNode(c, depth+1)));
+      bodyWrap.appendChild(ul);
+    }
+    li.appendChild(bodyWrap);
+
+    node.addEventListener('click', () => {
+      node.classList.toggle('open');
+      bodyWrap.classList.toggle('expanded');
+    });
+  }
+  return li;
+}
+
+function renderBranch(containerId, data){
+  const container = document.getElementById(containerId);
+  const ul = document.createElement('ul');
+  ul.className = 'tree top';
+  data.forEach(item => ul.appendChild(renderNode(item, 0)));
+  container.appendChild(ul);
+  container.classList.add('expanded');
+}
+
+renderBranch('shruti-body', shrutiData);
+renderBranch('smriti-body', smritiData);
+
+document.querySelectorAll('.branch-head').forEach(head => {
+  head.addEventListener('click', () => {
+    const target = document.getElementById(head.dataset.target);
+    head.classList.toggle('open');
+    target.classList.toggle('expanded');
+  });
+});
+
+document.getElementById('expandAll').addEventListener('click', () => {
+  document.querySelectorAll('.body-wrap').forEach(k => k.classList.add('expanded'));
+  document.querySelectorAll('.node.has-body').forEach(n => n.classList.add('open'));
+  document.querySelectorAll('.branch-head').forEach(h => h.classList.add('open'));
+});
+document.getElementById('collapseAll').addEventListener('click', () => {
+  document.querySelectorAll('.node.has-body').forEach(n => n.classList.remove('open'));
+  document.querySelectorAll('ul.tree .body-wrap').forEach(k => k.classList.remove('expanded'));
+});
+</script><!-- ── Footer ───────────────────────────────────────── -->
+<footer class="footer" id="contact" aria-label="Site footer">
+  <div class="container">
+
+    <!-- Contact Form -->
+    <div class="footer-form-section fade-up">
+      <h3>Get in Touch</h3>
+      <p>
+        Interested in classes, speaking engagements,
+        or just want to connect? Would love to hear from you.
+      </p>
+
+      <form
+        class="contact-form"
+        id="footerContactForm"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+        method="POST"
+        target="hidden_iframe_footer"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="footerName">Name</label>
+          <input type="text" id="footerName" name="entry.1359782157" class="form-input" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMobile">Mobile</label>
+          <input type="tel" id="footerMobile" name="entry.868180908" class="form-input" placeholder="+91 00000 00000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerEmail">Email</label>
+          <input type="email" id="footerEmail" name="entry.1850310232" class="form-input" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMessage">Message</label>
+          <textarea id="footerMessage" name="entry.1412291420" class="form-input" placeholder="Write your message" rows="2" style="resize:vertical;padding-top:12px;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="sr-only" for="footerSubmit">Submit</label>
+          <button type="submit" id="footerSubmit" class="btn btn-accent" style="height:44px;border-radius:8px;white-space:nowrap;">Send Message</button>
+        </div>
+      </form>
+
+      <iframe name="hidden_iframe_footer" style="display:none;"></iframe>
+
+      <div id="footerSuccessMessage" style="display:none;margin-top:16px;">
+        <div style="background:#ecfdf3;color:#027a48;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;">
+          &#10003; Thank you! Your message has been submitted successfully.
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Grid -->
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" aria-label="Vedanta Study">
+          <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+        </a>
+        <p>
+          Bringing the timeless wisdom of Vedanta to modern life. Explore ancient philosophy
+          through writings, lectures, and interactive online classes.
+        </p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="mailto:info.vedanta.study@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../blog.html">Blogs</a></li>
+          <li><a href="../research.html">Research</a></li>
+          <li><a href="../activity.html">Activity</a></li>
+      
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer">YouTube Channel</a>
+          </li>
+          <li><a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer">Instagram
+              Reels</a></li>
+          <li><a href="../index.html#classes" onclick="openModal(); return false;">Online Classes</a></li>
+          <li><a href="../about.html">About Sekharendu</a></li>
+          <!--
+                <li><a href="#" onclick="openLoginModal(); return false;">Login</a></li>
+                <li><a href="mailto:info.vedanta.study@gmail.com">info.vedanta.study@gmail.com</a></li>-->
+        </ul>
+      </nav>
+      </div>
+      
+      <div class="footer-bottom">
+        <div style="display:flex;gap:20px;">
+          <a href="../privacy.html">Privacy Policy</a>
+          <a href="../cookies.html">Cookie Policy</a>
+          <a href="../terms.html">Terms of Use</a>
+          <!--<a href="sitemap.html">Sitemap</a>-->
+        </div>
+      </div>
+      </div>
+      </footer>
+
+<!-- ── Modal: Online Class Enquiry ──────────────── -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div class="modal-badge">Online Classes</div>
+    <h3 id="modalTitle">Know More About Classes</h3>
+    <p>Fill in your details and we&rsquo;ll reach out with class schedule, fees, and more.</p>
+
+    <form
+      class="modal-form"
+      id="enquiryForm"
+      action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+      method="POST"
+      target="hidden_iframe"
+    >
+      <input type="text" name="entry.1359782157" placeholder="Your Full Name *" required autocomplete="name">
+      <input type="email" name="entry.1850310232" placeholder="Email Address *" required autocomplete="email">
+      <input type="tel" name="entry.868180908" placeholder="Phone Number *" required autocomplete="tel">
+      <select name="entry.318502905" required aria-label="How did you come to know about us?">
+        <option value="" disabled selected>How did you come to know about us?</option>
+        <option value="Google Ads / Search">Google Ads / Search</option>
+        <option value="Social Media">Social Media</option>
+        <option value="Word-of-mouth">Word-of-mouth</option>
+      </select>
+      <button type="submit" class="btn btn-accent">Submit Enquiry</button>
+    </form>
+
+    <iframe name="hidden_iframe" style="display:none;"></iframe>
+
+    <div class="modal-success" id="successMessage" style="display:none;">
+      <div class="modal-success-icon">&#10003;</div>
+      <h4>Thank you!</h4>
+      <p>We&rsquo;ve received your enquiry and will get back to you within 24 hours.</p>
+    </div>
+  </div>
+</div>
+<script src="../common/js/cookieconsent.umd.js"></script>
+<script src="../common/js/cookieconsent-init.js"></script>
+<script src="../common/js/main.js"></script>
+<script src="../common/js/formguard.js" defer></script>
+</body>
+</html>

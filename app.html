@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting to Sopānam Web App...</title>
+  <script>
+    (function(){
+      var path = window.location.pathname;
+      var q = window.location.search;
+      var h = window.location.hash;
+      if (path.indexOf('/app/') !== -1 || path.endsWith('/app')) {
+        window.location.replace('index.html' + q + h);
+      } else {
+        window.location.replace('app/index.html' + q + h);
+      }
+    })();
+  </script>
+</head>
+<body style="font-family:system-ui,sans-serif;padding:40px;text-align:center;">
+  <p>Redirecting to Sopānam Web App... <a href="app/index.html">Click here if not redirected</a>.</p>
+</body>
+</html>

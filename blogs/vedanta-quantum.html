@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A complete comparative study of Quantum Physics and Vedanta — the facts, the limits of objective science, and how Vedanta as complete knowledge answers the question of Reality with scriptural authority and subjective conviction.">
+
+<title>Vedanta and Quantum Physics — The Complete Study | vedanta.study</title>
+
+<!-- Existing site CSS -->
+<link rel="stylesheet" href="../common/css/styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="../common/css/blog.css">
+
+<!-- Page-specific styles (built on the site's design tokens) -->
+<style>
+
+/* ===== Article extensions ===== */
+
+.toc-box{
+  background:var(--bg-surface);
+  padding:1.75rem;
+  border-radius:var(--radius-lg);
+  margin:2rem 0 3rem;
+}
+.toc-box h3{margin:0 0 1rem;color:var(--accent);}
+.toc-box ul{list-style:none;padding:0;margin:0;}
+.toc-box li{margin:.6rem 0;list-style:none;}
+.toc-box a{color:var(--text);text-decoration:none;}
+.toc-box a:hover{color:var(--accent);}
+
+.science-note{
+  background:#fff8ee;
+  border:1px solid #f0d8b5;
+  border-radius:var(--radius-lg);
+  padding:1.25rem;
+  margin:2rem 0;
+}
+
+.lead-quote{
+  font-family:var(--font-heading);
+  font-size:1.2rem;
+  font-style:italic;
+  color:var(--accent);
+  border-left:3px solid var(--accent);
+  padding-left:1.25rem;
+  margin-bottom:2rem;
+}
+
+.bridge-box{
+  background:var(--accent-light);
+  border-left:4px solid var(--accent);
+  padding:1.25rem 1.5rem;
+  border-radius:0 var(--radius) var(--radius) 0;
+  margin:1.25rem 0;
+}
+.bridge-box strong{color:var(--accent-dark);}
+
+.hero-quote{
+  text-align:center;font-style:italic;color:var(--accent);
+  margin-top:2rem;font-size:1.1rem;
+}
+
+/* ===== Folding sections ===== */
+details.fold{
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  background:var(--bg-card);
+  margin:1.5rem 0;
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;
+}
+details.fold > summary{
+  list-style:none;cursor:pointer;user-select:none;
+  display:flex;align-items:baseline;gap:14px;
+  padding:1.25rem 1.5rem;
+  transition:background var(--transition);
+}
+details.fold > summary::-webkit-details-marker{display:none;}
+details.fold > summary:hover{background:var(--accent-light);}
+.fold-num{
+  font-family:var(--font-body);font-size:.72rem;font-weight:600;
+  letter-spacing:.14em;color:var(--accent);white-space:nowrap;
+  text-transform:uppercase;padding-top:.3rem;
+}
+.fold-title{
+  font-family:var(--font-heading);font-weight:500;
+  font-size:1.35rem;line-height:1.3;flex:1;color:var(--text);
+}
+.fold-chev{color:var(--accent);font-size:.8rem;transition:transform .25s ease;}
+details.fold[open] > summary .fold-chev{transform:rotate(90deg);}
+details.fold[open] > summary{border-bottom:1px solid var(--border-light);}
+.fold-body{padding:1.25rem 1.5rem 1.75rem;}
+.fold-body > p{margin-bottom:18px;}
+
+/* sub-folds */
+details.sub{
+  border-left:3px solid var(--border);
+  margin:.9rem 0;border-radius:0 var(--radius) var(--radius) 0;
+}
+details.sub > summary{
+  list-style:none;cursor:pointer;padding:.55rem 1rem;
+  font-family:var(--font-heading);font-weight:600;font-size:1.05rem;
+  color:var(--text);
+}
+details.sub > summary::-webkit-details-marker{display:none;}
+details.sub > summary::before{content:"❧ ";color:var(--accent);font-weight:400;}
+details.sub[open]{border-left-color:var(--accent);}
+details.sub[open] > summary{color:var(--accent-dark);}
+details.sub .sub-body{padding:.25rem 1rem .9rem 1.6rem;font-size:.98rem;}
+details.sub .sub-body p{margin-bottom:14px;}
+details.sub .sub-body ul{padding-left:1.2rem;margin-bottom:14px;}
+details.sub .sub-body li{list-style:disc;margin-bottom:7px;}
+
+/* ===== Comparison tables ===== */
+.comparison-table-wrapper{margin:1.5rem 0;overflow-x:auto;}
+.comparison-table{width:100%;border-collapse:collapse;min-width:700px;}
+.comparison-table th{
+  background:var(--accent);color:#fff;text-align:left;
+  padding:.9rem 1rem;font-family:var(--font-heading);font-weight:500;
+}
+.comparison-table td{
+  padding:1rem;border:1px solid var(--border);
+  vertical-align:top;background:#fff;font-size:.93rem;line-height:1.65;
+}
+.comparison-table td.point{font-weight:600;font-family:var(--font-heading);background:var(--bg-surface);}
+.comparison-table .src{display:block;font-size:.78rem;color:var(--text-light);margin-top:6px;font-style:italic;}
+.comparison-table h4{color:var(--accent);margin-bottom:.6rem;}
+
+/* two-voice callouts */
+.voice{border-left:4px solid;padding:.9rem 1.1rem;margin:1rem 0;background:var(--bg-surface);border-radius:0 var(--radius) var(--radius) 0;font-size:.96rem;}
+.voice b{display:block;font-family:var(--font-body);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px;}
+.voice.p{border-color:#2E4057;} .voice.p b{color:#2E4057;}
+.voice.v{border-color:var(--accent);} .voice.v b{color:var(--accent-dark);}
+
+/* statistic highlight */
+.stat-row{display:flex;flex-wrap:wrap;gap:12px;margin:1.25rem 0;}
+.stat{
+  flex:1;min-width:120px;background:var(--accent-light);
+  border:1px solid #f0d8b5;border-radius:var(--radius);
+  padding:.9rem .8rem;text-align:center;
+}
+.stat .n{font-family:var(--font-heading);font-size:1.35rem;color:var(--accent-dark);font-weight:600;}
+.stat .l{font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;margin-top:3px;}
+
+/* scripture citation card */
+.shastra{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:1.1rem 1.35rem;margin:1.1rem 0;
+  box-shadow:var(--shadow-sm);
+}
+.shastra .san{font-family:var(--font-heading);color:var(--accent-dark);font-size:1.02rem;margin-bottom:4px;font-style:italic;}
+.shastra .tr{font-size:.95rem;}
+.shastra .ref{display:block;margin-top:6px;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-light);}
+
+.refs{padding-left:1.4rem;}
+.refs li{list-style:decimal;margin-bottom:10px;font-size:.9rem;color:var(--text-muted);}
+.refs a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent);word-break:break-word;}
+.refs a:hover{color:var(--accent-dark);}
+
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+@media (prefers-reduced-motion:reduce){.fold-chev{transition:none;}}
+</style>
+  <link rel="stylesheet" href="../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+
+<body><!-- ── Announcement Bar ─────────────────────────────── -->
+<div class="announcement-bar" id="announcementBar">
+  <span>&#x1F514; Online Vedanta Classes Now Enrolling &mdash;
+    <a href="#" onclick="openModal(); return false;">Know More &rarr;</a>
+  </span>
+  <button class="announcement-close" onclick="closeAnnouncement()" aria-label="Close announcement">&#x2715;</button>
+</div>
+
+<!-- ── Header ──────────────────────────────────────── -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../blog.html" class="nav-link active" data-nav="blogs">Blogs</a>
+      <a href="../research.html" class="nav-link" data-nav="research">Research</a>
+      <a href="../activity.html" class="nav-link" data-nav="activity">Activity</a>
+      <a href="../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Breathing room below the sticky header before page content begins -->
+<div class="header-spacer" aria-hidden="true"></div>
+
+<div class="page-subnav">
+  <div class="container page-subnav-inner">
+    <span class="page-subnav-crumb"><a href="../blog.html">Writings</a> / <span>Vedanta & Quantum Physics</span></span>
+  </div>
+</div>
+<main>
+<article class="post-container">
+
+<header class="post-header">
+  <div class="section-label">Vedanta &amp; Modern Science</div>
+  <h1>Vedanta and Quantum Physics — The Complete Study</h1>
+  <div class="post-meta">
+    <span>Philosophy &amp; Science</span>
+    <span class="post-meta-dot">•</span>
+    <span>30 min read</span>
+    <span class="post-meta-dot">•</span>
+    <span>Tap any section to unfold it</span>
+  </div>
+</header>
+
+<div class="post-body">
+
+<p class="lead-quote">
+Science asks how the universe works. Vedanta asks what the universe fundamentally is — and who is asking. One investigates the world; the other investigates the knower of the world, and declares that knowing the knower, everything is known.
+</p>
+
+<div class="science-note">
+<strong>Note:</strong> The parallels presented below are philosophical resonances rather than scientific proofs. Quantum physics does not validate Vedanta, nor does Vedanta derive authority from modern science. All experimental facts and statistics cited are from peer-reviewed sources; all Vedantic statements carry their scriptural references.
+</div>
+
+<div class="toc-box">
+<h3>Contents</h3>
+<ul>
+  <li><a href="#s1">1. Two Paths to One Question</a></li>
+  <li><a href="#s2">2. The Comparison — Point by Point</a></li>
+  <li><a href="#s3">3. The Double-Slit Experiment — Facts, Numbers, and the Observer</a></li>
+  <li><a href="#s4">4. The Limits of Objective Science</a></li>
+  <li><a href="#s5">5. Demystifying Singularity, t = 0, and the Multiverse</a></li>
+  <li><a href="#s6">6. How the Self-Realised Masters Know</a></li>
+  <li><a href="#s7">7. Vedanta — The Complete Knowledge (Pūrṇa Vidyā)</a></li>
+  <li><a href="#s8">8. What Exactly Is Reality?</a></li>
+  <li><a href="#s9">9. Pointers &amp; Methods for the Seeker</a></li>
+  <li><a href="#s10">Conclusion</a></li>
+  <li><a href="#s11">Works Cited &amp; Scriptural References</a></li>
+</ul>
+</div>
+
+<!-- ============ 1 ============ -->
+<details class="fold" id="s1" open>
+<summary><span class="fold-num">Part 1</span><span class="fold-title">Two Paths to One Question</span><span class="fold-chev">▶</span></summary>
+<div class="fold-body">
+
+<p>Two distinct classes of thinkers have attempted to unravel the mystery of existence. The <strong>objective scientists</strong> worked upon the object — the external world — moving outward-in: from planets to molecules to atoms to quarks, seeking a Theory of Everything. The <strong>subjective scientists</strong> — the ancient sages — analysed the anatomy of experience itself, moving inward-out, and discovered that the answers to the ultimate questions of creation lie within.</p>
+
+<details class="sub" open>
+<summary>The anatomy of the inquirer</summary>
+<div class="sub-body">
+<p>You are a composite of Spirit and matter. The Self enlivens the body to perceive and act, the mind to feel, the intellect to think. A human being is a hyphenated <em>perceiver–actor–feeler–thinker–contemplator</em>.</p>
+<p>The intellect is of two types. The <strong>gross-intellect</strong> operates within the terrestrial world — from simple distinctions to the profoundest science and technology. The <strong>subtle-intellect</strong> crosses the terrestrial; it conceives the transcendental Reality, discerning Spirit from matter, the Eternal from the ephemeral. Science is the perfection of the gross-intellect; Vedanta is the awakening of the subtle-intellect.</p>
+</div>
+</details>
+
+<details class="sub">
+<summary>Why the two paths now converge</summary>
+<div class="sub-body">
+<p>Classical physics treated the universe as a predictable machine. Quantum physics shattered that picture: at the sub-atomic level, reality defies objective measurement and depends on an observing system. Physics has finally met philosophy. The founders felt it themselves — Schrödinger wrote that the Upanishadic recognition <em>Atman = Brahman</em> represents "the quintessence of deepest insight into the happenings of the world" [5], and John Wheeler recorded that Niels Bohr had gone deep into the Upanishads — "more in the questions than in the answers" [4].</p>
+</div>
+</details>
+
+</div>
+</details>
+
+<!-- ============ 2 ============ -->
+<details class="fold" id="s2">
+<summary><span class="fold-num">Part 2</span><span class="fold-title">The Comparison — Point by Point</span><span class="fold-chev">▶</span></summary>
+<div class="fold-body">
+
+<p>Each row states what verified modern physics says, what Vedanta says on the same point, and how Vedanta <em>concludes</em> the matter.</p>
+
+<div class="comparison-table-wrapper">
+<table class="comparison-table">
+<thead>
+<tr><th style="width:14%">Point</th><th>Modern Physics says</th><th>Vedanta says</th><th>Vedantic Conclusion</th></tr>
+</thead>
+<tbody>
+<tr>
+<td class="point">Nature of matter</td>
+<td>Solidity is appearance. Particles are excitations of quantum fields; left alone they dissolve into a "cloud of probability." The world is made of one type of entity — covariant quantum fields.<span class="src">Rovelli, Reality Is Not What It Seems [1]</span></td>
+<td>All forms are <em>nāma-rūpa</em> (name-and-form) upon one substance. "As by one lump of clay all that is made of clay is known… the modification is only a name" — Chāndogya Up. 6.1.4.</td>
+<td>Matter has no independent reality; it is Brahman appearing as form. Know the substratum and every "thing" is known.</td>
+</tr>
+<tr>
+<td class="point">Double-slit / wave–particle duality</td>
+<td>A single quantum passes two slits as a wave of possibility yet lands as one point; interference emerges statistically and vanishes if the path is observed. Verified from photons to 25,000-amu molecules.<span class="src">Tonomura 1989; Fein et al. 2019 [10][12]</span></td>
+<td>The unmanifest (<em>avyakta</em>) becomes manifest upon cognition; the world appears as name-form only when consciousness engages it. The Real is neither of its appearances — <em>neti neti</em>.</td>
+<td>Wave and particle are two poses of one substratum, as snake and rope are two readings of one reality. The duality is in perception, not in Brahman. (Full analysis in Part 3.)</td>
+</tr>
+<tr>
+<td class="point">Uncertainty Principle</td>
+<td>Position and momentum cannot both be exactly known; the future is not uniquely determined — nature is irreducibly probabilistic at the base.<span class="src">Heisenberg 1927; Rovelli [1]</span></td>
+<td>The senses and mind can never seize the Ultimate: "The eye does not go there, nor speech, nor the mind" — Kena Up. 1.3. Hence <em>neti neti</em> (Bṛhadāraṇyaka Up.).</td>
+<td>Uncertainty is not a defect of instruments but the signature of a Reality that objectification can never capture. It must be known by <em>being</em> it, not by measuring it.</td>
+</tr>
+<tr>
+<td class="point">Observer &amp; measurement</td>
+<td>A definite outcome appears only upon interaction; the observer cannot be removed from the description. The measurement problem remains unresolved.<span class="src">Copenhagen &amp; relational interpretations [1][6]</span></td>
+<td>Consciousness (<em>chit</em>) is not a product of the world; the world is illumined within consciousness. The Self is the eternal Witness (<em>sākṣī</em>) — Dṛg-Dṛśya Viveka; "Consciousness is Brahman" — Aitareya Up. 3.3.</td>
+<td>The observer is not an intruder in Reality — the observer <em>is</em> Reality. Subject and object are two poses of one Awareness.</td>
+</tr>
+<tr>
+<td class="point">Relationality &amp; entanglement</td>
+<td>No property exists absolutely; things exist only in relation. Entangled particles behave as one system regardless of distance (Bell tests; Nobel 2022).<span class="src">Rovelli, relational QM [1][6]</span></td>
+<td>"All this is verily Brahman" — Chāndogya Up. 3.14.1. "He who sees all beings in the Self and the Self in all beings…" — Īśā Up. 6. Separateness is <em>māyā</em>.</td>
+<td>Non-separability is expected: there is only One, appearing as many. Relation exists because division never truly happened.</td>
+</tr>
+<tr>
+<td class="point">Time</td>
+<td>Time is not absolute (relativity); at the level of quantum gravity time disappears — it is emergent, "information we don't have."<span class="src">Rovelli [1]</span></td>
+<td>Brahman is beyond the three periods of time (<em>trikāla-atīta</em>). The Fourth state, <em>Turīya</em>, underlies waking, dream and sleep, itself timeless — Māṇḍūkya Up. 7.</td>
+<td>Time belongs to the appearance, not to Reality. The changeless Witness of time cannot itself be in time.</td>
+</tr>
+<tr>
+<td class="point">Space</td>
+<td>Space is not a container but a physical field, granular at the Planck scale; continuous space is a large-scale approximation.<span class="src">Loop quantum gravity, Rovelli [1]</span></td>
+<td><em>Ākāśa</em> (space) is the first evolute of creation — "From that Self space arose…" Taittirīya Up. 2.1. Brahman is prior to and untouched by space.</td>
+<td>Space is created, hence not ultimate. Reality is that in which space itself appears and dissolves.</td>
+</tr>
+<tr>
+<td class="point">Singularity / Big Bang</td>
+<td>The universe expanded from an extremely dense state ~13.8 billion years ago; physics breaks down at t = 0 — "before" is undefined.<span class="src">Standard cosmology [7]</span></td>
+<td>"Then there was neither existence nor non-existence… Who really knows whence this creation arose?" — Nāsadīya Sūkta, Ṛg Veda 10.129. Creation emanates from Brahman "as a spider sends forth its thread" — Muṇḍaka Up. 1.1.7.</td>
+<td>The origin is not a physical event but the apparent projection (<em>vivarta</em>) upon the ever-existing Brahman. Nothing new was ever created; the One appeared as many.</td>
+</tr>
+<tr>
+<td class="point">Multiverse &amp; cycles</td>
+<td>Speculative models propose many universes (inflationary multiverse, cyclic "Big Bounce" cosmologies) — mathematically motivated, not yet verifiable.<span class="src">arXiv: cyclic multiverse scenarios [8]</span></td>
+<td>Countless <em>brahmāṇḍas</em> arise and dissolve in beginningless cycles of <em>sṛṣṭi–sthiti–pralaya</em>, measured in kalpas of billions of years.<span class="src">Purāṇic &amp; Vedāntic cosmology [7][9]</span></td>
+<td>Many worlds or one — all are equally within māyā. Counting universes does not touch Reality; all of them borrow existence from the one Brahman. (See Part 5 for the Vedantic demystification.)</td>
+</tr>
+<tr>
+<td class="point">Unity of substance</td>
+<td>All particles reduce to one universal substance; Heisenberg: none is "more fundamental" — echoing Anaximander's apeiron.<span class="src">Heisenberg, Physics &amp; Philosophy [1]</span></td>
+<td>"One only, without a second" (<em>ekam evādvitīyam</em>) — Chāndogya Up. 6.2.1. Existence itself (<em>Sat</em>) is the substance of all.</td>
+<td>The unification physics seeks in a field, Vedanta locates in pure Being-Consciousness — the only "stuff" that cannot be reduced further.</td>
+</tr>
+<tr>
+<td class="point">Information &amp; reality</td>
+<td>Reality is a network of relations and reciprocal information; objects are conventional slices of a variable flux.<span class="src">Rovelli [1]</span></td>
+<td>The world is <em>mithyā</em> — dependent reality, like waves on the ocean; all shines by the light of the Self — "By whose light all this shines" (Kaṭha Up. 2.2.15).</td>
+<td>Information presupposes a knower. The final "hardware" is not bits or fields but Consciousness, in which all correlation is registered.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="bridge-box">
+<strong>Bridge:</strong> Row after row, physics dismantles the common-sense world from the outside and arrives at the very doorstep — unity, observer-dependence, timelessness — that Vedanta describes from the inside.
+</div>
+
+</div>
+</details>
+
+<!-- ============ 3 ============ -->
+<details class="fold" id="s3">
+<summary><span class="fold-num">Part 3</span><span class="fold-title">The Double-Slit Experiment — Facts, Numbers, and the Observer</span><span class="fold-chev">▶</span></summary>
+<div class="fold-body">
+
+<p>Called by Feynman the phenomenon containing the "only mystery" of quantum mechanics, the double-slit experiment is the most repeated and most verified demonstration that Reality is not what it seems. In a 2002 readers' poll by <em>Physics World</em>, it was voted the most beautiful experiment in physics [10].</p>
+
+<details class="sub" open>
+<summary>The verified experimental timeline</summary>
+<div class="sub-body">
+<ul>
+<li><strong>1801 — Thomas Young:</strong> light through two slits produces interference fringes, establishing light's wave nature.</li>
+<li><strong>1927 — Davisson &amp; Germer:</strong> electrons diffract off a nickel crystal — matter behaves as waves (Nobel Prize 1937).</li>
+<li><strong>1961 — Claus Jönsson (Tübingen):</strong> first true double-slit experiment with electrons, using 50-keV beams; interference shown for up to five slits [10].</li>
+<li><strong>1976 — Merli, Missiroli &amp; Pozzi (Bologna)</strong> and <strong>1989 — Tonomura et al. (Hitachi):</strong> single electrons — only one in the apparatus at a time — recorded arriving as individual dots [10].</li>
+<li><strong>2013 — Bach et al. (Nebraska–Lincoln):</strong> Feynman's exact thought experiment realised, with controllable slits 62 nm wide × 4 μm tall and single-electron detection [11].</li>
+<li><strong>1999 → 2019 — ever-larger objects:</strong> interference confirmed for C₆₀ fullerenes (60 atoms, 720 amu; Arndt &amp; Zeilinger, <em>Nature</em> 1999), then molecules of 810 atoms (&gt;10,000 amu) in 2013, and a record of ~2,000 atoms — roughly 25,000 amu — in 2019 (Fein et al., <em>Nature Physics</em>) [12].</li>
+</ul>
+</div>
+</details>
+
+<details class="sub" open>
+<summary>The statistical data — Tonomura's landmark run</summary>
+<div class="sub-body">
+<p>In the 1989 Hitachi experiment, electrons were emitted so sparsely that each crossed the apparatus alone; the detector registered each as a single, particle-like dot at a random position. The published time-series frames show the pattern emerging purely statistically as detections accumulated:</p>
+<div class="stat-row">
+  <div class="stat"><div class="n">8</div><div class="l">electrons — noise</div></div>
+  <div class="stat"><div class="n">270</div><div class="l">electrons — hints</div></div>
+  <div class="stat"><div class="n">2,000</div><div class="l">electrons — bands form</div></div>
+  <div class="stat"><div class="n">~160,000</div><div class="l">electrons — full fringes</div></div>
+  <div class="stat"><div class="n">20+ min</div><div class="l">drift-free accumulation</div></div>
+</div>
+<div class="voice p"><b>What the numbers establish</b>
+No electron "interferes with another" — there is only one present at a time. Each arrival is individually unpredictable, yet the ensemble converges precisely on the probability distribution given by the Born rule, |ψ|² — one of the most accurately verified statistical laws in science. The fringes are therefore a property of <em>each electron's own wave of possibility</em>.</div>
+</div>
+</details>
+
+<details class="sub">
+<summary>The observer twist — which-path and delayed choice</summary>
+<div class="sub-body">
+<p>Place a detector to learn which slit the particle used, and the fringes vanish — the statistics collapse to two plain bands. In Wheeler's "delayed-choice" version, realised with single photons by Jacques et al. (<em>Science</em>, 2007), the decision to measure wave-like or particle-like behaviour can be made <em>after</em> the photon has passed the slits — and the outcome still conforms to the choice [13]. Possibility becomes actuality only at the point of observation.</p>
+</div>
+</details>
+
+<details class="sub" open>
+<summary>The paradox of the observing system — and where Vedanta scores</summary>
+<div class="sub-body">
+<p>Science assumes the photographic plate collapses the wave function. But the plate is matter — it must have its own wave function. What collapses <em>its</em> wave? The eye? Also matter. The brain? Also matter. As long as the observer is part of the material world, the quantum wave can never logically collapse — an infinite regress. Objective science reaches a dead-end.</p>
+<p>Vedanta resolves it. The mind is not the observer; anything known — including the mind — is an object. Perception occurs in two steps: <strong>Vṛtti Vyāpti</strong> — the mind flows out and assumes the form of the object as a subtle wave-pattern (vṛtti), the exact counterpart of the probability wave; and <strong>Phala Vyāpti</strong> — the Ātman, pure self-aware Consciousness, illumines that vṛtti, and the wave "collapses" into the experienced gross object. Because Ātman is Spirit and not matter, the regress halts. The mind is the observed system; Ātman is the ultimate Observer.</p>
+<div class="voice v"><b>How Vedanta concludes the double-slit</b>
+The electron before detection is the <em>avyakta</em> — unmanifest potential; detection is the rise of <em>nāma-rūpa</em> in the light of Consciousness. Individually random yet collectively lawful is precisely māyā: <em>anirvachanīya</em> — inexplicable in its parts, ordered as a whole, resting on the changeless Brahman. And observer-dependence is no paradox but first principle: "You cannot see the seer of seeing" — Bṛhadāraṇyaka Up. 3.4.2.</div>
+</div>
+</details>
+
+</div>
+</details>
+
+<!-- ============ 4 ============ -->
+<details class="fold" id="s4">
+<summary><span class="fold-num">Part 4</span><span class="fold-title">The Limits of Objective Science</span><span class="fold-chev">▶</span></summary>
+<div class="fold-body">
+
+<p>These limits are acknowledged by scientists themselves; they mark where the method — not merely the current data — runs out.</p>
+
+<details class="sub" open>
+<summary>The subject–object wall</summary>
+<div class="sub-body">
+<p>Science studies only objects. But the conscious knower can never be placed on the dissecting table without ceasing to be the knower. Physics itself has shown that a vision of reality entirely independent of the observer is impossible [1], yet possesses no instrument to study the observer. The eye cannot see itself.</p>
+</div>
+</details>
+
+<details class="sub">
+<summary>The barrier of the gross-intellect</summary>
+<div class="sub-body">
+<p>The limitation is not in the mathematics but in the instrument of inquiry. The gross-intellect discovers numberless laws within the universe, but it cannot go beyond the terrestrial to the very cause of the universe. For that, the subtle-intellect is required — and physics, by design, does not cultivate it.</p>
+</div>
+</details>
+
+<details class="sub">
+<summary>Trapped by time, space, and causation</summary>
+<div class="sub-body">
+<p>To ask "<em>when</em> did the world begin?" places time before time was created. To ask "<em>where</em> did it originate?" places space before space. To ask "what <em>caused</em> the universe?" asks what caused causation. The three parameters with which science frames every question are themselves products of creation — so the question of the origin of creation dissolves its own premise. Those who pursue it empirically go round in circles.</p>
+</div>
+</details>
+
+<details class="sub">
+<summary>The epistemological dead-end</summary>
+<div class="sub-body">
+<p>Knowledge proceeds from the known to the unknown. But the singularity postulated before the Big Bang is itself completely unknown — it defies all laws of physics. Explaining one unknown by another unknown yields no knowledge. Objective physics thus remains permanently locked out of the ultimate truth of creation.</p>
+</div>
+</details>
+
+<details class="sub">
+<summary>Description is not experience; maps are not the territory</summary>
+<div class="sub-body">
+<p>Mathematics describes behaviour with astonishing precision but is silent on being — knowing the equations of water is not tasting water. And science's glory, self-correction, is also its confession: Newton yielded to Einstein; relativity and quantum theory contradict each other today [1]. It delivers ever-better maps, never a final truth. Nor can any physical theory yet explain why there is experience at all — the "hard problem" stands exactly where physics meets the knower.</p>
+</div>
+</details>
+
+</div>
+</details>
+
+<!-- ============ 5 ============ -->
+<details class="fold" id="s5">
+<summary><span class="fold-num">Part 5</span><span class="fold-title">Demystifying Singularity, t = 0, and the Multiverse</span><span class="fold-chev">▶</span></summary>
+<div class="fold-body">
+
+<details class="sub" open>
+<summary>The subtle and gross universes</summary>
+<div class="sub-body">
+<p>The wave–particle duality of physics maps onto the subtle–gross duality of Vedanta. The wave form belongs to the <strong>subtle universe</strong> — the realm of mind, individual and cosmic; the particle form belongs to the <strong>gross universe</strong> — the physical world. Like a JPEG file on a drive and the image on the screen: the subtle is the software of the universe, the gross its projection. Māyā-śakti converts subtle waves into gross objects; quantum laws govern the subtle, classical laws the gross. Vedanta integrates both.</p>
+</div>
+</details>
+
+<details class="sub">
+<summary>t = 0 — who was present "before" the beginning?</summary>
+<div class="sub-body">
+<p>Physics seeks t = 0 and finds its equations break there. Vedanta answers: trace any universe back and you arrive at the Observer within. Since Ātman is the single common Observer in every being, there is only one true t = 0 — the Self. "Before" the Big Bang, what existed was not a physical singularity but self-aware Existence: "In the beginning, all this was Existence alone, one only, without a second" — Chāndogya Up. 6.2.1. Matter, energy, space and time are born within That.</p>
+</div>
+</details>
+
+<details class="sub">
+<summary>The multiverse, demystified</summary>
+<div class="sub-body">
+<p>The Many-Worlds interpretation multiplies physical universes to house every unrealised possibility — a mathematically extravagant, unverifiable proposal [8]. Vedanta agrees there are many universes, but locates them correctly: every living being, collapsing the probability wave through its own mind, inhabits its own subjective universe. A hundred observers of the Sun hold a hundred distinct Sun-vṛttis; an observer a million light-years away sees a million-year-old Sun. Infinite observers, infinite subjective worlds — all appearing in the one Consciousness. Elegant, logical, grounded in the observer rather than in unobservable dimensions.</p>
+</div>
+</details>
+
+</div>
+</details>
+
+<!-- ============ 6 ============ -->
+<details class="fold" id="s6">
+<summary><span class="fold-num">Part 6</span><span class="fold-title">How the Self-Realised Masters Know</span><span class="fold-chev">▶</span></summary>
+<div class="fold-body">
+
+<p>The rishis did not theorise. They experienced the Truth directly — <em>aparokṣa anubhūti</em> — by transcending the very limits that bind science.</p>
+
+<details class="sub" open>
+<summary>A different instrument — the purified mind</summary>
+<div class="sub-body">
+<p>Where science refines external instruments, the seer refines the internal one. Desires (vāsanās) veil the Self; an agitated mind projects the illusory world. Through the disciplines of Karma Yoga (selfless action), Bhakti Yoga (devotion), and Jñāna Yoga (knowledge), together with <em>sādhana-chatuṣṭaya</em> — discrimination, dispassion, the six-fold discipline, and the longing for liberation — the mind becomes still and transparent, able to reflect Reality without distortion, as a calm lake reflects the moon.</p>
+</div>
+</details>
+
+<details class="sub">
+<summary>Beyond the mind — beyond time, space, causation</summary>
+<div class="sub-body">
+<p>In deep meditation (nididhyāsana) the thought-flow converges to a single point and finally ceases. What remains is not blankness but pure Awareness — Brahman. Having transcended the mind and intellect, the sage stands beyond time, space and causation — the very framework whose absence stops physics at t = 0. The questions science cannot ask correctly, the sage no longer needs to ask: the answer is his own being.</p>
+</div>
+</details>
+
+<details class="sub">
+<summary>Why their conclusion carries finality</summary>
+<div class="sub-body">
+<p>Scientific knowledge is mediated — senses → mind → inference — and hence forever revisable. The seer's knowledge is unmediated: knower, knowing and known collapse into one. What is known by being it cannot be revised by new data, for it is not data — it is the ground on which all data appears. And it is repeatable: the identical realisation is reported from the Vedic rishis to Śaṅkara, Sri Ramakrishna, Swami Vivekananda and Ramana Maharshi. Vedanta treats this cross-millennial repeatability as its experimental verification — the experiment of Self-inquiry, performed in the laboratory of one's own consciousness, yields the same result for every qualified experimenter.</p>
+</div>
+</details>
+
+</div>
+</details>
+
+<!-- ============ 7 ============ -->
+<details class="fold" id="s7" open>
+<summary><span class="fold-num">Part 7</span><span class="fold-title">Vedanta — The Complete Knowledge (Pūrṇa Vidyā)</span><span class="fold-chev">▶</span></summary>
+<div class="fold-body">
+
+<p>This is the heart of the study: <em>how</em> Vedanta, as a complete body of knowledge, carries the seeker beyond the objective scientific approach and actually delivers the answer — with scriptural authority precise enough to generate unshakeable conviction.</p>
+
+<details class="sub" open>
+<summary>The scriptures themselves classify the two knowledges</summary>
+<div class="sub-body">
+<p>Vedanta anticipated the distinction between objective and subjective science by three thousand years and codified it:</p>
+<div class="shastra">
+<div class="san">dve vidye veditavye… parā chaivāparā cha</div>
+<div class="tr">"Two kinds of knowledge are to be known — the higher (parā) and the lower (aparā)." The lower comprises all the sciences and even the ritual portions of the Vedas; the higher is "that by which the Imperishable is attained."</div>
+<span class="ref">Muṇḍaka Upaniṣad 1.1.4–5</span>
+</div>
+<p>Objective science, however advanced, is by definition <em>aparā vidyā</em> — knowledge of the changing. Vedanta does not compete with it; it completes it. Hence the audacious promise that defines completeness itself:</p>
+<div class="shastra">
+<div class="san">kasmin nu bhagavo vijñāte sarvam idaṁ vijñātaṁ bhavati</div>
+<div class="tr">"What is That, revered sir, knowing which all this becomes known?" — the question that opens the teaching. The answer: know the one substance, and every modification is known, as knowing clay is knowing all pots.</div>
+<span class="ref">Muṇḍaka Upaniṣad 1.1.3 · Chāndogya Upaniṣad 6.1.3–4</span>
+</div>
+<p>No objective science can make this claim: each studies a fragment. Only the knowledge of the substratum of all fragments can be called complete — <em>pūrṇa</em>.</p>
+</div>
+</details>
+
+<details class="sub" open>
+<summary>Śruti as a valid means of knowledge — not belief</summary>
+<div class="sub-body">
+<p>Here lies the decisive point. For colour, the eye is the pramāṇa — the means of knowledge; for sound, the ear; for the past, inference and testimony. For the Self — which is never an object — no instrument of objectification can work, as Parts 3 and 4 demonstrated. The Upaniṣad is therefore not a book of beliefs but the specialised pramāṇa for the one thing all other pramāṇas presuppose: the knower.</p>
+<p>It does not ask for faith in the unverifiable; it operates like a mirror held in words, turning the seeker's attention upon what is already self-evident — one's own existence and awareness. That is why its knowledge, once it arises, is immediate (<em>aparokṣa</em>), not inferential; and why the tradition insists it be received from a living teacher who has verified it:</p>
+<div class="shastra">
+<div class="san">tad-vijñānārthaṁ sa gurum evābhigacchet… śrotriyaṁ brahma-niṣṭham</div>
+<div class="tr">"To realise That, let the seeker approach a teacher — one learned in the scripture and established in Brahman."</div>
+<span class="ref">Muṇḍaka Upaniṣad 1.2.12 · cf. Bhagavad Gītā 4.34</span>
+</div>
+</div>
+</details>
+
+<details class="sub" open>
+<summary>The factual scriptural declarations of Reality</summary>
+<div class="sub-body">
+<p>The Upaniṣads do not speculate about Reality; they define it, negate what it is not, and assert its identity with the seeker — each statement locatable, chapter and verse:</p>
+<div class="shastra">
+<div class="san">satyaṁ jñānam anantaṁ brahma</div>
+<div class="tr">"Brahman is Existence, Knowledge, Infinity" — the definition.</div>
+<span class="ref">Taittirīya Upaniṣad 2.1.1</span>
+</div>
+<div class="shastra">
+<div class="san">sarvaṁ khalv idaṁ brahma</div>
+<div class="tr">"All this is verily Brahman" — the status of the universe.</div>
+<span class="ref">Chāndogya Upaniṣad 3.14.1</span>
+</div>
+<div class="shastra">
+<div class="san">tat tvam asi · ahaṁ brahmāsmi · prajñānaṁ brahma · ayam ātmā brahma</div>
+<div class="tr">"That thou art" · "I am Brahman" · "Consciousness is Brahman" · "This Self is Brahman" — the four Mahāvākyas, one from each Veda, asserting the identity of the individual and the Absolute.</div>
+<span class="ref">Chāndogya 6.8.7 · Bṛhadāraṇyaka 1.4.10 · Aitareya 3.3 · Māṇḍūkya 2</span>
+</div>
+<div class="shastra">
+<div class="san">nāsato vidyate bhāvo nābhāvo vidyate sataḥ</div>
+<div class="tr">"The unreal never is; the Real never ceases to be" — the razor by which the changing world is discerned from changeless Existence.</div>
+<span class="ref">Bhagavad Gītā 2.16</span>
+</div>
+</div>
+</details>
+
+<details class="sub" open>
+<summary>Where confidence and conviction come from</summary>
+<div class="sub-body">
+<p>Conviction in Vedanta is engineered, not exhorted. It rests on four pillars:</p>
+<ul>
+<li><strong>Verifiability in one's own experience.</strong> The teaching's laboratory is the seeker's daily life: the analysis of waking, dream and deep sleep (Māṇḍūkya Up.) can be checked tonight. You existed in deep sleep with no world and no ego, and awoke reporting "I slept happily" — direct evidence that your Existence-Awareness is independent of body, mind and world.</li>
+<li><strong>The testimony of those who crossed.</strong> The seers speak in the first person, with the certainty of accomplished fact: <em>"vedāham etaṁ puruṣaṁ mahāntam"</em> — "I <em>have known</em> this supreme Person, luminous like the sun, beyond darkness; knowing Him alone one crosses death — there is no other path" (Śvetāśvatara Up. 3.8). Not "I believe"; "I have known."</li>
+<li><strong>A guaranteed result, stated as law.</strong> <em>"brahmavid brahmaiva bhavati"</em> — "the knower of Brahman becomes Brahman" (Muṇḍaka Up. 3.2.9); <em>"śraddhāvān labhate jñānam… jñānaṁ labdhvā parāṁ śāntim acireṇādhigacchati"</em> — "the one of faith and self-mastery attains knowledge, and having attained it, soon reaches supreme peace" (Gītā 4.39). The scripture stakes its authority on a reproducible outcome.</li>
+<li><strong>Internal completeness.</strong> Every objection the intellect can raise — What of the world's reality? Of suffering? Of the origin? Of other minds? — is met within the system (māyā, the three orders of reality, vivarta, the one Ātman), as Parts 2–5 showed. A knowledge that leaves no question standing, and includes the questioner, breeds a conviction that objective science, forever provisional, structurally cannot.</li>
+</ul>
+<div class="bridge-box">
+<strong>The pivot from objective to subjective:</strong> science gives the seeker the confidence that the objective road has been travelled to its end — matter dissolved, time and space relativised, the observer inescapable. Vedanta then supplies the map for the only road remaining: inward. With śruti as the pramāṇa, the guru as the guide, and one's own three states as the evidence, the pursuit of Reality becomes not a leap of faith but the most rigorous experiment of all — performed by the subject, upon the subject, yielding the subject.
+</div>
+</div>
+</details>
+
+</div>
+</details>
+
+<!-- ============ 8 ============ -->
+<details class="fold" id="s8">
+<summary><span class="fold-num">Part 8</span><span class="fold-title">What Exactly Is Reality?</span><span class="fold-chev">▶</span></summary>
+<div class="fold-body">
+
+<details class="sub" open>
+<summary>The definition</summary>
+<div class="sub-body">
+<p>Reality (Brahman) is that which exists in all three periods of time without change, needs nothing else to be known, and can never be negated. Its nature is <strong>Sat-Chit-Ānanda</strong> — pure Existence, pure Consciousness, pure Fullness. It is not a thing among things; it is the Being of every thing and the Awareness in every knowing.</p>
+</div>
+</details>
+
+<details class="sub" open>
+<summary>The three orders of reality</summary>
+<div class="sub-body">
+<ul>
+<li><strong>Pāramārthika</strong> — the Absolute: Brahman alone; never sublated.</li>
+<li><strong>Vyāvahārika</strong> — the empirical: the universe physics studies; real for transaction, but dependent and changing — hence <em>mithyā</em>.</li>
+<li><strong>Prātibhāsika</strong> — the apparent: dreams, mirages, the snake in the rope; cancelled on inspection.</li>
+</ul>
+<p>Science works entirely within the second order — which is why its findings are true, useful, and yet never final. Vedanta does not contradict physics; it locates it.</p>
+</div>
+</details>
+
+<details class="sub">
+<summary>The two illusions of māyā</summary>
+<div class="sub-body">
+<p>Māyā means "that which is not" — the world is neither absolutely real nor simply unreal. It operates through two illusions. The <strong>intrinsic illusion</strong> is like the ghost seen on a post in the dark: ghost and post never coexist; light removes the ghost. The <strong>extrinsic illusion</strong> is like a reflection in a mirror: face and mirror coexist. The world is an extrinsic illusion — the properties of the infinite Brahman reflected in finite forms. Science studies the mirror and the reflection with magnificent precision; it never turns to the face. Spiritual practice removes the extrinsic illusion — one sees Divinity everywhere (savikalpa samādhi); deep meditation removes the intrinsic illusion — individuality merges in the Absolute (nirvikalpa samādhi).</p>
+</div>
+</details>
+
+<blockquote>
+"This life of yours which you are living is not merely a piece of this entire existence, but in a certain sense the whole… Tat tvam asi — this is you." — Erwin Schrödinger [5]
+</blockquote>
+
+</div>
+</details>
+
+<!-- ============ 9 ============ -->
+<details class="fold" id="s9">
+<summary><span class="fold-num">Part 9</span><span class="fold-title">Pointers &amp; Methods for the Seeker</span><span class="fold-chev">▶</span></summary>
+<div class="fold-body">
+
+<details class="sub" open>
+<summary>Classical analogies for contemplation</summary>
+<div class="sub-body">
+<ul>
+<li><strong>Clay and pots</strong> — every pot is only clay shaped and named; the universe is Brahman shaped and named (Chāndogya 6.1.4).</li>
+<li><strong>Rope and snake</strong> — ignorance of the rope creates the snake; ignorance of the Self creates the world. Knowledge, not action, removes it.</li>
+<li><strong>Ocean and waves</strong> — waves rise, play and subside; nothing exists but water.</li>
+<li><strong>Dream</strong> — a whole universe with its own space and time, projected in consciousness and dissolved on waking.</li>
+<li><strong>Cinema screen</strong> — fires and floods play upon the screen; the screen is never burnt or wet. You are the screen, not the film.</li>
+<li><strong>Gold and ornaments</strong> — bangle, ring, chain differ in name and form, but weigh only gold.</li>
+</ul>
+</div>
+</details>
+
+<details class="sub" open>
+<summary>The threefold Vedantic method</summary>
+<div class="sub-body">
+<ul>
+<li><strong>Śravaṇa</strong> — systematic hearing of the Upaniṣads from a qualified teacher.</li>
+<li><strong>Manana</strong> — reflection until every doubt of the intellect is resolved (this study is itself manana).</li>
+<li><strong>Nididhyāsana</strong> — sustained meditation until knowledge becomes direct experience.</li>
+</ul>
+</div>
+</details>
+
+<details class="sub">
+<summary>Practical pointers for daily inquiry</summary>
+<div class="sub-body">
+<ul>
+<li><strong>Neti neti</strong> — negate every object: body, breath, mind, thoughts, even the "meditator." The un-negatable Awareness that remains is It.</li>
+<li><strong>Witness-shifting</strong> — you witness the body, so you are not the body; you witness thoughts, so you are not thought.</li>
+<li><strong>Deep-sleep analysis</strong> — the world and ego vanish nightly, yet you remain; Existence-Awareness is independent of the world.</li>
+<li><strong>Om meditation</strong> — trace A-U-M through waking, dream and sleep into the silence after — Turīya (Māṇḍūkya Up.).</li>
+<li><strong>Exhaust the vāsanās</strong> — selfless action, universal devotion, and disciplined study thin out desire; a quiet mind is the telescope of the subtle-intellect.</li>
+<li><strong>Hold both truths</strong> — use physics to loosen naive realism (matter is not solid; space-time is not absolute), then use Vedanta to answer what physics cannot: the knower of it all.</li>
+</ul>
+</div>
+</details>
+
+</div>
+</details>
+
+<hr class="post-divider">
+
+<!-- ============ CONCLUSION ============ -->
+<h2 id="s10">Conclusion — The Objective Road Ends Where the Subjective Road Begins</h2>
+
+<p>Modern physics, pursued honestly, has dismantled the common-sense world: matter dissolves into fields, fields into events, space and time into approximations, and objectivity into relation. Its own crown-jewel experiment — the double-slit, verified from single electrons to 25,000-amu molecules — shows possibility becoming actuality only at observation, and its own logic shows that no material system can be the final observer. It has arrived, from the outside, at the very doorstep the Upaniṣads describe from the inside; but there the method must halt, for its tools are objects and Reality is the Subject.</p>
+
+<p>Vedanta walks through that door — not on faith, but as a complete knowledge with its own valid means: the śruti as pramāṇa, the teacher as guide, one's own three states of consciousness as the evidence, and the recorded first-person testimony of realised masters across millennia as the reproduced result. Its conclusion: Reality is <strong>Brahman — Sat-Chit-Ānanda</strong>, the changeless Existence appearing as the universe, the Consciousness in which every observation occurs, and the Fullness every being seeks. The universe is Its expression; the seeker is Its very Self.</p>
+
+<blockquote>
+"The scientist studies the known.<br>
+The philosopher studies the knower.<br>
+The sage discovers they are not separate."
+</blockquote>
+
+<p class="hero-quote">Tat Tvam Asi — That thou art. Truth is one; the approaches are many.</p>
+
+<hr class="post-divider">
+
+<!-- ============ REFERENCES ============ -->
+<h2 id="s11">Works Cited &amp; Scriptural References</h2>
+
+<ol class="refs">
+<li>Carlo Rovelli, <em>Reality Is Not What It Seems: The Journey to Quantum Gravity</em> (Allen Lane) — quantum fields, relational QM, emergent time and space, limits of intuition.</li>
+<li>Swami Jitatmananda, <em>Modern Physics and Vedanta</em>, Bharatiya Vidya Bhavan — essays from <em>Prabuddha Bharata</em> (Ramakrishna Math &amp; Mission). <a href="https://www.bhavans.info/bookstore/book-details.php?book_id=253">bhavans.info</a></li>
+<li>Bidyut K. Sarkar, "Modern Physics and Ancient Vedanta," Sri Ramakrishna Math. <a href="https://sriramakrishna.org/wp-content/uploads/2022/10/Modern-Physics-and-Ancient-Vedanta-by-Bidyut-K-Sarkar.pdf">sriramakrishna.org</a></li>
+<li>John A. Wheeler, letter to Swami Jitatmananda (on Bohr and the Upaniṣads), reproduced in the book's front matter.</li>
+<li>Erwin Schrödinger, <em>What Is Life?</em> and <em>My View of the World</em>; see also "What Erwin Schrödinger Said About the Upanishads," <a href="https://science.thewire.in/society/history/erwin-schrodinger-quantum-mechanics-philosophy-of-physics-upanishads/">The Wire Science</a> and <a href="https://en.wikiquote.org/wiki/Erwin_Schr%C3%B6dinger">Wikiquote</a>.</li>
+<li>Carlo Rovelli, "Relational Quantum Mechanics," <em>Int. J. Theor. Phys.</em> 35, 1637 (1996). <a href="http://arxiv.org/abs/quant-ph/9609002">arXiv:quant-ph/9609002</a></li>
+<li>Comparative analyses of Ṛg Veda 10.129 (Nāsadīya Sūkta) and standard cosmology: <a href="https://mayurpathak.com/the-nasadiya-sukta-and-the-big-bang-what-vedas-teach-about-creation/">mayurpathak.com</a>; A. Dutta, "From Brahmaṇḍa to Big Bang," <a href="https://ashimdutta.in/2025/07/09/from-brahma%E1%B9%87%E1%B8%8Da-to-big-bang-bridging-indian-cosmology-and-modern-physics/">ashimdutta.in</a></li>
+<li>M. P. Dąbrowski, "Singularities and Cyclic Universes." <a href="https://arxiv.org/pdf/1708.03929">arXiv:1708.03929</a></li>
+<li>A. Dutta, "Quantum Physics and Vedanta: Observers, Oneness, and Reality." <a href="https://ashimdutta.in/2025/06/03/quantum-physics-and-vedanta-observers-oneness-and-reality/">ashimdutta.in</a></li>
+<li>A. Tonomura et al., "Demonstration of single-electron buildup of an interference pattern," <em>Am. J. Phys.</em> 57, 117–120 (1989); C. Jönsson, <em>Z. Phys.</em> 161, 454 (1961); P. G. Merli, G. F. Missiroli &amp; G. Pozzi, <em>Am. J. Phys.</em> 44, 306 (1976); history and 2002 poll: <a href="https://physicsworld.com/a/the-double-slit-experiment/">Physics World</a>.</li>
+<li>R. Bach, D. Pope, S.-H. Liou &amp; H. Batelaan, "Controlled double-slit electron diffraction," <em>New J. Phys.</em> 15, 033018 (2013); milestone summary: <a href="https://en.wikipedia.org/wiki/Double-slit_experiment">Wikipedia</a>.</li>
+<li>M. Arndt et al., <em>Nature</em> 401, 680 (1999); T. Juffmann et al., <em>Nature Nanotechnology</em> (2012) <a href="https://www.nature.com/articles/nnano.2012.34">nature.com</a>; Y. Fein et al., "Quantum superposition of molecules beyond 25 kDa," <em>Nature Physics</em> 15, 1242 (2019).</li>
+<li>V. Jacques et al., "Experimental realization of Wheeler's delayed-choice gedanken experiment," <em>Science</em> 315, 966 (2007).</li>
+<li>A. Parthasarathy, <em>The Fall of the Human Intellect</em>, Vedanta Life Institute — gross/subtle intellect, vāsanās, technique of living.</li>
+<li>Primary scriptural references (standard numbering): Muṇḍaka Up. 1.1.3–5, 1.1.7, 1.2.12, 3.1.6, 3.2.9 · Chāndogya Up. 3.14.1, 6.1.3–4, 6.2.1, 6.8.7 · Māṇḍūkya Up. 1–12 · Kena Up. 1.3 · Kaṭha Up. 2.2.15 · Īśā Up. 6 · Taittirīya Up. 2.1 · Bṛhadāraṇyaka Up. 1.4.10, 2.4.5, 3.4.2 · Aitareya Up. 3.3 · Śvetāśvatara Up. 3.8 · Ṛg Veda 10.129 · Bhagavad Gītā 2.16, 4.34, 4.39.</li>
+</ol>
+
+</div><!-- /post-body -->
+
+<div class="post-tags">
+  <span class="tag">Vedanta</span>
+  <span class="tag">Quantum Physics</span>
+  <span class="tag">Double-Slit Experiment</span>
+  <span class="tag">Consciousness</span>
+  <span class="tag">Advaita</span>
+  <span class="tag">Upanishads</span>
+  <span class="tag">Science &amp; Spirituality</span>
+</div>
+
+</article>
+</main><!-- ── Footer ───────────────────────────────────────── -->
+<footer class="footer" id="contact" aria-label="Site footer">
+  <div class="container">
+
+    <!-- Contact Form -->
+    <div class="footer-form-section fade-up">
+      <h3>Get in Touch</h3>
+      <p>
+        Interested in classes, speaking engagements,
+        or just want to connect? Would love to hear from you.
+      </p>
+
+      <form
+        class="contact-form"
+        id="footerContactForm"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+        method="POST"
+        target="hidden_iframe_footer"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="footerName">Name</label>
+          <input type="text" id="footerName" name="entry.1359782157" class="form-input" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMobile">Mobile</label>
+          <input type="tel" id="footerMobile" name="entry.868180908" class="form-input" placeholder="+91 00000 00000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerEmail">Email</label>
+          <input type="email" id="footerEmail" name="entry.1850310232" class="form-input" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMessage">Message</label>
+          <textarea id="footerMessage" name="entry.1412291420" class="form-input" placeholder="Write your message" rows="2" style="resize:vertical;padding-top:12px;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="sr-only" for="footerSubmit">Submit</label>
+          <button type="submit" id="footerSubmit" class="btn btn-accent" style="height:44px;border-radius:8px;white-space:nowrap;">Send Message</button>
+        </div>
+      </form>
+
+      <iframe name="hidden_iframe_footer" style="display:none;"></iframe>
+
+      <div id="footerSuccessMessage" style="display:none;margin-top:16px;">
+        <div style="background:#ecfdf3;color:#027a48;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;">
+          &#10003; Thank you! Your message has been submitted successfully.
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Grid -->
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" aria-label="Vedanta Study">
+          <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+        </a>
+        <p>
+          Bringing the timeless wisdom of Vedanta to modern life. Explore ancient philosophy
+          through writings, lectures, and interactive online classes.
+        </p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="mailto:info.vedanta.study@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../blog.html">Blogs</a></li>
+          <li><a href="../research.html">Research</a></li>
+          <li><a href="../activity.html">Activity</a></li>
+          <li><a href="../about.html">About Sekharendu</a></li>
+          <li><a href="../index.html#classes" onclick="openModal(); return false;">Online Classes</a></li>
+          <li><a href="#" onclick="openLoginModal(); return false;">Login</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
+          <li><a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer">Instagram Reels</a></li>
+          <li><a href="https://vedantaworld.org" target="_blank" rel="noopener noreferrer">Vedanta World</a></li>
+          <li><a href="mailto:info.vedanta.study@gmail.com">info.vedanta.study@gmail.com</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div style="display:flex;gap:20px;">
+        <a href="../privacy.html">Privacy Policy</a>
+          <a href="../cookies.html">Cookie Policy</a>
+        <a href="../terms.html">Terms of Use</a><a href="../sitemap.html">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Modal: Online Class Enquiry ──────────────── -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div class="modal-badge">Online Classes</div>
+    <h3 id="modalTitle">Know More About Classes</h3>
+    <p>Fill in your details and we&rsquo;ll reach out with class schedule, fees, and more.</p>
+
+    <form
+      class="modal-form"
+      id="enquiryForm"
+      action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+      method="POST"
+      target="hidden_iframe"
+    >
+      <input type="text" name="entry.1359782157" placeholder="Your Full Name *" required autocomplete="name">
+      <input type="email" name="entry.1850310232" placeholder="Email Address *" required autocomplete="email">
+      <input type="tel" name="entry.868180908" placeholder="Phone Number *" required autocomplete="tel">
+      <select name="entry.318502905" required aria-label="How did you come to know about us?">
+        <option value="" disabled selected>How did you come to know about us?</option>
+        <option value="Google Ads / Search">Google Ads / Search</option>
+        <option value="Social Media">Social Media</option>
+        <option value="Word-of-mouth">Word-of-mouth</option>
+      </select>
+      <button type="submit" class="btn btn-accent">Submit Enquiry</button>
+    </form>
+
+    <iframe name="hidden_iframe" style="display:none;"></iframe>
+
+    <div class="modal-success" id="successMessage" style="display:none;">
+      <div class="modal-success-icon">&#10003;</div>
+      <h4>Thank you!</h4>
+      <p>We&rsquo;ve received your enquiry and will get back to you within 24 hours.</p>
+    </div>
+  </div>
+</div>
+<script src="../common/js/cookieconsent.umd.js"></script>
+<script src="../common/js/cookieconsent-init.js"></script>
+<script src="../common/js/main.js"></script>
+
+<script src="../common/js/formguard.js" defer></script>
+</body>
+</html>

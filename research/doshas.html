@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The doṣas of Āyurveda — what they mean, their scriptural sources, the qualities and subtypes of vāta, pitta and kapha, how to recognise your prakṛti, and herb and lifestyle guidance for all seven constitutional types, with verses in Sanskrit, transliteration and commentary.">
+  <meta name="keywords" content="dosha, vata, pitta, kapha, prakriti, tridosha, Ayurveda, Charaka, Sushruta, Ashtanga Hridaya, Cakrapanidatta, Dalhana, Arunadatta, Vedanta Study">
+  <meta property="og:title" content="The Doṣas — Meaning, Sources, Constitution and Regimen">
+  <meta property="og:description" content="A scripture-grounded study of vāta, pitta and kapha: definitions, qualities, subtypes, the seven constitutional types, and herb and lifestyle tables for each.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://vedanta.study/research/doshas.html">
+  <meta property="og:image" content="/common/images/og_image2.jpg">
+
+  <title>The Do&#7779;as &mdash; Meaning, Sources, Constitution and Regimen | Vedanta Study</title>
+
+  <link rel="stylesheet" href="../common/css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ============================================================
+   Do&#7779;a study page &mdash; scoped styles (prefix cs-)
+   Inherits palette, fonts and layout tokens from styles.css
+============================================================ */
+:root{
+  --cs-sanskrit:#8F4A10;
+  --cs-translit:#6B6560;
+  --cs-word:#B5621D;
+  --cs-concept:#7A6A55;
+  --cs-msg-bg:#FDF0E3;
+  --cs-leaf:#FBF7F0;
+  --cs-vata:#6E7B8B;
+  --cs-pitta:#C2622A;
+  --cs-kapha:#5F7A5A;
+}
+
+.cs-hero-dev{font-family:var(--font-heading);font-size:clamp(1.5rem,4vw,2.2rem);color:var(--accent);letter-spacing:.04em;margin-bottom:8px;line-height:1.4;}
+.cs-hero-source{font-size:.86rem !important;color:var(--text-light) !important;margin-top:14px;border-left:2px solid var(--border);padding-left:12px;}
+.cs-stats{display:flex;flex-wrap:wrap;gap:32px;margin-top:28px;}
+.cs-stats .num{font-family:var(--font-heading);font-size:1.7rem;color:var(--accent-dark);line-height:1.1;}
+.cs-stats .lbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--text-light);margin-top:4px;}
+
+.cs-toolbar{position:sticky;top:0;z-index:40;background:rgba(250,248,245,.94);backdrop-filter:blur(8px);border-top:1px solid var(--border-light);border-bottom:1px solid var(--border);padding:14px 0;margin-bottom:36px;}
+.cs-toolbar-inner{display:flex;flex-direction:column;gap:12px;}
+.cs-search-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.cs-search{flex:1;min-width:240px;display:flex;align-items:center;gap:10px;background:var(--white);border:1.5px solid var(--border);border-radius:100px;padding:9px 18px;transition:border-color var(--transition);}
+.cs-search:focus-within{border-color:var(--accent);}
+.cs-search i{color:var(--text-light);font-size:.9rem;}
+.cs-search input{border:none;background:none;flex:1;font-size:.92rem;color:var(--text);}
+.cs-filter-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.cs-filter-lbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--text-light);font-weight:600;}
+.cs-filter-row select{background:var(--white);border:1.5px solid var(--border);border-radius:100px;padding:7px 14px;font-size:.85rem;color:var(--text);cursor:pointer;max-width:100%;}
+#activeFilter{display:none;align-items:center;gap:8px;background:var(--accent-light);color:var(--accent-dark);border:1px solid var(--accent);border-radius:100px;padding:5px 8px 5px 14px;font-size:.8rem;font-weight:600;}
+#activeFilter button{color:var(--accent-dark);font-size:.85rem;line-height:1;padding:2px 6px;}
+#resultCount{font-size:.8rem;color:var(--text-light);margin-left:auto;}
+
+.cs-block{padding:8px 0 44px;}
+.cs-block .section-title{margin-bottom:18px;}
+.cs-lede{color:var(--text-muted);max-width:790px;margin-bottom:22px;}
+
+.cs-prose{max-width:820px;}
+.cs-prose p{margin-bottom:14px;color:var(--text-muted);}
+.cs-prose p b{color:var(--text);}
+.cs-prose h4{margin:22px 0 8px;color:var(--text);}
+.cs-prose ul{margin:0 0 16px 0;}
+.cs-prose ul li{position:relative;padding-left:20px;margin-bottom:8px;color:var(--text-muted);line-height:1.6;}
+.cs-prose ul li::before{content:'';position:absolute;left:4px;top:.65em;width:5px;height:5px;border-radius:50%;background:var(--accent);}
+
+details.cs-fold{background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius-lg);margin-bottom:14px;overflow:hidden;}
+details.cs-fold>summary{list-style:none;cursor:pointer;padding:16px 22px;font-family:var(--font-heading);font-size:1.08rem;color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:12px;}
+details.cs-fold>summary::-webkit-details-marker{display:none;}
+details.cs-fold>summary::after{content:'\2039';transform:rotate(-90deg);color:var(--accent);font-size:1.5rem;line-height:1;transition:transform var(--transition);}
+details.cs-fold[open]>summary::after{transform:rotate(90deg);}
+.cs-fold-body{padding:0 22px 20px;}
+
+/* Data tables */
+.cs-tw{overflow-x:auto;margin-bottom:18px;-webkit-overflow-scrolling:touch;}
+table.cs-dt{width:100%;border-collapse:collapse;font-size:.87rem;min-width:560px;}
+table.cs-dt caption{caption-side:top;text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--accent);padding-bottom:9px;}
+table.cs-dt th{text-align:left;font-size:.7rem;text-transform:uppercase;letter-spacing:.09em;color:var(--text-light);font-weight:700;padding:9px 11px;border-bottom:1px solid var(--border);vertical-align:bottom;}
+table.cs-dt td{padding:10px 11px;border-bottom:1px solid var(--border-light);color:var(--text-muted);vertical-align:top;line-height:1.55;}
+table.cs-dt tbody tr:nth-child(odd){background:var(--bg-surface);}
+table.cs-dt td:first-child,table.cs-dt th:first-child{color:var(--text);font-weight:600;}
+.cs-tv{color:var(--cs-vata) !important;}
+.cs-tp{color:var(--cs-pitta) !important;}
+.cs-tk{color:var(--cs-kapha) !important;}
+.cs-san{font-style:italic;color:var(--cs-word);}
+.cs-tnote{font-size:.8rem;color:var(--text-light);font-style:italic;margin:-8px 0 20px;max-width:800px;line-height:1.6;}
+
+/* Doṣa panels */
+.cs-dosha{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px 26px;margin-bottom:22px;}
+.cs-dosha-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px;}
+.cs-dosha-head h3{margin:0;}
+.cs-dosha-dev{font-family:var(--font-heading);font-size:1.15rem;color:var(--accent);}
+.cs-dosha-el{font-size:.74rem;text-transform:uppercase;letter-spacing:.11em;color:var(--text-light);font-weight:600;}
+.cs-dosha-line{height:3px;border-radius:2px;margin:12px 0 18px;}
+
+/* Callouts */
+.cs-callout{background:var(--cs-msg-bg);border-left:3px solid var(--accent);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:14px 18px;margin:0 0 20px;max-width:820px;}
+.cs-callout .lbl{display:block;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:6px;}
+.cs-callout p{font-size:.93rem;color:var(--text);line-height:1.65;margin:0;}
+.cs-warn{background:#FBF2F0;border-left-color:#B4472F;}
+.cs-warn .lbl{color:#8E3421;}
+
+/* Verse card */
+.cs-verse{border:1px solid var(--border-light);border-radius:var(--radius);padding:20px 22px;margin-bottom:16px;background:var(--cs-leaf);scroll-margin-top:120px;}
+.cs-verse.hidden{display:none;}
+.cs-verse-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
+.cs-num{font-size:.72rem;font-weight:700;letter-spacing:.06em;color:var(--white);background:var(--accent);padding:3px 11px;border-radius:100px;}
+.cs-src{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-light);border:1px solid var(--border);border-radius:100px;padding:2px 10px;}
+.cs-dev{font-family:var(--font-heading);font-size:1.2rem;line-height:1.85;color:var(--cs-sanskrit);white-space:pre-line;margin-bottom:8px;}
+.cs-iast{font-size:.9rem;font-style:italic;color:var(--cs-translit);white-space:pre-line;line-height:1.7;margin-bottom:12px;}
+.cs-trans{font-size:1rem;color:var(--text);line-height:1.7;margin-bottom:14px;}
+.cs-msg{background:var(--cs-msg-bg);border-left:3px solid var(--accent);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:12px 16px;margin-bottom:14px;}
+.cs-msg-lbl{display:block;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:5px;}
+.cs-msg p{font-size:.95rem;color:var(--text);line-height:1.6;}
+.cs-note{font-size:.78rem;color:var(--text-light);font-style:italic;margin-bottom:12px;padding-left:12px;border-left:2px solid var(--border);}
+.cs-comm{font-size:.88rem;color:var(--text-muted);line-height:1.7;background:var(--bg-surface);border:1px solid var(--border-light);border-radius:var(--radius-sm);padding:12px 15px;margin-top:10px;}
+.cs-comm b{display:block;font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:5px;}
+
+details.cs-sub{border-top:1px solid var(--border-light);}
+details.cs-sub>summary{list-style:none;cursor:pointer;padding:10px 0;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);display:flex;align-items:center;gap:8px;}
+details.cs-sub>summary::-webkit-details-marker{display:none;}
+details.cs-sub>summary::before{content:'+';color:var(--accent);font-weight:400;font-size:1rem;width:12px;}
+details.cs-sub[open]>summary::before{content:'\2013';}
+details.cs-sub>summary:hover{color:var(--accent-dark);}
+.cs-sub-body{padding:2px 0 16px 20px;}
+dl.cs-words{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:.88rem;}
+dl.cs-words dt{color:var(--cs-word);font-weight:600;font-style:italic;}
+dl.cs-words dd{color:var(--text-muted);}
+.cs-expl{font-size:.94rem;color:var(--text-muted);line-height:1.75;}
+.cs-expl b{color:var(--text);}
+.cs-tag-wrap{display:flex;flex-wrap:wrap;gap:7px;}
+button.cs-tag{background:var(--white);color:var(--cs-concept);border:1px solid var(--border);padding:4px 12px;border-radius:100px;font-size:.76rem;font-weight:500;transition:var(--transition);}
+button.cs-tag:hover{border-color:var(--accent);color:var(--accent-dark);background:var(--accent-light);}
+.cs-theme-head{font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;font-weight:700;color:var(--accent);margin:30px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--border-light);}
+mark{background:#FCE3B8;color:var(--text);padding:0 2px;border-radius:2px;}
+
+.cs-keypoints{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;}
+.cs-kp{background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius);padding:18px 20px;}
+.cs-kp b{display:block;font-family:var(--font-heading);font-size:1.02rem;color:var(--text);margin-bottom:6px;font-weight:500;}
+.cs-kp span{font-size:.88rem;color:var(--text-muted);line-height:1.6;}
+.cs-ref{display:inline-block;font-size:.72rem;color:var(--accent);font-weight:600;margin-left:5px;}
+
+#idxSearch{width:100%;max-width:420px;background:var(--white);border:1.5px solid var(--border);border-radius:100px;padding:9px 18px;font-size:.9rem;margin-bottom:24px;}
+#idxSearch:focus{border-color:var(--accent);}
+#idxContainer{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;}
+.cs-idx-entry{background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius);padding:16px 18px;}
+.cs-idx-entry h4{font-size:.98rem;color:var(--accent-dark);margin-bottom:6px;}
+.cs-idx-def{font-size:.85rem;color:var(--text-muted);line-height:1.6;margin-bottom:9px;}
+.cs-idx-refs{display:flex;flex-wrap:wrap;gap:6px;}
+.cs-idx-ref{font-size:.74rem;color:var(--text-muted);background:var(--bg-surface);border:1px solid var(--border-light);border-radius:100px;padding:2px 9px;transition:var(--transition);}
+.cs-idx-ref:hover{background:var(--accent);color:var(--white);border-color:var(--accent);}
+
+.cs-top{position:fixed;right:24px;bottom:24px;z-index:50;width:42px;height:42px;border-radius:50%;background:var(--text);color:var(--white);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);transition:var(--transition);}
+.cs-top:hover{background:var(--accent);}
+
+@media (max-width:768px){
+  .cs-stats{gap:22px;}
+  .cs-verse,.cs-dosha{padding:16px 14px;}
+  .cs-dev{font-size:1.08rem;}
+  dl.cs-words{grid-template-columns:1fr;gap:2px;}
+  dl.cs-words dd{margin-bottom:8px;}
+  #resultCount{margin-left:0;}
+  .cs-top{right:14px;bottom:14px;}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important;}}
+</style>
+  <link rel="stylesheet" href="../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+<body>
+
+<header class="header" id="header">
+  <div class="container">
+    <a href="../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="../research.html" class="nav-link active" data-nav="research">Research</a>
+      <a href="../activity.html" class="nav-link" data-nav="activity">Activity</a>
+      <a href="../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="header-spacer" aria-hidden="true"></div>
+
+<div class="page-subnav">
+  <div class="container page-subnav-inner">
+    <span class="page-subnav-crumb"><a href="../research.html">Research</a> / <span>The Do&#7779;as</span></span>
+    <div class="page-subnav-links">
+      <a href="#introduction">Introduction</a>
+      <a href="#three">The Three</a>
+      <a href="#recognise">Recognise</a>
+      <a href="#types">Seven Types</a>
+      <a href="#verses">Verses</a>
+      <a href="#herbs">Herbs</a>
+      <a href="#lifestyle">Lifestyle</a>
+      <a href="#concept-index">Index</a>
+    </div>
+  </div>
+</div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero-inner">
+      <span class="section-label">Research &middot; &#256;yurveda</span>
+      <div class="cs-hero-dev">&#2357;&#2366;&#2340;&#2346;&#2367;&#2340;&#2381;&#2340;&#2325;&#2347;&#2366;&#2307;</div>
+      <h1>The Do&#7779;as</h1>
+      <p>What a do&#7779;a actually means, where the doctrine comes from, how v&#257;ta, pitta and kapha are described in the classical texts, how to recognise your own constitution and its combinations, and what the tradition recommends by way of herbs and regimen for each of the seven types.</p>
+      <p class="cs-hero-source">Sources: Charaka Sa&#7745;hit&#257; with Cakrap&#257;&#7751;idatta&rsquo;s <em>&#256;yurveda-d&#299;pik&#257;</em> &middot; Su&#347;ruta Sa&#7745;hit&#257; with &#7692;alha&#7751;a&rsquo;s <em>Nibandhasa&#7749;graha</em> &middot; A&#7779;&#7789;&#257;&#7749;ga H&#7771;daya with Aru&#7751;adatta&rsquo;s <em>Sarv&#257;&#7749;gasundar&#257;</em> &middot; Bhagavad G&#299;t&#257; and Taittir&#299;ya Upani&#7779;ad with &#346;a&#7749;kara&rsquo;s <em>bh&#257;&#7779;ya</em></p>
+      <div class="cs-stats">
+        <div><div class="num">3+2</div><div class="lbl">Do&#7779;as counted</div></div>
+        <div><div class="num">7</div><div class="lbl">Constitutional types</div></div>
+        <div><div class="num">24</div><div class="lbl">Verses studied</div></div>
+        <div><div class="num">125</div><div class="lbl">Concepts tagged</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cs-toolbar">
+  <div class="container cs-toolbar-inner">
+    <div class="cs-search-row">
+      <div class="cs-search">
+        <i class="fas fa-search" aria-hidden="true"></i>
+        <input id="searchBox" type="search" placeholder="Search the verses &mdash; e.g. prakriti, guna, kriyakala, sattvavajaya" aria-label="Search verses">
+      </div>
+      <button class="btn btn-outline" id="expandAll">Expand all</button>
+      <button class="btn btn-outline" id="collapseAll">Collapse all</button>
+    </div>
+    <div class="cs-filter-row">
+      <span class="cs-filter-lbl">Filter by concept</span>
+      <select id="tagFilter" aria-label="Filter by concept"><option value="">All concepts&hellip;</option></select>
+      <span id="activeFilter"><span id="activeFilterName"></span><button id="clearFilter" aria-label="Clear concept filter">&#10005;</button></span>
+      <span id="resultCount" aria-live="polite"></span>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="container">
+
+    <!-- ══ INTRODUCTION ══ -->
+    <section class="cs-block" id="introduction">
+      <span class="section-label">Orientation</span>
+      <h2 class="section-title">What a Do&#7779;a Means</h2>
+
+      <div class="cs-prose">
+        <p>The word <b><i>do&#7779;a</i></b> comes from the root &radic;<i>du&#7779;</i>, <b>to spoil, to vitiate</b>. Taken at face value this is puzzling, because the three things it names &mdash; v&#257;ta, pitta and kapha &mdash; are not impurities but the body&rsquo;s own operating principles, without which there would be no body at all. The resolution is given by &#7692;alha&#7751;a: <b>they are named from the physician&rsquo;s standpoint.</b> A physician meets them chiefly when they have gone out of measure, and it is that liability &mdash; not their nature &mdash; that supplies the name. In their proper proportion the same three are correctly called <i>dh&#257;tu</i>, from &radic;<i>dh&#7771;</i>, that which <i>holds</i> the body together.</p>
+
+        <p>This is why the most important single statement about the do&#7779;as is Su&#347;ruta&rsquo;s: <b>deranged they destroy the body, undisturbed they sustain it</b>. There is no state of health in which the do&#7779;as are absent, and no therapy that aims at removing them. Everything Āyurveda does is an adjustment of <i>proportion</i>.</p>
+
+        <p>A second point follows immediately. The do&#7779;as are not substances that could be isolated in a flask; they are <b>functional principles identified by their qualities</b>. V&#257;ta is whatever in the body moves, dries and separates; pitta is whatever transforms, digests and colours; kapha is whatever binds, lubricates and holds still. This is why the classical texts define them by <i>gu&#7751;a</i> &mdash; dry, light, cold, hot, heavy, unctuous &mdash; and not by composition, and why the entire practical apparatus of diet, herb and regimen is an argument conducted in the vocabulary of qualities.</p>
+      </div>
+
+      <details class="cs-fold" open>
+        <summary>Where the doctrine comes from &mdash; the textual layers</summary>
+        <div class="cs-fold-body cs-prose">
+          <p>The tridoṣa doctrine is not the product of a single text or moment. Its layers can be distinguished.</p>
+          <ul>
+            <li><b>Vedic antecedents.</b> The &#7770;g and Atharva Vedas contain healing hymns, references to <i>v&#257;ta</i> as a cosmic and vital principle, and a large body of plant lore &mdash; but no systematic doctrine of three do&#7779;as. The Atharva Veda is the traditional Vedic anchor of &#256;yurveda, which is described as its <i>upa-veda</i>.</li>
+            <li><b>The classical formulation.</b> The doctrine appears fully formed in the <b>Charaka Sa&#7745;hit&#257;</b> (redacted c. 1st&ndash;2nd century CE from the older <i>Agnive&#347;a-tantra</i>) and the <b>Su&#347;ruta Sa&#7745;hit&#257;</b>. These are the primary sources for everything on this page.</li>
+            <li><b>The synthesis.</b> <b>V&#257;gbha&#7789;a&rsquo;s A&#7779;&#7789;&#257;&#7749;ga H&#7771;daya</b> (c. 6th&ndash;7th century CE) restates the material with unmatched concision and is the text most often quoted for the qualities, seats and rhythms of the do&#7779;as.</li>
+            <li><b>The commentaries.</b> <b>Cakrap&#257;&#7751;idatta</b> on Charaka, <b>&#7692;alha&#7751;a</b> on Su&#347;ruta, and <b>Aru&#7751;adatta</b> and <b>Hem&#257;dri</b> on V&#257;gbha&#7789;a settle most points of interpretation and are cited throughout below.</li>
+            <li><b>The philosophical substrate.</b> The five <i>mah&#257;bh&#363;tas</i>, the categories of substance and quality, and the analysis of the person come from <b>S&#257;&#7749;khya</b> and <b>Vai&#347;e&#7779;ika</b>, adapted rather than adopted. Charaka departs from classical S&#257;&#7749;khya at several points, generally in the direction of Ved&#257;nta.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="cs-fold">
+        <summary>The elemental basis, and four common misunderstandings</summary>
+        <div class="cs-fold-body cs-prose">
+          <p>Each do&#7779;a is understood as the functional expression of a pair of <i>mah&#257;bh&#363;tas</i>: <b>v&#257;ta</b> from <i>v&#257;yu</i> and <i>&#257;k&#257;&#347;a</i>; <b>pitta</b> chiefly from <i>tejas</i> with a small share of <i>ap</i> (which is why it is liquid yet burning); <b>kapha</b> from <i>p&#7771;thv&#299;</i> and <i>ap</i>. The qualities of each do&#7779;a are simply the qualities of its elements.</p>
+          <h4>Four things the classical texts do <i>not</i> say</h4>
+          <ul>
+            <li><b>That do&#7779;as are toxins.</b> They are not. <i>&#256;ma</i> &mdash; undigested residue &mdash; is the nearest thing &#256;yurveda has to a toxin, and it is a different category altogether.</li>
+            <li><b>That v&#257;ta, pitta and kapha correspond to rajas, sattva and tamas.</b> This equation is popular but post-classical. Charaka lists rajas and tamas as a <i>separate</i> pair of mental do&#7779;as (S&#363; 1.57) precisely because they are not the bodily three under other names.</li>
+            <li><b>That your <i>prak&#7771;ti</i> is a personality type.</b> It is a physiological baseline determined at conception. It carries mental tendencies, but it is not a character description, and the classical texts assess <i>sattva</i> &mdash; mental strength &mdash; as a <i>separate</i> item of examination (Vi 8.94).</li>
+            <li><b>That knowing your type is sufficient to prescribe.</b> Prak&#7771;ti is the first of <b>ten</b> examinations. Season, age, present state, digestive capacity and habituation can all override it.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- ══ THE THREE ══ -->
+    <section class="cs-block" id="three">
+      <span class="section-label">The Do&#7779;as in Detail</span>
+      <h2 class="section-title">V&#257;ta, Pitta and Kapha</h2>
+      <p class="cs-lede">For each do&#7779;a: its elements and qualities, its seats, its five functional subdivisions, what it governs, and how its increase and decrease present.</p>
+
+      <!-- VĀTA -->
+      <div class="cs-dosha">
+        <div class="cs-dosha-head">
+          <span class="cs-dosha-dev">&#2357;&#2366;&#2340;</span>
+          <h3>V&#257;ta</h3>
+          <span class="cs-dosha-el">V&#257;yu + &#256;k&#257;&#347;a &middot; the principle of movement</span>
+        </div>
+        <div class="cs-dosha-line" style="background:var(--cs-vata)"></div>
+        <div class="cs-prose">
+          <p><b>Qualities:</b> <span class="cs-san">r&#363;k&#7779;a</span> (dry), <span class="cs-san">laghu</span> (light), <span class="cs-san">&#347;&#299;ta</span> (cold), <span class="cs-san">khara</span> (rough), <span class="cs-san">s&#363;k&#7779;ma</span> (subtle), <span class="cs-san">cala</span> (mobile). To these V&#257;gbha&#7789;a&rsquo;s commentators add <span class="cs-san">vi&#347;ada</span> (clear) and <span class="cs-san">d&#257;ru&#7751;a</span> (harsh).</p>
+          <p><b>Chief seat:</b> the colon (<i>pakv&#257;&#347;aya</i>), and generally everything below the navel &mdash; pelvis, thighs, bones, ears, skin.</p>
+          <p><b>Governs:</b> all movement and all transport &mdash; respiration, circulation, nerve impulse, peristalsis, elimination, speech, and the movement of thought itself. Charaka calls it <i>pra&#7751;et&#257; manasa&#7717;</i>, the director of the mind.</p>
+          <p><b>Why it comes first:</b> pitta and kapha are immobile. Cakrap&#257;&#7751;i&rsquo;s maxim is that <b>they are lame without v&#257;ta</b> &mdash; unable to travel to a site of disease on their own. This is why v&#257;ta-pacification underlies most treatment even where another do&#7779;a predominates, and why v&#257;ta disorders are the most numerous in the classical count.</p>
+        </div>
+        <div class="cs-tw">
+        <table class="cs-dt">
+          <caption>The five subtypes of v&#257;ta</caption>
+          <thead><tr><th>Subtype</th><th>Seat</th><th>Function</th><th>Signs of disturbance</th></tr></thead>
+          <tbody>
+            <tr><td class="cs-san">Pr&#257;&#7751;a</td><td>Head, chest, throat</td><td>Breathing, swallowing, sneezing, sensory intake, attention</td><td>Anxiety, breathlessness, hiccup, difficulty concentrating</td></tr>
+            <tr><td class="cs-san">Ud&#257;na</td><td>Throat, chest</td><td>Speech, effort, enthusiasm, strength, memory, complexion</td><td>Hoarseness, loss of drive, poor recall, throat disorders</td></tr>
+            <tr><td class="cs-san">Sam&#257;na</td><td>Digestive tract, near agni</td><td>Kindles agni; separates nutrient from waste</td><td>Irregular digestion, bloating, gurgling, poor absorption</td></tr>
+            <tr><td class="cs-san">Vy&#257;na</td><td>Heart, whole body</td><td>Circulation, all bodily movement, opening and closing</td><td>Palpitation, tremor, circulatory and joint complaints</td></tr>
+            <tr><td class="cs-san">Ap&#257;na</td><td>Colon, pelvis, bladder</td><td>Elimination of stool, urine, semen, menses; parturition</td><td>Constipation, dysuria, menstrual and prostatic complaints</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="cs-tw">
+        <table class="cs-dt">
+          <caption>V&#257;ta &mdash; increase and decrease</caption>
+          <thead><tr><th>&nbsp;</th><th>Presentation</th></tr></thead>
+          <tbody>
+            <tr><td>Increased (<span class="cs-san">v&#7771;ddhi</span>)</td><td>Dryness and roughness of skin, emaciation, cracking joints, constipation and gas, insomnia, cold hands and feet, tremor, aching that shifts location, restlessness, anxiety, fear, talkativeness, aversion to cold and wind, craving for warmth</td></tr>
+            <tr><td>Decreased (<span class="cs-san">k&#7779;aya</span>)</td><td>Lassitude, reduced speech and movement, dullness of the senses, loss of enthusiasm, apparent kapha-like heaviness</td></tr>
+            <tr><td>Aggravated by</td><td>Cold, wind, dryness; travel; irregular hours; fasting or skipped meals; dry, light, cold, raw and bitter&ndash;astringent&ndash;pungent food; excessive exertion, worry, grief and fear; suppression of natural urges; late nights</td></tr>
+            <tr><td>Pacified by</td><td>Warmth, oil, rest, regularity; sweet, sour and salty tastes; warm cooked unctuous food; <span class="cs-san">abhya&#7749;ga</span>, warm baths, adequate sleep; quiet, steady, unhurried company</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+
+      <!-- PITTA -->
+      <div class="cs-dosha">
+        <div class="cs-dosha-head">
+          <span class="cs-dosha-dev">&#2346;&#2367;&#2340;&#2381;&#2340;</span>
+          <h3>Pitta</h3>
+          <span class="cs-dosha-el">Tejas (with a share of Ap) &middot; the principle of transformation</span>
+        </div>
+        <div class="cs-dosha-line" style="background:var(--cs-pitta)"></div>
+        <div class="cs-prose">
+          <p><b>Qualities:</b> <span class="cs-san">sasneha</span> (slightly unctuous), <span class="cs-san">t&#299;k&#7779;&#7751;a</span> (sharp), <span class="cs-san">u&#7779;&#7751;a</span> (hot), <span class="cs-san">laghu</span> (light), <span class="cs-san">visra</span> (of raw odour), <span class="cs-san">sara</span> (spreading), <span class="cs-san">drava</span> (liquid).</p>
+          <p><b>Chief seat:</b> the small intestine and stomach (<i>&#257;m&#257;&#347;aya</i> and <i>gr&#257;ha&#7751;&#299;</i>), and generally the region between navel and heart; also blood, sweat, liver, spleen, eyes and skin.</p>
+          <p><b>Governs:</b> all transformation &mdash; digestion and metabolism, the production of blood, body temperature, vision, complexion and lustre, and, through <i>s&#257;dhaka pitta</i>, intelligence, courage and ambition.</p>
+          <p><b>Note on unctuousness:</b> Aru&#7751;adatta stresses that pitta is only <i>slightly</i> unctuous, which is why oily <i>and hot</i> substances aggravate it while ghee &mdash; unctuous but cooling in <i>v&#299;rya</i> &mdash; is its classical remedy.</p>
+        </div>
+        <div class="cs-tw">
+        <table class="cs-dt">
+          <caption>The five subtypes of pitta</caption>
+          <thead><tr><th>Subtype</th><th>Seat</th><th>Function</th><th>Signs of disturbance</th></tr></thead>
+          <tbody>
+            <tr><td class="cs-san">P&#257;caka</td><td>Stomach, duodenum</td><td>J&#257;&#7789;har&#257;gni itself &mdash; digests food and supports the other pittas</td><td>Hyperacidity, burning, excessive hunger, loose stool</td></tr>
+            <tr><td class="cs-san">Ra&#241;jaka</td><td>Liver, spleen, stomach</td><td>Colours rasa and forms rakta</td><td>Pallor or yellowing, blood and liver disorders</td></tr>
+            <tr><td class="cs-san">S&#257;dhaka</td><td>Heart</td><td>Intelligence, courage, ambition, self-esteem</td><td>Irritability, frustration, driven-ness, loss of confidence</td></tr>
+            <tr><td class="cs-san">&#256;locaka</td><td>Eyes</td><td>Vision, perception of form and colour</td><td>Redness, burning, photosensitivity, visual disturbance</td></tr>
+            <tr><td class="cs-san">Bhr&#257;jaka</td><td>Skin</td><td>Complexion and lustre; absorption of applications</td><td>Rashes, inflammation, acne, excessive heat and sweating</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="cs-tw">
+        <table class="cs-dt">
+          <caption>Pitta &mdash; increase and decrease</caption>
+          <thead><tr><th>&nbsp;</th><th>Presentation</th></tr></thead>
+          <tbody>
+            <tr><td>Increased (<span class="cs-san">v&#7771;ddhi</span>)</td><td>Burning sensations, excessive heat and sweating, yellowness of skin, eyes and urine, acidity and thirst, loose stool, inflammatory skin conditions, irritability and anger, intolerance of heat, sharp and demanding speech, early greying</td></tr>
+            <tr><td>Decreased (<span class="cs-san">k&#7779;aya</span>)</td><td>Poor digestion, coldness, loss of complexion and lustre, dullness of vision, loss of drive</td></tr>
+            <tr><td>Aggravated by</td><td>Heat, sun, fire; hot, sharp, sour, salty and pungent food; alcohol, fermented and very spiced foods; missed meals followed by overeating; anger, resentment, competition, overwork; midday and midnight; the autumn (<span class="cs-san">&#347;arat</span>) season</td></tr>
+            <tr><td>Pacified by</td><td>Cooling, sweetness, moderation; sweet, bitter and astringent tastes; ghee, milk, coconut, sweet ripe fruit; moonlight, water, gardens; leisure without competition; generosity and forbearance</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+
+      <!-- KAPHA -->
+      <div class="cs-dosha">
+        <div class="cs-dosha-head">
+          <span class="cs-dosha-dev">&#2325;&#2347;</span>
+          <h3>Kapha</h3>
+          <span class="cs-dosha-el">P&#7771;thv&#299; + Ap &middot; the principle of cohesion</span>
+        </div>
+        <div class="cs-dosha-line" style="background:var(--cs-kapha)"></div>
+        <div class="cs-prose">
+          <p><b>Qualities:</b> <span class="cs-san">snigdha</span> (unctuous), <span class="cs-san">&#347;&#299;ta</span> (cold), <span class="cs-san">guru</span> (heavy), <span class="cs-san">manda</span> (slow), <span class="cs-san">&#347;lak&#7779;&#7751;a</span> (smooth), <span class="cs-san">m&#7771;tsna</span> (slimy), <span class="cs-san">sthira</span> (stable).</p>
+          <p><b>Chief seat:</b> the chest and stomach, and generally everything above the heart &mdash; throat, head, joints, and the fatty and lymphatic tissues.</p>
+          <p><b>Governs:</b> structure, cohesion and lubrication &mdash; the bulk and firmness of the body, the moisture of membranes, the fluid of the joints, immunity and endurance, and the capacity for patience, steadiness and affection.</p>
+          <p><b>Its virtue and its risk:</b> kapha is the do&#7779;a of <i>reserve</i>. In balance it confers the stamina, immunity and equanimity the other two lack; in excess it produces the whole class of disorders of accumulation &mdash; congestion, obesity, lethargy, and, at the metabolic level, <i>prameha</i>.</p>
+        </div>
+        <div class="cs-tw">
+        <table class="cs-dt">
+          <caption>The five subtypes of kapha</caption>
+          <thead><tr><th>Subtype</th><th>Seat</th><th>Function</th><th>Signs of disturbance</th></tr></thead>
+          <tbody>
+            <tr><td class="cs-san">Kledaka</td><td>Stomach</td><td>Moistens and softens food; protects the stomach lining</td><td>Heaviness after meals, nausea, poor appetite, mucus in stool</td></tr>
+            <tr><td class="cs-san">Avalambaka</td><td>Chest, heart</td><td>Supports heart and lungs; lends strength to the other kaphas</td><td>Chest congestion, breathlessness, lethargy, cough</td></tr>
+            <tr><td class="cs-san">Bodhaka</td><td>Tongue, throat</td><td>Enables the perception of taste</td><td>Loss or distortion of taste, excessive salivation, coating</td></tr>
+            <tr><td class="cs-san">Tarpaka</td><td>Head</td><td>Nourishes the sense organs; sustains memory and calm</td><td>Sinus congestion, mental heaviness, poor recall, drowsiness</td></tr>
+            <tr><td class="cs-san">&#346;le&#7779;aka</td><td>Joints</td><td>Lubricates and holds the joints together</td><td>Joint swelling, stiffness, heaviness, effusion</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="cs-tw">
+        <table class="cs-dt">
+          <caption>Kapha &mdash; increase and decrease</caption>
+          <thead><tr><th>&nbsp;</th><th>Presentation</th></tr></thead>
+          <tbody>
+            <tr><td>Increased (<span class="cs-san">v&#7771;ddhi</span>)</td><td>Heaviness, lethargy, excessive sleep, mucus and congestion, pallor and coldness, sweet taste in the mouth, weight gain, oedema, slow digestion, loose or heavy joints, attachment, complacency, reluctance to change</td></tr>
+            <tr><td>Decreased (<span class="cs-san">k&#7779;aya</span>)</td><td>Dryness of mouth and throat, internal burning, loose joints, palpitation, weakness, feeling of emptiness, insomnia</td></tr>
+            <tr><td>Aggravated by</td><td>Cold and damp; heavy, oily, sweet, sour and salty food; dairy, sugar, fried food; daytime sleep; sedentary habit; overeating; the morning hours; late winter and spring (<span class="cs-san">vasanta</span>)</td></tr>
+            <tr><td>Pacified by</td><td>Warmth, dryness, stimulation and movement; pungent, bitter and astringent tastes; light meals, honey, barley, ginger; vigorous exercise; dry massage (<span class="cs-san">udvartana</span>); early rising and no daytime sleep</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+
+      <div class="cs-tw">
+      <table class="cs-dt">
+        <caption>The do&#7779;as at a glance &mdash; when each is in ascendancy</caption>
+        <thead><tr><th>Cycle</th><th class="cs-tk">Kapha (first)</th><th class="cs-tp">Pitta (middle)</th><th class="cs-tv">V&#257;ta (last)</th></tr></thead>
+        <tbody>
+          <tr><td>Life</td><td>Childhood, to about 16</td><td>Adulthood, about 16&ndash;60</td><td>Old age, from about 60</td></tr>
+          <tr><td>Day</td><td>c. 6&ndash;10 a.m.</td><td>c. 10 a.m.&ndash;2 p.m.</td><td>c. 2&ndash;6 p.m.</td></tr>
+          <tr><td>Night</td><td>c. 6&ndash;10 p.m.</td><td>c. 10 p.m.&ndash;2 a.m.</td><td>c. 2&ndash;6 a.m.</td></tr>
+          <tr><td>Digestion</td><td>First stage &mdash; sweet, kledaka moistens</td><td>Middle stage &mdash; sour, p&#257;caka transforms</td><td>Final stage &mdash; pungent, sam&#257;na separates</td></tr>
+          <tr><td>Season of accumulation</td><td>Late winter (<span class="cs-san">&#347;i&#347;ira</span>)</td><td>Monsoon (<span class="cs-san">var&#7779;&#257;</span>)</td><td>Summer (<span class="cs-san">gr&#299;&#7779;ma</span>)</td></tr>
+          <tr><td>Season of aggravation</td><td>Spring (<span class="cs-san">vasanta</span>)</td><td>Autumn (<span class="cs-san">&#347;arat</span>)</td><td>Monsoon (<span class="cs-san">var&#7779;&#257;</span>)</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="cs-tnote">Times are the classical scheme reckoned from sunrise and sunset and should be adjusted for latitude and season. The seasonal rows follow the North Indian six-season year; in other climates the principle &mdash; that each do&#7779;a accumulates quietly in one season and declares itself in the next &mdash; matters more than the labels. The junction between seasons (<span class="cs-san">&#7771;tusandhi</span>) is when regimen is changed, gradually, over about a fortnight.</p>
+    </section>
+
+    <!-- ══ RECOGNISE ══ -->
+    <section class="cs-block" id="recognise">
+      <span class="section-label">Assessment</span>
+      <h2 class="section-title">Recognising Your Own Constitution</h2>
+
+      <div class="cs-callout">
+        <span class="lbl">Before you begin</span>
+        <p>Assess your <b>lifelong tendencies</b>, not your present state. <i>Prak&#7771;ti</i> is what has been true of you since childhood; <i>vik&#7771;ti</i> is how you are now. Someone with a kapha constitution in a period of vāta disturbance will answer the questions twice over, and confusing the two is the commonest error in self-assessment. Where an item has been consistently true for you since youth, count it toward prak&#7771;ti. Where it appeared in the last months or years, it is more likely vik&#7771;ti.</p>
+      </div>
+
+      <div class="cs-tw">
+      <table class="cs-dt">
+        <caption>Constitutional indicators</caption>
+        <thead><tr><th>Attribute</th><th class="cs-tv">V&#257;ta</th><th class="cs-tp">Pitta</th><th class="cs-tk">Kapha</th></tr></thead>
+        <tbody>
+          <tr><td>Build</td><td>Thin, light; hard to gain weight</td><td>Medium, well-proportioned; weight fairly stable</td><td>Solid, heavy; gains easily, loses slowly</td></tr>
+          <tr><td>Skin</td><td>Dry, thin, rough, cool; visible veins</td><td>Warm, soft, reddish or freckled; prone to rash</td><td>Thick, cool, moist, smooth, pale</td></tr>
+          <tr><td>Hair</td><td>Dry, thin, frizzy, brittle</td><td>Fine, straight, early greying or thinning</td><td>Thick, oily, wavy, abundant</td></tr>
+          <tr><td>Eyes</td><td>Small, active, dry; darting</td><td>Medium, sharp, penetrating; sensitive to light</td><td>Large, moist, calm; thick lashes</td></tr>
+          <tr><td>Joints</td><td>Prominent, crack audibly</td><td>Moderate, loose</td><td>Well-covered, firm, sturdy</td></tr>
+          <tr><td>Appetite</td><td>Variable &mdash; ravenous or absent</td><td>Strong, sharp, punctual; irritable if delayed</td><td>Steady but low; can skip meals comfortably</td></tr>
+          <tr><td>Digestion</td><td>Irregular; gas and bloating</td><td>Quick, strong; acidity and burning</td><td>Slow; heaviness after eating</td></tr>
+          <tr><td>Bowels</td><td>Dry, hard, irregular; constipation</td><td>Loose, frequent, urgent</td><td>Regular, heavy, slow, well-formed</td></tr>
+          <tr><td>Thirst</td><td>Variable, often forgets to drink</td><td>Strong, frequent, prefers cold</td><td>Low; content with little</td></tr>
+          <tr><td>Perspiration</td><td>Scanty; little odour</td><td>Profuse, hot, strong odour</td><td>Moderate, steady, cool</td></tr>
+          <tr><td>Temperature</td><td>Cold hands and feet; dislikes cold and wind</td><td>Runs warm; dislikes heat and sun</td><td>Cool and steady; dislikes cold and damp</td></tr>
+          <tr><td>Sleep</td><td>Light, broken; wakes easily, often 2&ndash;4 a.m.</td><td>Moderate, sound; wakes alert; vivid or intense dreams</td><td>Deep, long, heavy; hard to wake, groggy on rising</td></tr>
+          <tr><td>Energy</td><td>Bursts, then depleted</td><td>Focused, intense, sustained until spent</td><td>Steady, enduring, slow to start</td></tr>
+          <tr><td>Speech</td><td>Fast, talkative, tangential</td><td>Precise, forceful, argumentative</td><td>Slow, measured, few words</td></tr>
+          <tr><td>Memory</td><td>Learns fast, forgets fast</td><td>Sharp and accurate</td><td>Slow to learn, long retention</td></tr>
+          <tr><td>Movement</td><td>Quick, restless, fidgety</td><td>Purposeful, brisk, deliberate</td><td>Slow, graceful, unhurried</td></tr>
+          <tr><td>Under stress</td><td>Anxiety, worry, fear, scattered attention</td><td>Irritability, anger, criticism, impatience</td><td>Withdrawal, inertia, avoidance, attachment</td></tr>
+          <tr><td>Spending</td><td>Spends impulsively; saves little</td><td>Spends purposefully on quality</td><td>Saves and accumulates</td></tr>
+          <tr><td>Climate preferred</td><td>Warm, humid, still</td><td>Cool, ventilated, shaded</td><td>Warm, dry, bright</td></tr>
+          <tr><td>Pulse (traditional)</td><td>Thin, fast, irregular &mdash; likened to a serpent</td><td>Strong, jumping &mdash; likened to a frog</td><td>Broad, slow, steady &mdash; likened to a swan</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="cs-prose">
+        <h4>Reading the result</h4>
+        <ul>
+          <li>Count how many rows fall to each column. Very few people are wholly one column.</li>
+          <li><b>One column clearly dominant</b> (roughly two-thirds or more) &mdash; a single-do&#7779;a constitution.</li>
+          <li><b>Two columns close together, well ahead of the third</b> &mdash; a <i>dvandvaja</i> or dual constitution. This is the commonest result, and the classical texts expect it.</li>
+          <li><b>All three close</b> &mdash; either <i>sama-prak&#7771;ti</i>, which is rare, or, more often, an assessment made during a period of imbalance. Repeat it after a settled interval.</li>
+        </ul>
+        <h4>What this method cannot do</h4>
+        <p>The classical assessment is made by an experienced physician using <i>dar&#347;ana</i> (observation), <i>spar&#347;ana</i> (palpation, including the pulse) and <i>pra&#347;na</i> (questioning), across all ten items of the tenfold examination &mdash; of which prak&#7771;ti is one. <b>A questionnaire cannot substitute for that</b>, and it is particularly unreliable in three situations: during acute or chronic illness, when the answers describe vik&#7771;ti; in the very young and the very old, when the age-do&#7779;a dominates the picture; and where one is hoping for a particular answer. Treat the result as a working hypothesis about your tendencies, to be tested against how you actually respond.</p>
+      </div>
+    </section>
+
+    <!-- ══ SEVEN TYPES ══ -->
+    <section class="cs-block" id="types">
+      <span class="section-label">Constitution</span>
+      <h2 class="section-title">The Seven Constitutional Types</h2>
+      <p class="cs-lede">Three single, three dual and one balanced. Su&#347;ruta names them as observed fact; &#7692;alha&#7751;a notes that the single and balanced types are uncommon and that most people are dual.</p>
+      <div class="cs-tw">
+      <table class="cs-dt">
+        <caption>The seven prak&#7771;tis</caption>
+        <thead><tr><th>Type</th><th>Character</th><th>Chief liability</th><th>Governing principle of regimen</th></tr></thead>
+        <tbody>
+          <tr><td class="cs-tv">V&#257;ta</td><td>Light, quick, creative, variable; irregular in appetite and sleep</td><td>Depletion, dryness, anxiety, pain, insomnia, constipation, joint and nervous disorders</td><td><b>Warm, oily, heavy, regular.</b> Regularity matters more than any single measure</td></tr>
+          <tr><td class="cs-tp">Pitta</td><td>Sharp, focused, ambitious, of strong digestion and clear intelligence</td><td>Inflammation, acidity, skin disorders, heat, anger, burnout</td><td><b>Cool, moderate, unhurried.</b> Avoid overheating in body and temperament alike</td></tr>
+          <tr><td class="cs-tk">Kapha</td><td>Solid, steady, patient, enduring; strong immunity and calm disposition</td><td>Accumulation &mdash; congestion, weight gain, lethargy, oedema, metabolic disorder</td><td><b>Warm, dry, light, stimulating.</b> Movement is the single most important measure</td></tr>
+          <tr><td>V&#257;ta&ndash;Pitta</td><td>Quick and sharp together; energetic, driven, articulate, restless</td><td>Burnout &mdash; nervous exhaustion with acidity; poor sleep with an active mind</td><td>Treat whichever is currently disturbed. In general: <b>warm but not hot, oily but not heating, regular and calming.</b> Ghee, sweet taste and cooling unctuous foods suit both</td></tr>
+          <tr><td>Pitta&ndash;Kapha</td><td>Strong constitution &mdash; good stamina with good digestion; often the most robust</td><td>Inflammatory conditions on a base of accumulation; metabolic and liver disorders</td><td><b>Cool but not heavy, light but not drying.</b> Bitter and astringent tastes suit both; the shared caution is against rich, oily and fried food</td></tr>
+          <tr><td>V&#257;ta&ndash;Kapha</td><td>The two cold do&#7779;as together; often a slight or heavy frame with weak digestion</td><td>Weak agni, congestion with dryness, cold intolerance, respiratory disorders, lethargy alternating with restlessness</td><td><b>Warm and stimulating, moderately oily, light.</b> The hardest to balance, since v&#257;ta wants oil and heaviness while kapha wants dryness and lightness. Warmth is the common ground</td></tr>
+          <tr><td>Sama (tridoṣa)</td><td>All three in equal measure; rare, and held to be the finest</td><td>Few, but not none &mdash; complacency is the recorded risk</td><td><b>Follow the season rather than the constitution.</b> <i>&#7770;tucary&#257;</i> becomes the primary discipline</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="cs-callout">
+        <span class="lbl">The rule for dual constitutions</span>
+        <p><b>A dual regimen is not the sum of two single regimens.</b> Where the two do&#7779;as agree, follow the shared instruction. Where they conflict &mdash; as v&#257;ta and kapha do over oil, or v&#257;ta and pitta over warmth &mdash; three rules apply, in order. <b>First</b>, treat whichever do&#7779;a is currently disturbed, since that is <i>vik&#7771;ti</i>, and vik&#7771;ti takes precedence over prak&#7771;ti. <b>Second</b>, when neither is disturbed, follow the season, addressing the do&#7779;a that the season aggravates. <b>Third</b>, prefer measures that are neutral to the other do&#7779;a: for v&#257;ta&ndash;kapha, warmth serves both, so warmth is the anchor and the argument about oil is settled by using a small quantity of a light, warming oil rather than a large quantity of a heavy one.</p>
+      </div>
+    </section>
+
+    <!-- ══ VERSES ══ -->
+    <section class="cs-block" id="verses">
+      <span class="section-label">Sources</span>
+      <h2 class="section-title">The Verses</h2>
+      <p class="cs-lede">Sanskrit, transliteration, word-by-word meaning, translation, the essential message, and explanation with the classical commentators. Grouped by theme; click any concept tag to gather related verses.</p>
+      <div id="verseContainer"></div>
+    </section>
+
+    <!-- ══ HERBS ══ -->
+    <section class="cs-block" id="herbs">
+      <span class="section-label">Reference</span>
+      <h2 class="section-title">Herbs and Natural Ingredients</h2>
+
+      <div class="cs-callout cs-warn">
+        <span class="lbl">Please read first</span>
+        <p>This is <b>an educational reference to what the classical tradition recommends, not medical advice.</b> Herbs are pharmacologically active: several below interact with prescription medicines, are unsuitable in pregnancy, or are contraindicated in specific conditions. Doses, forms, vehicles (<i>anup&#257;na</i>) and durations all matter and are omitted here deliberately. <b>Consult a qualified Āyurvedic physician before beginning anything, and your treating doctor if you take prescription medication or have a diagnosed condition.</b> Nothing here is a substitute for medical treatment, and purificatory therapy (<i>&#347;odhana</i>) is never to be self-administered.</p>
+      </div>
+
+      <div class="cs-tw">
+      <table class="cs-dt">
+        <caption>V&#257;ta &mdash; warming, unctuous, grounding, nourishing</caption>
+        <thead><tr><th>Ingredient</th><th>Sanskrit / botanical</th><th>Traditional use</th></tr></thead>
+        <tbody>
+          <tr><td>Ashwagandha</td><td class="cs-san">A&#347;vagandh&#257; &middot; Withania somnifera</td><td>The chief v&#257;ta rasāyana &mdash; strength, sleep, resilience to stress. Classically taken with warm milk</td></tr>
+          <tr><td>Bala</td><td class="cs-san">Bal&#257; &middot; Sida cordifolia</td><td>Strengthening and nourishing; the base of bal&#257; taila for joint and nerve complaints</td></tr>
+          <tr><td>Shatavari</td><td class="cs-san">&#346;at&#257;var&#299; &middot; Asparagus racemosus</td><td>Cooling, unctuous, nourishing; suits v&#257;ta with a pitta component and dryness</td></tr>
+          <tr><td>Dashamula</td><td class="cs-san">Da&#347;am&#363;la</td><td>The classical ten-root compound; the principal v&#257;ta formulation, often as a decoction</td></tr>
+          <tr><td>Dry ginger</td><td class="cs-san">&#346;u&#7751;&#7789;h&#299; &middot; Zingiber officinale</td><td>Kindles agni, disperses gas, warms; the safest everyday digestive</td></tr>
+          <tr><td>Asafoetida</td><td class="cs-san">Hi&#7749;gu &middot; Ferula assa-foetida</td><td>Powerfully carminative; used in cooking for bloating and colic</td></tr>
+          <tr><td>Ajwain, cumin, fennel</td><td class="cs-san">Yavān&#299;, J&#299;raka, Mi&#347;reyā</td><td>The everyday kitchen carminatives for gas, cramping and irregular digestion</td></tr>
+          <tr><td>Jatamansi</td><td class="cs-san">Ja&#7789;&#257;m&#257;&#7749;s&#299; &middot; Nardostachys jatamansi</td><td>Calming and sleep-promoting without heating; for anxiety and broken sleep</td></tr>
+          <tr><td>Licorice</td><td class="cs-san">Ya&#7779;&#7789;imadhu &middot; Glycyrrhiza glabra</td><td>Sweet, soothing, moistening; for dryness of throat and gut. <b>Caution: raises blood pressure with prolonged use</b></td></tr>
+          <tr><td>Sesame oil</td><td class="cs-san">Tila taila</td><td>The classical oil for <i>abhya&#7749;ga</i>; warming and deeply pacifying to v&#257;ta</td></tr>
+          <tr><td>Ghee</td><td class="cs-san">Gh&#7771;ta</td><td>Unctuous, nourishing, and unusually acceptable to all three do&#7779;as in moderate quantity</td></tr>
+          <tr><td>Rock salt</td><td class="cs-san">Saindhava lava&#7751;a</td><td>The one salt classically approved for regular use; kindles agni without aggravating pitta as much as others</td></tr>
+          <tr><td>Almonds, dates, warm milk</td><td>&mdash;</td><td>Sweet, heavy, unctuous foods; almonds classically soaked and peeled</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="cs-tw">
+      <table class="cs-dt">
+        <caption>Pitta &mdash; cooling, bitter, sweet, soothing</caption>
+        <thead><tr><th>Ingredient</th><th>Sanskrit / botanical</th><th>Traditional use</th></tr></thead>
+        <tbody>
+          <tr><td>Amalaki</td><td class="cs-san">&#256;malak&#299; &middot; Emblica officinalis</td><td>The foremost pitta rasāyana &mdash; cooling yet not depleting; the principal ingredient of Chyavanpr&#257;&#347;a</td></tr>
+          <tr><td>Guduchi</td><td class="cs-san">Gu&#7693;&#363;c&#299; &middot; Tinospora cordifolia</td><td>Bitter, cooling, immunomodulating; classically called <i>am&#7771;t&#257;</i>, the nectar</td></tr>
+          <tr><td>Shatavari</td><td class="cs-san">&#346;at&#257;var&#299; &middot; Asparagus racemosus</td><td>Cooling and nourishing; for burning, acidity and heat with depletion</td></tr>
+          <tr><td>Licorice</td><td class="cs-san">Ya&#7779;&#7789;imadhu &middot; Glycyrrhiza glabra</td><td>Sweet and cooling; classical for hyperacidity. <b>Caution as noted above</b></td></tr>
+          <tr><td>Sandalwood</td><td class="cs-san">Candana &middot; Santalum album</td><td>Cooling; used externally as paste for heat and inflammation of the skin</td></tr>
+          <tr><td>Vetiver</td><td class="cs-san">U&#347;&#299;ra &middot; Vetiveria zizanioides</td><td>Cooling infusion for thirst, burning and summer heat</td></tr>
+          <tr><td>Neem</td><td class="cs-san">Nimba &middot; Azadirachta indica</td><td>Intensely bitter and cooling; for inflammatory skin conditions. <b>Strongly drying &mdash; aggravates v&#257;ta</b></td></tr>
+          <tr><td>Manjishtha</td><td class="cs-san">Ma&#241;ji&#7779;&#7789;h&#257; &middot; Rubia cordifolia</td><td>The classical blood-cleansing herb for pitta skin disorders and complexion</td></tr>
+          <tr><td>Coriander, fennel, mint, rose</td><td class="cs-san">Dhanyaka, Mi&#347;reyā, Pudinā</td><td>Cooling culinary correctives; coriander-fennel water is the everyday remedy for heat and acidity</td></tr>
+          <tr><td>Coconut</td><td class="cs-san">N&#257;rikela</td><td>Cooling flesh, water and oil; coconut oil for head massage in pitta</td></tr>
+          <tr><td>Aloe vera</td><td class="cs-san">Kum&#257;r&#299; &middot; Aloe barbadensis</td><td>Cooling; internally for liver and menstrual heat, externally for burns. <b>Avoid internally in pregnancy</b></td></tr>
+          <tr><td>Ghee, milk, gulkand</td><td>&mdash;</td><td>Sweet and cooling; gulkand (rose petal preserve) is the classical summer preparation</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="cs-tw">
+      <table class="cs-dt">
+        <caption>Kapha &mdash; warming, drying, pungent, stimulating</caption>
+        <thead><tr><th>Ingredient</th><th>Sanskrit / botanical</th><th>Traditional use</th></tr></thead>
+        <tbody>
+          <tr><td>Trikatu</td><td class="cs-san">Trika&#7789;u &middot; &#347;u&#7751;&#7789;h&#299; + marica + pippal&#299;</td><td>The classical kapha compound &mdash; dry ginger, black pepper, long pepper; kindles agni and clears congestion. <b>Aggravates pitta</b></td></tr>
+          <tr><td>Triphala</td><td class="cs-san">Triphal&#257; &middot; har&#299;tak&#299; + bibh&#299;taka + &#257;malak&#299;</td><td>Balancing to all three, mildly reducing to kapha; regular elimination and gentle cleansing</td></tr>
+          <tr><td>Guggulu</td><td class="cs-san">Guggulu &middot; Commiphora mukul</td><td>Scraping (<i>lekhana</i>); the classical agent against accumulation and lipid excess. <b>Caution with thyroid medication and in pregnancy</b></td></tr>
+          <tr><td>Punarnava</td><td class="cs-san">Punarnav&#257; &middot; Boerhavia diffusa</td><td>For fluid retention and oedema; the name means &lsquo;that which renews&rsquo;</td></tr>
+          <tr><td>Tulasi</td><td class="cs-san">Tulas&#299; &middot; Ocimum sanctum</td><td>Warming, clears the chest and sinuses, lifts heaviness of mind</td></tr>
+          <tr><td>Turmeric</td><td class="cs-san">Haridr&#257; &middot; Curcuma longa</td><td>Bitter, pungent, drying; anti-inflammatory and drying to kapha. <b>Caution with anticoagulants</b></td></tr>
+          <tr><td>Chitraka</td><td class="cs-san">Citraka &middot; Plumbago zeylanica</td><td>Powerfully agni-kindling for <i>mand&#257;gni</i>. <b>Strong; use only under guidance</b></td></tr>
+          <tr><td>Vacha</td><td class="cs-san">Vac&#257; &middot; Acorus calamus</td><td>Clears the channels of the head; for mental heaviness and congestion. <b>Restricted in some countries</b></td></tr>
+          <tr><td>Honey</td><td class="cs-san">Madhu</td><td>The one sweet substance that reduces kapha, being <i>r&#363;k&#7779;a</i> and scraping. <b>Never heated or added to hot liquid &mdash; the texts are emphatic</b></td></tr>
+          <tr><td>Cinnamon, clove, cardamom, black pepper, mustard</td><td class="cs-san">Tvak, Lava&#7749;ga, El&#257;, Marica, Sar&#7779;apa</td><td>Warming kitchen spices; the everyday means of keeping kapha moving</td></tr>
+          <tr><td>Barley</td><td class="cs-san">Yava</td><td>The classical kapha grain &mdash; light and drying, unlike wheat and rice</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="cs-tw">
+      <table class="cs-dt">
+        <caption>Dual and balanced constitutions</caption>
+        <thead><tr><th>Type</th><th>Suits both</th><th>Use with care</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>V&#257;ta&ndash;Pitta</td>
+            <td class="cs-san">&#346;at&#257;var&#299;, Ya&#7779;&#7789;imadhu, &#256;malak&#299;, Gu&#7693;&#363;c&#299;, Bal&#257;, gh&#7771;ta, coriander, fennel, cardamom, sweet ripe fruit, coconut water, soaked almonds</td>
+            <td>Hot spices (aggravate pitta); very dry, cold or raw food (aggravates v&#257;ta); fasting</td>
+            <td>Both are light do&#7779;as, so <b>nourishment is the shared need</b>. Choose unctuous but cooling: ghee rather than mustard oil, &#347;at&#257;var&#299; rather than a&#347;vagandh&#257; when heat predominates</td>
+          </tr>
+          <tr>
+            <td>Pitta&ndash;Kapha</td>
+            <td class="cs-san">Gu&#7693;&#363;c&#299;, &#256;malak&#299;, Ma&#241;ji&#7779;&#7789;h&#257;, Punarnav&#257;, Triphal&#257;, turmeric, coriander, bitter greens, barley</td>
+            <td>Rich, oily and fried food (both); very hot spices (pitta); heavy sweets and dairy (kapha)</td>
+            <td>The <b>bitter and astringent tastes serve both</b>, cooling pitta while drying kapha. This is often the most robust constitution, and its risk is complacency rather than fragility</td>
+          </tr>
+          <tr>
+            <td>V&#257;ta&ndash;Kapha</td>
+            <td class="cs-san">&#346;u&#7751;&#7789;h&#299;, Tulas&#299;, cinnamon, cardamom, A&#347;vagandh&#257;, Punarnav&#257;, Triphal&#257;, warm light cooked food</td>
+            <td>Cold, raw and heavy food (both); excess oil (kapha) yet dryness harms v&#257;ta &mdash; the central tension</td>
+            <td><b>Warmth is the common ground</b> and should anchor everything. On oil, the resolution is <i>small quantities of a light warming oil</i> rather than large quantities of a heavy one; on food, warm, light and well-spiced rather than either dry or rich</td>
+          </tr>
+          <tr>
+            <td>Sama</td>
+            <td class="cs-san">Triphal&#257;, &#256;malak&#299;, Gu&#7693;&#363;c&#299;, gh&#7771;ta, seasonal local produce</td>
+            <td>Anything taken continuously and out of season</td>
+            <td>With no constitutional bias to correct, <b>the season becomes the guide</b>. Gentle rasāyanas and <i>&#7771;tucary&#257;</i> are the whole of the regimen</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="cs-tw">
+      <table class="cs-dt">
+        <caption>The six tastes and their effect on the do&#7779;as</caption>
+        <thead><tr><th>Taste</th><th>Sanskrit</th><th class="cs-tv">V&#257;ta</th><th class="cs-tp">Pitta</th><th class="cs-tk">Kapha</th><th>Examples</th></tr></thead>
+        <tbody>
+          <tr><td>Sweet</td><td class="cs-san">Madhura</td><td>&darr;</td><td>&darr;</td><td>&uarr;</td><td>Grain, milk, ghee, sweet fruit, most nuts</td></tr>
+          <tr><td>Sour</td><td class="cs-san">Amla</td><td>&darr;</td><td>&uarr;</td><td>&uarr;</td><td>Citrus, tamarind, yoghurt, fermented foods</td></tr>
+          <tr><td>Salty</td><td class="cs-san">Lava&#7751;a</td><td>&darr;</td><td>&uarr;</td><td>&uarr;</td><td>Rock salt, sea salt, seaweed</td></tr>
+          <tr><td>Pungent</td><td class="cs-san">Ka&#7789;u</td><td>&uarr;</td><td>&uarr;</td><td>&darr;</td><td>Chilli, pepper, ginger, mustard, onion, garlic</td></tr>
+          <tr><td>Bitter</td><td class="cs-san">Tikta</td><td>&uarr;</td><td>&darr;</td><td>&darr;</td><td>Neem, bitter gourd, turmeric, leafy greens, fenugreek</td></tr>
+          <tr><td>Astringent</td><td class="cs-san">Ka&#7779;&#257;ya</td><td>&uarr;</td><td>&darr;</td><td>&darr;</td><td>Pulses, unripe banana, pomegranate, tea</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="cs-tnote">&uarr; increases, &darr; decreases. Note the pattern: <b>the first three tastes pacify v&#257;ta and the last three pacify kapha</b>, with pitta pacified by sweet, bitter and astringent. This is a direct application of the law at Charaka S&#363; 1.44 and A&#7779;&#7789;&#257;&#7749;ga H&#7771;daya S&#363; 1.13. The table gives the effect of <i>rasa</i> alone; <i>v&#299;rya</i> (potency) and <i>vip&#257;ka</i> (post-digestive effect) can modify it, which is why a few substances behave contrary to their taste.</p>
+    </section>
+
+    <!-- ══ LIFESTYLE ══ -->
+    <section class="cs-block" id="lifestyle">
+      <span class="section-label">Reference</span>
+      <h2 class="section-title">Recommended Regimen</h2>
+      <p class="cs-lede">The classical <i>dinacary&#257;</i> adapted to each constitution. As with the herbs, treat these as tendencies to work with rather than rules to enforce &mdash; a v&#257;ta regimen followed with anxious rigidity aggravates the very do&#7779;a it addresses.</p>
+
+      <div class="cs-tw">
+      <table class="cs-dt">
+        <caption>Daily regimen by constitution</caption>
+        <thead><tr><th>&nbsp;</th><th class="cs-tv">V&#257;ta</th><th class="cs-tp">Pitta</th><th class="cs-tk">Kapha</th></tr></thead>
+        <tbody>
+          <tr><td>Rising</td><td>Not too early &mdash; around 6 to 7; rise gently and unhurried</td><td>Around 5.30 to 6; before the heat of the day</td><td>Early, before 6, in the v&#257;ta hour; rising after 7 produces heaviness for the day</td></tr>
+          <tr><td>Oil (<span class="cs-san">abhya&#7749;ga</span>)</td><td>Daily, generous, warm sesame oil. The single most valuable measure</td><td>Moderate; coconut or sunflower oil, at cooler times of day</td><td>Sparingly; prefer dry powder massage (<span class="cs-san">udvartana</span>) or a light warming oil such as mustard</td></tr>
+          <tr><td>Exercise</td><td>Gentle and consistent &mdash; walking, yoga, swimming; never to exhaustion; about half capacity</td><td>Moderate, in cool hours; avoid competition and midday sun; swimming suits well</td><td>Vigorous and daily &mdash; the one constitution encouraged toward real exertion; work up a sweat</td></tr>
+          <tr><td>Meals</td><td><b>Regular hours matter more than content.</b> Three warm cooked meals; avoid skipping</td><td>Never skip or delay &mdash; a missed meal turns to irritability. Largest meal at midday</td><td>Two meals often suffice; light breakfast or none; nothing heavy after sunset</td></tr>
+          <tr><td>Emphasise</td><td>Sweet, sour, salty; warm, moist, unctuous, well-spiced but not hot</td><td>Sweet, bitter, astringent; cool to moderate, moderately unctuous</td><td>Pungent, bitter, astringent; warm, light, dry, well-spiced</td></tr>
+          <tr><td>Reduce</td><td>Raw salads, dried and crisp foods, iced drinks, caffeine, fasting</td><td>Chilli, alcohol, vinegar, fermented and very sour food, red meat, excess salt</td><td>Dairy, sugar, wheat, fried food, cold drinks, heavy sweets</td></tr>
+          <tr><td>Sleep</td><td>Early to bed &mdash; ideally by 10; 7&ndash;8 hours; warm feet, dark quiet room</td><td>By 10 to 11; a cool room; avoid intense work or screens late</td><td>6&ndash;7 hours is sufficient; <b>no daytime sleep</b>, which the texts single out as the chief kapha aggravator</td></tr>
+          <tr><td>Season to watch</td><td>Monsoon and the cold, dry, windy months</td><td>Autumn, and any period of sustained heat</td><td>Late winter and spring</td></tr>
+          <tr><td>Mental practice</td><td>Steadying &mdash; slow rhythmic breathing, <span class="cs-san">n&#257;&#7693;&#299;-&#347;odhana</span>, chanting, routine, warm company</td><td>Cooling and softening &mdash; <span class="cs-san">&#347;&#299;tal&#299;</span>, moonlight walks, time in nature, deliberate practice of forbearance</td><td>Enlivening &mdash; <span class="cs-san">kap&#257;labh&#257;ti</span>, brisk activity, new places and pursuits, deliberate variety</td></tr>
+          <tr><td>Watch for</td><td>Overcommitment; too many stimuli; irregular hours; the temptation to keep going when depleted</td><td>Overwork; perfectionism; treating rest as waste; arguing when hungry</td><td>Comfort; postponement; the sofa; staying too long in what is familiar</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="cs-tw">
+      <table class="cs-dt">
+        <caption>Regimen for dual and balanced constitutions</caption>
+        <thead><tr><th>Type</th><th>Anchor</th><th>Daily practice</th><th>Where the two conflict</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>V&#257;ta&ndash;Pitta</td>
+            <td>Regularity without intensity</td>
+            <td>Rise 6&ndash;6.30; moderate warm oil massage; gentle exercise in cool hours; three regular unhurried meals, largest at midday; bed by 10.30; slow breathing and a genuine unstructured hour each day</td>
+            <td>V&#257;ta wants warmth, pitta wants coolness. <b>Resolve toward warm rather than hot</b>: cooked warm food, but not chilli; a warm bath, but not a sauna. Nourishment suits both</td>
+          </tr>
+          <tr>
+            <td>Pitta&ndash;Kapha</td>
+            <td>Movement without heat</td>
+            <td>Rise by 6; light oil or dry massage; substantial exercise in the cool of morning or evening; two to three meals with the largest at midday; no heavy evening meal; bed by 10.30</td>
+            <td>Pitta wants moderation, kapha wants vigour. <b>Resolve by exercising hard but early</b>, before the pitta hours, and by keeping food light and bitter rather than either rich or fiery</td>
+          </tr>
+          <tr>
+            <td>V&#257;ta&ndash;Kapha</td>
+            <td>Warmth above all</td>
+            <td>Rise 6&ndash;6.30; light warm oil massage, not heavy; steady daily movement without exhaustion; warm well-spiced cooked food, nothing cold or raw; no daytime sleep; bed by 10</td>
+            <td>V&#257;ta wants oil and heaviness, kapha wants dryness and lightness. <b>Warmth is what both accept</b> &mdash; make it the anchor, keep oil light and moderate, and let ginger and warming spices do the work that heavy food would otherwise do</td>
+          </tr>
+          <tr>
+            <td>Sama</td>
+            <td>The season, not the self</td>
+            <td>Rise around 6; oil massage suited to the season; steady exercise; three regular meals of seasonal local food; bed by 10.30. Follow <i>&#7771;tucary&#257;</i> and <i>sadv&#7771;tta</i> rather than any constitutional list</td>
+            <td>No standing conflict. The recorded risk is <b>complacency</b> &mdash; a strong constitution tolerates poor habit for a long time, and then does not</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="cs-callout">
+        <span class="lbl">What holds for everyone</span>
+        <p>Underlying all seven regimens are the three <i>upastambhas</i> of Charaka S&#363; 11.35 &mdash; <b>food, sleep and regulated conduct</b> &mdash; together with <i>sadv&#7771;tta</i>, the code of right conduct, which Charaka places inside the section on maintaining health rather than among the ethics. Do not suppress the physical urges; do restrain the mental ones. Eat only when the previous meal is digested. Change regimen gradually at the junction of seasons. And note the verse that governs the rest: <b>the deepest cause of disease is <i>praj&#241;&#257;par&#257;dha</i></b> &mdash; not ignorance of what is good, but the failure of restraint and recollection at the moment of acting. No table on this page addresses that.</p>
+      </div>
+    </section>
+
+    <!-- ══ KEY POINTS ══ -->
+    <section class="cs-block" id="key-points">
+      <span class="section-label">Summary</span>
+      <h2 class="section-title">Key Points at a Glance</h2>
+      <div class="cs-keypoints">
+        <div class="cs-kp"><b>Do&#7779;as sustain before they spoil</b><span>Deranged they destroy the body; undisturbed they sustain it. There is no health in removing them. <span class="cs-ref">Su. S&#363; 21.3</span></span></div>
+        <div class="cs-kp"><b>Five do&#7779;as, not three</b><span>V&#257;ta, pitta and kapha in the body; rajas and tamas in the mind. Sattva is excluded because it never vitiates. <span class="cs-ref">Ca. S&#363; 1.57</span></span></div>
+        <div class="cs-kp"><b>Qualities, not substances</b><span>The do&#7779;as are identified by <i>gu&#7751;a</i>. Learn the twenty qualities and the whole system becomes derivable. <span class="cs-ref">AH S&#363; 1.11&ndash;12</span></span></div>
+        <div class="cs-kp"><b>Like increases like</b><span>Similarity increases, dissimilarity decreases &mdash; and neither works unless applied. Every table on this page is this one law. <span class="cs-ref">Ca. S&#363; 1.44</span></span></div>
+        <div class="cs-kp"><b>Each do&#7779;a owns a time</b><span>Kapha the first part, pitta the middle, v&#257;ta the last &mdash; of a lifetime, a day, a night and a meal. <span class="cs-ref">AH S&#363; 1.7</span></span></div>
+        <div class="cs-kp"><b>Agni reveals the do&#7779;a</b><span>Irregular, sharp or dull digestion identifies v&#257;ta, pitta or kapha more reliably than build or complexion. <span class="cs-ref">AH S&#363; 1.8</span></span></div>
+        <div class="cs-kp"><b>Disease has six stages</b><span>The first two are silent. To wait for symptoms is to intervene at stage five of six. <span class="cs-ref">Su. S&#363; 21.36</span></span></div>
+        <div class="cs-kp"><b>V&#257;ta moves the others</b><span>Pitta and kapha are lame without it, so v&#257;ta-pacification underlies most therapy whatever the presenting do&#7779;a. <span class="cs-ref">Ca. S&#363; 12.8</span></span></div>
+        <div class="cs-kp"><b>Prak&#7771;ti is fixed; vik&#7771;ti is treated</b><span>Constitution is settled at conception and does not change. It is the baseline, not the diagnosis. <span class="cs-ref">Ca. Vi 8.95</span></span></div>
+        <div class="cs-kp"><b>Ten examinations, not one</b><span>Prak&#7771;ti heads the list but season, age, present state, digestion and habituation can all override it. <span class="cs-ref">Ca. Vi 8.94</span></span></div>
+        <div class="cs-kp"><b>Health includes the mind</b><span>The classical definition is not complete until the Self, senses and mind are named as serene. <span class="cs-ref">Su. S&#363; 15.41</span></span></div>
+        <div class="cs-kp"><b>The mind has no pharmacy</b><span>Rajas and tamas are pacified by knowledge, discrimination, fortitude, memory and concentration &mdash; not by substances. <span class="cs-ref">Ca. S&#363; 1.58</span></span></div>
+        <div class="cs-kp"><b>One cause disturbs all three</b><span><i>Praj&#241;&#257;par&#257;dha</i> &mdash; acting against what one knows &mdash; is the only cause that aggravates every do&#7779;a at once. <span class="cs-ref">Ca. &#346;&#257; 1.102</span></span></div>
+        <div class="cs-kp"><b>Measure, not renunciation</b><span>Food, activity, effort, sleep and waking &mdash; the word repeated is <i>yukta</i>, measured. <span class="cs-ref">G&#299;t&#257; 6.17</span></span></div>
+        <div class="cs-kp"><b>The gu&#7751;as are not the do&#7779;as</b><span>The popular equation of v&#257;ta&ndash;rajas, pitta&ndash;sattva, kapha&ndash;tamas is a later convenience with no classical basis. <span class="cs-ref">G&#299;t&#257; 14.5</span></span></div>
+        <div class="cs-kp"><b>You have a prak&#7771;ti; you are not it</b><span>The Self is <i>nirvik&#257;ra</i>. No do&#7779;a is ever a property of it, and typing that becomes identity defeats its own purpose. <span class="cs-ref">Ca. &#346;&#257; 1.53</span></span></div>
+      </div>
+    </section>
+
+    <!-- ══ INDEX ══ -->
+    <section class="cs-block" id="concept-index" style="padding-bottom:60px">
+      <span class="section-label">Reference</span>
+      <h2 class="section-title">Index of Concepts</h2>
+      <p class="cs-lede">Every term used on this page, with its meaning and links to the verses in which it appears.</p>
+      <input id="idxSearch" type="search" placeholder="Filter concepts&hellip;" aria-label="Filter concept index">
+      <div id="idxContainer"></div>
+    </section>
+
+  </div>
+</main>
+
+<a class="cs-top" href="#header" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+      <div class="footer-legal" style="display:flex;gap:20px;flex-wrap:wrap;"><a href="../privacy.html">Privacy Policy</a>
+          <a href="../cookies.html">Cookie Policy</a><a href="../terms.html">Terms of Use</a><a href="../sitemap.html">Sitemap</a></div>
+      <p>&copy; 2026 vedanta.study &mdash; Learn, Live and Share the ancient wisdom</p>
+      <p><a href="../research.html">&larr; Back to Research</a></p>
+    </div>
+  </div>
+</footer>
+
+<script id="data" type="application/json">{"themes":{"found":"What a doṣa is — the foundational statements","guna":"Qualities, seats and times","law":"The law by which doṣas increase and decrease","each":"The three doṣas individually","stage":"The six stages and the two therapies","prak":"Prakṛti — the constitution one is born with","mind":"The mental doṣas and the three guṇas","vedanta":"The Vedāntic frame"},"verses":[{"n":"Suśruta, Sūtrasthāna 21.3","src":"Suśruta Saṁhitā","theme":"found","dev":"वायुः पित्तं कफश्चेति त्रयो दोषाः समासतः।\nविकृताविकृता देहं घ्नन्ति ते वर्तयन्ति च॥","iast":"vāyuḥ pittaṁ kaphaś ceti trayo doṣāḥ samāsataḥ |\nvikṛtāvikṛtā dehaṁ ghnanti te vartayanti ca ||","w":[["vāyuḥ","vāta"],["pittam","pitta"],["kaphaḥ","kapha"],["ca iti","and thus"],["trayaḥ doṣāḥ","the three doṣas"],["samāsataḥ","in brief, in summary"],["vikṛtāḥ","when deranged"],["avikṛtāḥ","when undisturbed, in their normal state"],["deham","the body"],["ghnanti","they destroy"],["te","they"],["vartayanti ca","and they sustain"]],"t":"Vāta, pitta and kapha — these in brief are the three doṣas. Deranged they destroy the body; undisturbed they sustain it.","msg":"The same three that ruin the body are the three that run it. There is no version of you without them, and no health in removing them.","e":"This is <b>the single most important verse on the subject</b>, because it forecloses the commonest misunderstanding at once. The doṣas are not toxins, pathogens or waste products to be got rid of; they are the body's own operating principles. The distinction is carried entirely by two words — &lt;i&gt;vikṛta&lt;/i&gt; and &lt;i&gt;avikṛta&lt;/i&gt; — and the same substance falls on either side depending only on its state. Ḍalhaṇa glosses &lt;i&gt;avikṛta&lt;/i&gt; as &lt;i&gt;svamāna-sthita&lt;/i&gt;, remaining in its own proper measure. <b>The therapeutic consequence is decisive</b>: treatment aims at restoring proportion, never at elimination, and a person 'low in kapha' is as ill as one high in it. The word &lt;i&gt;doṣa&lt;/i&gt; itself, from √&lt;i&gt;duṣ&lt;/i&gt;, 'to spoil', names them for their capacity to vitiate — that is, for their &lt;i&gt;vikṛta&lt;/i&gt; aspect — which is a name given from the physician's standpoint, not a statement of their nature.","tags":["doṣa","vāta","pitta","kapha","vikṛti","prakṛti","dhātu-sāmya","definition"],"comm":"Ḍalhaṇa (Nibandhasaṅgraha) notes that the doṣas are called doṣa because of their liability to vitiate, and that in their normal measure they are properly termed dhātu, since they hold the body together."},{"n":"Suśruta, Sūtrasthāna 15.3","src":"Suśruta Saṁhitā","theme":"found","dev":"दोषधातुमलमूलं हि शरीरम्॥","iast":"doṣadhātumalamūlaṁ hi śarīram ||","w":[["doṣa","the three functional principles"],["dhātu","the seven bodily tissues"],["mala","the wastes — faeces, urine, sweat"],["mūlam","having as its root"],["hi","indeed"],["śarīram","the body"]],"t":"The body indeed has doṣa, dhātu and mala as its root.","msg":"Three categories account for everything in the body: what governs, what is governed, and what is discarded. Nothing else needs to be added.","e":"This half-line is Āyurveda's <b>entire structural anatomy</b>. &lt;i&gt;Doṣa&lt;/i&gt; is the functional or governing principle; &lt;i&gt;dhātu&lt;/i&gt; the seven tissues that are sustained — rasa, rakta, māṁsa, medas, asthi, majjā, śukra; &lt;i&gt;mala&lt;/i&gt; the by-products which must be formed and expelled in due measure. The three are read together as a system: <b>doṣas act upon dhātus and produce malas</b>, so a disturbance anywhere shows itself in all three registers. Ḍalhaṇa observes that the word &lt;i&gt;mūla&lt;/i&gt; (root) is used advisedly — these are not parts of the body but that on which the body stands, so their derangement is not damage to a component but a failure at the foundation. This is why examination in the clinic assesses all three, and why the state of the malas is diagnostic of the doṣas that produced them.","tags":["doṣa","dhātu","mala","śarīra","anatomy","triad"],"comm":"Ḍalhaṇa: since these three are the root, their equilibrium is health and their disturbance disease; hence the physician examines the malas to infer the state of the doṣas."},{"n":"Charaka, Sūtrasthāna 1.57","src":"Charaka Saṁhitā","theme":"found","dev":"वायुः पित्तं कफश्चोक्तः शारीरो दोषसंग्रहः।\nमानसः पुनरुद्दिष्टो रजश्च तम एव च॥","iast":"vāyuḥ pittaṁ kaphaś coktaḥ śārīro doṣasaṁgrahaḥ |\nmānasaḥ punar uddiṣṭo rajaś ca tama eva ca ||","w":[["vāyuḥ pittam kaphaḥ","vāta, pitta and kapha"],["ca uktaḥ","are declared"],["śārīraḥ","bodily"],["doṣa-saṁgrahaḥ","the summary of doṣas"],["mānasaḥ","mental"],["punaḥ uddiṣṭaḥ","is again indicated to be"],["rajaḥ ca tamaḥ eva ca","rajas and tamas"]],"t":"Vāta, pitta and kapha are declared to be the summary of bodily doṣas; the mental doṣas are again indicated as rajas and tamas.","msg":"There are five doṣas, not three. Two of them are in the mind — and a system that counts only three has already lost half the patient.","e":"Charaka's count is <b>five, not three</b>, and this is where Āyurveda's psychosomatic claim is formally registered. &lt;i&gt;Rajas&lt;/i&gt; — agitation, craving, restlessness — and &lt;i&gt;tamas&lt;/i&gt; — inertia, delusion, non-comprehension — are lifted from Sāṅkhya and given the technical status of &lt;b&gt;pathogens&lt;/b&gt;. Sattva is deliberately excluded, and Cakrapāṇi states the reason plainly: <b>sattva never vitiates</b>, so it cannot be a doṣa. The clinical grid that results has three columns, and a complete case must be located in all of them: &lt;i&gt;śārīrika&lt;/i&gt; (vāta, pitta, kapha), &lt;i&gt;mānasika&lt;/i&gt; (rajas, tamas), and — through &lt;i&gt;prajñāparādha&lt;/i&gt; — the ātmika. The twelve &lt;i&gt;manovikāras&lt;/i&gt; named elsewhere in the text (kāma, krodha, lobha, moha, īrṣyā, māna, mada, śoka, cintā, udvega, bhaya, harṣa) are the manifestations of the mental pair.","tags":["doṣa","rajas","tamas","manovikāra","sāṅkhya","psychosomatic","sattva"],"comm":"Cakrapāṇidatta (Āyurveda-dīpikā): sattva is not counted among the doṣas because it is never a cause of vitiation; only rajas and tamas disturb, and therefore only they bear the name."},{"n":"Aṣṭāṅga Hṛdaya, Sūtrasthāna 1.20","src":"Aṣṭāṅga Hṛdaya","theme":"found","dev":"रोगस्तु दोषवैषम्यं दोषसाम्यमरोगता।\nनिजागन्तुविभागेन तत्र रोगा द्विधा स्मृताः॥","iast":"rogas tu doṣavaiṣamyaṁ doṣasāmyam arogatā |\nnijāgantuvibhāgena tatra rogā dvidhā smṛtāḥ ||","w":[["rogaḥ tu","disease, however"],["doṣa-vaiṣamyam","disequilibrium of the doṣas"],["doṣa-sāmyam","equilibrium of the doṣas"],["arogatā","freedom from disease"],["nija","intrinsic, arising from within"],["āgantu","extrinsic, arriving from outside"],["vibhāgena","by this division"],["rogāḥ dvidhā smṛtāḥ","diseases are held to be twofold"]],"t":"Disease is disequilibrium of the doṣas; equilibrium of the doṣas is health. By the division into intrinsic and extrinsic, diseases are held to be of two kinds.","msg":"Health and disease are defined by a single variable: proportion. Not by what is present, but by how much of it.","e":"Vāgbhaṭa compresses into one line what Charaka takes several to say (cf. Ca. Sū 9.4). Three points deserve notice. First, health is defined <b>negatively and relationally</b> — &lt;i&gt;arogatā&lt;/i&gt; is simply the absence of disproportion, which is why Āyurveda has no positive substance called health to be administered. Second, &lt;i&gt;sāmya&lt;/i&gt; means <b>proportion appropriate to this person</b>, not a universal ratio; without this qualification the doctrine of &lt;i&gt;prakṛti&lt;/i&gt; would be incoherent. Third, the second line preserves the &lt;i&gt;nija&lt;/i&gt;/&lt;i&gt;āgantu&lt;/i&gt; distinction: intrinsic disease begins with the doṣas, whereas extrinsic disease — injury, poison, infection, possession — begins outside and <b>recruits</b> the doṣas afterwards. Aruṇadatta notes that even āgantu disorders become doṣic once established, which is why doṣa-based treatment applies to them too, but only after the external cause has been removed.","tags":["doṣa-vaiṣamya","ārogya","nija","āgantu","sāmya","definition"],"comm":"Aruṇadatta (Sarvāṅgasundarā): extrinsic disorders, though not born of the doṣas, nevertheless disturb them once established; hence they are treated first at their own cause and thereafter as doṣic disease."},{"n":"Suśruta, Sūtrasthāna 15.41","src":"Suśruta Saṁhitā","theme":"found","dev":"समदोषः समाग्निश्च समधातुमलक्रियः।\nप्रसन्नात्मेन्द्रियमनाः स्वस्थ इत्यभिधीयते॥","iast":"samadoṣaḥ samāgniś ca samadhātumalakriyaḥ |\nprasannātmendriyamanāḥ svastha ity abhidhīyate ||","w":[["sama-doṣaḥ","one whose doṣas are in equilibrium"],["sama-agniḥ ca","and whose digestive fire is balanced"],["sama-dhātu-mala-kriyaḥ","whose tissue and waste functions are balanced"],["prasanna","serene, clear, tranquil"],["ātma-indriya-manāḥ","in Self, senses and mind"],["svasthaḥ","healthy; literally, established in oneself"],["iti abhidhīyate","is so called"]],"t":"One whose doṣas are in equilibrium, whose digestive fire is balanced, whose tissues and wastes function evenly, and whose Self, senses and mind are serene — that one is called svastha, healthy.","msg":"Balanced doṣas are only the first of four conditions. The definition of health does not conclude until the mind and the Self are named.","e":"This is <b>the classical definition of health</b>, and its structure is an argument. Three somatic conditions are stated — doṣa, agni, and the dhātu-mala cycle — and then, without a break in the compound, a fourth: &lt;i&gt;prasannātmendriyamanāḥ&lt;/i&gt;. <b>A person may satisfy every somatic criterion and still not be &lt;i&gt;svastha&lt;/i&gt;.</b> The word &lt;i&gt;prasanna&lt;/i&gt; is worth dwelling on: it means clear, settled, unclouded — the quality of still water — and it is applied to the Self, the senses and the mind together. The term &lt;i&gt;svastha&lt;/i&gt; itself resolves as &lt;i&gt;sva&lt;/i&gt; + &lt;i&gt;stha&lt;/i&gt;, <b>'established in one's own'</b>, which is precisely the phrase Vedānta uses for the liberated state (cf. &lt;i&gt;svarūpe 'vasthānam&lt;/i&gt;, Yoga Sūtra 1.3). On this etymology, health is not the absence of pathology but <b>self-abidance</b>, and disease is displacement from one's own nature.","tags":["svastha","sāmya","agni","dhātu","mala","prasanna","vedānta","svāsthya"],"comm":"Ḍalhaṇa glosses prasanna as unclouded and undisturbed, and notes that the fourfold definition is deliberate: the first three concern the body, the fourth the person, and both are required.","note":"Numbered 15.41 in the Yādavjī Trikamjī edition; some editions give 15.38 or 15.48."},{"n":"Aṣṭāṅga Hṛdaya, Sūtrasthāna 1.11–12","src":"Aṣṭāṅga Hṛdaya","theme":"guna","dev":"तत्र रूक्षो लघुः शीतः खरः सूक्ष्मश्चलोऽनिलः।\nपित्तं सस्नेहतीक्ष्णोष्णं लघु विस्रं सरं द्रवम्॥\nस्निग्धः शीतो गुरुर्मन्दः श्लक्ष्णो मृत्स्नः स्थिरः कफः।","iast":"tatra rūkṣo laghuḥ śītaḥ kharaḥ sūkṣmaś calo 'nilaḥ |\npittaṁ sasnehatīkṣṇoṣṇaṁ laghu visraṁ saraṁ dravam ||\nsnigdhaḥ śīto gurur mandaḥ ślakṣṇo mṛtsnaḥ sthiraḥ kaphaḥ |","w":[["rūkṣaḥ","dry"],["laghuḥ","light"],["śītaḥ","cold"],["kharaḥ","rough"],["sūkṣmaḥ","subtle, able to enter fine spaces"],["calaḥ","mobile"],["anilaḥ","vāta"],["sa-sneha","slightly unctuous"],["tīkṣṇa","sharp, penetrating"],["uṣṇa","hot"],["visram","of raw, fleshy odour"],["saram","spreading, flowing"],["dravam","liquid"],["snigdhaḥ","unctuous"],["guruḥ","heavy"],["mandaḥ","slow, dull"],["ślakṣṇaḥ","smooth"],["mṛtsnaḥ","slimy"],["sthiraḥ","stable, immobile"],["kaphaḥ","kapha"]],"t":"Vāta is dry, light, cold, rough, subtle and mobile. Pitta is slightly unctuous, sharp, hot, light, of raw odour, spreading and liquid. Kapha is unctuous, cold, heavy, slow, smooth, slimy and stable.","msg":"Learn the twenty or so adjectives and you have the whole system. Every diagnosis and every prescription is an argument about qualities.","e":"These three lines are <b>the working core of Āyurvedic practice</b>, and everything else can be derived from them. The doṣas are not identified by chemistry but by &lt;i&gt;guṇa&lt;/i&gt;, and once the qualities are known, three things follow automatically. <b>Diagnosis</b>: dry skin, cracking joints, cold extremities, variable appetite and restless movement are the *guṇas* of vāta appearing in a body. <b>Prognosis of aggravation</b>: whatever shares the quality will increase the doṣa — cold weather aggravates vāta and kapha, heat aggravates pitta (cf. AH Sū 1.13). <b>Prescription</b>: whatever is opposite will reduce it, so the treatment of vāta is warm, oily, heavy and settled, and the treatment of kapha is warm, dry, light and stimulating. Aruṇadatta notes that &lt;i&gt;sa-sneha&lt;/i&gt; for pitta is deliberately qualified — pitta is only *slightly* unctuous, which is why oily and hot substances aggravate it while ghee, being cool in &lt;i&gt;vīrya&lt;/i&gt;, does not.","tags":["guṇa","rūkṣa","laghu","śīta","uṣṇa","snigdha","guru","dravya-guṇa","cikitsā-siddhānta"],"comm":"Aruṇadatta explains that the qualities are stated first because the entire therapeutics of the doṣas is deduced from them: knowing the quality, one knows both what aggravates and what pacifies."},{"n":"Aṣṭāṅga Hṛdaya, Sūtrasthāna 1.7","src":"Aṣṭāṅga Hṛdaya","theme":"guna","dev":"ते व्यापिनोऽपि हृन्नाभ्योरधोमध्योर्ध्वसंश्रयाः।\nवयोहोरात्रिभुक्तानां ते ऽन्तमध्यादिगाः क्रमात्॥","iast":"te vyāpino 'pi hṛnnābhyor adhomadhyordhvasaṁśrayāḥ |\nvayohorātribhuktānāṁ te 'ntamadhyādigāḥ kramāt ||","w":[["te","they (the doṣas)"],["vyāpinaḥ api","although pervading the whole body"],["hṛt-nābhyoḥ","with reference to the heart and the navel"],["adhaḥ-madhya-ūrdhva-saṁśrayāḥ","have their seats below, in the middle, and above"],["vayaḥ","age, the stages of life"],["horā","the hours of the day"],["rātri","the night"],["bhuktānām","and of a meal taken"],["anta-madhya-ādi-gāḥ","occupying the last, the middle and the first parts"],["kramāt","respectively"]],"t":"Though pervading the whole body, they have their seats respectively below the navel, between navel and heart, and above the heart; and they occupy respectively the last, the middle and the first portions of life, of the day, of the night and of a meal.","msg":"Each doṣa owns a region of the body and a slot in every cycle — of a lifetime, a day, a night and a single meal.","e":"A remarkably dense verse: <b>two entire doctrines in thirty-two syllables.</b> The first line gives the *sthāna* — kapha above the heart (chest, throat, head, stomach), pitta between heart and navel (the digestive region), vāta below the navel (colon, pelvis, thighs) — with the qualification &lt;i&gt;vyāpinaḥ api&lt;/i&gt;, 'though pervading': these are seats of predominance, not confinement. The second line gives the <b>rhythm</b>, and it is the more practically useful. Reading &lt;i&gt;anta-madhya-ādi&lt;/i&gt; against &lt;i&gt;vāta-pitta-kapha&lt;/i&gt;: kapha governs the &lt;b&gt;first&lt;/b&gt; part of life (childhood), of the day (roughly 6–10), of the night, and of digestion; pitta the &lt;b&gt;middle&lt;/b&gt; (adulthood, midday, midnight, mid-digestion); vāta the &lt;b&gt;last&lt;/b&gt; (old age, late afternoon, pre-dawn, the end of digestion). Aruṇadatta observes that this is why the elderly, the late afternoon and the end of digestion all share vāta characteristics — <b>and it is the basis of dinacaryā</b>: sleep, meals, exercise and therapy are timed to the doṣa in ascendancy.","tags":["sthāna","kāla","dinacaryā","vayas","avasthā-pāka","doṣa-gati","rhythm"],"comm":"Aruṇadatta: the word vyāpinaḥ prevents the misreading that a doṣa acts only in its own seat; the seats indicate where each is chiefly to be treated, not where it alone resides."},{"n":"Aṣṭāṅga Hṛdaya, Sūtrasthāna 1.8a","src":"Aṣṭāṅga Hṛdaya","theme":"guna","dev":"तैर्भवेद्विषमस्तीक्ष्णो मन्दश्चाग्निः समैः समः।","iast":"tair bhaved viṣamas tīkṣṇo mandaś cāgniḥ samaiḥ samaḥ |","w":[["taiḥ","by them (vāta, pitta and kapha respectively)"],["bhavet","becomes"],["viṣamaḥ","irregular"],["tīkṣṇaḥ","sharp, excessively strong"],["mandaḥ","dull, weak"],["ca agniḥ","and the digestive fire"],["samaiḥ","when they are in equilibrium"],["samaḥ","balanced"]],"t":"By them the digestive fire becomes irregular, sharp or dull respectively; when they are in equilibrium, it is balanced.","msg":"Ask how someone digests and you have largely identified their doṣa. Agni is the most reliable single indicator available.","e":"The four states of &lt;i&gt;agni&lt;/i&gt; — &lt;b&gt;viṣama&lt;/b&gt; (vāta: appetite that comes and goes, bloating, irregular stools), &lt;b&gt;tīkṣṇa&lt;/b&gt; (pitta: fierce hunger, rapid digestion, irritability if a meal is late, loose stools), &lt;b&gt;manda&lt;/b&gt; (kapha: sluggish appetite, heaviness after eating, slow elimination) and &lt;b&gt;sama&lt;/b&gt; (balanced) — are among the <b>most useful diagnostic categories in the whole system</b>, because unlike complexion or build they can be assessed by simple questioning and change with the doṣa's state. The verse also supplies a caution against over-treating: since agni is &lt;i&gt;doṣa&lt;/i&gt;-determined, correcting the agni and correcting the doṣa are one operation. Charaka's judgement at Ci 15.4 stands behind this — <b>agni is the root</b>, and a drug given to a body that cannot process it becomes &lt;i&gt;āma&lt;/i&gt; rather than medicine.","tags":["agni","viṣamāgni","tīkṣṇāgni","mandāgni","āma","diagnosis","koṣṭha"],"comm":"Aruṇadatta adds that the koṣṭha follows the same threefold pattern — krūra with vāta, mṛdu with pitta, madhya with kapha — which determines the dose of purgatives a person can tolerate.","note":"Half-verse (pāda a–b); the line on koṣṭha follows immediately in Sū 1.8."},{"n":"Charaka, Sūtrasthāna 1.44","src":"Charaka Saṁhitā","theme":"law","dev":"सर्वदा सर्वभावानां सामान्यं वृद्धिकारणम्।\nह्रासहेतुर्विशेषश्च प्रवृत्तिरुभयस्य तु॥","iast":"sarvadā sarvabhāvānāṁ sāmānyaṁ vṛddhikāraṇam |\nhrāsahetur viśeṣaś ca pravṛttir ubhayasya tu ||","w":[["sarvadā","always"],["sarva-bhāvānām","of all entities"],["sāmānyam","similarity"],["vṛddhi-kāraṇam","the cause of increase"],["hrāsa-hetuḥ","the cause of decrease"],["viśeṣaḥ","dissimilarity"],["pravṛttiḥ","application, actual employment"],["ubhayasya tu","of both, however"]],"t":"Always and for all entities, similarity is the cause of increase and dissimilarity of decrease — but only when actually applied.","msg":"Like increases like. This one sentence generates every dietary rule, every herb choice and every seasonal regimen in Āyurveda.","e":"This is <b>the parent law of the entire system</b>, and every recommendation on this page is an instance of it. Because vāta is dry, light and cold, dry, light and cold things increase it and oily, heavy and warm things reduce it. Because kapha is heavy, cold and oily, the reverse holds. <b>The likeness operates at the level of &lt;i&gt;guṇa&lt;/i&gt;, not of substance</b> — which is why two foods that look nothing alike can have identical effects, and why the tables further down this page group ingredients by quality rather than by botanical family. Cakrapāṇi cautions that identity in one quality does not license inferring identity in all, so a substance must be judged on its whole quality profile. The final quarter, &lt;i&gt;pravṛttir ubhayasya tu&lt;/i&gt;, is the one most often forgotten: <b>neither principle operates by being known — only by being applied.</b>","tags":["sāmānya","viśeṣa","pravṛtti","guṇa","vṛddhi-kṣaya","cikitsā-siddhānta"],"comm":"Cakrapāṇidatta: sāmānya is tulyārthatā, identity of effect, not mere resemblance of name or form; hence substances unlike in appearance may be alike in action."},{"n":"Aṣṭāṅga Hṛdaya, Sūtrasthāna 1.13a","src":"Aṣṭāṅga Hṛdaya","theme":"law","dev":"वृद्धिः समानैः सर्वेषां विपरीतैर्विपर्ययः।","iast":"vṛddhiḥ samānaiḥ sarveṣāṁ viparītair viparyayaḥ |","w":[["vṛddhiḥ","increase"],["samānaiḥ","by similars"],["sarveṣām","of all (of them)"],["viparītaiḥ","by opposites"],["viparyayaḥ","the reverse, i.e. decrease"]],"t":"Increase of all of them comes from similars; from opposites, the reverse.","msg":"Eight words containing the whole of Āyurvedic prescription.","e":"Vāgbhaṭa's compression of Charaka's law into a single half-line is characteristic of the *Aṣṭāṅga Hṛdaya*, which the tradition prizes precisely for such economy. The practical rule it states is <b>&lt;i&gt;viparīta cikitsā&lt;/i&gt;</b> — treatment by opposites — which underlies every entry in the tables below: warmth against cold vāta, cooling against hot pitta, dryness and stimulation against heavy kapha. Aruṇadatta draws out the corollary that matters most in practice: <b>the doṣa and the treatment must be opposed in &lt;i&gt;guṇa&lt;/i&gt;, not merely in name.</b> A 'cooling' herb that is heavy and sweet will pacify pitta but aggravate kapha; a 'warming' herb that is dry will pacify kapha but aggravate vāta. This is why single-doṣa advice fails in dual constitutions, and why the dual-doṣa tables further down are not simply the union of two single-doṣa lists.","tags":["viparīta-cikitsā","sāmānya","viśeṣa","guṇa","prescription"],"comm":"Aruṇadatta: the opposition must be in quality; a substance opposed in name but similar in guṇa will increase rather than pacify.","note":"Half-verse (pāda a–b)."},{"n":"Charaka, Sūtrasthāna 12.8","src":"Charaka Saṁhitā","theme":"each","dev":"तत्र वायुस्तन्त्रयन्त्रधरः प्राणोदानसमानव्यानापानात्मा प्रवर्तकश्चेष्टानामुच्चावचानां नियन्ता प्रणेता च मनसः...॥","iast":"tatra vāyus tantrayantradharaḥ prāṇodānasamānavyānāpānātmā pravartakaś ceṣṭānām uccāvacānāṁ niyantā praṇetā ca manasaḥ… ||","w":[["vāyuḥ","vāta"],["tantra-yantra-dharaḥ","upholder of the bodily framework and its mechanisms"],["prāṇa-udāna-samāna-vyāna-apāna-ātmā","having prāṇa, udāna, samāna, vyāna and apāna as its forms"],["pravartakaḥ ceṣṭānām","initiator of all activities"],["ucca-avacānām","high and low, gross and subtle"],["niyantā","regulator"],["praṇetā ca manasaḥ","and the director of the mind"]],"t":"Vāta upholds the bodily framework and its mechanisms; it exists as prāṇa, udāna, samāna, vyāna and apāna; it initiates all activities high and low, and it regulates and directs the mind.","msg":"Vāta is not one humour among three. It is the principle of movement — including the movement of thought.","e":"The *Vātakalākalīya* chapter grants vāta a <b>primacy the other two do not have</b>, and two clauses here carry it. First, &lt;b&gt;&lt;i&gt;prāṇodāna…ātmā&lt;/i&gt;&lt;/b&gt;: vāta alone is subdivided into five named forms with distinct territories — &lt;i&gt;prāṇa&lt;/i&gt; (head and chest: breathing, swallowing, sensory intake), &lt;i&gt;udāna&lt;/i&gt; (throat: speech, effort, memory), &lt;i&gt;samāna&lt;/i&gt; (digestive tract: separation of nutrient from waste), &lt;i&gt;vyāna&lt;/i&gt; (whole body: circulation and all movement), &lt;i&gt;apāna&lt;/i&gt; (pelvis: elimination, menstruation, parturition). Second, &lt;b&gt;&lt;i&gt;praṇetā ca manasaḥ&lt;/i&gt;&lt;/b&gt;: vāta directs the mind — which is why vāta disturbance presents first as anxiety, insomnia, restlessness and dread, before any structural sign appears. Cakrapāṇi's standard maxim governs treatment throughout: <b>pitta and kapha are lame without vāta</b>, unable to move to a site of disease on their own, so vāta-pacification underlies most therapy even when another doṣa predominates.","tags":["vāta","prāṇa","udāna","samāna","vyāna","apāna","manas","gati"],"comm":"Cakrapāṇidatta: pitta and kapha, being immobile, are said to be lame; it is vāta that carries them to the sites where disease arises. Hence treatment of vāta is undertaken even where another doṣa predominates.","note":"Excerpt from a longer prose passage; the enumeration of vāta's functions continues through Sū 12.8."},{"n":"Suśruta, Sūtrasthāna 21.36","src":"Suśruta Saṁhitā","theme":"stage","dev":"सञ्चयं च प्रकोपं च प्रसरं स्थानसंश्रयम्।\nव्यक्तिं भेदं च यो वेत्ति दोषाणां स भवेद्भिषक्॥","iast":"sañcayaṁ ca prakopaṁ ca prasaraṁ sthānasaṁśrayam |\nvyaktiṁ bhedaṁ ca yo vetti doṣāṇāṁ sa bhaved bhiṣak ||","w":[["sañcayam","accumulation"],["prakopam","aggravation"],["prasaram","spread, overflow"],["sthāna-saṁśrayam","localisation in a site"],["vyaktim","manifestation"],["bhedam","differentiation, the settled and named disease"],["yaḥ vetti","one who knows"],["doṣāṇām","of the doṣas"],["saḥ bhavet bhiṣak","he alone may be a physician"]],"t":"Accumulation, aggravation, spread, localisation, manifestation and differentiation — one who knows these six of the doṣas may be called a physician.","msg":"Disease is a process with six stages, and the first two are silent. To wait for symptoms is to intervene at stage five of six.","e":"The <b>&lt;i&gt;ṣaṭ kriyākāla&lt;/i&gt;</b> is Suśruta's greatest contribution to clinical method, and the verse's closing clause is deliberately severe: <b>knowledge of these six is the qualification for the name of physician.</b> &lt;b&gt;Sañcaya&lt;/b&gt; is the doṣa quietly accumulating in its own seat, showing only as vague aversion — a distaste for cold in accumulating vāta, for heat in pitta. &lt;b&gt;Prakopa&lt;/b&gt; is aggravation within that seat. &lt;b&gt;Prasara&lt;/b&gt; is overflow into circulation. &lt;b&gt;Sthāna-saṁśraya&lt;/b&gt; is lodgement in a weakened site (&lt;i&gt;khavaiguṇya&lt;/i&gt;), and this is the stage at which the eventual disease is determined — the same aggravated pitta becomes a skin disorder in one person and a gastric one in another. &lt;b&gt;Vyakti&lt;/b&gt; is the appearance of recognisable symptoms; &lt;b&gt;bheda&lt;/b&gt; the chronic, named, complicated state. The whole point of the scheme is that <b>intervention is cheapest at stages one and two</b>, which is precisely what &lt;i&gt;ṛtucaryā&lt;/i&gt; and &lt;i&gt;dinacaryā&lt;/i&gt; are designed to address.","tags":["ṣaṭ-kriyākāla","sañcaya","prakopa","prasara","sthāna-saṁśraya","khavaiguṇya","prevention","samprāpti"],"comm":"Ḍalhaṇa: at sañcaya the doṣa may be pacified by mere regimen; at bheda even śodhana may not restore what has been destroyed. Hence the physician's skill is measured by how early he acts."},{"n":"Charaka, Sūtrasthāna 16.20","src":"Charaka Saṁhitā","theme":"stage","dev":"दोषाः कदाचित् कुप्यन्ति जिता लङ्घनपाचनैः।\nजिताः संशोधनैर्ये तु न तेषां पुनरुद्भवः॥","iast":"doṣāḥ kadācit kupyanti jitā laṅghanapācanaiḥ |\njitāḥ saṁśodhanair ye tu na teṣāṁ punar udbhavaḥ ||","w":[["doṣāḥ","the doṣas"],["kadācit kupyanti","sometimes become aggravated again"],["jitāḥ","subdued"],["laṅghana","fasting, lightening"],["pācanaiḥ","by digestive measures"],["saṁśodhanaiḥ","by purificatory measures"],["ye tu","but those which"],["na teṣām punaḥ udbhavaḥ","of them there is no recurrence"]],"t":"Doṣas subdued by fasting and digestives may sometimes be aggravated again; but those conquered by purification do not recur.","msg":"Palliation manages; purification removes. The difference shows itself not today but at the next change of season.","e":"This verse states the <b>fundamental division of Āyurvedic therapeutics</b> into &lt;i&gt;śamana&lt;/i&gt; (palliative) and &lt;i&gt;śodhana&lt;/i&gt; (eliminative). &lt;i&gt;Laṅghana&lt;/i&gt; and &lt;i&gt;pācana&lt;/i&gt; reduce and digest the excess doṣa where it stands; &lt;i&gt;śodhana&lt;/i&gt; expels it from the body altogether by the nearest route — &lt;b&gt;vamana for kapha, virecana for pitta, basti for vāta&lt;/b&gt;, and nasya for the doṣas above the clavicle. Cakrapāṇi qualifies the claim of non-recurrence sensibly: it means absence of recurrence *from that accumulated doṣa*, since fresh causes will always produce fresh disease. The practical caution matters for anyone reading the regimens below: <b>śodhana is potent and is not self-administered.</b> It requires prior &lt;i&gt;snehana&lt;/i&gt; and &lt;i&gt;svedana&lt;/i&gt;, adequate &lt;i&gt;bala&lt;/i&gt;, and a graded return to normal diet afterwards, and is contraindicated in the depleted, the very young and the very old.","tags":["śodhana","śamana","pañcakarma","laṅghana","vamana","virecana","basti","doṣa"],"comm":"Cakrapāṇidatta: the absence of recurrence refers to the doṣa already expelled; fresh accumulation from fresh causes is not thereby prevented, and therefore regimen remains necessary after purification."},{"n":"Charaka, Vimānasthāna 8.95","src":"Charaka Saṁhitā","theme":"prak","dev":"शुक्रशोणितसंयोगे यो भवेद्दोष उत्कटः।\nप्रकृतिर्जायते तेन तस्य मे लक्षणं शृणु॥","iast":"śukraśoṇitasaṁyoge yo bhaved doṣa utkaṭaḥ |\nprakṛtir jāyate tena tasya me lakṣaṇaṁ śṛṇu ||","w":[["śukra-śoṇita-saṁyoge","at the union of sperm and ovum"],["yaḥ bhavet doṣaḥ utkaṭaḥ","whichever doṣa is predominant"],["prakṛtiḥ jāyate tena","by that the constitution is produced"],["tasya me lakṣaṇam śṛṇu","hear from me its characteristics"]],"t":"Whichever doṣa is predominant at the union of sperm and ovum — by that the constitution is produced. Hear from me its characteristics.","msg":"Your constitution is settled at conception and does not change. Everything after that is variation around a baseline that is yours alone.","e":"<b>&lt;i&gt;Prakṛti&lt;/i&gt; is fixed and permanent</b> — this is the verse's central claim, and everything practical about constitutional assessment depends on it. Because prakṛti does not shift with season, diet or illness, it can serve as the <b>stable baseline against which &lt;i&gt;vikṛti&lt;/i&gt;, the current deviated state, is measured</b>; if it changed, it could measure nothing. Charaka names further determinants elsewhere: the state of the uterus, the season and time of conception, the mother's diet and conduct during pregnancy, and the elemental composition of the embryo. <b>Seven types</b> are recognised — three single, three dual, and the balanced &lt;i&gt;sama&lt;/i&gt;, which is rare and the healthiest. Cakrapāṇi notes that no prakṛti is a disease: a vāta constitution is not vāta imbalance, only a greater liability to it. <b>The clinical consequence is that the same disease in two prakṛtis is two different problems</b>, requiring different drugs, doses and diets.","tags":["prakṛti","vikṛti","doṣa","constitution","individualisation","garbha","baseline"],"comm":"Cakrapāṇidatta: prakṛti is not itself a disorder; the predominant doṣa in one's constitution is one's natural state, and it is only its increase beyond that natural measure that constitutes vikṛti."},{"n":"Suśruta, Śārīrasthāna 4.63","src":"Suśruta Saṁhitā","theme":"prak","dev":"समपित्तानिलकफाः केचिद्गर्भादिमानवाः।\nदृश्यन्ते वातलाः केचित् पित्तलाः श्लेष्मलास्तथा॥","iast":"samapittānilakaphāḥ kecid garbhādimānavāḥ |\ndṛśyante vātalāḥ kecit pittalāḥ śleṣmalās tathā ||","w":[["sama-pitta-anila-kaphāḥ","having pitta, vāta and kapha in equal measure"],["kecit","some"],["garbha-ādi-mānavāḥ","human beings, from the womb onwards"],["dṛśyante","are observed"],["vātalāḥ","of vāta type"],["pittalāḥ","of pitta type"],["śleṣmalāḥ tathā","and likewise of kapha type"]],"t":"Some human beings are observed, from the womb onwards, to have vāta, pitta and kapha in equal measure; some are of vāta type, some of pitta, and some of kapha.","msg":"Constitutional difference is presented as an observation, not a theory. People are simply seen to be built differently, from birth.","e":"The verb &lt;i&gt;dṛśyante&lt;/i&gt; — 'are observed' — is worth noting: Suśruta presents constitutional variation as <b>empirical fact rather than doctrinal deduction</b>. The verse names the balanced type first, and this ordering is evaluative: &lt;i&gt;sama-prakṛti&lt;/i&gt; is held to be the finest and is correspondingly rare. Ḍalhaṇa remarks that pure single-doṣa constitutions are also uncommon, and that most people fall into &lt;b&gt;dual (&lt;i&gt;dvandvaja&lt;/i&gt;)&lt;/b&gt; types — vāta-pitta, pitta-kapha, vāta-kapha — which yields <b>seven types in all</b>. Two cautions follow directly and should govern any use of the tables further down. First, <b>the dual types are not simply two lists added together</b>, since what pacifies one member may aggravate the other. Second, the assessment is of *proportion*, not presence: everyone has all three, and the question is only which predominates and by how much.","tags":["prakṛti","sama-prakṛti","dvandvaja","seven-types","constitution","observation"],"comm":"Ḍalhaṇa: the balanced constitution is stated first because it is the best; the dual constitutions, though not enumerated here, are to be understood by combination, giving seven in all."},{"n":"Charaka, Vimānasthāna 8.94","src":"Charaka Saṁhitā","theme":"prak","dev":"प्रकृतितश्च विकृतितश्च सारतश्च संहननतश्च प्रमाणतश्च सात्म्यतश्च सत्त्वतश्चाहारशक्तितश्च व्यायामशक्तितश्च वयस्तश्चेति॥","iast":"prakṛtitaś ca vikṛtitaś ca sārataś ca saṁhananataś ca pramāṇataś ca sātmyataś ca sattvataś cāhāraśaktitaś ca vyāyāmaśaktitaś ca vayastaś ceti ||","w":[["prakṛtitaḥ","by constitution"],["vikṛtitaḥ","by the morbid state"],["sārataḥ","by tissue excellence"],["saṁhananataḥ","by build and compactness"],["pramāṇataḥ","by body proportion"],["sātmyataḥ","by habitual suitability"],["sattvataḥ","by mental strength"],["āhāra-śaktitaḥ","by digestive capacity"],["vyāyāma-śaktitaḥ","by capacity for exercise"],["vayastaḥ","by age"]],"t":"(The person is to be examined) by constitution, morbid state, tissue excellence, build, proportion, habitual suitability, mental strength, digestive capacity, capacity for exercise, and age.","msg":"Prakṛti is the first of ten examinations, not the only one. A constitutional label by itself prescribes nothing.","e":"This verse is the <b>necessary corrective to popular constitutional typing</b>. &lt;i&gt;Prakṛti&lt;/i&gt; heads the list, but it is one of ten, and the other nine can override it in any given case. <b>&lt;i&gt;Sātmya&lt;/i&gt; — what this person is habituated to — can render wholesome what the general rule calls unwholesome.</b> &lt;i&gt;Sattva&lt;/i&gt;, graded as *pravara*, *madhyama* and *avara*, determines how much illness and how much treatment a person can bear; Charaka observes that strong sattva in a weak body may withstand more than the reverse. &lt;i&gt;Āhāraśakti&lt;/i&gt; and &lt;i&gt;vyāyāmaśakti&lt;/i&gt; are functional tests that reveal present capacity rather than inherited tendency, and &lt;i&gt;vayas&lt;/i&gt; rescales everything. <b>Read against the tables below, the instruction is plain</b>: a constitutional list is a starting hypothesis about tendencies, not a prescription, and it must be adjusted against the current state, the season, the age and what the person is actually accustomed to.","tags":["daśavidha-parīkṣā","prakṛti","sātmya","sattva","bala","vayas","examination","individualisation"],"comm":"Cakrapāṇidatta: these ten are examined in order to determine bala, and it is bala — not the name of the disease — that determines the measure of treatment to be given."},{"n":"Charaka, Sūtrasthāna 1.58","src":"Charaka Saṁhitā","theme":"mind","dev":"प्रशाम्यत्यौषधैः पूर्वो दैवयुक्तिव्यपाश्रयैः।\nमानसो ज्ञानविज्ञानधैर्यस्मृतिसमाधिभिः॥","iast":"praśāmyaty auṣadhaiḥ pūrvo daivayuktivyapāśrayaiḥ |\nmānaso jñānavijñānadhairyasmṛtisamādhibhiḥ ||","w":[["praśāmyati","is pacified"],["auṣadhaiḥ","by remedies"],["pūrvaḥ","the former, i.e. the bodily doṣas"],["daiva-vyapāśraya","recourse to the transcendental"],["yukti-vyapāśraya","recourse to rational planning"],["mānasaḥ","the mental (doṣa)"],["jñāna","knowledge of the Self and of scripture"],["vijñāna","discriminative knowledge applied to the case"],["dhairya","fortitude, steadiness"],["smṛti","recollection"],["samādhi","sustained collectedness"]],"t":"The former is pacified by remedies, transcendental or rational; the mental one by knowledge, discrimination, fortitude, memory and concentration.","msg":"For the body, medicine. For the mind, there is no pill — only jñāna, vijñāna, dhairya, smṛti and samādhi.","e":"Having declared rajas and tamas to be doṣas (Sū 1.57), Charaka must state their therapy, and <b>he prescribes no substance at all</b>. The five remedies form a graded sequence. &lt;b&gt;Jñāna&lt;/b&gt; is knowledge of the Self — the largest available frame. &lt;b&gt;Vijñāna&lt;/b&gt; is discrimination applied to *this* craving, *this* fear. &lt;b&gt;Dhairya&lt;/b&gt; is the capacity not to be moved by an impulse already recognised as false. &lt;b&gt;Smṛti&lt;/b&gt; is recollection at the moment it is needed, which is exactly what fails in &lt;i&gt;prajñāparādha&lt;/i&gt;. &lt;b&gt;Samādhi&lt;/b&gt; is sustained collectedness, in which the other four become stable rather than occasional. <b>The parallel with Yoga Sūtra 1.20</b> — &lt;i&gt;śraddhā-vīrya-smṛti-samādhi-prajñā&lt;/i&gt; — is close and unlikely to be accidental: the same five faculties are the remedy for the afflicted mind and the equipment of the yogī. This is the verse that makes &lt;i&gt;sattvāvajaya&lt;/i&gt; a therapy in its own right, coordinate with drugs and not subordinate to them.","tags":["sattvāvajaya","jñāna","vijñāna","dhairya","smṛti","samādhi","rajas","tamas","yoga-sūtra"],"comm":"Cakrapāṇidatta: the mental doṣas, being non-material, are not amenable to material remedies; they are subdued by the restraint of the mind from unwholesome objects, which is sattvāvajaya."},{"n":"Bhagavad Gītā 14.5","src":"Bhagavad Gītā","theme":"mind","dev":"सत्त्वं रजस्तम इति गुणाः प्रकृतिसम्भवाः।\nनिबध्नन्ति महाबाहो देहे देहिनमव्ययम्॥","iast":"sattvaṁ rajas tama iti guṇāḥ prakṛtisambhavāḥ |\nnibadhnanti mahābāho dehe dehinam avyayam ||","w":[["sattvam rajaḥ tamaḥ","sattva, rajas and tamas"],["iti guṇāḥ","these are the guṇas"],["prakṛti-sambhavāḥ","born of prakṛti"],["nibadhnanti","bind"],["mahābāho","O mighty-armed one"],["dehe","in the body"],["dehinam","the embodied one"],["avyayam","the imperishable"]],"t":"Sattva, rajas and tamas — these guṇas, born of prakṛti, bind the imperishable embodied one within the body.","msg":"The three guṇas bind what cannot actually be bound. The one they hold is described in the same breath as imperishable.","e":"This verse supplies the <b>metaphysical background against which Charaka's mental doṣas should be read</b>, and it also marks a boundary worth respecting. The guṇas are &lt;i&gt;prakṛti-sambhava&lt;/i&gt; — properties of matter, not of the *dehin*, who is &lt;i&gt;avyaya&lt;/i&gt;, imperishable. Śaṅkara's comment on &lt;i&gt;nibadhnanti&lt;/i&gt; is the crucial one: <b>the binding is apparent, not real</b> — like the sky appearing tinted by cloud — since what is by nature unmodified cannot genuinely be altered. Two cautions follow for the reader of Āyurvedic literature. First, rajas and tamas as *doṣas* in Charaka are clinical categories describing agitation and inertia in a particular person; the Gītā's guṇas are cosmological constituents of all manifestation. <b>They overlap but are not identical, and the popular equation of vāta–rajas, pitta–sattva, kapha–tamas is a later interpretive convenience with no basis in the classical texts.</b> Second, and more usefully: <b>the doṣa is what one has, not what one is.</b>","tags":["guṇa","sattva","rajas","tamas","prakṛti","dehin","sāṅkhya","vedānta","bandha"],"comm":"Śaṅkarācārya (Gītā-bhāṣya): the guṇas bind as it were — nibadhnanti iva — for the Self, being unmodified and imperishable, admits of no real bondage; the binding is an appearance superimposed through avidyā."},{"n":"Bhagavad Gītā 17.8","src":"Bhagavad Gītā","theme":"mind","dev":"आयुःसत्त्वबलारोग्यसुखप्रीतिविवर्धनाः।\nरस्याः स्निग्धाः स्थिरा हृद्या आहाराः सात्त्विकप्रियाः॥","iast":"āyuḥsattvabalārogyasukhaprītivivardhanāḥ |\nrasyāḥ snigdhāḥ sthirā hṛdyā āhārāḥ sāttvikapriyāḥ ||","w":[["āyuḥ","lifespan"],["sattva","mental clarity, purity"],["bala","strength"],["ārogya","health"],["sukha","ease"],["prīti","gladness"],["vivardhanāḥ","increasing"],["rasyāḥ","succulent, full of sap"],["snigdhāḥ","unctuous"],["sthirāḥ","substantial, sustaining"],["hṛdyāḥ","agreeable to the heart"],["āhārāḥ","foods"],["sāttvika-priyāḥ","dear to the sāttvika person"]],"t":"Foods that increase lifespan, clarity, strength, health, ease and gladness — succulent, unctuous, substantial and agreeable to the heart — are dear to the sāttvika.","msg":"The Gītā classifies food exactly as Āyurveda does: by quality, and by the result the quality produces in the eater.","e":"The Gītā's threefold classification of food (17.8–10) is <b>methodologically identical to Āyurveda's</b> — it proceeds by &lt;i&gt;guṇa&lt;/i&gt;, and it judges a food by its effect rather than its identity. The adjectives here are Āyurvedic terms of art: &lt;i&gt;snigdha&lt;/i&gt; (unctuous), &lt;i&gt;sthira&lt;/i&gt; (substantial), &lt;i&gt;rasya&lt;/i&gt; (full of sap). The two verses that follow describe the &lt;i&gt;rājasika&lt;/i&gt; — excessively bitter, sour, salty, hot, pungent and burning, productive of pain and disease — and the &lt;i&gt;tāmasika&lt;/i&gt; — stale, tasteless, putrid, left over and impure. Śaṅkara notes that the classification is really of the *eater*: the food is called sāttvika because it is what such a person is drawn to. <b>The convergence with Charaka is genuine but should not be overstated</b>: the Gītā is classifying by &lt;i&gt;guṇa&lt;/i&gt; in the cosmological sense and with a spiritual end in view, while Āyurveda classifies by &lt;i&gt;rasa&lt;/i&gt;, &lt;i&gt;vīrya&lt;/i&gt; and &lt;i&gt;vipāka&lt;/i&gt; with a physiological one. <b>Where they meet is the shared premise that what is eaten shapes the mind.</b>","tags":["āhāra","sattva","rajas","tamas","guṇa","snigdha","dietetics","vedānta"],"comm":"Śaṅkarācārya: the foods are called dear to the sāttvika because a person's liking follows the guṇa that predominates in him; the classification is thus of persons through their food."},{"n":"Bhagavad Gītā 6.17","src":"Bhagavad Gītā","theme":"mind","dev":"युक्ताहारविहारस्य युक्तचेष्टस्य कर्मसु।\nयुक्तस्वप्नावबोधस्य योगो भवति दुःखहा॥","iast":"yuktāhāravihārasya yuktaceṣṭasya karmasu |\nyuktasvapnāvabodhasya yogo bhavati duḥkhahā ||","w":[["yukta","measured, appropriate, well-joined"],["āhāra","food"],["vihāra","recreation, activity"],["yukta-ceṣṭasya","of one whose effort is measured"],["karmasu","in actions"],["svapna","sleep"],["avabodha","waking"],["yogaḥ","yoga"],["bhavati duḥkha-hā","becomes the destroyer of sorrow"]],"t":"For one whose food and recreation are measured, whose effort in action is measured, and whose sleep and waking are measured, yoga becomes the destroyer of sorrow.","msg":"The word repeated four times is 'measured'. Not renounced, not maximised — measured.","e":"This verse is the <b>closest point of contact between the Gītā and Āyurvedic &lt;i&gt;svasthavṛtta&lt;/i&gt;</b>, and it makes the same argument Charaka makes at Sū 1.54–55: disease and disturbance arise from &lt;i&gt;ayoga&lt;/i&gt; (too little), &lt;i&gt;atiyoga&lt;/i&gt; (too much) and &lt;i&gt;mithyāyoga&lt;/i&gt; (the wrong kind), while health arises from &lt;i&gt;sama-yoga&lt;/i&gt;. The four domains named — food, activity, effort, and the sleep–waking cycle — are almost exactly Charaka's &lt;i&gt;trayopastambha&lt;/i&gt; (āhāra, nidrā, brahmacarya) with exertion added. Śaṅkara's gloss on &lt;i&gt;yukta&lt;/i&gt; is &lt;i&gt;parimita&lt;/i&gt;, measured, and he is explicit that the verse <b>rejects both indulgence and mortification</b>. The practical bearing on everything below is direct: the regimens on this page are not austerities. <b>A vāta-pacifying routine that is followed with anxious rigidity aggravates vāta</b>, which is the very quality it was meant to settle.","tags":["yukta","sama-yoga","āhāra","nidrā","svasthavṛtta","upastambha","yoga","vedānta"],"comm":"Śaṅkarācārya glosses yukta as parimita — measured — and notes that yoga is not accomplished by one who eats too much or not at all, nor by one who sleeps excessively or keeps constant vigil."},{"n":"Charaka, Śārīrasthāna 1.53","src":"Charaka Saṁhitā","theme":"vedanta","dev":"निर्विकारः परस्त्वात्मा सत्त्वभूतगुणेन्द्रियैः।\nचैतन्ये कारणं नित्यो द्रष्टा पश्यति हि क्रियाः॥","iast":"nirvikāraḥ paras tv ātmā sattvabhūtaguṇendriyaiḥ |\ncaitanye kāraṇaṁ nityo draṣṭā paśyati hi kriyāḥ ||","w":[["nirvikāraḥ","free from modification, changeless"],["paraḥ ātmā","the supreme Self"],["sattva-bhūta-guṇa-indriyaiḥ","with mind, elements, qualities and senses"],["caitanye kāraṇam","the cause of consciousness"],["nityaḥ","eternal"],["draṣṭā","the seer"],["paśyati hi kriyāḥ","indeed witnesses the activities"]],"t":"The supreme Self is changeless; in association with mind, elements, qualities and senses it is the cause of consciousness. Eternal, it is the seer, and it merely witnesses the activities.","msg":"The doṣas belong to the body and mind. The one who knows about them is untouched by all three.","e":"This verse marks <b>the outer boundary of the whole doṣa doctrine</b>, and it is why the subject belongs on a Vedānta site at all. Doṣa, dhātu and mala are properties of the aggregate; &lt;i&gt;ātman&lt;/i&gt; is &lt;i&gt;nirvikāra&lt;/i&gt;, admitting no modification, and therefore <b>no doṣa is ever a property of the Self</b>. Three of Charaka's own doctrines depend on this. First, ageing, imbalance and death belong to the conjunction described at Sū 1.42, not to what is conjoined. Second, consciousness in the body is *borrowed* — the insentient aggregate appears aware only through association, which is Vedānta's &lt;i&gt;cidābhāsa&lt;/i&gt;. Third, &lt;i&gt;draṣṭā paśyati hi kriyāḥ&lt;/i&gt;: <b>the Self sees action but does not perform it</b> (cf. Gītā 13.31, Yoga Sūtra 2.20). The practical bearing is not remote. <b>Constitutional typing turns harmful the moment it becomes an identity</b> — 'I am a vāta person' — because it then reinforces the very superimposition that Vedānta exists to dissolve. One *has* a prakṛti; one *is* the witness of it.","tags":["ātman","sākṣī","nirvikāra","draṣṭā","cidābhāsa","anātman","vedānta","identity"],"comm":"Cakrapāṇidatta: the Self is called the cause of consciousness because the aggregate, being insentient, manifests awareness only through its association; the Self itself undergoes no change thereby."},{"n":"Taittirīya Upaniṣad 2.2.1","src":"Taittirīya Upaniṣad","theme":"vedanta","dev":"अन्नाद्वै प्रजाः प्रजायन्ते। याः काश्च पृथिवीं श्रिताः।\nअथो अन्नेनैव जीवन्ति। अथैनदपि यन्त्यन्ततः॥","iast":"annād vai prajāḥ prajāyante | yāḥ kāś ca pṛthivīṁ śritāḥ |\natho annenaiva jīvanti | athainad api yanty antataḥ ||","w":[["annāt vai","from food indeed"],["prajāḥ","creatures"],["prajāyante","are born"],["yāḥ kāḥ ca","whatsoever"],["pṛthivīm śritāḥ","are established upon the earth"],["atho","and then"],["annena eva jīvanti","they live by food alone"],["atha enat api yanti antataḥ","and into it they finally return"]],"t":"From food indeed are creatures born, all that rest upon the earth; by food alone they live; and into it they finally return.","msg":"Food is the beginning, the middle and the end of embodied existence. Āyurveda's obsession with diet has an Upaniṣadic warrant.","e":"The &lt;i&gt;Bhṛgu-vallī&lt;/i&gt;'s account of the &lt;i&gt;annamaya kośa&lt;/i&gt; is the <b>scriptural ground for Āyurveda's placing of &lt;i&gt;āhāra&lt;/i&gt; first among the three supports</b> (Ca. Sū 11.35). The physical sheath is literally composed of food, sustained by food, and returned to food — and every table on this page is an application of that premise. Śaṅkara's commentary supplies the point that keeps the doctrine from becoming materialism: <b>the annamaya is the outermost sheath, not the Self</b>, and the text proceeds inward through prāṇa, manas, vijñāna to ānanda precisely to make that clear. The two readings are complementary rather than competing. Āyurveda works at the outer sheaths, where regimen genuinely determines wellbeing; Vedānta points beyond them. <b>A body well-nourished is a fit instrument, and that — not perfection of the instrument — is the reason to take the trouble.</b>","tags":["anna","annamaya-kośa","āhāra","upaniṣad","vedānta","pañca-kośa","śarīra"],"comm":"Śaṅkarācārya (Taittirīya-bhāṣya): the annamaya is set forth first as the grossest and most evident sheath, so that the enquirer, beginning from what is nearest, may be led inward to the Self which is not any of the sheaths."},{"n":"Charaka, Śārīrasthāna 1.102","src":"Charaka Saṁhitā","theme":"vedanta","dev":"धीधृतिस्मृतिविभ्रष्टः कर्म यत्कुरुतेऽशुभम्।\nप्रज्ञापराधं तं विद्यात्सर्वदोषप्रकोपणम्॥","iast":"dhīdhṛtismṛtivibhraṣṭaḥ karma yat kurute 'śubham |\nprajñāparādhaṁ taṁ vidyāt sarvadoṣaprakopaṇam ||","w":[["dhī","discriminative judgement"],["dhṛti","restraint"],["smṛti","recollection"],["vibhraṣṭaḥ","fallen away from"],["karma yat kurute aśubham","whatever harmful act one performs"],["prajñā-aparādham tam vidyāt","that should be known as the crime against wisdom"],["sarva-doṣa-prakopaṇam","the aggravator of all the doṣas"]],"t":"Whatever harmful act one performs when fallen from judgement, restraint and recollection — know that as prajñāparādha, the aggravator of all the doṣas.","msg":"One cause aggravates all three doṣas at once: doing what you already know you should not do.","e":"The final clause is the one that belongs on this page: &lt;b&gt;&lt;i&gt;sarva-doṣa-prakopaṇam&lt;/i&gt; — the aggravator of &lt;i&gt;all&lt;/i&gt; the doṣas.&lt;/b&gt; Every other cause disturbs one or two; &lt;i&gt;prajñāparādha&lt;/i&gt; disturbs the whole set, and Charaka accordingly treats it as the deepest of the three general causes of disease. Its anatomy is precise, and it is not ignorance. &lt;b&gt;Dhī&lt;/b&gt; fails when one judges wrongly. &lt;b&gt;Dhṛti&lt;/b&gt; fails when one judges rightly but cannot hold back. &lt;b&gt;Smṛti&lt;/b&gt; fails when one both knows and can, but does not recall it at the moment of acting. <b>Most self-inflicted illness is the second and third, not the first</b> — which is why the remedy given at Sū 1.58 is &lt;i&gt;dhairya&lt;/i&gt; and &lt;i&gt;smṛti&lt;/i&gt; rather than more information. The bearing on everything below is direct: <b>the tables on this page address &lt;i&gt;dhī&lt;/i&gt;. They do nothing for &lt;i&gt;dhṛti&lt;/i&gt; and &lt;i&gt;smṛti&lt;/i&gt;, which is why knowing one's constitution changes so little by itself.</b>","tags":["prajñāparādha","dhī","dhṛti","smṛti","hetu","doṣa","vedānta","sattvāvajaya"],"comm":"Cakrapāṇidatta: it is called the offence of prajñā because the fault lies not in the senses but in the determining faculty, which knows the right course and yet departs from it."},{"n":"Charaka, Sūtrasthāna 11.35","src":"Charaka Saṁhitā","theme":"vedanta","dev":"त्रय उपस्तम्भा इति— आहारः, स्वप्नो, ब्रह्मचर्यमिति॥","iast":"traya upastambhā iti — āhāraḥ, svapno, brahmacaryam iti ||","w":[["trayaḥ","three"],["upastambhāḥ","sub-pillars, supports"],["āhāraḥ","food"],["svapnaḥ","sleep"],["brahmacaryam","regulated sexual conduct"]],"t":"There are three supports: food, sleep, and regulated sexual conduct.","msg":"Three variables, and they are the three an individual actually controls. Get these right and most regimen becomes unnecessary.","e":"The word &lt;i&gt;upastambha&lt;/i&gt; is chosen against &lt;i&gt;stambha&lt;/i&gt;: the doṣas and dhātus are the pillars of the building, and these three are the <b>props that keep the pillars sound</b>. Their practical importance is that they are, uniquely, within a person's own control — one cannot choose one's prakṛti or the season, but one can choose when and what to eat, when to sleep, and how to conduct oneself. Each is technical. &lt;i&gt;Āhāra&lt;/i&gt; means food taken according to the eight determinants of Vi 1.21 — nature, processing, combination, quantity, place, time, rules of use, and the eater. &lt;i&gt;Svapna&lt;/i&gt; is treated at Sū 21.36 as governing strength, nourishment, potency, knowledge and life itself. &lt;i&gt;Brahmacarya&lt;/i&gt; means <b>regulation, not necessarily abstinence</b> — Charaka devotes a whole branch of the science to &lt;i&gt;vājīkaraṇa&lt;/i&gt;. <b>Every lifestyle table on this page is an elaboration of these three</b>, and none of it substitutes for them.","tags":["upastambha","āhāra","nidrā","brahmacarya","svasthavṛtta","trayopastambha"],"comm":"Cakrapāṇidatta: they are called upastambha, supports, because they sustain the body as subsidiary props sustain a structure whose main pillars are the doṣas and dhātus."}],"glossary":{"doṣa":"From √duṣ, to spoil. The three functional principles — vāta, pitta, kapha — named from the physician's standpoint for their capacity to vitiate. In balance they sustain the body and are properly called dhātu.","vāta":"The principle of movement, composed of vāyu and ākāśa. Dry, light, cold, rough, subtle, mobile. Fivefold as prāṇa, udāna, samāna, vyāna, apāna. The only mobile doṣa, and hence the mover of the other two.","pitta":"The principle of transformation, composed chiefly of tejas with some ap. Slightly unctuous, sharp, hot, light, spreading, liquid. Fivefold as pācaka, rañjaka, sādhaka, ālocaka, bhrājaka.","kapha":"The principle of cohesion and structure, composed of pṛthvī and ap. Unctuous, cold, heavy, slow, smooth, slimy, stable. Fivefold as kledaka, avalambaka, bodhaka, tarpaka, śleṣaka.","prakṛti":"The individual constitution, determined at conception by the doṣa predominant at the union of the gametes. Permanent, and the baseline against which vikṛti is judged. Seven types: three single, three dual, one balanced.","vikṛti":"The present deviated state, assessed relative to prakṛti. What is treated.","sama-prakṛti":"The balanced constitution, in which all three doṣas are present in equal measure. Rare, and held to be the finest.","dvandvaja":"Dual constitution — vāta-pitta, pitta-kapha or vāta-kapha. The commonest type, and not simply the sum of two single-doṣa regimens.","guṇa":"Quality. Twenty are counted in ten opposed pairs (guru–laghu, śīta–uṣṇa, snigdha–rūkṣa, manda–tīkṣṇa, sthira–sara, mṛdu–kaṭhina, viśada–picchila, ślakṣṇa–khara, sthūla–sūkṣma, sāndra–drava). The whole of practice turns on these.","sāmānya":"Similarity, understood as tulyārthatā — identity of effect. The cause of increase in all entities.","viśeṣa":"Dissimilarity; the cause of decrease. With sāmānya, the entire logic of prescription.","viparīta-cikitsā":"Treatment by opposites — the practical form of the sāmānya-viśeṣa law.","agni":"The digestive and metabolic fire. Four states: viṣama (vāta), tīkṣṇa (pitta), manda (kapha), sama (balanced). Charaka calls it the root of health and disease.","āma":"Undigested, sticky residue produced by weak agni; obstructs the srotas and is the substrate of most disease. Its presence contraindicates nourishing therapy.","koṣṭha":"The bowel tendency — krūra (hard, vāta), mṛdu (soft, pitta), madhya (moderate, kapha). Determines tolerance of purgatives.","ṣaṭ-kriyākāla":"Suśruta's six stages of disease: sañcaya, prakopa, prasara, sthāna-saṁśraya, vyakti, bheda. Intervention is cheapest at the first two, which are silent.","sañcaya":"Accumulation — the first and silent stage, marked only by aversion to qualities like the accumulating doṣa.","prakopa":"Aggravation of the doṣa within its own seat.","prasara":"Spread — the doṣa overflows its seat and enters circulation.","sthāna-saṁśraya":"Localisation in a weakened site. The stage at which the eventual disease is determined.","khavaiguṇya":"Defect in a channel or site that makes it liable to receive a circulating doṣa. Explains why the same aggravation produces different diseases in different people.","vyakti":"Manifestation — the appearance of recognisable signs.","bheda":"Differentiation — the chronic, named and complicated stage.","śodhana":"Purificatory therapy that expels doṣa from the body. Results do not recur from the doṣa expelled. Requires preparation and supervision.","śamana":"Palliative therapy — laṅghana, pācana, and pacification by drug, diet and regimen.","pañcakarma":"The five purificatory procedures: vamana (kapha), virecana (pitta), āsthāpana and anuvāsana basti (vāta), nasya (doṣas above the clavicle).","laṅghana":"Lightening therapy including fasting; first-line where āma is present.","prāṇa":"The vāta subtype seated in the head and chest, governing breathing, swallowing, sensory intake and the mind's attention.","udāna":"The vāta subtype seated in the throat, governing speech, effort, enthusiasm, memory and complexion.","samāna":"The vāta subtype in the digestive tract, kindling agni and separating nutrient from waste.","vyāna":"The vāta subtype pervading the whole body, governing circulation and all movement.","apāna":"The vāta subtype seated in the pelvis, governing elimination, menstruation and parturition.","pācaka":"The pitta subtype in the stomach and duodenum — jāṭharāgni itself, digesting food.","rañjaka":"The pitta subtype in liver and spleen, imparting colour to rasa and forming rakta.","sādhaka":"The pitta subtype in the heart, governing intelligence, courage, ambition and self-esteem.","ālocaka":"The pitta subtype in the eyes, governing vision.","bhrājaka":"The pitta subtype in the skin, governing complexion, lustre and the absorption of applications.","kledaka":"The kapha subtype in the stomach, moistening and softening food.","avalambaka":"The kapha subtype in the chest, supporting heart and lungs and lending strength to the other kaphas.","bodhaka":"The kapha subtype on the tongue, enabling the perception of taste.","tarpaka":"The kapha subtype in the head, nourishing the sense organs and sustaining memory.","śleṣaka":"The kapha subtype in the joints, lubricating and holding them together.","svastha":"Healthy; literally sva-stha, established in oneself. Requires balanced doṣas, agni, dhātus and malas together with a serene Self, senses and mind.","sāmya":"Equilibrium — proportion appropriate to this person, not a universal ratio.","doṣa-vaiṣamya":"Disequilibrium of the doṣas; the definition of disease.","nija":"Intrinsic disease, beginning with the doṣas.","āgantu":"Extrinsic disease — injury, poison, infection — which begins outside and recruits the doṣas afterwards.","rajas":"Mental doṣa of agitation, craving and restlessness.","tamas":"Mental doṣa of inertia, delusion and non-comprehension.","sattva":"Clarity and steadiness of mind. Never counted a doṣa, because it never vitiates. Also, in examination, mental strength graded as pravara, madhyama, avara.","sattvāvajaya":"Conquest of the mind — withdrawal of the mind from unwholesome objects, effected through jñāna, vijñāna, dhairya, smṛti and samādhi.","manovikāra":"The mental disorders: kāma, krodha, lobha, moha, īrṣyā, māna, mada, śoka, cintā, udvega, bhaya, harṣa.","prajñāparādha":"The crime against wisdom — harmful action performed when judgement, restraint and recollection have failed. The only cause that aggravates all three doṣas at once.","dhī":"Discriminative judgement; its failure is the first component of prajñāparādha.","dhṛti":"Restraint — the power to withhold from an impulse already recognised as harmful.","smṛti":"Recollection at the moment of action.","sātmya":"What is habitually suitable to an individual; can render wholesome what the general rule calls unwholesome.","daśavidha-parīkṣā":"The tenfold examination, of which prakṛti is only the first.","upastambha":"The three supports: āhāra, nidrā, brahmacarya. The variables an individual actually controls.","dinacaryā":"The daily regimen, timed to the doṣa in ascendancy at each part of the day.","ṛtucaryā":"The seasonal regimen, addressing the doṣa that naturally accumulates in each season.","ṛtusandhi":"The junction between two seasons, when regimen is changed gradually over about a fortnight.","rasa":"Taste — madhura, amla, lavaṇa, kaṭu, tikta, kaṣāya. The first and most accessible index of a substance's action.","vīrya":"Potency, chiefly heating or cooling; may act contrary to what the taste suggests.","vipāka":"The post-digestive effect — sweet, sour or pungent — which determines the longer-term action on the dhātus.","prabhāva":"Specific action not explicable from rasa, vīrya or vipāka.","anupāna":"The vehicle in which a substance is taken; can substantially alter its effect.","ojas":"The final essence of the seven dhātus, seated in the heart; the basis of immunity. Depleted by anger, grief, anxiety and overexertion as well as by disease.","dhātu":"The seven tissues — rasa, rakta, māṁsa, medas, asthi, majjā, śukra — formed in sequence, each nourished by the one before.","mala":"The wastes — purīṣa, mūtra, sveda — which must be formed and expelled in due measure.","srotas":"The channels through which substances move and are transformed. Obstruction by āma is central to pathogenesis.","abhyaṅga":"Oil massage; the single most effective daily measure against vāta.","ātman":"The Self — changeless, eternal, the witness. No doṣa is ever a property of it.","cidābhāsa":"The reflected consciousness by which an insentient aggregate appears aware. Charaka's caitanye kāraṇam states the same idea.","annamaya-kośa":"The food sheath — the outermost of the five kośas, literally composed of and sustained by food.","sama-yoga":"Balanced employment of time, intellect and sense objects; the positive counterpart of ayoga, atiyoga and mithyāyoga."}}</script>
+<script>
+(function(){
+"use strict";
+var DATA = JSON.parse(document.getElementById('data').textContent);
+var box  = document.getElementById('verseContainer');
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function slug(n){return 'v-'+n.replace(/[^A-Za-z0-9.]/g,'').replace(/\./g,'-');}
+
+var order = Object.keys(DATA.themes), html = '';
+order.forEach(function(th){
+  var list = DATA.verses.filter(function(v){return v.theme===th;});
+  if(!list.length) return;
+  html += '<div class="cs-theme-head">' + esc(DATA.themes[th]) + '</div>';
+  list.forEach(function(v){
+    var words = v.w.map(function(x){return '<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>';}).join('');
+    var tags  = v.tags.map(function(t){return '<button class="cs-tag" data-tag="'+esc(t)+'">'+esc(t)+'</button>';}).join('');
+    var note  = v.note ? '<p class="cs-note">'+esc(v.note)+'</p>' : '';
+    var comm  = v.comm ? '<div class="cs-comm"><b>Commentary</b>'+esc(v.comm)+'</div>' : '';
+    html += '<article class="cs-verse" id="'+slug(v.n)+'" data-n="'+esc(v.n)+'" data-tags="'+esc(v.tags.join('|'))+'">'
+          +   '<div class="cs-verse-meta"><span class="cs-num">'+esc(v.n)+'</span><span class="cs-src">'+esc(v.src)+'</span></div>'
+          +   '<div class="cs-dev">'+esc(v.dev)+'</div>'
+          +   '<div class="cs-iast">'+esc(v.iast)+'</div>'
+          +   '<div class="cs-trans">'+esc(v.t)+'</div>'
+          +   note
+          +   '<div class="cs-msg"><span class="cs-msg-lbl">The message</span><p>'+v.msg+'</p></div>'
+          +   '<details class="cs-sub"><summary>Word-by-word</summary><div class="cs-sub-body"><dl class="cs-words">'+words+'</dl></div></details>'
+          +   '<details class="cs-sub"><summary>Explanation</summary><div class="cs-sub-body"><p class="cs-expl">'+v.e+'</p>'+comm+'</div></details>'
+          +   '<details class="cs-sub"><summary>Concepts</summary><div class="cs-sub-body"><div class="cs-tag-wrap">'+tags+'</div></div></details>'
+          + '</article>';
+  });
+});
+box.innerHTML = html;
+
+var tagCounts = {};
+DATA.verses.forEach(function(v){v.tags.forEach(function(t){tagCounts[t]=(tagCounts[t]||0)+1;});});
+var tagSel = document.getElementById('tagFilter');
+var allTags = Object.keys(tagCounts).sort(function(a,b){return a.localeCompare(b);});
+function addGroup(label,list){
+  if(!list.length) return;
+  var g=document.createElement('optgroup'); g.label=label;
+  list.forEach(function(t){var o=document.createElement('option');o.value=t;o.textContent=t+' ('+tagCounts[t]+')';g.appendChild(o);});
+  tagSel.appendChild(g);
+}
+addGroup('Cross-cutting concepts', allTags.filter(function(t){return tagCounts[t]>1;}));
+addGroup('Appearing in one verse', allTags.filter(function(t){return tagCounts[t]===1;}));
+
+var search=document.getElementById('searchBox'), count=document.getElementById('resultCount');
+var activeF=document.getElementById('activeFilter'), activeFNm=document.getElementById('activeFilterName');
+var activeTag='';
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+function clearMarks(card){
+  card.querySelectorAll('mark').forEach(function(m){m.replaceWith(document.createTextNode(m.textContent));});
+  card.querySelectorAll('.cs-dev,.cs-iast,.cs-trans,.cs-expl,.cs-msg p,dt,dd').forEach(function(el){el.normalize();});
+}
+function markIn(el,q){
+  var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT), nodes=[];
+  while(w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach(function(n){
+    var t=n.textContent, i=norm(t).indexOf(q); if(i<0) return;
+    var mk=document.createElement('mark'); mk.textContent=t.slice(i,i+q.length);
+    var after=document.createTextNode(t.slice(i+q.length));
+    n.textContent=t.slice(0,i);
+    n.parentNode.insertBefore(mk,n.nextSibling);
+    n.parentNode.insertBefore(after,mk.nextSibling);
+  });
+}
+function apply(){
+  var q=norm(search.value.trim()), shown=0;
+  document.querySelectorAll('.cs-verse').forEach(function(card){
+    clearMarks(card);
+    var tagOk=!activeTag || card.dataset.tags.split('|').indexOf(activeTag)>-1;
+    var textOk=true;
+    if(q){textOk=(norm(card.textContent)+' '+norm(card.dataset.n)).indexOf(q)>-1;}
+    var ok=tagOk&&textOk;
+    card.classList.toggle('hidden',!ok);
+    if(ok){
+      shown++;
+      if(q){
+        ['.cs-dev','.cs-iast','.cs-trans','.cs-expl','.cs-words','.cs-msg'].forEach(function(sel){
+          var el=card.querySelector(sel); if(el) markIn(el,q);
+        });
+        card.querySelectorAll('details.cs-sub').forEach(function(s){if(s.querySelector('mark')) s.open=true;});
+      }
+    }
+  });
+  document.querySelectorAll('.cs-theme-head').forEach(function(h){
+    var el=h.nextElementSibling, any=false;
+    while(el && !el.classList.contains('cs-theme-head')){
+      if(el.classList.contains('cs-verse') && !el.classList.contains('hidden')) any=true;
+      el=el.nextElementSibling;
+    }
+    h.style.display=any?'':'none';
+  });
+  count.textContent=(q||activeTag)?(shown+(shown===1?' verse shown':' verses shown')):'';
+  activeF.style.display=activeTag?'inline-flex':'none';
+  if(activeTag) activeFNm.textContent=activeTag;
+}
+search.addEventListener('input',apply);
+tagSel.addEventListener('change',function(){activeTag=tagSel.value;apply();});
+document.getElementById('clearFilter').addEventListener('click',function(){activeTag='';tagSel.value='';apply();});
+document.addEventListener('click',function(e){
+  var t=e.target.closest('button.cs-tag'); if(!t) return;
+  activeTag=t.dataset.tag; tagSel.value=activeTag; apply();
+  document.getElementById('verses').scrollIntoView();
+});
+document.getElementById('expandAll').addEventListener('click',function(){document.querySelectorAll('details').forEach(function(d){d.open=true;});});
+document.getElementById('collapseAll').addEventListener('click',function(){document.querySelectorAll('details').forEach(function(d){d.open=false;});});
+
+var tagRefs={};
+DATA.verses.forEach(function(v){v.tags.forEach(function(t){(tagRefs[t]=tagRefs[t]||[]).push(v.n);});});
+var idxBox=document.getElementById('idxContainer');
+var concepts=Object.keys(tagRefs).concat(Object.keys(DATA.glossary)).filter(function(v,i,a){return a.indexOf(v)===i;})
+  .sort(function(a,b){return norm(a).localeCompare(norm(b));});
+idxBox.innerHTML=concepts.map(function(c){
+  var refs=(tagRefs[c]||[]).map(function(n){return '<a class="cs-idx-ref" href="#'+slug(n)+'">'+esc(n)+'</a>';}).join('');
+  var def=DATA.glossary[c]?'<p class="cs-idx-def">'+esc(DATA.glossary[c])+'</p>':'';
+  return '<div class="cs-idx-entry" data-c="'+esc(norm(c))+'"><h4>'+esc(c)+'</h4>'+def+'<div class="cs-idx-refs">'+refs+'</div></div>';
+}).join('');
+document.getElementById('idxSearch').addEventListener('input',function(){
+  var q=norm(this.value.trim());
+  idxBox.querySelectorAll('.cs-idx-entry').forEach(function(el){
+    el.style.display=(!q||el.dataset.c.indexOf(q)>-1||norm(el.textContent).indexOf(q)>-1)?'':'none';
+  });
+});
+function openTarget(){
+  var h=location.hash; if(h.indexOf('#v-')!==0) return;
+  var el=document.querySelector(h); if(!el) return;
+  el.querySelectorAll('details.cs-sub').forEach(function(d){d.open=true;});
+  el.scrollIntoView({block:'center'});
+}
+window.addEventListener('hashchange',openTarget); openTarget();
+
+var header=document.getElementById('header');
+window.addEventListener('scroll',function(){header.classList.toggle('scrolled',window.scrollY>10);});
+var mt=document.getElementById('menuToggle'), nav=document.getElementById('mainNav');
+if(mt) mt.addEventListener('click',function(){var open=nav.classList.toggle('open');mt.setAttribute('aria-expanded',open);});
+})();
+</script>
+<script src="../common/js/cookieconsent.umd.js"></script>
+<script src="../common/js/cookieconsent-init.js"></script>
+<script src="../common/js/main.js"></script>
+</body>
+</html>

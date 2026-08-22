@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive Vedanta activities by Sekharendu Gupta — journeys, journals, and personality charts for applying Vedantic principles in daily life.">
+  <title>Activity — Vedanta Study</title>
+  <link rel="stylesheet" href="common/css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+<body><!-- ── Announcement Bar ─────────────────────────────── -->
+<div class="announcement-bar" id="announcementBar">
+  <span>&#x1F514; Online Vedanta Classes Now Enrolling &mdash;
+    <a href="#" onclick="openModal(); return false;">Know More &rarr;</a>
+  </span>
+  <button class="announcement-close" onclick="closeAnnouncement()" aria-label="Close announcement">&#x2715;</button>
+</div>
+
+<!-- ── Header ──────────────────────────────────────── -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="research.html" class="nav-link" data-nav="research">Research</a>
+      <a href="activity.html" class="nav-link active" data-nav="activity">Activity</a>
+      <a href="about.html" class="nav-link" data-nav="about">About</a>
+      <a href="index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Breathing room below the sticky header before page content begins -->
+<div class="header-spacer" aria-hidden="true"></div>
+
+<main>
+    <!-- ── Page Hero (dummy hero image — swap out later) ── -->
+    <div class="page-hero" style="background-image:linear-gradient(rgba(20,18,14,0.55),rgba(20,18,14,0.55)),url('common/images/hero.jpg');background-size:cover;background-position:center;">
+      <div class="container">
+        <div class="page-hero-inner" style="color:#fff;">
+          <div class="section-label" style="color:#e8dcc8;">Practice &amp; Apply</div>
+          <h1 style="color:#fff;">Interactive Activities</h1>
+          <p style="color:#f1ece1;">Vedanta is meant to be lived. These interactive journeys, journals, and charts help you apply the philosophy to your own life and track your progress.</p>
+
+          <div class="blog-search-bar" role="search">
+            <span class="search-icon" aria-hidden="true"><i class="fas fa-search"></i></span>
+            <input
+              type="search"
+              id="blogSearch"
+              placeholder="Search activities…"
+              aria-label="Search activity pages"
+              autocomplete="off">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Activity Grid, categorised ─────────────────── -->
+    <div class="section" style="padding-top: 0;">
+      <div class="container">
+
+        <!-- Category: Interactive Journeys -->
+        <div class="landing-category">
+          <div class="landing-category-head">
+            <h2>Interactive Journeys</h2>
+            <span>Story-driven experiences that dramatise the seeker&rsquo;s path</span>
+          </div>
+          <div class="blogs-page-grid" id="blogGrid">
+
+            <article class="blog-card fade-up"
+              data-title="the ascent a vedanta journey game"
+              data-excerpt="ascent game journey seeker levels vedanta"
+              data-category="activity">
+              <a href="activity/ascent-game.html" tabindex="-1" aria-hidden="true">
+                <div class="blog-card-img"><img src="common/images/24.png" alt="The Ascent — A Vedanta Journey" loading="lazy"></div>
+              </a>
+              <div class="blog-card-body">
+                <div class="blog-card-meta"><span class="blog-card-category">Journey</span></div>
+                <h3><a href="activity/ascent-game.html">The Ascent &mdash; A Vedanta Journey</a></h3>
+                <p>An interactive climb through the stages of self-development, framed as a Vedantic journey.</p>
+                <a href="activity/ascent-game.html" class="blog-card-link">Play &rarr;</a>
+              </div>
+            </article>
+
+            <article class="blog-card fade-up"
+              data-title="ascent of the seeker vedanta game"
+              data-excerpt="ascent seeker game story path liberation"
+              data-category="activity">
+              <a href="activity/ascent-of-the-seeker.html" tabindex="-1" aria-hidden="true">
+                <div class="blog-card-img"><img src="common/images/video2.jpg" alt="The Ascent of the Seeker" loading="lazy"></div>
+              </a>
+              <div class="blog-card-body">
+                <div class="blog-card-meta"><span class="blog-card-category">Journey</span></div>
+                <h3><a href="activity/ascent-of-the-seeker.html">The Ascent of the Seeker</a></h3>
+                <p>A narrative game following a seeker&rsquo;s path toward self-knowledge, one choice at a time.</p>
+                <a href="activity/ascent-of-the-seeker.html" class="blog-card-link">Play &rarr;</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Category: Practice Tools -->
+        <div class="landing-category">
+          <div class="landing-category-head">
+            <h2>Practice Tools</h2>
+            <span>Journals and self-assessments for daily sādhanā</span>
+          </div>
+          <div class="blogs-page-grid">
+
+            <article class="blog-card fade-up"
+              data-title="sadhana journal daily spiritual ledger"
+              data-excerpt="sadhana journal daily practice ledger reflection"
+              data-category="activity">
+              <a href="activity/sadhana-journal.html" tabindex="-1" aria-hidden="true">
+                <div class="blog-card-img"><img src="common/images/25.png" alt="Sadhana Journal" loading="lazy"></div>
+              </a>
+              <div class="blog-card-body">
+                <div class="blog-card-meta"><span class="blog-card-category">Journal</span></div>
+                <h3><a href="activity/sadhana-journal.html">S&#257;dhan&#257; Journal</a></h3>
+                <p>A daily spiritual ledger for recording practice, reflection, and progress over time.</p>
+                <a href="activity/sadhana-journal.html" class="blog-card-link">Open Journal &rarr;</a>
+              </div>
+            </article>
+
+            <article class="blog-card fade-up"
+              data-title="guna personality chart calculator"
+              data-excerpt="guna chart sattva rajas tamas personality calculator"
+              data-category="activity">
+              <a href="activity/gunas.html" tabindex="-1" aria-hidden="true">
+                <div class="blog-card-img"><img src="common/images/26.png" alt="Guna Personality Chart" loading="lazy"></div>
+              </a>
+              <div class="blog-card-body">
+                <div class="blog-card-meta"><span class="blog-card-category">Assessment</span></div>
+                <h3><a href="activity/gunas.html">Guna Personality Chart</a></h3>
+                <p>A self-assessment tool that maps your personality across the three Guṇas &mdash; Sattva, Rajas, and Tamas.</p>
+                <a href="activity/gunas.html" class="blog-card-link">Take Assessment &rarr;</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main><!-- ── Footer ───────────────────────────────────────── -->
+<footer class="footer" id="contact" aria-label="Site footer">
+  <div class="container">
+
+    <!-- Contact Form -->
+    <div class="footer-form-section fade-up">
+      <h3>Get in Touch</h3>
+      <p>
+        Interested in classes, speaking engagements,
+        or just want to connect? Would love to hear from you.
+      </p>
+
+      <form
+        class="contact-form"
+        id="footerContactForm"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+        method="POST"
+        target="hidden_iframe_footer"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="footerName">Name</label>
+          <input type="text" id="footerName" name="entry.1359782157" class="form-input" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMobile">Mobile</label>
+          <input type="tel" id="footerMobile" name="entry.868180908" class="form-input" placeholder="+91 00000 00000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerEmail">Email</label>
+          <input type="email" id="footerEmail" name="entry.1850310232" class="form-input" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMessage">Message</label>
+          <textarea id="footerMessage" name="entry.1412291420" class="form-input" placeholder="Write your message" rows="2" style="resize:vertical;padding-top:12px;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="sr-only" for="footerSubmit">Submit</label>
+          <button type="submit" id="footerSubmit" class="btn btn-accent" style="height:44px;border-radius:8px;white-space:nowrap;">Send Message</button>
+        </div>
+      </form>
+
+      <iframe name="hidden_iframe_footer" style="display:none;"></iframe>
+
+      <div id="footerSuccessMessage" style="display:none;margin-top:16px;">
+        <div style="background:#ecfdf3;color:#027a48;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;">
+          &#10003; Thank you! Your message has been submitted successfully.
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Grid -->
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" aria-label="Vedanta Study">
+          <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+        </a>
+        <p>
+          Bringing the timeless wisdom of Vedanta to modern life. Explore ancient philosophy
+          through writings, lectures, and interactive online classes.
+        </p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="mailto:info.vedanta.study@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="blog.html">Blogs</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="activity.html">Activity</a></li>
+      
+        </ul>
+      </nav>
+      
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer">YouTube Channel</a>
+          </li>
+          <li><a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer">Instagram
+              Reels</a></li>
+          <li><a href="index.html#classes" onclick="openModal(); return false;">Online Classes</a></li>
+          <li><a href="about.html">About Sekharendu</a></li>
+          <!--
+                <li><a href="#" onclick="openLoginModal(); return false;">Login</a></li>
+                <li><a href="mailto:info.vedanta.study@gmail.com">info.vedanta.study@gmail.com</a></li>-->
+        </ul>
+      </nav>
+      </div>
+      
+      <div class="footer-bottom">
+        <div style="display:flex;gap:20px;">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="cookies.html">Cookie Policy</a>
+          <a href="terms.html">Terms of Use</a>
+          <!--<a href="sitemap.html">Sitemap</a>-->
+        </div>
+      </div>
+      </div>
+      </footer>
+
+<!-- ── Modal: Online Class Enquiry ──────────────── -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div class="modal-badge">Online Classes</div>
+    <h3 id="modalTitle">Know More About Classes</h3>
+    <p>Fill in your details and we&rsquo;ll reach out with class schedule, fees, and more.</p>
+
+    <form
+      class="modal-form"
+      id="enquiryForm"
+      action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+      method="POST"
+      target="hidden_iframe"
+    >
+      <input type="text" name="entry.1359782157" placeholder="Your Full Name *" required autocomplete="name">
+      <input type="email" name="entry.1850310232" placeholder="Email Address *" required autocomplete="email">
+      <input type="tel" name="entry.868180908" placeholder="Phone Number *" required autocomplete="tel">
+      <select name="entry.318502905" required aria-label="How did you come to know about us?">
+        <option value="" disabled selected>How did you come to know about us?</option>
+        <option value="Google Ads / Search">Google Ads / Search</option>
+        <option value="Social Media">Social Media</option>
+        <option value="Word-of-mouth">Word-of-mouth</option>
+      </select>
+      <button type="submit" class="btn btn-accent">Submit Enquiry</button>
+    </form>
+
+    <iframe name="hidden_iframe" style="display:none;"></iframe>
+
+    <div class="modal-success" id="successMessage" style="display:none;">
+      <div class="modal-success-icon">&#10003;</div>
+      <h4>Thank you!</h4>
+      <p>We&rsquo;ve received your enquiry and will get back to you within 24 hours.</p>
+    </div>
+  </div>
+</div>
+<script src="common/js/cookieconsent.umd.js"></script>
+<script src="common/js/cookieconsent-init.js"></script>
+<script src="common/js/main.js"></script>
+<script src="common/js/formguard.js" defer></script>
+</body>
+</html>

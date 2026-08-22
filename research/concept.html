@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concepts of Vedanta — vedanta.study</title>
+<meta name="description" content="A complete compendium of Vedanta concepts as taught by Swami A. Parthasarathy — with exact references.">
+<link rel="stylesheet" href="../common/css/styles.css">
+<style>
+  /* ── Page-specific styles (derived from styles.css tokens) ── */
+  .compendium-hero { padding: 56px 0 40px; border-bottom: 1px solid var(--border); }
+  .compendium-hero p.lede { font-size: 1.05rem; color: var(--text-muted); max-width: 740px; line-height: 1.75; margin-top: 14px; }
+
+  .toolbar { position: sticky; top: 68px; z-index: 800; background: var(--bg); border-bottom: 1px solid var(--border); padding: 14px 0; }
+  .toolbar-inner { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .search-wrap { flex: 1 1 240px; position: relative; }
+  .search-wrap input { width: 100%; padding: 11px 16px 11px 40px; border: 1.5px solid var(--border); border-radius: 100px; background: var(--bg-card); font-size: 0.95rem; color: var(--text); transition: var(--transition); }
+  .search-wrap input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+  .search-wrap svg { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; stroke: var(--text-light); }
+  .toolbar .btn { font-size: 0.8rem; padding: 9px 16px; }
+  .sort-toggle { display: inline-flex; border: 1.5px solid var(--border); border-radius: 100px; overflow: hidden; background: var(--bg-card); }
+  .sort-toggle button { padding: 9px 14px; font-size: 0.78rem; font-weight: 500; color: var(--text-muted); transition: var(--transition); white-space: nowrap; }
+  .sort-toggle button.active { background: var(--text); color: var(--white); }
+  .result-count { font-size: 0.8rem; color: var(--text-light); margin-left: auto; white-space: nowrap; }
+
+  .index-nav { padding: 22px 0 6px; }
+  .index-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-size: 0.78rem; padding: 6px 14px; border-radius: 100px; background: var(--bg-surface); color: var(--text-muted); border: 1px solid var(--border-light); transition: var(--transition); cursor: pointer; }
+  .chip:hover { background: var(--accent-light); color: var(--accent-dark); border-color: var(--accent-mid); }
+  .chip.realm { background: var(--accent-light); color: var(--accent-dark); font-weight: 600; }
+
+  .realm-section { padding: 44px 0 12px; }
+  .realm-head { margin-bottom: 8px; }
+  .realm-head .section-label { margin-bottom: 4px; }
+  .realm-head p { color: var(--text-muted); font-size: 0.95rem; max-width: 700px; margin-top: 6px; }
+
+  details.group { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-card); margin: 18px 0; overflow: hidden; box-shadow: var(--shadow-sm); }
+  details.group > summary { list-style: none; cursor: pointer; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; transition: var(--transition); }
+  details.group > summary::-webkit-details-marker { display: none; }
+  details.group > summary:hover { background: var(--bg-surface); }
+  details.group > summary h3 { font-size: 1.2rem; }
+  .group-meta { display: flex; align-items: center; gap: 12px; }
+  .group-count { font-size: 0.72rem; font-weight: 600; color: var(--accent); background: var(--accent-light); padding: 3px 10px; border-radius: 100px; white-space: nowrap; }
+  .caret { width: 10px; height: 10px; border-right: 2px solid var(--text-light); border-bottom: 2px solid var(--text-light); transform: rotate(45deg); transition: transform var(--transition); flex-shrink: 0; }
+  details.group[open] > .group-body { border-top: 1px solid var(--border-light); }
+  details.group[open] > summary .caret { transform: rotate(-135deg); }
+  .group-body { padding: 8px 24px 20px; }
+
+  details.concept { border-bottom: 1px solid var(--border-light); }
+  details.concept:last-child { border-bottom: none; }
+  details.concept > summary { list-style: none; cursor: pointer; padding: 14px 4px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; transition: var(--transition); }
+  details.concept > summary::-webkit-details-marker { display: none; }
+  details.concept > summary:hover .c-title { color: var(--accent-dark); }
+  .c-title { font-family: var(--font-heading); font-size: 1.02rem; font-weight: 600; color: var(--text); transition: var(--transition); }
+  .c-alt { font-size: 0.75rem; color: var(--text-light); font-style: italic; }
+  details.concept[open] > summary .c-title { color: var(--accent); }
+  .c-body { padding: 0 4px 18px; }
+  .c-body p, .c-body li { font-size: 0.94rem; color: var(--text-muted); line-height: 1.75; }
+  .c-body p { max-width: 800px; }
+  .c-body p + p { margin-top: 8px; }
+  .c-body ol { margin: 8px 0 8px 24px; max-width: 780px; list-style: decimal; }
+  .c-body ol li { margin: 4px 0; padding-left: 4px; }
+  .c-body strong { color: var(--text); font-weight: 600; }
+  .c-crumb { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 6px; display: none; }
+  .c-ref { margin-top: 12px; padding: 10px 14px; background: var(--accent-light); border-radius: var(--radius); font-size: 0.8rem; color: var(--accent-dark); line-height: 1.6; max-width: 800px; }
+  .c-ref strong { font-weight: 700; }
+
+  /* Media provision — hidden until src is supplied in the data */
+  .c-media { margin-top: 12px; max-width: 800px; }
+  .c-media img, .c-media video { width: 100%; border-radius: var(--radius); border: 1px solid var(--border-light); }
+  .c-media figcaption { font-size: 0.75rem; color: var(--text-light); margin-top: 4px; }
+
+  body.alpha .realm-head p, body.alpha details.group > summary { display: none; }
+  body.alpha details.group { border: none; box-shadow: none; background: transparent; margin: 0; }
+  body.alpha .group-body { border-top: none !important; padding: 0; }
+  body.alpha details.concept { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 10px; padding: 0 16px; }
+  body.alpha .c-crumb { display: block; }
+  .letter-head { font-family: var(--font-heading); font-size: 1.6rem; color: var(--accent); margin: 30px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 6px; display: none; }
+  body.alpha .letter-head { display: block; }
+  body.alpha .realm-section { padding: 10px 0; }
+  body.alpha .realm-head { display: none; }
+
+  mark { background: var(--accent-light); color: var(--accent-dark); border-radius: 3px; padding: 0 2px; }
+  .no-results { display: none; text-align: center; padding: 60px 0; color: var(--text-muted); }
+  .no-results.visible { display: block; }
+  @media (max-width: 768px) { .toolbar { top: 0; } .result-count { display: none; } .group-body { padding: 6px 16px 16px; } }
+</style>
+  <link rel="stylesheet" href="../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+<body><!-- ── Announcement Bar ─────────────────────────────── -->
+<div class="announcement-bar" id="announcementBar">
+  <span>&#x1F514; Online Vedanta Classes Now Enrolling &mdash;
+    <a href="#" onclick="openModal(); return false;">Know More &rarr;</a>
+  </span>
+  <button class="announcement-close" onclick="closeAnnouncement()" aria-label="Close announcement">&#x2715;</button>
+</div>
+
+<!-- ── Header ──────────────────────────────────────── -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="../research.html" class="nav-link active" data-nav="research">Research</a>
+      <a href="../activity.html" class="nav-link" data-nav="activity">Activity</a>
+      <a href="../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Breathing room below the sticky header before page content begins -->
+<div class="header-spacer" aria-hidden="true"></div>
+
+<div class="page-subnav">
+  <div class="container page-subnav-inner">
+    <span class="page-subnav-crumb"><a href="../research.html">Research</a> / <span>Concept Compendium</span></span>
+    <nav class="page-subnav-links">
+      <a href="#microcosm">Microcosm</a>
+      <a href="#macrocosm">Macrocosm</a>
+      <a href="#spiritual">Spiritual Development</a>
+      <a href="conceptmap.html" class="page-subnav-cta">Concept Map &rarr;</a>
+    </nav>
+  </div>
+</div>
+
+<section class="compendium-hero">
+  <div class="container">
+    <span class="hero-label">Concept Compendium</span>
+    <h1>The Concepts of Vedanta</h1>
+    <p class="lede">Vedanta is the technique of living. It analyses the individual, the world, and the contact between the two. This compendium gathers the concepts from the works of Swami A.&nbsp;Parthasarathy, with exact references for each. Arranged from the gross to the subtle. Study each concept. Reflect upon it. Apply it in life. Knowledge studied and not lived is a burden.</p>
+  </div>
+</section>
+
+<div class="toolbar">
+  <div class="container toolbar-inner">
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+      <input type="search" id="searchBox" placeholder="Search a concept — vasana, ego, sattva, salokyam…" aria-label="Search concepts">
+    </div>
+    <div class="sort-toggle" role="group" aria-label="Ordering">
+      <button id="btnProg" class="active">Gross → Subtle</button>
+      <button id="btnRev">Subtle → Gross</button>
+      <button id="btnAlpha">A – Z</button>
+    </div>
+    <button class="btn btn-outline" id="btnExpand">Expand all</button>
+    <button class="btn btn-outline" id="btnCollapse">Collapse all</button>
+    <span class="result-count" id="resultCount"></span>
+  </div>
+</div>
+
+<div class="container index-nav" id="indexNav">
+  <div class="index-label">Index — jump to a section</div>
+  <div class="chips" id="chips"></div>
+</div>
+
+<main class="container" id="content"></main>
+<div class="container no-results" id="noResults">
+  <h3>No concept found.</h3>
+  <p>Try another word — a Sanskrit term or its English rendering.</p>
+</div>
+
+<!-- ── Footer ───────────────────────────────────────── -->
+<footer class="footer" id="contact" aria-label="Site footer">
+  <div class="container">
+
+    <!-- Contact Form -->
+    <div class="footer-form-section fade-up">
+      <h3>Get in Touch</h3>
+      <p>
+        Interested in classes, speaking engagements,
+        or just want to connect? Would love to hear from you.
+      </p>
+
+      <form
+        class="contact-form"
+        id="footerContactForm"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+        method="POST"
+        target="hidden_iframe_footer"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="footerName">Name</label>
+          <input type="text" id="footerName" name="entry.1359782157" class="form-input" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMobile">Mobile</label>
+          <input type="tel" id="footerMobile" name="entry.868180908" class="form-input" placeholder="+91 00000 00000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerEmail">Email</label>
+          <input type="email" id="footerEmail" name="entry.1850310232" class="form-input" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMessage">Message</label>
+          <textarea id="footerMessage" name="entry.1412291420" class="form-input" placeholder="Write your message" rows="2" style="resize:vertical;padding-top:12px;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="sr-only" for="footerSubmit">Submit</label>
+          <button type="submit" id="footerSubmit" class="btn btn-accent" style="height:44px;border-radius:8px;white-space:nowrap;">Send Message</button>
+        </div>
+      </form>
+
+      <iframe name="hidden_iframe_footer" style="display:none;"></iframe>
+
+      <div id="footerSuccessMessage" style="display:none;margin-top:16px;">
+        <div style="background:#ecfdf3;color:#027a48;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;">
+          &#10003; Thank you! Your message has been submitted successfully.
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Grid -->
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" aria-label="Vedanta Study">
+          <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+        </a>
+        <p>
+          Bringing the timeless wisdom of Vedanta to modern life. Explore ancient philosophy
+          through writings, lectures, and interactive online classes.
+        </p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="mailto:info.vedanta.study@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../blog.html">Blogs</a></li>
+          <li><a href="../research.html">Research</a></li>
+          <li><a href="../activity.html">Activity</a></li>
+          <li><a href="../about.html">About Sekharendu</a></li>
+          <li><a href="../index.html#classes" onclick="openModal(); return false;">Online Classes</a></li>
+          <li><a href="#" onclick="openLoginModal(); return false;">Login</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
+          <li><a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer">Instagram Reels</a></li>
+          <li><a href="https://vedantaworld.org" target="_blank" rel="noopener noreferrer">Vedanta World</a></li>
+          <li><a href="mailto:info.vedanta.study@gmail.com">info.vedanta.study@gmail.com</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div style="display:flex;gap:20px;">
+        <a href="../privacy.html">Privacy Policy</a>
+          <a href="../cookies.html">Cookie Policy</a>
+        <a href="../terms.html">Terms of Use</a><a href="../sitemap.html">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Modal: Online Class Enquiry ──────────────── -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div class="modal-badge">Online Classes</div>
+    <h3 id="modalTitle">Know More About Classes</h3>
+    <p>Fill in your details and we&rsquo;ll reach out with class schedule, fees, and more.</p>
+
+    <form
+      class="modal-form"
+      id="enquiryForm"
+      action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+      method="POST"
+      target="hidden_iframe"
+    >
+      <input type="text" name="entry.1359782157" placeholder="Your Full Name *" required autocomplete="name">
+      <input type="email" name="entry.1850310232" placeholder="Email Address *" required autocomplete="email">
+      <input type="tel" name="entry.868180908" placeholder="Phone Number *" required autocomplete="tel">
+      <select name="entry.318502905" required aria-label="How did you come to know about us?">
+        <option value="" disabled selected>How did you come to know about us?</option>
+        <option value="Google Ads / Search">Google Ads / Search</option>
+        <option value="Social Media">Social Media</option>
+        <option value="Word-of-mouth">Word-of-mouth</option>
+      </select>
+      <button type="submit" class="btn btn-accent">Submit Enquiry</button>
+    </form>
+
+    <iframe name="hidden_iframe" style="display:none;"></iframe>
+
+    <div class="modal-success" id="successMessage" style="display:none;">
+      <div class="modal-success-icon">&#10003;</div>
+      <h4>Thank you!</h4>
+      <p>We&rsquo;ve received your enquiry and will get back to you within 24 hours.</p>
+    </div>
+  </div>
+</div>
+<script>
+/* ============================================================
+   DATA — every concept, grouped realm → group.
+   Fields: t = title, a = search terms, d = writeup (HTML allowed),
+   r = exact references, img = image path (hidden until set),
+   vid = video path (hidden until set).
+   To attach media later, simply fill img:"path.jpg" or vid:"path.mp4".
+============================================================ */
+const REALMS = [
+{
+  id: "microcosm", label: "Microcosm", title: "The Individual",
+  desc: "You are the subject of every experience. A human being is composed of Spirit and matter — the supreme Self enveloped by the body, mind and intellect. Study your own composition first. Self-analysis precedes self-development.",
+  groups: [
+  {
+    id: "composition", title: "The Human Composition", concepts: [
+    { t:"Spirit and Matter", a:"atman self equipments composition", d:"A human being is composed of Spirit and matter. The Spirit is your real Self, known as Atman. The material layers are the body, mind and intellect. These equipments are inert, insentient per se; the Atman lends sentiency to them. You are a composite personality — the Self at the core, matter enveloping It.", r:"Vedanta Treatise, Ch III, Topic: The Individual Mechanism, Swami A. Parthasarathy; Vedanta Treatise, Ch IX, Topic: Basic Constitution, Swami A. Parthasarathy; The Holocaust of Attachment, Ch VII: The Ultimate Goal, Swami A. Parthasarathy" },
+    { t:"Self", a:"atman enlivening spirit", d:"<ol><li>The enlivening factor (Spirit) in the matter.</li><li>The unknown Reality, beyond the material equipments — body, mind and intellect.</li></ol>", r:"Definition — study notes; Vedanta Treatise, Ch III, Topic: The Individual Mechanism, Swami A. Parthasarathy" },
+    { t:"Body, Mind and Intellect", a:"three equipments BMI acts feels thinks", d:"The body acts. The mind feels. The intellect thinks. The physical gross body merely performs action, but it is guided or driven by the internal equipments — either the mind or the intellect. The intellect is designed to guide and direct the mind and body. When the intellect governs, life is a success; when the mind takes charge, life is chaos.", r:"Definition — study notes; The Fall of the Human Intellect, Ch I: The Fall, Topic: Anatomy of Human Beings, Swami A. Parthasarathy; Vedanta Treatise, Ch III, Topic: The Individual Mechanism, Swami A. Parthasarathy" },
+    { t:"Composite Personality", a:"perceiver actor feeler thinker contemplator", d:"The Self functioning through the organs of perception becomes the perceiver; through the organs of action, the actor; through the mind, the feeler; through the gross intellect, the thinker; through the subtle intellect, the contemplator. A human is thus a hyphenated perceiver-actor-feeler-thinker-contemplator — a synthesis of physical, emotional, intellectual and spiritual personalities.", r:"Vedanta Treatise, Ch IX, Topic: Composite Personality, Swami A. Parthasarathy; The Fall of the Human Intellect, Ch I: The Fall, Swami A. Parthasarathy" },
+    { t:"Pancha Kosha — The Five Sheaths", a:"annamaya pranamaya manomaya vignanamaya anandamaya personality layers coverings", d:"The human being is composed of five material layers, coverings, with the Self, Atman, at the core. Each subtler sheath controls the grosser.<ol><li><strong>Annamaya Kosha</strong> — Food Sheath: the physical body, caused by food, maintained by food, ending as food.</li><li><strong>Pranamaya Kosha</strong> — Vital-Air Sheath: the five physiological functions, pranas.</li><li><strong>Manomaya Kosha</strong> — Mental Sheath: the mind.</li><li><strong>Vignanamaya Kosha</strong> — Intellectual Sheath: the intellect.</li><li><strong>Anandamaya Kosha</strong> — Bliss Sheath: the vasanas, nearest the Self.</li></ol>", r:"Vedanta Treatise, Ch IX, Topic: Personality Layers, Swami A. Parthasarathy; Taittiriya Upanishad (five sheaths); Definition — study notes" },
+    { t:"Pancha Prana — The Five Physiological Functions", a:"prana apana samana vyana udana vital air", d:"The vital-air sheath is made of five faculties, sharp in youth and waning with age. When the pranas function well the body remains hale and healthy.<ol><li><strong>Prana</strong> — Perception: the five senses.</li><li><strong>Apana</strong> — Excretion: that which discharges.</li><li><strong>Samana</strong> — Digestion.</li><li><strong>Vyana</strong> — Circulation: distributing digested food.</li><li><strong>Udana</strong> — Thought-absorption: taking in fresh knowledge.</li></ol>Prana flows through the energy channels (nadis) and energy centres (chakras), and the flow is responsible for the action of the karmendriyas.", r:"Vedanta Treatise, Ch IX, Topic: Vital-air Sheath, Swami A. Parthasarathy; Prasna Upanishad, Question 3; Definition — study notes" },
+    { t:"Gross, Subtle and Causal Bodies", a:"sthula sukshma karana sarira three bodies", d:"The gross body is the medium through which pleasure and pain are experienced — home for experience, acquired from past actions. The subtle body, the instrument-of-experience, consists of the ten sense organs, the five pranas, the mind and the intellect. Ignorance-of-Self, the vasanas, is the causal body. Causal body manifests as subtle body; subtle body determines the gross body. The Law: subtle controls gross; the gross cannot control the subtle.", r:"Vedanta Treatise, Ch IX, Topic: Gross, Subtle and Causal Bodies, Swami A. Parthasarathy; Atmabodha, V12–14, Swami A. Parthasarathy; Definition — study notes" },
+    { t:"Panchikarana", a:"pentamerous self division combination elements", d:"Pentamerous self-division and mutual combination of the five great elements. The five elements in their original, pure tanmatra form combine to form the subtle body; having gone through five-fold self-division and mutual combination, the broken bits combine to form the gross body. Elements seen in the world are never in their original state.", r:"Atmabodha, V12–13, Swami A. Parthasarathy; Definition — study notes" },
+    { t:"The Chariot Metaphor", a:"charioteer reins horses passenger krishna arjuna", d:"Picture a chariot. The charioteer represents the intellect, the reins the mind, the horses the senses, the passenger the individual. When the charioteer holds the reins firmly, the horses stay under control and the chariot reaches its destination. If the intellect is not alert, the mind slackens, the senses run amok, and the individual fails to reach the goal of life.", r:"Vedanta Treatise, Ch VIII (Personality Chart preamble) &amp; Ch IX, Swami A. Parthasarathy; Katha Upanishad (chariot imagery)" },
+    { t:"Conditioned Consciousness", a:"reflection sun mirror upadhi ego", d:"The Atman is a homogeneous mass of pure Consciousness — the same in all beings, immaculate, unconditioned. Yet It appears conditioned by the equipments It functions through, as the sun through a blue mirror appears blue and through a broken mirror, broken. All-pervading Consciousness individualised is the ego; individualised consciousness, otherwise called conditioned consciousness, is the ego.", r:"Vedanta Treatise, Ch IX, Topic: Composite Personality, Swami A. Parthasarathy; Definition — study notes (Ego, Examples: warehouse beam of light)" },
+    { t:"Vasana", a:"innate nature inherent tendency seed fragrance causal", d:"One's inherent and innate nature — natural tendencies, inclinations, likes, preferences. Left-over impressions created by past actions, and the seed of future actions. 'Vas' means fragrance, something left behind. Vasanas of different intensities force themselves out as thought, desire and action. Past actions produce present vasanas; present vasanas produce further actions — like seed and tree. Total exhaustion of vasanas is Self-realisation.", r:"Definition — study notes; Vedanta Treatise, Ch V, Topic: Chronology of Action, Swami A. Parthasarathy; Bhagavad Gita, Ch 4, V17–18 (commentary), Swami A. Parthasarathy" },
+    { t:"Individuality", a:"jiva separateness river ocean", d:"Vasanas create and sustain the individual — individuality, jiva, separateness created out of ignorance. Vasanas reduce the infinite Reality to a finite being. When the vasanas are exhausted, the individuality merges with the Totality — as a river merges with the ocean.", r:"Definition — study notes (Ego); Bhagavad Gita, Ch 2, V51–52 (commentary), Swami A. Parthasarathy" },
+    { t:"Subtle — The Law of Subtlety", a:"pervasive control gross levels", d:"Something which is more pervasive, and has a control on the grosser. The Law: the subtle controls, and is more pervasive than, the gross. Apply it through the levels — matter, body, mind, intellect, vasanas, Self. The Self, subtlest of all, enlivens and pervades everything.", r:"Definition — study notes; Vedanta Treatise, Ch II, Topic: From the Known to the Unknown, Swami A. Parthasarathy" }
+  ]},
+  {
+    id: "body", title: "The Body — Perception and Action", concepts: [
+    { t:"Indriyas — Organs of Knowledge and Organs of Action", a:"jnana indriya karma indriya senses eye ear nose tongue skin hands feet", d:"The pancendriyas are two sets of five.<ol><li><strong>Five Organs of Knowledge (Jnana Indriyas)</strong> — Eye (seeing, colour and form), Ear (hearing, sound), Nose (smelling, odour), Tongue (tasting), Skin (feeling, touch).</li><li><strong>Five Organs of Action (Karma Indriyas)</strong> — Hands (grasping), Feet (movement), Organs of Speech, Organ of Excretion, Organ of Generation.</li></ol>Hands represent movement at a place; feet, movement from place to place — all movements are covered. The perceiver and the actor together form the physical personality.", r:"Definition — study notes; Vedanta Treatise, Ch III, Topic: The Individual Mechanism, Swami A. Parthasarathy; The Fall of the Human Intellect, Ch I, Swami A. Parthasarathy" },
+    { t:"Pancha Mahabhuta — The Five Great Elements", a:"space air fire water earth akasha vayu agni aap prithvi tanmatra", d:"The entire gross creation proceeds from the Self: Atman → Space → Air → Fire → Water → Earth. Their subtle properties: Sound → Touch → Form → Taste → Smell, perceived by Ear → Skin → Eye → Tongue → Nose. The five tanmatras are the elements in raw, subtle form. From that Atman is space born; from space, air; from air, fire; from fire, water; from water, earth; from earth, herbs; from herbs, food; and from food, man.", r:"Taittiriya Upanishad, Ch 2, Section 1, Mantra 2; Definition — study notes" },
+    { t:"Five Modifications of the Body", a:"birth growth disease old age death change", d:"The body passes through relentless modification —<ol><li>Birth</li><li>Growth</li><li>Disease</li><li>Old age</li><li>Death</li></ol>Change is its very nature. That which changes is the body; that which witnesses the change, changeless, is the Self.", r:"Vedanta Treatise, Ch III, Swami A. Parthasarathy; Bhagavad Gita, Ch 2, V13 (commentary), Swami A. Parthasarathy" },
+    { t:"Receipt–Reaction–Response — Three Transactions of Life", a:"stimuli transaction receipt reaction response", d:"The three transactions of life:<ol><li><strong>Receipt</strong> of stimuli, through the organs of perception.</li><li><strong>Reaction</strong> within, through the mind and intellect.</li><li><strong>Response</strong> back to the world, through the organs of action.</li></ol>The unintelligent let the mind's reaction flash directly into response — life turns impulsive. The wise interpose the intellect between reaction and response. Judge before you act.", r:"Definition — study notes; Vedanta Treatise, Ch III, Topic: The Individual Mechanism, Swami A. Parthasarathy" },
+    { t:"Extrovertedness and Introvertedness", a:"outward inward attention focus", d:"An extrovert's attention flows outward to the world of objects and beings. An introvert's attention turns inward, towards the Self. Humanity is lost in extrovertedness — seeking peace where it can never be found. Spiritual development is the gradual turning of attention from the world without to the Self within.", r:"Vedanta Treatise, Ch X, Topic: The Problem of Introversion, Swami A. Parthasarathy" },
+    { t:"Two Motivations — Acquisition and Enjoyment", a:"acquire indulge possession pleasure", d:"All worldly activity is driven by two motivations: to acquire and to enjoy. Acquisition breeds anxiety; enjoyment wears away by the law of diminishing returns. Neither delivers the peace sought — true happiness lies within.", r:"The Fall of the Human Intellect, Ch IV: The Mind Wreaks Havoc, Topic: The Two Motivations, Swami A. Parthasarathy; Governing Business &amp; Relationships, Ch II, Topic: Acquisition and Enjoyment, Swami A. Parthasarathy" },
+    { t:"Action and the Chronology of Action", a:"karma vasana thought desire action painter", d:"In a human being the physical gross body merely performs action, but it is guided by the internal equipments. Thus it is important to understand the chronology of action:<ol><li><strong>Vasana</strong> — the unmanifest seed</li><li><strong>Thought</strong> — in the intellect</li><li><strong>Desire</strong> — in the mind</li><li><strong>Action</strong> — through the body</li></ol>Therefore an internal state of the equipments defines or qualifies the action as good or bad. The nature of action is deep and impenetrable (gahana). Some actions take one to perfection, some to devolution; the human being alone has the choice to evolve or devolve through action — in other beings vasanas helplessly manifest as actions.", r:"Definition — study notes; Bhagavad Gita, Ch 4, V17, Swami A. Parthasarathy; Bhagavad Gita, Ch 3, V4–5, Swami A. Parthasarathy; Vedanta Treatise, Ch V, Topic: Chronology of Action, Swami A. Parthasarathy; Bhagavad Gita, Ch 18, V48, Swami A. Parthasarathy" },
+    { t:"Selfish, Unselfish and Selfless Action", a:"types of action three grades kama nishkama", d:"Types of actions:<ol><li><strong>Selfish Action</strong> (kama karma) — performed to benefit oneself, at the body, mind or intellect level.</li><li><strong>Unselfish Action</strong> (nishkama karma) — performed for the benefit of a group or community beyond one's body, mind and intellect.</li><li><strong>Selfless Action</strong> — performed without any axe to grind, merely as an obligation.</li></ol>Sin is the outcome of selfishness, not of action. The actions of the unselfish can never be sinful.", r:"Definition — study notes; Vedanta Treatise, Ch V, Topic: Three Types of Action, Swami A. Parthasarathy" },
+    { t:"Categories of Karma", a:"nitya naimittika kamya prayaschitta niyata", d:"Actions can be categorised into:<ol><li><strong>Nitya Karmas</strong> — one's daily round of duties; performed well and regularly they bring about self-purification and reduce the karmic bundle.</li><li><strong>Naimittika Karmas</strong> — actions performed on special occasions: family rites, community functions, festivals. Nitya and naimittika are jointly called <strong>Niyata Karmas</strong>.</li><li><strong>Kamya Karmas</strong> — actions arising from personal legitimate desire, permitted to the extent that they deny no one their rights and violate no dharma.</li><li><strong>Prayaschitta Karmas</strong> — expiatory actions to wipe away the effects of unknown karmas of the past.</li></ol>", r:"Definition — study notes; Bhagavad Gita, Ch 6, V1 (niyata karma, commentary), Swami A. Parthasarathy" },
+    { t:"Svadharma", a:"own nature own duty career field", d:"One's own duty — a field of activity compatible with one's own nature. Better one's own dharma, though devoid of merit, than the dharma of another well discharged; better death in one's own dharma — the dharma of another is fraught with fear.", r:"Definition — study notes; Bhagavad Gita, Ch 3, V35, Swami A. Parthasarathy; Bhagavad Gita, Ch 18, V45–48, Swami A. Parthasarathy; The Fall of the Human Intellect, Ch VII, Topic: Svadharma and Paradharma, Swami A. Parthasarathy" },
+    { t:"Paradharma", a:"alien nature anothers duty", d:"Another's duty — a field of activity opposed to one's own nature. Paradharmika activity, though well accomplished, works against one's basic nature: it leads to frustration, mental agitation, a sinful life — acquiring more vasanas instead of exhausting them.", r:"Definition — study notes; Bhagavad Gita, Ch 18, V47 (commentary), Swami A. Parthasarathy" },
+    { t:"Obligation and Obligatory Duty", a:"ought duty varna ashrama right action", d:"Obligation: actions which ought to be done — all actions taking one towards the chosen goal or ideal. Obligatory duty is based on one's varna (grade in society) and ashrama (stage in life). Your foremost obligation in life is merely to do whatever you ought to do; the right action is what you ought to do, not what you like to do.", r:"Definition — study notes; Are You Stressed? (booklet), Swami A. Parthasarathy; Vedanta Treatise, Ch IV, Topic: Elements of Right Living, Swami A. Parthasarathy" },
+    { t:"Grades of the Human Species", a:"mineral vegetable animal human god person five categories selfishness", d:"The human species may be categorised under five distinct heads, based mainly on the degree of selfishness:<ol><li><strong>Mineral-person</strong> — stone-like, gross, lethargic; totally selfish, gratifying the senses even at the cost of family, community, country.</li><li><strong>Vegetable-person</strong> — a little less selfish; interest revolves around the immediate family alone.</li><li><strong>Animal-person</strong> — identifies with caste, creed, clan, class; sacrificial to the fold, bitter beyond it.</li><li><strong>Human-person</strong> — guided by the intellect, works for the wider whole.</li><li><strong>God-person</strong> — the totally selfless; hardly one in a generation.</li></ol>As the species drop their selfishness they become more refined, more evolved.", r:"Vedanta Treatise, Ch II, Topic: The Human Species, Swami A. Parthasarathy" },
+    { t:"Habit", a:"repetitive comfortable ease", d:"A repetitive activity which one is comfortable with, and without which one is not at ease.", r:"Definition — study notes" },
+    { t:"Efficiency and Dynamism", a:"maximum work quality minimum time spontaneous", d:"Efficiency: maximum work of best quality in minimum time. Dynamism: fast, quick and spontaneous action without agitation. Agitation consumes energy; a calm mind releases it into action.", r:"Definition — study notes; Vedanta Treatise, Ch XXI, Topic: Characteristics of Self-development, Swami A. Parthasarathy" },
+    { t:"Karma Yoga — The Path of Action", a:"yoga of action dedication service sacrifice", d:"Dedicating the mind to the spiritual goal while the organs of action contact the world. Act in a spirit of service and sacrifice, without ego and egocentric desire; such action exhausts vasanas and purifies the mind. Actionlessness cannot be gained by renouncing actions — but by acting in a spirit of renunciation.", r:"Definition — study notes; Vedanta Treatise, Ch XII, Topic: Karma Yoga Path of Action, Swami A. Parthasarathy; Bhagavad Gita, Ch 3 &amp; Ch 5, Swami A. Parthasarathy" }
+  ]},
+  {
+    id: "mind", title: "The Mind — Emotion and Feeling", concepts: [
+    { t:"Mind", a:"manas feelings emotions impulses subtle body", d:"Sheet of feelings, emotions, impulses, indiscrimination. Indiscriminate thought. Not a physiological equipment, but a functional equipment. The mind along with the intellect constitutes the subtle body.", r:"Definition — study notes; Vedanta Treatise, Ch IX, Topic: Mental Sheath, Swami A. Parthasarathy" },
+    { t:"Nature of the Mind", a:"restless turbulent strong obstinate wind chanchalam", d:"The mind can be compared to the wind which goes in all directions:<ol><li><strong>Restless</strong> (chanchalam) — never satisfied, constantly demanding; disturbed and uncontrolled by desires it runs helter-skelter trying to fulfil them.</li><li><strong>Turbulent</strong> (pramathi) — violent, passionate, gets into extremes; like a turbulent wind uproots trees.</li><li><strong>Strong</strong> (balavat) — though insubstantial the mind has great strength; it influences others, positively or negatively.</li><li><strong>Obstinate</strong> (dridham) — stubborn, becomes fanatic; fixed on a desire it will try all means to get it, at any cost.</li></ol>The mind develops preferences, rambles in past-worries and future-anxiety, creates endless desires, develops preferential love.", r:"Definition — study notes; Bhagavad Gita, Ch 6, V34–35, Swami A. Parthasarathy; Vedanta Treatise, Ch IX, Topic: Mental Sheath, Swami A. Parthasarathy" },
+    { t:"Three Conditions of the Mind", a:"restless imperfect perfect mental conditions", d:"The five categories of human beings fall under three broad mental conditions:<ol><li><strong>Restless mind</strong> — always disturbed and agitated, never satisfied; like a cone positioned on its vertex, it can never remain stable.</li><li><strong>Imperfect mind</strong> — generally normal in a conducive environment; loses its cool and takes time to come back to its normal state.</li><li><strong>Perfect mind</strong> — no mental agitation; balanced in all circumstances.</li></ol>", r:"Vedanta Treatise, Ch II, Topic: Three Conditions of the Mind, Swami A. Parthasarathy; Definition — study notes" },
+    { t:"Gunas — Quality of the Mind (Mental Temperament)", a:"sattva rajas tamas three temperaments thought texture", d:"Quality, attribute, mental temperament — the nature and texture of one's thoughts and feelings:<ol><li><strong>Sattva</strong> — purity, maturity, clarity, poise, calmness, serenity; the contemplative state of mind.</li><li><strong>Rajas</strong> — passion, desire-ridden, frenzied activity, full of agitation, worries and anxieties, vacillating emotions.</li><li><strong>Tamas</strong> — sloth, sleep, lethargy, indolence, heedlessness, carelessness, indifference, inertia.</li></ol>All three exist in everyone in differing proportions. Move from tamas through rajas to sattva — then transcend even sattva.", r:"Definition — study notes; Vedanta Treatise, Ch IV, Topic: The Three Temperaments, Swami A. Parthasarathy; Bhagavad Gita, Ch 14, Swami A. Parthasarathy; Bhagavad Gita, Ch 3 V5 &amp; V29, Ch 4 V13, Ch 14 V18, Swami A. Parthasarathy; Governing Business &amp; Relationships, Ch II, Topic: The Human Temperaments, Swami A. Parthasarathy" },
+    { t:"Mind loses its Sanity", a:"sane emotional eccentric hysterical insane discriminative impulsive", d:"When the intellect's control over the mind reduces, the choice of action goes wrong. The personality slides through grades —<ol><li>Sane (fully discriminative)</li><li>Emotional</li><li>Eccentric</li><li>Hysterical</li><li>Insane (fully impulsive)</li></ol>Intellectual control over the mind defines the stability of the personality: to the extent the emotions of the mind overpower the personality, one's actions are retarded. Acting on emotions is like accelerating with the handbrakes on.", r:"The Fall of the Human Intellect, Ch VIII: Consequences of Disregarding Intellect, Topic: Choice of Action goes Wrong, Swami A. Parthasarathy; Definition — study notes" },
+    { t:"Desire", a:"kama thought flow wanting void freedom", d:"Thought-flow towards the world, to fill the imaginary void felt within. Constant wanting from the world. It is a seeking for freedom from limitation — since we are infinite, limitless, completely free — ignorance seeking infinite freedom through limited equipments. Desire is never really for an object or being; through them one wants something beyond. Vedanta says: through knowledge, go to the root of vasanas, identify the common in all desires and eliminate them.", r:"Definition — study notes; Vedanta Treatise, Ch VI, Topic: Desire veils the Self, Swami A. Parthasarathy" },
+    { t:"Modifications of Desires — Arishadvarga", a:"kama krodha lobha moha mada matsarya six enemies shadripu", d:"Arishadvarga — the six passions of the mind, enemies of desire (ari = enemy, shad = six, varga = group):<ol><li><strong>Kama</strong> — lust or desire</li><li><strong>Krodha</strong> — anger</li><li><strong>Lobha</strong> — greed</li><li><strong>Moha</strong> — delusory emotional attachment, fascination</li><li><strong>Mada</strong> — ego leading to arrogance, hubris</li><li><strong>Matsarya</strong> — envy, jealousy</li></ol>Their negative characteristics prevent one from attaining moksha. The intellect can control and shape desire into an aspiration, ambition, ideal.", r:"Definition — study notes; Are You Stressed? (booklet), Topic: Modifications of Desires, Swami A. Parthasarathy; Value System (booklet), Topic: Impediments to Success and Progress, Swami A. Parthasarathy; Bhagavad Gita, Ch 2, V62–63, Swami A. Parthasarathy" },
+    { t:"Root of Emotions", a:"desire source feeling", d:"Every emotion springs from desire — joy when desire is fulfilled; sorrow, anger, frustration when it is thwarted. Desire itself springs from vasanas, fanned by the ego. Attack the root, not the branches: reduce desire, and the emotions subside of themselves.", r:"Vedanta Treatise, Ch VI, Topic: Root of Emotion, Swami A. Parthasarathy" },
+    { t:"Attachment (Raga)", a:"raga bondage dependency love selfishness possessiveness", d:"<ol><li>Strong, constant, indiscriminate thought-flow towards an object or being in the world.</li><li>With respect to beings: <strong>Attachment = Love + Selfishness</strong> (Love = Attachment − Selfishness).</li></ol>It creates a mental bondage, a mental dependency on the object or being, giving rise to sorrow and misery — and in some cases one may end up losing the object of attachment. It occurs due to wrong values in life, from lack of knowledge of the higher aspects of life. The moment one attaches to the higher aspect of life, the lower falls away.", r:"Definition — study notes; Bhagavad Gita — raga: Ch 2 V56, Ch 2 V64, Ch 3 V34, Ch 4 V10, Ch 7 V11, Ch 17 V5–6; dvesha: Ch 2 V64, Ch 7 V27, Swami A. Parthasarathy; Governing Business &amp; Relationships, Ch VII, Topic: Mind Wreaks Havoc — Attachment and Possessiveness, Swami A. Parthasarathy; The Holocaust of Attachment, Ch III: The Virus of Attachment, Swami A. Parthasarathy" },
+    { t:"Emotion — Positive and Negative", a:"love compassion anger hatred strength weakness", d:"Emotion controlled by the intellect is a pillar of strength supporting action; emotion uncontrolled renders the personality weak. Positive emotions — love, kindness, compassion — refine and strengthen. Negative emotions — anger, hatred, jealousy, fear, grief — agitate and destroy. Give your heart away, but let your head rule.", r:"Vedanta Treatise, Ch VI, Topics: Facets of Emotion; Effects of Manifestation, Swami A. Parthasarathy" },
+    { t:"Boredom", a:"unfulfilled desires state of mind", d:"A state of mind due to unfulfilled desires. Boredom is caused by one's selfishness.", r:"Definition — study notes" },
+    { t:"Complacency", a:"temporary satisfaction shackled mumuksatva", d:"Complacency is temporary satisfaction of one's projected desires — stupid satisfaction of a simple achievement, with no understanding of being shackled. Its opposite is mumukshutva. One can reach the end of life and still not have the satisfaction: the solution is to end the desires, not satisfy the desires.", r:"Definition — study notes" },
+    { t:"Happiness", a:"cessation agitation desires formula", d:"Cessation of mental agitation created by unfulfilled desires. Desire fulfilled, agitation ceased — one is happy.<br><strong>Happiness = Number of Desires Fulfilled ÷ Number of Desires Entertained.</strong> Happiness is proportional to desires fulfilled and inversely proportional to desires entertained; when desires entertained fall to zero, happiness is infinite. Pleasure and pain are not inherent in objects — they lie in your relationship with the world.", r:"Definition — study notes; Vedanta Treatise, Ch I, Topic: Vedanta procures Happiness, Swami A. Parthasarathy; Bhagavad Gita, Ch 18, V36–39 (threefold happiness), Swami A. Parthasarathy" },
+    { t:"Judgment", a:"mental criticism likes dislikes", d:"Mental criticism based on likes and dislikes. Contrast assessment — intellectual analysis without bias or prejudice. Judge with the intellect, not with the mind.", r:"Definition — study notes" },
+    { t:"Sympathy and Compassion", a:"identification fellow feeling karuna", d:"Compassion: a feeling of sympathy or identification towards the less fortunate being, arising out of knowledge and understanding. Sympathy: discriminate emotion arising out of complete identification with the other being, backed by an understanding of cause and effect, without being affected or involved, and with an attitude to help if possible.", r:"Definition — study notes" },
+    { t:"Forgiveness (Kshama)", a:"pardon failing charitable disposition", d:"Pardoning another's failing through an understanding of his weakness and inability to function apart from his nature. Maintaining a charitable disposition even towards the unrighteous. 'Father, forgive them, they know not what they do' — Jesus. 'Forgiveness is the fragrance the violet releases as the foot crushes it' — Mark Twain.", r:"Definition — study notes; Bhagavad Gita, Ch 12, V13 (kshami, commentary), Swami A. Parthasarathy" },
+    { t:"Patience", a:"wait cause effect", d:"The ability to wait for the effect of each cause.", r:"Definition — study notes" },
+    { t:"Guilt", a:"conviction conscience violation feeling", d:"A feeling that arises by not adhering to one's conviction or conscience.", r:"Definition — study notes" },
+    { t:"Bhavana", a:"attitude feeling mental makeup surrender guru", d:"Positive mental make-up: right attitude + feeling. The attitude and the feeling put together is bhavana; complete feeling is bhavana. Right bhavana is needed for study, and in one's behaviour to parents, elders, guru. To learn the knowledge, the seeker needs the right bhavana of surrender or devotion towards the guru — not an arrogance of showing off or testing the master.", r:"Definition — study notes" },
+    { t:"Devotion", a:"bhakti affection higher benevolence", d:"Constant awareness of the benevolence received. A feeling of affection, identification towards the higher. Love and devotion are one emotion differing in direction: flowing to the lower it is love; directed to the higher it becomes devotion.", r:"Definition — study notes; Vedanta Treatise, Ch XII, Topic: Bhakti Yoga Path of Devotion, Swami A. Parthasarathy; Bhagavad Gita, Ch 12 (introduction), Swami A. Parthasarathy" },
+    { t:"Bhakti Yoga — The Path of Devotion", a:"yoga of devotion emotion channelled god", d:"Bhakti Yoga is the path of devotion, prescribed for the mind. Devotion is not blind faith, routine prayer or mechanical ritual — it is the mind's emotion gathered and channelled to the supreme Self, culminating in identification with It. As per the Narada Bhakti Sutra (Sutra 82), devotion, though one in kind, assumes eleven forms — from attachment to His attributes and beauty, through worship, remembrance, service, friendship, parental affection and beloved-love, to self-dedication, complete absorption, and the pangs of separation.", r:"Vedanta Treatise, Ch XII, Topic: Bhakti Yoga Path of Devotion, Swami A. Parthasarathy; Narada Bhakti Sutra, Sutra 82; Definition — study notes" },
+    { t:"35 Qualities of a Bhakta — Devotee of God", a:"qualities devotee bhagavad gita ch12 advesta maitra karuna", d:"Krishna enumerates thirty-five qualities of a true devotee; those who infuse these sublime qualities into their lives are true devotees of God:<ol><li><strong>Advesta sarvabhutanam</strong> — not hating any being; the strength of a chain is its weakest link.</li><li><strong>Maitra</strong> — friendly; impersonal affection towards one and all.</li><li><strong>Karuna</strong> — compassionate; genuine concern for others.</li><li><strong>Nirmama</strong> — free from attachment; drops the possessive 'mineness'.</li><li><strong>Nirahankara</strong> — free from egoism; understands you are a spoke in the wheel.</li><li><strong>Sama-duhkha-sukha</strong> — balanced in pleasure and pain; a sakshi to joy and sorrow.</li><li><strong>Kshami</strong> — forgiving.</li><li><strong>Santushtah satatam</strong> — ever perfectly content; not connecting future acquisition with present happiness.</li><li><strong>Yogi</strong> — one uniting with the Self; all actions an oblation.</li><li><strong>Yatatma</strong> — self-controlled through understanding, not force.</li><li><strong>Drdha-nischaya</strong> — of firm conviction in the chosen ideal.</li><li><strong>Mayi arpita mano-buddhi</strong> — mind and intellect dedicated to Me; the confluence of head and heart.</li><li><strong>Yasmat na udvijate lokah</strong> — by whom the world is not agitated; no ego, no egocentric desires.</li><li><strong>Lokat na udvijate yah</strong> — who is not agitated by the world; self-sufficient.</li><li><strong>Harsha-amarsha-bhaya-udvegaih muktah</strong> — freed from joy, envy, fear and anxiety.</li><li><strong>Anapeksha</strong> — free from wants; his only desire is to realise the Self.</li><li><strong>Suchi</strong> — pure, internally and externally.</li><li><strong>Daksha</strong> — dexterous, skilful, punctual; work is worship.</li><li><strong>Udasina</strong> — unconcerned; unconcerned concern is sattva.</li><li><strong>Gatavyatha</strong> — untroubled; living in the present.</li><li><strong>Sarva-arambha-parityagi</strong> — renouncer of all undertaking; no doership; a drop in the flow.</li><li><strong>Na hrishyati, na dveshti, na sochati, na kankshati</strong> — does not rejoice, hate, grieve or desire; perfectly equanimous within.</li><li><strong>Subha-asubha-parityagi</strong> — renouncer of good and evil; balanced amid fluctuations.</li><li><strong>Samah satrau ca mitre</strong> — alike to friend and foe, heat and cold, joy and sorrow, honour and dishonour.</li><li><strong>Sanga-vivarjita</strong> — free from attachments; attached to the higher, detached from the world.</li><li><strong>Tulya-ninda-stuti</strong> — to whom praise and censure are equal.</li><li><strong>Mauni</strong> — silent; a silent witness to the world's happenings.</li><li><strong>Santushtah yena-kenacit</strong> — content with anything; grateful for the infinite providence.</li><li><strong>Aniketa</strong> — homeless; no possessiveness towards possessions.</li><li><strong>Sthiramati</strong> — steady-minded; the direction is set to the divine goal.</li><li><strong>Sraddha-dhana</strong> — endued with faith; the capacity to pursue the goal until one reaches it.</li><li><strong>Mat-parama</strong> — regarding Me as Supreme; the highest priority.</li></ol>These thirty-five qualities are immortal dharma — laws of nature and life. Picking up even a few, one is inspired to perfect them and automatically develops the rest.", r:"Bhagavad Gita, Ch 12, V13–20, Swami A. Parthasarathy; Definition — study notes" }
+  ]},
+  {
+    id: "intellect", title: "The Intellect — Thought and Judgement", concepts: [
+    { t:"Intellect (Buddhi)", a:"think reason judge decide question enquire", d:"<ol><li>Capacity to think, reason, discriminate, judge, decide.</li><li>Faculty to think, reason, judge, decide, question, enquire and not take anything for granted.</li></ol>The procedure to develop the intellect involves two fundamental disciplines:<ol><li>Do not let your mind accept anything for granted in your life.</li><li>Let the intellect question all the way through your life and accept only that which admits reason and logic.</li></ol>", r:"Definition — study notes; The Fall of the Human Intellect, Ch V: The Vital Role of the Intellect, Swami A. Parthasarathy; Governing Business &amp; Relationships, Ch II, Topics: What is Intellect; How to Develop Intellect, Swami A. Parthasarathy" },
+    { t:"Intelligence", a:"information subjects external", d:"One who has intelligence has immense information on different subjects. Intelligence is acquired from external agencies — schools, universities, teachers, textbooks — which renders one well informed, knowledgeable. But that does not build one's intellect.", r:"Definition — study notes; The Fall of the Human Intellect, Ch VI: Intellect versus Intelligence, Swami A. Parthasarathy; Governing Business &amp; Relationships, Ch II, Topic: Intellect versus Intelligence, Swami A. Parthasarathy" },
+    { t:"Intellectual", a:"knowledge unreflected wisdom", d:"One who has the knowledge, but may or may not have thought about it or reflected on it to convert the knowledge acquired into wisdom.", r:"Definition — study notes" },
+    { t:"Intuition", a:"sudden knowledge past instinct", d:"A sudden expression of knowledge stored in the past (could be a past lifetime), when a similar situation comes — a thing that one knows or considers likely from instinctive feeling rather than conscious reasoning.", r:"Definition — study notes" },
+    { t:"Gross and Subtle Intellect", a:"terrestrial transcendental two intellects spanner", d:"The gross intellect operates within the terrestrial world — from simple distinctions to the profound themes of science and technology. The <strong>subtle intellect</strong> is the ability in a human to conceive the Transcendental — discerning the Eternal from the ephemeral, Spirit from matter. Their functions cannot be interchanged, as an automobile spanner cannot fix a wristwatch.", r:"Definition — study notes (Subtle-Intellect); The Fall of the Human Intellect, Ch X, Topic: Two Types of Intellect, Swami A. Parthasarathy; Vedanta Treatise, Ch IX, Topic: Composite Personality, Swami A. Parthasarathy" },
+    { t:"Knowledge", a:"information external source", d:"<ol><li>Information gathered from an external source.</li><li>Knowledge is different from wisdom.</li></ol>", r:"Definition — study notes; The Fall of the Human Intellect, Ch VII, Topic: Knowledge versus Wisdom, Swami A. Parthasarathy" },
+    { t:"Wisdom", a:"digesting living knowledge effort gyana", d:"<ol><li>Digesting and living the knowledge gained, through one's own effort.</li><li><strong>Wisdom = Knowledge + Effort</strong>; Gyana = Shravana + Manana.</li><li>When information is taken in and reflected upon, then the penny drops — it turns into wisdom.</li><li>When it becomes wisdom, you live it, act on it.</li></ol>", r:"Definition — study notes; The Fall of the Human Intellect, Ch VII &amp; Ch IX, Topic: Knowledge and Wisdom, Swami A. Parthasarathy" },
+    { t:"Ignorance — The Three Phases", a:"sravana manana nididhyasana three phases listening reflection", d:"The three phases of ignorance, and their removal:<ol><li><strong>'I don't know'</strong> — removed by <strong>Shravana</strong>, listening, study.</li><li><strong>'I can't understand'</strong> — removed by <strong>Manana</strong>, reflection, intellectual analysis.</li><li><strong>'I have no experience'</strong> — removed by <strong>Nididhyasana</strong>, contemplation and meditation upon It.</li></ol>", r:"Definition — study notes; Vedanta Treatise, Ch III, Topic: Goal of Life, Swami A. Parthasarathy" },
+    { t:"Four Ways to Gain Knowledge, Remove Ignorance", a:"pratyaksha anumana upama agami pramana perception inference comparison tradition", d:"The four means of knowledge:<ol><li><strong>Pratyaksha</strong> — direct perception through the senses.</li><li><strong>Anumana</strong> — inference: seeing smoke, you infer fire.</li><li><strong>Upama</strong> — comparison, analogy with the known.</li><li><strong>Agama</strong> — tradition: the testimony of the scriptures and the sages, for that which lies beyond perception and inference.</li></ol>The senses cannot know the Self; It is indicated by agama and realised by contemplation.", r:"Definition — study notes; Vedanta Treatise, Ch XI, Swami A. Parthasarathy" },
+    { t:"Reflection", a:"manana directed thinking structured", d:"Reflection is not idle thinking. It is purpose-driven, well-directed and controlled thinking — structured, focused thinking to understand the portion being covered.", r:"Definition — study notes" },
+    { t:"Contemplation", a:"nididhyasana transcendental thinking", d:"Thinking in the realm of the Transcendental.", r:"Definition — study notes" },
+    { t:"Conviction", a:"intellectual decision conclusion analysis", d:"Intellectual decisions come to a conclusion after analysing the available data. Act on conviction, not on mass opinion; a value reflected upon becomes conviction, and a value of conviction is lived effortlessly.", r:"Definition — study notes; Vedanta Treatise, Ch X, Swami A. Parthasarathy" },
+    { t:"Conscience", a:"voice subtle intellect highest", d:"The voice of the subtle intellect which always points towards the highest. When action violates it, guilt arises; when action flows along it, the action flows free.", r:"Definition — study notes; Bhagavad Gita, Ch 13, V22 (anumanta, commentary), Swami A. Parthasarathy" },
+    { t:"Confidence", a:"firm belief abilities assessment", d:"Firm belief in one's abilities. Self-assurance through intellectual assessment.", r:"Definition — study notes" },
+    { t:"Faith", a:"belief know goldsmith tagore", d:"<ol><li>It is a belief in a thing you do not know, until you come to know what you believe in — Joel Goldsmith.</li><li>'Faith is the bird that feels the light and sings, while the dawn is still dark' — Rabindranath Tagore.</li></ol>", r:"Definition — study notes" },
+    { t:"Sraddha", a:"faith effort consistent pursuit", d:"The ability to put in consistent effort in pursuing the knowledge of what one believes in, till one gains it. <strong>Sraddha = faith (mind) + effort (intellect)</strong>.", r:"Definition — study notes; Bhagavad Gita, Ch 12, V20 (sraddha-dhana, commentary), Swami A. Parthasarathy" },
+    { t:"Servile and Liberal Education", a:"literacy information thinking modern education bane", d:"Servile education stuffs the brain with information to make a living — it produces literacy and degrees but leaves the intellect undeveloped. Liberal education develops the intellect to think, question, judge independently. The modern system is almost wholly servile: the world has produced intelligence without intellect.", r:"The Fall of the Human Intellect, Ch VII: The Bane of the Educational System, Topic: Liberal and Servile Education, Swami A. Parthasarathy" },
+    { t:"Original and External Thinking", a:"borrowed thoughts herd instinct buddha questioning", d:"Humanity has stopped thinking; people live by a herd instinct on borrowed thoughts. Follow the Buddha's exhortation: believe not because it is heard, handed down by tradition, spoken many times, written by an old sage, or held by authority, teachers or elders — but after careful observation and analysis, when it agrees with reason and benefits one and all, accept it and live by it.", r:"The Fall of the Human Intellect, Ch V, Topic: Humanity has Stopped Thinking, Swami A. Parthasarathy; The Holocaust of Attachment, Ch VI: The Middle Path, Swami A. Parthasarathy" },
+    { t:"Introspection", a:"self examination daily audit practical exercises", d:"The intellect turned upon oneself. At the close of day examine your thoughts, words and deeds; detect the weaknesses; correct the course. A life that never introspects goes to ruin — daily introspection keeps the intellect available and alert.", r:"Vedanta Treatise, Ch X, Topic: Practical Exercises, Swami A. Parthasarathy" },
+    { t:"Planning", a:"programme backward line of action time", d:"The intellect plans; the mind merely wanders. Plan life's projects backward from the goal, programme the line of action, apportion time by priority and hold the mind to the plan. Work well planned is half done.", r:"Time Management (booklet), Topics: Plan Life's Projects Backward; Programme Line of Action, Swami A. Parthasarathy; Governing Business &amp; Relationships, Ch IV: Technique of Time Management, Swami A. Parthasarathy" },
+    { t:"Lakshana — Three Ways of Defining", a:"vyavartaka tatastha svarupa definition goal", d:"A thing can be defined in three ways (laksha means goal):<ol><li><strong>Vyavartaka Lakshana</strong> — by distinguishing it from others: the Atman is distinct from anatman, the not-Self.</li><li><strong>Tatastha Lakshana</strong> — by pointing out its apparent attributes: the Atman is the seeming substratum of the phenomenal universe.</li><li><strong>Svarupa Lakshana</strong> — by describing its essential nature: the Atman is essentially Sat-Chit-Ananda, and beyond.</li></ol>", r:"Atmabodha, V57, Swami A. Parthasarathy; Definition — study notes" },
+    { t:"What Language Can Define", a:"property activity work name quality relationship indefinable", d:"Language can define only six things: property (guna), activity (karma), work done (kriya), name (nama), quality (vishesha), and relationship (sambandha). The Self, possessing none of these, is beyond definition — indicated, never described.", r:"Definition — study notes" },
+    { t:"Drg-Drsya-Viveka and Kinds of Discrimination", a:"seer seen discrimination shareera traya avastha karya karana", d:"'Seer–Seen' discrimination. There are many types of discrimination by which we enter the portals of Truth:<ol><li><strong>Shareera Traya Viveka</strong> — between the three bodies: causal, subtle, gross.</li><li><strong>Pancha Kosha Viveka</strong> — between the five sheaths that make up individuality.</li><li><strong>Avastha Traya Viveka</strong> — between the three states: waking, dream, deep sleep.</li><li><strong>Karya-Karana Viveka</strong> — between the cause and the effect.</li><li><strong>Drik-Drishya Viveka</strong> — between the seer and the seen.</li></ol>The purpose of all these is to discover the Self within. The experienced = the world; the experiencing = the individual; the Experiencer = the Self.", r:"Definition — study notes; Atmabodha, V31–33, Swami A. Parthasarathy" },
+    { t:"Jnana Yoga — The Path of Knowledge", a:"yoga of knowledge study reflection contemplation", d:"Jnana Yoga is the path of knowledge, prescribed for the intellect — for the contemplative, introverted seeker. Through study of the scriptures, reflection upon their truths, and contemplation upon the Self, the subtle intellect pierces the veil of ignorance. The path culminates in meditation and Self-realisation.", r:"Vedanta Treatise, Ch XII, Topic: Gnana Yoga Path of Knowledge, Swami A. Parthasarathy" },
+    { t:"20 Qualities of a Jnani — Enlightened Person", a:"qualities jnani gita ch13 amanitvam humility", d:"Krishna enumerates twenty qualities and declares that these values per se constitute Jnana, pure Knowledge — a person who lives them is endowed with true Knowledge:<ol><li><strong>Amanitvam</strong> — humility, absence of self-importance.</li><li><strong>Adambhitvam</strong> — unpretentiousness.</li><li><strong>Ahimsa</strong> — non-injury at all levels: physical, emotional, intellectual.</li><li><strong>Kshanti</strong> — forbearance.</li><li><strong>Arjavam</strong> — straightforwardness.</li><li><strong>Acharya-upasanam</strong> — service of the teacher.</li><li><strong>Saucham</strong> — purity, within and without.</li><li><strong>Sthairyam</strong> — steadfastness.</li><li><strong>Atma-vinigraha</strong> — self-control.</li><li><strong>Vairagya</strong> towards sense-objects — dispassion.</li><li><strong>Anahankara</strong> — absence of egoism.</li><li>Perception of the evil in birth, death, old age, disease and sorrow.</li><li><strong>Asakti</strong> — non-attachment.</li><li>Non-identification with son, wife, home and the like.</li><li>Constant equanimity in the desirable and the undesirable.</li><li>Unswerving devotion to the Supreme.</li><li>Resort to solitude.</li><li>Distaste for the crowd.</li><li>Constancy in the knowledge of the Self.</li><li>Perception of the goal of true Knowledge.</li></ol>", r:"Bhagavad Gita, Ch 13, V8–12, Swami A. Parthasarathy; Definition — study notes" }
+  ]},
+  {
+    id: "mind-intellect", title: "Mind and Intellect Together", concepts: [
+    { t:"Confluence of Mind and Intellect", a:"head heart blend perception complete", d:"Both the mind's feelings and the intellect's reasoning should be blended in achieving the ideal — the confluence of head and heart. Completely understand what you feel; identify what you understand. A heart without a head is a storm; a head without a heart is a desert. Perception is complete only when both function together.", r:"Bhagavad Gita, Ch 12, V14 (mayi arpita mano-buddhi, commentary), Swami A. Parthasarathy; Vedanta Treatise, Ch VI, Topic: Emotion and Intellection, Swami A. Parthasarathy" },
+    { t:"The Aggressive and the Passive", a:"aggressive good bad passive corruption intellect mind", d:"Human nature falls under two broad classifications, by the use or non-use of the intellect. The <strong>aggressive</strong> use their intellect in life's activities; the <strong>passive</strong> operate from the level of the mind — living by feeling, following blindly, shaped by environment rather than shaping it. Each can be good or bad: aggressive good, aggressive bad, passive good, passive bad. The passive are caught in the jaws of corruption; the world will always have the aggressively bad. The solution lies in developing <strong>aggressive goodness</strong> — the aggressively good alone can handle the aggressively bad.", r:"Vedanta Treatise, Ch VII, Topic: The Aggressive and the Passive, Swami A. Parthasarathy; Governing Business &amp; Relationships, Ch VI, Topic: The Aggressive and the Passive, Swami A. Parthasarathy; Work Ethics (booklet), Swami A. Parthasarathy" },
+    { t:"Neutralization", a:"diminishing returns pleasure zero indulgence contact", d:"A state reached out of indiscriminate indulgence in the desire, where after there is no pleasure in contact — and displeasure when denied contact. First contact gives maximum pleasure; indiscriminate contact reduces the pleasure until desire becomes less and less, to zero, at the point of neutralisation. Discriminate, regulated, moderate contact keeps the freshness of desire: abstinence gives pleasure.", r:"Definition — study notes; Vedanta Treatise, Ch XVII, Topic: Law of Karma, Swami A. Parthasarathy; Bhagavad Gita, Ch 18, V38 (commentary), Swami A. Parthasarathy" },
+    { t:"Addiction", a:"alcoholic enslavement compulsion drawn forcefully", d:"The sequel to neutralisation: the addicted cannot do without the object though it yields no pleasure — drawn forcefully to it, with no role of the intellect. The alcoholic drinks even as he admits he enjoys it no more; he indulges only because he is miserable without it. Only a strengthened intellect can break the chain.", r:"Vedanta Treatise, Ch XVII, Topic: Law of Karma, Swami A. Parthasarathy" },
+    { t:"Objectivity", a:"intellectual governance witness actor stage", d:"Intellectual governance over the mind's emotions, feelings, thoughts, while executing an action — the intellect controlling the mind. It is absolute and relative: <em>absolute</em> — you see the Self functioning as the Enlivening Principle in all; <em>relative</em> — you see people's individual vasanas, natures, as they are. Each one plays multiple roles; objectivity is remembering everything, but not letting it disturb the present activity. As an actor on the stage constantly remembers his real identity — remember the Self and function: that is objectivity.", r:"Definition — study notes; Governing Business &amp; Relationships, Ch VIII, Topics: Objectivity in Action; Gain Objectivity, Swami A. Parthasarathy; Science of Productivity (booklet), Topics: Develop Objectivity; Practise Objectivity, Swami A. Parthasarathy" },
+    { t:"Self-Control", a:"withstand demand mind senses abstraction", d:"<ol><li>The intellectual capacity to withstand any demand of the mind that interferes with the progress towards the chosen ideal.</li><li>Controlling the senses, mind and intellect by oneself in the area of weakness.</li><li>Intelligent abstraction from anything that obstructs the path of Truth.</li></ol>Self-control is withdrawal of the mind from the lower, directing it to the higher — through understanding, not force. Self-control is not self-denial.", r:"Definition — study notes; Bhagavad Gita, Ch 4, V26–27 (yajna of self-control, commentary), Swami A. Parthasarathy; Bhagavad Gita, Ch 12, V14 (yatatma, commentary), Swami A. Parthasarathy" },
+    { t:"Self-Development", a:"intellect controlling watching annihilating mind", d:"<ol><li><strong>Self-development</strong> = the intellect controlling the mind.</li><li><strong>Objectivity</strong> = the intellect watching the mind.</li><li><strong>Self-Realisation</strong> = the intellect annihilating the mind.</li></ol>", r:"Definition — study notes; Vedanta Treatise, Ch XXI, Topic: Characteristics of Self-development, Swami A. Parthasarathy" },
+    { t:"Steadfastness (Dhritih)", a:"planned consistent application", d:"A planned, consistent application in one's line of action. Steadfastness itself is threefold — sattvika, holding mind and life to the goal; rajasika, clinging to duty, wealth and pleasure for their fruit; tamasika, clinging to sleep, fear, grief, despair and arrogance.", r:"Definition — study notes; Bhagavad Gita, Ch 18, V33–35, Swami A. Parthasarathy; Vedanta Treatise, Ch VIII, Topic: Steadfastness Dhriti, Swami A. Parthasarathy" },
+    { t:"Inspiration", a:"spark elevated feeling admiring", d:"It is the mind and intellect both appreciating and admiring a person or concept, which draws one towards it. Influenced by an elevated feeling — it is like a spark.", r:"Definition — study notes" },
+    { t:"Motivation", a:"reason purpose excites external", d:"To provide a reason or purpose which excites one to act. Motivation is applied from outside; inspiration wells up from within.", r:"Definition — study notes" },
+    { t:"Initiative and Incentive", a:"inner urge service sacrifice forced external", d:"<strong>Initiative</strong>: an inner urge to work with an attitude of service and sacrifice towards a higher ideal. <strong>Incentive</strong>: forced by an external source to work for selfish, self-centred motives. The incentive-driven tire; the initiative-driven are tireless.", r:"Definition — study notes; The Fall of the Human Intellect, Ch V, Topic: Initiative versus Incentive, Swami A. Parthasarathy; Governing Business &amp; Relationships, Ch VIII, Topic: Initiative versus Incentive, Swami A. Parthasarathy" }
+  ]},
+  {
+    id: "ego", title: "The Ego", concepts: [
+    { t:"Ego", a:"ahankara arrogation individuality conditioned consciousness serpent", d:"<ol><li>Arrogation of 'me' and 'mine' to oneself — perception, emotion, thought and action to oneself. Individuality, jiva, separateness created out of ignorance.</li><li>All-pervading Consciousness individualised is the ego; individualised consciousness, otherwise called conditioned consciousness, is the ego.</li></ol>In the scriptures the ego is represented as a serpent, harassing the human with its venom of desires.", r:"Definition — study notes; Governing Business &amp; Relationships, Ch VI, Topic: Ego, Swami A. Parthasarathy; The Symbolism of Hindu Gods and Rituals, Part I: Siva, Swami A. Parthasarathy" },
+    { t:"Three Expressions of the Ego", a:"I am supreme I alone exist I am the doer doership kartritva", d:"Ego manifests in three distinct ways:<ol><li><strong>'I am supreme'</strong> — a superiority complex; one puts oneself on a pedestal and decries others as inferior.</li><li><strong>'I alone exist'</strong> — all-importance; everyone and everything is meant to cater to one's person.</li><li><strong>'I am the doer'</strong> (kartritva bhavana) — doership; arrogating every achievement to one's sole effort. It extends further as 'I am the enjoyer' (bhoktritva), 'I am the experiencer'.</li></ol>Each expression breeds agitation and estranges one from the world.", r:"Governing Business &amp; Relationships, Ch VI, Topic: Ego, Swami A. Parthasarathy; Value System (booklet), Topic: Impediments to Success and Progress, Swami A. Parthasarathy; Are You Stressed? (booklet), Topic: Reduce Your Ego, Swami A. Parthasarathy; Time Management (booklet), Topic: Ego Acts Three Ways, Swami A. Parthasarathy" },
+    { t:"Superiority and Inferiority Complexes", a:"mountain squirrel emerson comparison", d:"The world suffers from complexes — superiority or inferiority; rare is one free of both. An arrogant claim of superiority is as absurd as a despondent feeling of inferiority. Emerson's mountain brags it carries forests; the squirrel replies, 'Neither can you crack a nut.' Everyone has a distinct place and purpose; none is big or small. Accept yourself as you are — and be free of the menace of complexes.", r:"The Fall of the Human Intellect, Ch VIII, Topic: Ego and Complexes, Swami A. Parthasarathy; Vedanta Treatise, Ch III, Topic: The Individual Mechanism, Swami A. Parthasarathy; Are You Stressed? (booklet), Topics: Avoid Complexes; The Mountain and the Squirrel, Swami A. Parthasarathy; Governing Business &amp; Relationships, Ch IX, Swami A. Parthasarathy" },
+    { t:"Ego and Desire", a:"egocentric insatiable inflate stress virus", d:"The ego develops insatiable desires to maintain and inflate itself; most remain unfulfilled, causing mental agitation, frustration, stress. Ego and egocentric desire together form the virus that attacks human character. You will not find a selfish person peaceful, nor an unselfish person unhappy.", r:"Governing Business &amp; Relationships, Ch VI, Topics: Ego; Egocentric Desires, Swami A. Parthasarathy; Are You Stressed? (booklet), Swami A. Parthasarathy" },
+    { t:"Selfishness and Unselfishness", a:"catering expense others service oriented", d:"<strong>Selfishness</strong>: catering to one's body, mind and intellect at the expense of others. <strong>Unselfishness</strong>: thinking beyond oneself, considering others' interest before one's own — expressed as an attitude of being service-oriented. Not 'what am I getting' but 'what am I doing; how am I being of some help.' Others may not want your service, but your attitude should be service-oriented. No animal can practise this.", r:"Definition — study notes; Vedanta Treatise, Ch XXI, Topic: Characteristics of Self-development (Selflessness), Swami A. Parthasarathy" },
+    { t:"Sin and Guilt", a:"papa rebound remorse mental agitation conflict", d:"Sin: an action which rebounds, creating a feeling of guilt, regret or remorse, and manifests as mental agitation — there is a conflict within, and one acts against it. Sin is the outcome of selfishness and not of action; the actions of the unselfish can never be sinful.", r:"Definition — study notes" }
+  ]},
+  {
+    id: "applied", title: "Applied Vedanta — Life and Work", concepts: [
+    { t:"Stress", a:"mental agitation unfulfilled desires anatomy", d:"Mental agitation created by unfulfilled desires. Stress is not in the work; it is in the worker. Strengthen the intellect, discipline the desires, hold the mind in the present action — stress dissolves at its source.", r:"Definition — study notes; Are You Stressed? (booklet), Topic: The Anatomy of Stress, Swami A. Parthasarathy; Governing Business &amp; Relationships, Ch VII: Principles of Stress Management, Swami A. Parthasarathy" },
+    { t:"Success — The 3 C's", a:"concentration consistency cooperation formula", d:"The 3 C's to success are:<ol><li><strong>Concentration</strong> — the intellect keeping the mind in the present, not allowing it to slip into the past and future.</li><li><strong>Consistency</strong> — keeping all action going in one direction.</li><li><strong>Cooperative Endeavour</strong> — recognising others' need (unselfishness) and being ready to help, without any preferences — anyone, anytime, always — and any conditions. To give that extra bit unasked.</li></ol>", r:"Definition — study notes; The Fall of the Human Intellect, Ch V, Topic: The 3 C's to Success, Swami A. Parthasarathy; Governing Business &amp; Relationships, Ch VIII, Topic: Formula for Success, Swami A. Parthasarathy; Vedanta Treatise, Ch I, Topic: Vedanta provides Material Prosperity, Swami A. Parthasarathy; Science of Productivity (booklet), Swami A. Parthasarathy" },
+    { t:"Time Management", a:"self management present planning 24 hours", d:"Time management is self-management: you cannot manage time; you can only manage yourself. Assess work-related factors, plan life's projects backward, programme the line of action — all have the same 24 hours. Conquer your mind — you conquer your time, your work, your world.", r:"Time Management (booklet), Topics: Time Management is Self-Management; What is Self-Management, Swami A. Parthasarathy; Governing Business &amp; Relationships, Ch IV: Technique of Time Management, Swami A. Parthasarathy" },
+    { t:"Value System", a:"fundamental values positive living assimilation", d:"Values cannot be imposed from outside; they must be assimilated by one's own intellect. A value heard is information; a value reflected upon becomes conviction; a value lived becomes character. The fundamental values — objectivity, self-control, gratitude, duties-not-rights, independence — direct the personality to the ultimate objective.", r:"Value System (booklet), Topics: Fundamental Values of Life; Positive Living, Swami A. Parthasarathy; Governing Business &amp; Relationships, Ch V: Value Systems for Positive Living, Swami A. Parthasarathy" },
+    { t:"Work Ethics", a:"character conduct corruption business", d:"An organisation with every input for effective management still breaks down if it lacks character. The mind-intellect equipment within propels the body to act; the quality of the mind and intellect determines the character of the person and the ethical values he upholds. Business run without ethics is spineless — bound to collapse; history has proved it.", r:"Work Ethics (booklet), Topics: Character and Conduct; How to Deal with Corruption, Swami A. Parthasarathy; Governing Business &amp; Relationships, Ch VI: Work Ethics for Effective Management, Swami A. Parthasarathy" },
+    { t:"Leadership", a:"dispassion service sacrifice empathy qualities leader", d:"A leader lets the head rule the heart — a sense of dispassion, never letting the mind's passions drive action without the intellect's discretion. He works with a spirit of service and sacrifice for an ideal beyond his self-centred interest; the higher the ideal, the greater the initiative and power in action. He is free of superiority and inferiority — playing his part impersonally in the composite whole.", r:"Governing Business &amp; Relationships, Ch IX: Essence of Leadership, Topics: Characteristics of Leadership; Attitudes in Leadership, Swami A. Parthasarathy" },
+    { t:"Mercenary and Pecuniary", a:"money ethics expense", d:"Mercenary: primarily concerned with making money at the expense of ethics. Pecuniary: relating to or consisting of money.", r:"Definition — study notes" },
+    { t:"Rich", a:"desires income contained", d:"Rich is one whose desires are contained well within one's income. Wealth is not the measure; the gap between desire and possession is.", r:"Definition — study notes" },
+    { t:"Culture and Tradition", a:"fragrance pattern living observance", d:"Culture: a group of people living in a geographical place, respecting certain higher values of life for a long period of time, develop a certain fragrance — a way, a pattern of living. That fragrance is called culture. Tradition: following, observing that culture.", r:"Definition — study notes" },
+    { t:"Pessimist and Philosopher", a:"negative side solution facets", d:"A pessimist is a person who looks at the negative side of life and has no solution to it. A philosopher is a person who sees all the facets of life and has a clear solution to it.", r:"Definition — study notes" },
+    { t:"Pratipaksha Bhavana", a:"re-educating re-evaluation different angle", d:"Re-educating oneself through intellectual re-evaluation, and viewing the world from a completely different angle.", r:"Definition — study notes" },
+    { t:"Obiter Dictum", a:"by the way cursory remark", d:"Something said by-the-way; a cursory remark — a comment which, though carrying weight, does not bear directly on the case in hand and therefore need not influence the decision.", r:"Definition — study notes" }
+  ]}
+]},
+{
+  id: "macrocosm", label: "Macrocosm", title: "The World",
+  desc: "The world is the object of every experience. You cannot change its nature; you can understand it. Assess the world correctly, contact it rightly — and the same world that torments the ignorant becomes a source of joy.",
+  groups: [
+  {
+    id: "world", title: "The Nature of the World", concepts: [
+    { t:"Nature of the World", a:"change pairs of opposites names forms", d:"The world is a flow of names and forms in constant change — nothing therein is stationary. And it is constituted of inseparable pairs of opposites: heat and cold, joy and sorrow, gain and loss, honour and dishonour. You cannot have the one without the other. Expect the pairs — and you are never taken by surprise.", r:"Vedanta Treatise, Ch III, Topic: Nature of the World, Swami A. Parthasarathy" },
+    { t:"Change", a:"movement state another", d:"Movement from one state to another. Change is the very nature of the world; the changeless Self alone witnesses it.", r:"Definition — study notes" },
+    { t:"Form", a:"outline infinite", d:"Something other than it exists beyond that outline. The Infinite cannot have a form.", r:"Definition — study notes" },
+    { t:"Future", a:"continuity past modified present", d:"Continuity of the past, modified in the present. Your future is your present action working upon your past.", r:"Definition — study notes" },
+    { t:"World + Human = Experience", a:"life series experiences subject object unit", d:"An experience is a unit of life, made up of you, the experiencing subject, and the world, the experienced object. Life is a series of experiences. As the experiences, so the life. To enrich your life, better both constituents — study and improve the world you contact, and study and improve yourself.", r:"Vedanta Treatise, Ch III, Topic: Composition of Life, Swami A. Parthasarathy" },
+    { t:"The Seat of Happiness", a:"pleasure pain not in objects schopenhauer within", d:"Pleasure and pain are not inherent in the objects and beings of the world; they lie in your relationship with the world. True happiness lies within. As Schopenhauer said: it is difficult to find happiness in oneself, but impossible to find it anywhere else.", r:"Vedanta Treatise, Ch I, Topic: Vedanta procures Happiness, Swami A. Parthasarathy" },
+    { t:"Mundane and Samsara", a:"exaggerated value entanglement involvement", d:"<strong>Mundane</strong>: exaggerated value for anything in the world — material, physical, emotional, intellectual. <strong>Samsara</strong>: terrestrial mental entanglement with the affairs of the world, leading to involvement, attachment, suffering and sorrow — consisting of acquisition and enjoyment in the world. The way out: surrender and function.", r:"Definition — study notes" },
+    { t:"Tug of War — Individual and World", a:"challenge inner strength conquest", d:"Life is a constant interaction between the individual and the world. When your inner personality is weak, the world dictates terms; when strong, you command your life. The battle is fought not with the world outside but within yourself. Conquer your mind — you conquer the world.", r:"Time Management (booklet), Swami A. Parthasarathy; Vedanta Treatise, Ch III, Topic: Course of Life, Swami A. Parthasarathy" },
+    { t:"Assessment", a:"intellectual analysis bias prejudice expectations", d:"Intellectual analysis of the nature of the other person, environment or situation — without any bias or prejudice. Assess the world properly: it helps in not having unreasonable expectations from the world. Sorrow arises less from the world than from your wrong assessment of it.", r:"Definition — study notes; Are You Stressed? (booklet), Topic: Assess the World Properly, Swami A. Parthasarathy; Governing Business &amp; Relationships, Ch VII, Topic: Assess the World, Swami A. Parthasarathy" },
+    { t:"The Art of Right Contact", a:"relationship detachment impersonal contact", d:"Having assessed the world, contact it rightly. Contact objects and beings with intellectual judgement, not mental attachment. Meet the world impersonally, as a witness — involved in action, uninvolved in anxiety. The world remains the same; your relationship with it makes your heaven or hell.", r:"Vedanta Treatise, Ch III, Topic: Course of Life, Swami A. Parthasarathy" },
+    { t:"Theory of Perception", a:"idealism realism vedantic phenomenon", d:"How does the world of plurality arise in perception? Idealism holds the world to be a projection of the mind; realism holds it to exist independent of the perceiver. The Vedantic theory of perception reconciles both: the world is a combination of the thing-in-itself and the perceiver's own projection upon it — you see the world not as it is, but as you are.", r:"Vedanta Treatise, Ch XVIII: Theory of Perception, Topics: Idealism; Realism; Vedantic Theory of Perception, Swami A. Parthasarathy" }
+  ]},
+  {
+    id: "cosmic-law", title: "The Cosmic Laws", concepts: [
+    { t:"Law", a:"statement invariable relationship", d:"A statement describing a relationship, observed to be invariable, between or among conditions, for all cases in which the specified conditions are met.", r:"Definition — study notes" },
+    { t:"Law of Karma — Law of Causation", a:"cause effect destiny", d:"Every cause has an effect, and every effect has a cause. Your present condition is the effect of your own past actions — that is destiny. Your future will be the effect of your present actions — that is self-effort. Destiny is thus self-made; and present self-effort can modify the destiny of the past.", r:"Definition — study notes; Vedanta Treatise, Ch XVII: Law of Causation, Topics: The Supreme Law; Law of Destiny; Law of Karma, Swami A. Parthasarathy" },
+    { t:"Laws of Nature", a:"cosmic order precision harmony", d:"The cosmos runs on inviolable laws; nature never deviates. The human alone, gifted with choice, can align with the laws or transgress them. Align — and life flows smoothly. Transgress — and you suffer. Suffering is nature's signal that a law has been violated.", r:"Vedanta Treatise, Ch XVII, Topic: The Supreme Law, Swami A. Parthasarathy" },
+    { t:"Laws of Life", a:"as you think so you become vasana experience", d:"Life is governed by unfailing laws:<ol><li>As you think, so you become.</li><li>As the vasana, so the thought, desire and action.</li><li>As the experiences, so the life.</li><li>The subtle controls the gross.</li><li>Attach and suffer; detach and enjoy.</li></ol>The world is a reaction to you — improve yourself, and your world improves.", r:"Vedanta Treatise, Ch VIII, Topic: The Role of Religion (As you think so you become), Swami A. Parthasarathy; Vedanta Treatise, Ch III &amp; Ch XVII, Swami A. Parthasarathy; Definition — study notes (Subtle)" },
+    { t:"Varna — The Caste System", a:"brahmana kshatriya vaishya shudra temperament", d:"Based on mental temperaments, society was divided into four divisions:<ol><li><strong>Brahmana</strong> — the priests, the contemplative.</li><li><strong>Kshatriya</strong> — the warriors, the dynamic leaders.</li><li><strong>Vaishya</strong> — the business class.</li><li><strong>Shudra</strong> — the labourers.</li></ol>The fourfold caste was created according to guna and karma — inner temperament and type of action — never by birth. Its degeneration into hereditary caste is a corruption of the original conception.", r:"Definition — study notes; Vedanta Treatise, Ch IV, Topic: The Caste System, Swami A. Parthasarathy; Bhagavad Gita, Ch 4, V13, Swami A. Parthasarathy; Bhagavad Gita, Ch 18, V41–44, Swami A. Parthasarathy" },
+    { t:"Varnashrama — The Four Stages of Human Life", a:"ashrama brahmacharya grihastha vanaprastha sannyasa four stages", d:"The life of the individual was divided into four stages, ashramas:<ol><li><strong>Brahmacharya</strong> — the student phase of life; the celibate.</li><li><strong>Grihastha</strong> — the married phase; the duties of maintaining a household.</li><li><strong>Vanaprastha</strong> — the retirement phase; the recluse, handing over responsibilities to the next generation.</li><li><strong>Sannyasa</strong> — the ascetic; the phase of giving up material desires and prejudices.</li></ol>The seers attributed reclusion and asceticism to the last two stages of life. Nevertheless, the dispassion arising from an inner compulsion to merge with the supreme Self may appear at any phase in life.", r:"Definition — study notes (Ashramas; Varnashrama)" },
+    { t:"Avatar", a:"born self realised avatara purusha", d:"The born Self-Realised are called Avatara Purusha. Their descent is for the ascent of humanity.", r:"Definition — study notes" }
+  ]}
+]},
+{
+  id: "spiritual", label: "Spiritual Development", title: "The Path and the Goal",
+  desc: "Having analysed the individual and the world, tread the path. Spiritual development is the movement of identification from matter to Spirit — from the gross to the subtle — until the seeker merges with the supreme Self. That is the mission of human life.",
+  groups: [
+  {
+    id: "foundation", title: "Foundations of the Path", concepts: [
+    { t:"Spirituality and Spiritual Knowledge", a:"conscious effort evolution higher values spirit within", d:"Spirituality: conscious effort towards evolution. One who prioritises the constant and conscious effort towards self-evolution is spiritual. Spiritual knowledge:<ol><li>Understanding higher values, and placing the right value on anything the world offers.</li><li>Knowledge of the Spirit within.</li></ol>", r:"Definition — study notes" },
+    { t:"Development of the Human", a:"evolution purpose of life identification shift", d:"Human development is the shifting of identification through four stages:<ol><li>From the <strong>body</strong> — the physical personality</li><li>To the <strong>mind</strong> — the emotional personality</li><li>To the <strong>intellect</strong> — the intellectual personality</li><li>To the <strong>Self</strong> — the spiritual personality</li></ol>All other creatures follow a beaten path; the human alone has choice — to evolve to Enlightenment or devolve to decadence. The purpose of human existence is Self-realisation.", r:"Vedanta Treatise, Ch III, Topic: Goal of Life, Swami A. Parthasarathy; The Holocaust of Attachment, Ch VII: The Ultimate Goal, Swami A. Parthasarathy; The Fall of the Human Intellect, Ch I, Swami A. Parthasarathy" },
+    { t:"History of Human Development — The Ages", a:"age perception observation scientific enquiry contemplation present era", d:"Human civilisation has evolved through distinct ages of development:<ol><li><strong>Age of Perception</strong> — humans merely perceived the world.</li><li><strong>Age of Observation</strong> — they began observing its patterns.</li><li><strong>Age of Scientific Enquiry</strong> — enquiry into the laws of the external world.</li><li><strong>Age of Contemplation</strong> — enquiry turned inward, to the Self.</li></ol>The present era, for all its science, has neglected the contemplative faculty — hence the fall of the human intellect.", r:"The Fall of the Human Intellect, Ch II: History of Human Development, Swami A. Parthasarathy" },
+    { t:"Dependency on the World", a:"self sufficiency independence desires ruin", d:"The undeveloped lean on the world for their peace and happiness; their joy is at the mercy of what they depend upon. Desires ruin your independence. Development is progressive self-sufficiency: a state of mind not affected, not dependent on the world for one's happiness — an effect of spiritual growth.", r:"Are You Stressed? (booklet), Topic: Desires Ruin Your Independence, Swami A. Parthasarathy; Value System (booklet), Topic: Independence, Swami A. Parthasarathy; Definition — study notes (Self-sufficient)" },
+    { t:"Increasing the Area of Identification", a:"self family community nation humanity expansion", d:"Identification with an object or being is the result of constant thought and feeling flowing towards it — as you think, so you become. Evolution is measured by the expansion of identification: from the body, to family, community, nation, humanity, all beings — until identification embraces the Totality.", r:"Vedanta Treatise, Ch VIII, Topic: The Role of Religion, Swami A. Parthasarathy" },
+    { t:"Religion", a:"re ligare join philosophy mysticism mythology rituals", d:"Religion (in Latin): Re — again, Ligare — join. A combination of philosophy, mysticism and mythology, rituals and ceremonies, meant to unite one back to the supreme Self by rehabilitating one's mind and intellect. Mere adherence to ritual without understanding its philosophy is consuming the husk and discarding the grain.", r:"Definition — study notes; Vedanta Treatise, Ch VIII, Topic: The Role of Religion &amp; Ch XVI: Use and Abuse of Religion, Swami A. Parthasarathy; The Holocaust of Attachment, Ch VI: The Middle Path, Swami A. Parthasarathy" },
+    { t:"Symbolism of Gods and Rituals", a:"deity idol temple camphor siva third eye", d:"The gods and rituals of religion are symbols of philosophic truths. The temple represents the human being — the deity in the dark sanctum is the Atman, the unknown Self within; the camphor burning itself away to reveal the deity is the vasanas consumed to reveal the Self. Siva's third eye, jnana chakshu, is the eye of wisdom opening beyond body, mind and intellect. Read the symbol; reach the Truth it points to.", r:"The Symbolism of Hindu Gods and Rituals, Introduction &amp; Part I: Siva, Swami A. Parthasarathy; Vedanta Treatise, Ch V (camphor and temple), Swami A. Parthasarathy" },
+    { t:"Samskara — The Sacred Rituals", a:"sixteen rites passage garbhadhana upanayana vivaha antyeshti", d:"Sacred rituals marking the passage of life. In Hinduism the samskaras vary by tradition — from forty outer samskaras in the Gautama Dharmasutra to the sixteen (shodasa) samskaras of the Grhyasutras: from Garbhadhana (conception) through Namakarana (naming), Vidyarambha (commencement of knowledge), Upanayana (entrance into school — the second birth), Vivaha (marriage), to Antyeshti (cremation). Each rite encodes a philosophic reminder at a turning of life.", r:"Definition — study notes; Gautama Dharmasutra; Grhyasutras" },
+    { t:"Bhagas — The Six Qualities of Bhagavan", a:"six bhagas aishvaryam dharma yashah shree gnanam vairagya", d:"Bhagavan, or Bhagavat, is one with the six Bhagas, qualities:<ol><li><strong>Aishvaryam</strong> — absolute might; the state of being Isvara.</li><li><strong>Dharmah</strong> — righteousness; sticking to the Self, no diversion.</li><li><strong>Yashah</strong> — glory, fame; character built on service.</li><li><strong>Shree</strong> — beauty, wealth; a sense of proportion.</li><li><strong>Gnanam</strong> — knowledge; the value of what is high quality.</li><li><strong>Vairagya</strong> — non-attachment; the state of being free from the colouration of the senses.</li></ol>", r:"Definition — study notes; Vishnu Purana (six properties of Bhaga)" },
+    { t:"Hanuman's Reply", a:"dvaita advaita vedanta servant part one", d:"Hanuman, when he draws his relationship with Lord Rama:<ol><li><em>Dehabhavena dasoham</em> — identifying with the body, I am your servant. (Dvaita Vedanta)</li><li><em>Jivabhave tvadamshakah</em> — identifying with mind-intellect, I am a part of you. (Advaita-leaning Vedanta)</li><li><em>Atmabhave tvamevaham</em> — identifying with Atman, you and I are one. (Vedanta)</li></ol>", r:"Definition — study notes" },
+    { t:"Purushartha — The Four Goals of Human Pursuit", a:"dharma artha kama moksha four objects", d:"Purushartha, the Chaturvidha Purusharthas — the four objects of human pursuit, the purpose of human life:<ol><li><strong>Dharma</strong> — duty, righteousness; the right way of going forward.</li><li><strong>Artha</strong> — wealth; things for security.</li><li><strong>Kama</strong> — desire; pleasure.</li><li><strong>Moksha</strong> — liberation; complete freedom (the first three are incomplete freedoms).</li></ol>Dharma and Moksha are spiritual values; Artha and Kama acquisitive. Dharma, Artha, Kama pertain to the Karma Kanda of the Vedas, for those interested in the world; Moksha pertains to the Jnana Kanda, for seekers interested in the Self.", r:"Definition — study notes; Surya Upanishad (mention of purusharthas); Valmiki Ramayana (Rama to Bharata on dharma-artha-kama)" },
+    { t:"Dharma", a:"essential nature thing what it is", d:"That essential nature of a thing which makes it what it is, and without which it ceases to be what it is. Heat is the dharma of fire; to evolve is the dharma of the human.", r:"Definition — study notes; Bhagavad Gita, Ch 2 V7, Ch 4 V8, Ch 12 V20 (commentary), Swami A. Parthasarathy" },
+    { t:"Death and Birth", a:"transference causal subtle body gross reincarnation", d:"<ol><li>Transference of the causal and subtle body from one gross body (environment, embodiment) to another gross body is the death of the previous body and the birth of the new body.</li><li>Desires — subtle matter — cannot be destroyed by mere destruction of the gross body.</li></ol>When vasanas are exhausted and desires extinct, the cycle of birth and death ends.", r:"Definition — study notes; Vedanta Treatise, Ch XVII, Topics: Birth and Death; Theory of Reincarnation, Swami A. Parthasarathy; Bhagavad Gita, Ch 2, V51–52 (commentary), Swami A. Parthasarathy" },
+    { t:"The Three Paths — Lokas", a:"path of moon sun kaivalya mukti krama dakshinayana uttarayana punya", d:"The Upanishads indicate three distinct paths spiritual aspirants tread:<ol><li><strong>Path of the Moon</strong> (Path of return — Dakshinayana, Pitryana, Svargaloka): desire-ridden unselfish action produces punya; one enjoys the bliss of heaven, and once the fruits are exhausted, returns to the mundane world. No liberation.</li><li><strong>Krama Mukti — Path of the Sun</strong> (Path of no return — Uttarayana, Devayana, Brahmaloka): good action plus meditation and spiritual study; liberation in stages.</li><li><strong>Kaivalya Mukti</strong> — direct liberation: vairagya plus meditation — the ascetic's highest path; Self-realisation here and now.</li></ol>", r:"Definition — study notes; Bhagavad Gita, Ch 8, V23–26, Swami A. Parthasarathy" },
+    { t:"Knots of Ignorance", a:"avidya kama karma granthi mundaka", d:"The knots that bind the personality:<ol><li><strong>Avidya</strong> — ignorance of the Self.</li><li><strong>Kama</strong> — desires, arising due to ignorance.</li><li><strong>Karma</strong> — action, running to fulfil the desires arising from them.</li></ol>One who knows this Self, in the core of one's heart, breaks the knots of ignorance.", r:"Definition — study notes; Mundaka Upanishad, Ch 2, Section 2, Mantra 10" },
+    { t:"Atheist", a:"investigated god concluded", d:"An atheist is one who has intellectually investigated the concept of God, and concluded that there is no God. Even the denial demands enquiry — Vedanta welcomes the enquirer.", r:"Definition — study notes" }
+  ]},
+  {
+    id: "qualifications", title: "Qualifications of the Seeker", concepts: [
+    { t:"Sadhana Chatushtaya — Fourfold Qualification of the Seeker", a:"four prequalification jnana yoga viveka vairagya shat sampati mumukshutva ideal seeker", d:"The four prequalifications for a seeker of Jnana Yoga:<ol><li><strong>Viveka</strong> — discrimination.</li><li><strong>Vairagya</strong> — dispassion.</li><li><strong>Shat Sampati</strong> — the six-fold inner wealth.</li><li><strong>Mumukshutva</strong> — the yearning desire to liberate.</li></ol>These are not conditions imposed by the scripture but the natural equipment of a personality fit to receive the highest knowledge.", r:"Definition — study notes; Vedanta Treatise, Ch XII, Topic: Gnana Yoga Path of Knowledge, Swami A. Parthasarathy" },
+    { t:"Viveka", a:"discrimination real unreal eternal ephemeral", d:"Discrimination between the Real and the unreal — between the eternal Spirit and the ephemeral matter, between the changeless Self and the changing world. The function of the subtle intellect.", r:"Vedanta Treatise, Ch XII, Swami A. Parthasarathy; Atmabodha (viveka, passim), Swami A. Parthasarathy" },
+    { t:"Vairagya", a:"dispassion detachment abstinence falling away", d:"Dispassion for the ephemeral, born of viveka. Not suppression, not escapism, but the natural falling away of craving through understanding — as a child outgrows its toys. Detachment from the world is the measure of attachment to the Self.", r:"Bhagavad Gita, Ch 18, V52 (vairagyam samupasritah, commentary), Swami A. Parthasarathy; Definition — study notes (Abstinence)" },
+    { t:"Abstinence", a:"withdraw mentally knowledge understanding", d:"An ability to withdraw mentally, through knowledge and understanding. Abstinence gives pleasure; indulgence neutralises it.", r:"Definition — study notes" },
+    { t:"Shat Sampati — The Six-fold Wealth", a:"shamah damah uparamah shraddha titiksha samadhanam six virtues", d:"The six virtues are:<ol><li><strong>Shamah</strong> — internal control, of the mind.</li><li><strong>Damah</strong> — external control, of the senses.</li><li><strong>Uparamah</strong> — mastery of the mind and senses, no longer their slave.</li><li><strong>Shraddhaa</strong> — faith; trust in someone who guides or teaches, pending one's own realisation.</li><li><strong>Titiksha</strong> — the power of endurance and forbearance.</li><li><strong>Samaadhaanam</strong> — one-pointedness of mind; the culmination of all the virtues.</li></ol>", r:"Definition — study notes; Vedanta Treatise, Ch XII, Swami A. Parthasarathy" },
+    { t:"Titiksha", a:"endure inconvenience hardship pleasure", d:"The capacity to endure — to go through — an inconvenience or hardship with pleasure.", r:"Definition — study notes" },
+    { t:"Mumukshutva", a:"yearning desire liberate moksha", d:"The yearning desire to liberate. All the streams of desire gathered into the one desire for the Self. Without mumukshutva, all other qualifications remain a well-equipped vehicle without fuel. Its opposite is complacency.", r:"Definition — study notes; Vedanta Treatise, Ch XII, Swami A. Parthasarathy" }
+  ]},
+  {
+    id: "disciplines", title: "Disciplines and Practices", concepts: [
+    { t:"Sadhana", a:"pursuing path self practice", d:"Pursuing the path to the Self. External disciplines (bahiranga sadhana) prepare the personality — right living, study, satsang, karma and bhakti. Internal disciplines (antaranga sadhana) work directly on the goal — reflection, contemplation, meditation. The external purifies; the internal reveals.", r:"Definition — study notes; Vedanta Treatise, Ch XII: The Four Yogas, Swami A. Parthasarathy" },
+    { t:"The Four Yogas", a:"hatha karma bhakti jnana paths union", d:"Yoga means union with the Self, and the disciplines are four:<ol><li><strong>Hatha Yoga</strong> — disciplines the body and prepares it.</li><li><strong>Karma Yoga</strong> — the path of action, for the body.</li><li><strong>Bhakti Yoga</strong> — the path of devotion, for the mind.</li><li><strong>Jnana Yoga</strong> — the path of knowledge, for the intellect.</li></ol>They are not alternatives but aspects — every seeker practises all, in proportions suiting his nature — and all converge in meditation and Self-realisation.", r:"Vedanta Treatise, Ch XII: The Four Yogas, Topic: Four Spiritual Disciplines, Swami A. Parthasarathy" },
+    { t:"Extroverted and Introverted Yogas", a:"temperament choice of path nature suits", d:"The path must suit the seeker's nature. The dynamic extrovert takes predominantly to karma yoga; the emotional temperament to bhakti yoga; the introverted, rational temperament to jnana yoga. Practising an alien path, like paradharma, breeds frustration; practising one's own, evolution.", r:"Vedanta Treatise, Ch XII, Swami A. Parthasarathy; Bhagavad Gita, Ch 3, V35 (commentary), Swami A. Parthasarathy" },
+    { t:"Yajna — Sacrifice", a:"dedication higher ideal service sacrifice havan symbolism", d:"Actions dedicated to a higher ideal, performed with a spirit of service and sacrifice. Charity with self-restraint — giving as an obligation, not based on likes and dislikes. The ritual of yajna is symbolic: the bricked trough is the field of activity; the offering, desires and individual effort; the burning fuel, the exhaustion of desires; the flame shooting up, success and peace; the ash on the forehead, desires transcended; entering the temple — the Self realised. The spiritual path is: do what you ought to do, then relax.", r:"Definition — study notes; Bhagavad Gita, Ch 4, V24–33 (yajnas), Swami A. Parthasarathy; Bhagavad Gita, Ch 17, V11–13, Swami A. Parthasarathy" },
+    { t:"Tapas — Austerity", a:"discipline determined course evolution attention effort", d:"<ol><li>Discipline: a determined course of life committed to one's evolution, wherein one does not allow any violation from within or without.</li><li>Unprostrated, uncompromising attention and effort towards a determined goal.</li><li>Conservation, and profitable application, of energy.</li></ol>Austerity is threefold — of the body, of speech (truthful, pleasant, beneficial, without excitement, with sacred study), and of the mind (serenity, gentleness, silence, self-restraint, pure disposition).", r:"Definition — study notes; Bhagavad Gita, Ch 17, V14–19, Swami A. Parthasarathy" },
+    { t:"Dana — Charity", a:"giving allowance repayment", d:"<ol><li>Intellectual allowance to rational sufferance.</li><li>An irresistible spirit of repayment.</li></ol>Give at the right place and time to the deserving, expecting nothing in return; the giving loosens the clinging.", r:"Definition — study notes (Charity); Bhagavad Gita, Ch 17, V20–22, Swami A. Parthasarathy" },
+    { t:"Satsang", a:"company truth good association evolution", d:"Sat — good, or Truth; sang — company. The company of Truth, of the good. Satsang is conscious association to make it conducive for one's evolution, at all levels of the personality.", r:"Definition — study notes" },
+    { t:"Surrender", a:"dedication higher altar function samsara", d:"Offering the ego and its anxieties at a higher altar. Act your best, dedicate the action, accept the result with equanimity. The way out of samsara: surrender and function. What must be given up is not effort but the arrogation of doership and the anxiety for the fruit.", r:"Definition — study notes (Samsar); Bhagavad Gita, Ch 18, V66, Swami A. Parthasarathy" },
+    { t:"Gratitude", a:"recognition help received give back benefactors", d:"Constantly aware — a recognition of help received from an external agency, whether or not one is able to give it back. The grateful heart is humble, and the humble alone can learn. It develops into an attitude of repayment.", r:"Definition — study notes; Value System (booklet), Topic: Gratitude, Swami A. Parthasarathy; Vedanta Treatise, Ch IV, Topic: Elements of Right Living, Swami A. Parthasarathy" },
+    { t:"Sanchita, Prarabdha and Agami Karma", a:"accumulated fructifying acquiring three types karma desires", d:"The store of karma, of vasanas, is viewed three-fold:<ol><li><strong>Sanchita</strong> — the accumulated works and actions completed in the past, waiting for manifestation; the vast accumulation across countless lifetimes. With knowledge and understanding, it can be wiped off.</li><li><strong>Prarabdha</strong> — that portion of past karma responsible for the present; started the process of fructification. It cannot be avoided or changed, but only exhausted by being experienced — the choiceless situation one is in; gross experience is required for its expression.</li><li><strong>Agami</strong> — the karma we are creating right now: the actions and choices of this present lifetime.</li></ol>", r:"Definition — study notes; Vedanta Treatise, Ch XV, Topic: His Extrinsic Conduct, Swami A. Parthasarathy; Bhagavad Gita, Ch 13, V23–24 (commentary), Swami A. Parthasarathy" },
+    { t:"Self-Effort — Purushartha", a:"ability choose independent vasanas free will", d:"The unique, independent capacity in a human being — an ability to choose, independent of one's vasanas, one's inherent nature. Destiny is nothing but past self-effort; present self-effort is future destiny. Do not resign to fate — fate is your own signature, and your present hand can overwrite it.", r:"Definition — study notes; Vedanta Treatise, Ch XVII, Topic: Law of Destiny, Swami A. Parthasarathy" },
+    { t:"Renunciation", a:"sannyasa tyaga mental detachment self control sufficiency", d:"Mental detachment gained through emotional self-control and intellectual self-sufficiency. Not desertion of home, family or activity — the renunciation of ego and egocentric desire. Sannyasa is the renunciation of desire-prompted actions; tyaga, the renunciation of anxiety for the fruits of all actions. The test of renunciation is inner, not outer.", r:"Definition — study notes; Vedanta Treatise, Ch XIII: Renunciation, Topic: What is Renunciation, Swami A. Parthasarathy; Bhagavad Gita, Ch 18, V1–12, Swami A. Parthasarathy" }
+  ]},
+  {
+    id: "contemplation", title: "Contemplation and Awareness", concepts: [
+    { t:"Assertion and Negation", a:"neti neti I am that contemplation techniques", d:"Two techniques of contemplation upon the Self:<ol><li><strong>Negation</strong> — neti, neti: 'not this, not this'; the body is not I, the mind is not I, the intellect is not I; strip away every layer of matter.</li><li><strong>Assertion</strong> — affirm the Truth: 'I am That', the infinite, immortal Self.</li></ol>The two blades of the scissors that cut the knot of ignorance.", r:"Vedanta Treatise, Ch XX, Topic: Process of Negation and Assertion, Swami A. Parthasarathy" },
+    { t:"Mahavakyas — The Great Sayings", a:"four aphorisms prajnanam tat tvam asi ayam atma aham brahma", d:"The four great aphorisms, one from each Veda:<ol><li><strong>Prajnanam Brahma</strong> — Brahman is Consciousness. (Aitareya Upanishad, Rig Veda) — Lakshana Vakya, statement of fact.</li><li><strong>Tat Tvam Asi</strong> — That thou art. (Chandogya Upanishad 6.8.7, Sama Veda) — Upadesha Vakya, statement of advice; establishes the oneness of the all-pervading Consciousness and your Self.</li><li><strong>Ayam Atma Brahma</strong> — This Self is Brahman. (Mandukya Upanishad 1.2, Atharva Veda) — Abhyasa Vakya, statement of practice.</li><li><strong>Aham Brahma Asmi</strong> — I am Brahman. (Brihadaranyaka Upanishad 1.4.10, Yajur Veda) — Anubhava Vakya, statement of experience.</li></ol>Desist from all other talks; direct all activities towards Brahman; oblate every aspect of the personality to the Self.", r:"Definition — study notes; Vedanta Treatise, Ch XXI, Topic: The Four Aphorisms, Swami A. Parthasarathy; Mundaka Upanishad, Ch 2, Section 2, Mantra 5" },
+    { t:"Constant Awareness of the Self", a:"open eye meditation remembrance anchored", d:"Maintain the thought of the Self through all activity — while you perceive and act, feel and think in the world. This is open-eye meditation: the mind anchored within, the body engaged without. Not just in the seat of meditation but all day long.", r:"Bhagavad Gita, Ch 18, V52 (dhyana-yoga-parah nityam, commentary), Swami A. Parthasarathy; Vedanta Treatise, Ch XIV, Swami A. Parthasarathy" },
+    { t:"Sakshi — The Witness", a:"objectivity detachment balcony movie witness", d:"Detachment renders you a sakshi, a witness to the procession of perception, emotion and thought. Look at the world from the balcony of the Self — as you watch a movie: involved, you suffer; witnessing, you enjoy even a tragedy. The witness-attitude deepens by stages — witness of the world and the body's activity, then of the mind's emotions, finally of the intellect's thoughts — until you rest as the real Sakshi, the Self.", r:"Vedanta Treatise, Ch XXI, Topic: Characteristics of Self-development (Objectivity), Swami A. Parthasarathy; Vedanta Treatise, Ch XIII &amp; Ch XV, Swami A. Parthasarathy" },
+    { t:"Four Progressive Stages of Happiness", a:"salokyam samipyam sarupyam sayujyam proximity goal", d:"Relating to the proximity of the goal a seeker pursues, he experiences four progressive stages of happiness:<ol><li><strong>Salokyam</strong> — same area (loka): turning introvert, locating oneself in the same realm as the Self.</li><li><strong>Samipyam</strong> — getting nearer: approaching the Self, experiencing greater peace and happiness.</li><li><strong>Sarupyam</strong> — sighting the form (rupa): seeing Its radiance in all his experiences; feeling deeper contentment.</li><li><strong>Sayujyam</strong> — union with the Self: finally, with determined effort, the individual self merges with the supreme Self; absolute Bliss.</li></ol>Like parents awaiting a son — joy when his plane lands in the country, more as he drives nearer, more at the sight of him from the balcony, culminating in the embrace.", r:"Vedanta Treatise, Ch XI, Topic: Assurance of Vedanta, Swami A. Parthasarathy; Definition — study notes" },
+    { t:"States of Consciousness", a:"waker dreamer deep sleeper turiya vishwa taijasa pragya mandukya", d:"Every human passes through states of consciousness:<ol><li><strong>Waker</strong> (Vishwa) — and the waking world (Jagrat Prapancha).</li><li><strong>Dreamer</strong> (Taijasa) — and the dreamer's world (Svapna Prapancha).</li><li><strong>Deep-Sleeper</strong> (Pragya) — and the deep-sleep nothingness (Sushupti Prapancha).</li><li><strong>The Fourth</strong> (Turiya) — the substratum of the three: pure Consciousness, the Self.</li></ol>The waker, dreamer and deep-sleeper are three distinct personalities, yet all claim the one 'I'. That 'I' which persists unchanged through all three, witnessing them, is the Self. Cosmically, the total gross, subtle and causal bodies express as Virat, Hiranyagarbha and Eshwara.", r:"Mandukya Upanishad; Vedanta Treatise, Ch IX, Topic: Waker, Dreamer and Deep-sleeper &amp; Ch XI: The States of Consciousness, Swami A. Parthasarathy; The Fall of the Human Intellect, Ch X, Topic: Waker, Dreamer, Deep-Sleeper and Self, Swami A. Parthasarathy; Definition — study notes" }
+  ]},
+  {
+    id: "goal", title: "Meditation and the Goal", concepts: [
+    { t:"Meditation", a:"dhyana single thought exclusion supervision intellect", d:"An art of keeping the mind focused on a single thought, with the exclusion of all other thoughts, under the supervision of the intellect. It is the final gateway to Self-realisation — not for the ill-prepared: only a mind purified by karma and bhakti, an intellect sharpened by jnana, can meditate. The last thought drops, and the meditator merges in the supreme Self.", r:"Definition — study notes; Vedanta Treatise, Ch XIV: Meditation, Topics: Technique of Meditation; Principle of Meditation, Swami A. Parthasarathy; Bhagavad Gita, Ch 6, Swami A. Parthasarathy" },
+    { t:"Self-Realisation", a:"enlightenment liberation moksha vasanaless actionless", d:"The exhaustion of the last vasana — the state of vasanalessness, thoughtlessness, desirelessness, actionlessness. The individuality merges with the Totality as a river with the ocean. The ultimate goal of human existence. The Realised One thereafter lives in the world like an actor on a stage — playing every role, identified with none.", r:"Vedanta Treatise, Ch XIV, Topic: Self-Realisation &amp; Ch XV: The State of Self-Realisation, Swami A. Parthasarathy; Bhagavad Gita, Ch 3, V4 (naishkarmya, commentary), Swami A. Parthasarathy" },
+    { t:"Savikalpa and Nirvikalpa Samadhi", a:"partial total realisation absorption divinity everywhere", d:"Self-realisation, God-realisation, comes in two stages:<ol><li><strong>Savikalpa Samadhi</strong> — partial realisation: the seeker removes the extrinsic illusion alone; he sees Divinity in every object and being — no divisions, no denominations, only Divinity — but duality still remains: his individuality is there to recognise Divinity everywhere.</li><li><strong>Nirvikalpa Samadhi</strong> — total realisation: the intrinsic illusion is overcome as well; the individual merges with the Absolute.</li></ol>", r:"Vedanta Treatise, Ch XIX, Topic: Intrinsic and Extrinsic Illusions, Swami A. Parthasarathy" },
+    { t:"Illusions", a:"snake rope mirage superimposition intrinsic extrinsic", d:"In dim light a rope is mistaken for a snake — fear, sweat, a racing heart, all from a snake that never was. So is the world of names and forms a superimposition upon the one Reality. The illusion is two-fold — the <strong>extrinsic</strong> illusion of the pluralistic world outside, and the <strong>intrinsic</strong> illusion of the limited individuality within. Vedanta removes both; you apprehend the ultimate Reality and merge with Brahman.", r:"Vedanta Treatise, Ch XIX: The Illusions — Maya, Topics: World, an Illusion; Intrinsic and Extrinsic Illusions, Swami A. Parthasarathy" },
+    { t:"Maya", a:"inexplicable power projection anirvachaniya", d:"The inexplicable power that projects the pluralistic world upon the non-dual Brahman. It cannot be called real, for it vanishes upon Realisation; nor unreal, for it is experienced now. When, whence, wherefore this world? Do not try to explain the darkness; bring in the light, and it is nowhere.", r:"Vedanta Treatise, Ch XIX, Topic: When, Whence, Wherefore this World, Swami A. Parthasarathy" },
+    { t:"Reality", a:"exists all periods time past present future", d:"Reality is that which exists at all periods of time — past, present and future. The changing world fails the test; the Self passes it. 'He alone is all that has been and shall be — Eternal.'", r:"Definition — study notes; Kaivalya Upanishad, Part 1, Mantra 9; Vedanta Treatise, Ch XX: The Supreme Reality, Swami A. Parthasarathy" },
+    { t:"Sat-Chit-Ananda", a:"existence knowledge bliss brahman manifestation", d:"The world is nothing but Brahman, Spirit; when the world is not understood as Brahman, it is misunderstood as world, as matter — as the snake is nothing but the rope. In the misunderstanding, Brahman manifests three expressions:<ol><li><strong>Sat</strong> — Existence: expressed in inert objects as mere existence.</li><li><strong>Chit</strong> — Knowledge, Intelligence: expressed in living beings moving about in waking and dream.</li><li><strong>Ananda</strong> — (relative) Bliss: deep sleep, no expression of intelligence; bliss related to satiation of agitation, not the absolute bliss of its complete exhaustion.</li></ol>Brahman is not limited to the manifestation of the world, but is beyond it; to confine Brahman to Sat-Chit-Ananda is a limited definition.", r:"Definition — study notes; Atmabodha, Invocation &amp; V24, Swami A. Parthasarathy" },
+    { t:"Transcendental", a:"beyond terrestrial", d:"Beyond the terrestrial. The subtle intellect alone can conceive it; the gross intellect plies between the waking, dream and deep-sleep states.", r:"Definition — study notes; The Fall of the Human Intellect, Ch X, Swami A. Parthasarathy" },
+    { t:"Vedanta", a:"veda anta end of knowledge finality", d:"Vedanta is made of two words: <strong>Veda</strong> (Knowledge) + <strong>Anta</strong> (End) — the end of knowledge, the finality of knowledge.<ol><li>The knowledge which is from the end portion of the Vedas.</li><li>The knowledge which takes one to the end of human experience.</li></ol>", r:"Definition — study notes; Vedanta Treatise, Ch I: Role of Vedanta, Swami A. Parthasarathy" },
+    { t:"The Vedas", a:"rig sama yajur atharva vedanga upanga upaveda karma kanda jnana kanda", d:"The entire fund of Vedic literature may be classified into fourteen categories:<ol><li><strong>The 4 Vedas</strong> — Rig (specific poetry verses, oldest), Sama (verses which can be sung), Yajur (prose verses), Atharva (newest). Each Veda has a karma-kanda (ritualistic portion) and a jnana-kanda (philosophy), expanded as Samhita, Brahmana, Aranyaka and Upanishad — a progressive evolution from ritual to knowledge.</li><li><strong>The 6 Vedangas</strong> — Siksha (phonetics), Kalpa (rites), Chandas (metrics), Nirukta (etymology), Vyakarana (grammar), Jyotisha (astronomy-astrology).</li><li><strong>The 4 Upangas</strong> — Puranas, Nyaya, Mimamsa, Dharma Shastras.</li><li><strong>The 4 Upavedas</strong> — Ayurveda (healing), Dhanurveda (warfare), Gandharva Veda (music), Sthapatya Veda (architecture).</li></ol>", r:"Definition — study notes" }
+  ]}
+]}
+];
+
+/* ============================================================
+   RENDERING
+============================================================ */
+const content = document.getElementById('content');
+const chipsEl = document.getElementById('chips');
+const searchBox = document.getElementById('searchBox');
+const resultCount = document.getElementById('resultCount');
+const noResults = document.getElementById('noResults');
+let mode = 'prog'; // 'prog' | 'rev' | 'alpha'
+
+function esc(s){ const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+function stripTags(s){ const d=document.createElement('div'); d.innerHTML=s; return d.textContent || ''; }
+function highlight(text, q){
+  if(!q) return esc(text);
+  const safe = esc(text);
+  const rx = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')','ig');
+  return safe.replace(rx,'<mark>$1</mark>');
+}
+
+function flatConcepts(){
+  const out=[];
+  REALMS.forEach(r=>r.groups.forEach(g=>g.concepts.forEach(c=>out.push({...c, realm:r.label, group:g.title}))));
+  return out;
+}
+
+function mediaHTML(c){
+  // Provision for image / video. Hidden until img / vid fields are filled in the data above.
+  const hasImg = c.img && c.img.length; const hasVid = c.vid && c.vid.length;
+  let inner='';
+  if(hasImg) inner += '<img src="' + esc(c.img) + '" alt="' + esc(c.t) + '">';
+  if(hasVid) inner += '<video src="' + esc(c.vid) + '" controls></video>';
+  const hiddenAttr = (hasImg||hasVid) ? '' : ' hidden';
+  return '<figure class="c-media"' + hiddenAttr + '>' + inner + '<figcaption' + ((hasImg||hasVid)?'':' hidden') + '>' + esc(c.t) + '</figcaption></figure>';
+}
+
+function conceptHTML(c, q, crumb){
+  const searchable = (c.t + ' ' + (c.a||'') + ' ' + stripTags(c.d) + ' ' + (c.r||'')).toLowerCase();
+  return '<details class="concept" data-search="' + esc(searchable) + '">' +
+    '<summary><span class="c-title">' + highlight(c.t,q) + '</span>' + (c.a ? '<span class="c-alt">' + highlight(c.a,q) + '</span>' : '') + '</summary>' +
+    '<div class="c-body">' +
+      (crumb ? '<div class="c-crumb">' + esc(crumb) + '</div>' : '') +
+      '<p>' + c.d + '</p>' +
+      mediaHTML(c) +
+      (c.r ? '<div class="c-ref"><strong>Ref:</strong> ' + c.r + '</div>' : '') +
+    '</div>' +
+  '</details>';
+}
+
+function orderedRealms(){
+  if(mode!=='rev') return REALMS;
+  // subtle → gross: reverse realms, groups, and concepts
+  return REALMS.slice().reverse().map(r=>({
+    ...r,
+    groups: r.groups.slice().reverse().map(g=>({ ...g, concepts: g.concepts.slice().reverse() }))
+  }));
+}
+
+function renderStructured(q){
+  let html='';
+  orderedRealms().forEach(r=>{
+    html+='<section class="realm-section" id="' + r.id + '">' +
+      '<div class="realm-head section-header" style="display:block">' +
+        '<span class="section-label">' + esc(r.label) + '</span>' +
+        '<h2 class="section-title">' + esc(r.title) + '</h2>' +
+        '<p>' + esc(r.desc) + '</p>' +
+      '</div>';
+    r.groups.forEach(g=>{
+      const cards=g.concepts.map(c=>conceptHTML(c,q)).join('');
+      html+='<details class="group" id="g-' + g.id + '" open>' +
+        '<summary><h3>' + esc(g.title) + '</h3><span class="group-meta"><span class="group-count">' + g.concepts.length + ' concepts</span><span class="caret"></span></span></summary>' +
+        '<div class="group-body">' + cards + '</div>' +
+      '</details>';
+    });
+    html+='</section>';
+  });
+  content.innerHTML=html;
+}
+
+function renderAlpha(q){
+  const list=flatConcepts().sort((a,b)=>a.t.localeCompare(b.t));
+  let html='<section class="realm-section">'; let letter='';
+  list.forEach(c=>{
+    const L=c.t[0].toUpperCase();
+    if(L!==letter){ letter=L; html+='<div class="letter-head">' + L + '</div>'; }
+    html+='<details class="group" open><div class="group-body">' + conceptHTML(c,q,c.realm+' · '+c.group) + '</div></details>';
+  });
+  html+='</section>';
+  content.innerHTML=html;
+}
+
+function renderChips(){
+  let html='';
+  REALMS.forEach(r=>{
+    html+='<a class="chip realm" href="#' + r.id + '">' + esc(r.label) + '</a>';
+    r.groups.forEach(g=>{ html+='<a class="chip" href="#g-' + g.id + '">' + esc(g.title) + '</a>'; });
+  });
+  chipsEl.innerHTML=html;
+}
+
+function applySearch(){
+  const q=searchBox.value.trim().toLowerCase();
+  render(q);
+  const cards=content.querySelectorAll('details.concept');
+  let visible=0;
+  cards.forEach(card=>{
+    const hit=!q || card.dataset.search.includes(q);
+    card.style.display=hit?'':'none';
+    if(hit) visible++;
+    if(q&&hit) card.open=true;
+    if(!q) card.open=false;
+  });
+  content.querySelectorAll('details.group').forEach(g=>{
+    const any=[...g.querySelectorAll('details.concept')].some(c=>c.style.display!=='none');
+    g.style.display=any?'':'none';
+  });
+  content.querySelectorAll('.realm-section').forEach(s=>{
+    const any=[...s.querySelectorAll('details.concept')].some(c=>c.style.display!=='none');
+    s.style.display=any?'':'none';
+  });
+  const total=flatConcepts().length;
+  resultCount.textContent=q ? (visible + ' of ' + total + ' concepts') : (total + ' concepts');
+  noResults.classList.toggle('visible',visible===0);
+  document.getElementById('indexNav').style.display=q?'none':'';
+}
+
+function render(q){
+  document.body.classList.toggle('alpha',mode==='alpha');
+  if(mode==='alpha') renderAlpha(q||''); else renderStructured(q||'');
+}
+
+function setMode(m, btn){
+  mode=m;
+  document.querySelectorAll('.sort-toggle button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  applySearch();
+}
+document.getElementById('btnProg').addEventListener('click',e=>setMode('prog',e.currentTarget));
+document.getElementById('btnRev').addEventListener('click',e=>setMode('rev',e.currentTarget));
+document.getElementById('btnAlpha').addEventListener('click',e=>setMode('alpha',e.currentTarget));
+document.getElementById('btnExpand').addEventListener('click',()=>{ content.querySelectorAll('details').forEach(d=>d.open=true); });
+document.getElementById('btnCollapse').addEventListener('click',()=>{ content.querySelectorAll('details.concept').forEach(d=>d.open=false); });
+let debounce;
+searchBox.addEventListener('input',()=>{ clearTimeout(debounce); debounce=setTimeout(applySearch,150); });
+window.addEventListener('scroll',()=>{ document.querySelector('.header').classList.toggle('scrolled',window.scrollY>10); });
+
+renderChips();
+applySearch();
+
+// support ?q= deep-links from the concept map
+(function(){
+  const p = new URLSearchParams(location.search).get('q');
+  if(p){ const inp=document.getElementById('searchBox'); if(inp){ inp.value=p; inp.dispatchEvent(new Event('input')); inp.scrollIntoView({behavior:'smooth',block:'center'}); } }
+})();
+</script>
+
+<script src="../common/js/cookieconsent.umd.js"></script>
+<script src="../common/js/cookieconsent-init.js"></script>
+<script src="../common/js/main.js"></script>
+<script src="../common/js/formguard.js" defer></script>
+</body>
+</html>

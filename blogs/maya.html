@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Māyā — The Veil and the Doorway | vedanta.study</title>
+<meta name="description" content="A study companion on Māyā in Advaita Vedānta: scriptural sources with Devanāgarī and translation, the teaching of the masters, sādhana, and the confluence with modern physics.">
+<link rel="stylesheet" href="../common/css/styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  /* ── Page-scoped styles: Māyā study companion ── */
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;500;600&display=swap');
+
+  .deva { font-family: 'Noto Serif Devanagari', 'Playfair Display', serif; font-size: 1.18rem; line-height: 2; color: var(--text); }
+  .iast { font-style: italic; color: var(--text-muted); font-size: 0.95rem; line-height: 1.8; }
+
+  /* Jump navigation */
+  .jump-nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 8px; }
+  .jump-chip {
+    font-size: 0.8rem; font-weight: 500; color: var(--text-muted);
+    background: var(--bg-card); border: 1px solid var(--border);
+    padding: 7px 16px; border-radius: 100px; transition: var(--transition);
+  }
+  .jump-chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+
+  /* Section anchor offset for sticky header */
+  section[id] { scroll-margin-top: 90px; }
+
+  /* Prose blocks */
+  .prose { max-width: 820px; }
+  .prose p { margin-bottom: 18px; color: var(--text); }
+  .prose p.muted { color: var(--text-muted); }
+  .prose h3 { margin: 34px 0 14px; }
+  .prose h4 { margin: 26px 0 10px; font-family: var(--font-body); font-weight: 600; font-size: 1rem; letter-spacing: 0.01em; }
+  .term { color: var(--accent-dark); font-weight: 500; font-style: italic; }
+
+  /* Key-idea callout */
+  .keynote {
+    background: var(--accent-light); border-left: 3px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 20px 24px; margin: 26px 0; max-width: 820px;
+  }
+  .keynote p { margin: 0; font-size: 0.98rem; line-height: 1.75; }
+  .keynote .kn-label {
+    display: block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+  }
+
+  /* Verse cards */
+  .verse-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 28px 30px; margin: 22px 0;
+    box-shadow: var(--shadow-sm); max-width: 860px;
+  }
+  .verse-src {
+    font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.13em;
+    color: var(--accent); margin-bottom: 14px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .verse-src .vtag {
+    background: var(--bg-surface); color: var(--text-muted); font-weight: 600;
+    padding: 2px 10px; border-radius: 100px; letter-spacing: 0.06em; font-size: 0.68rem; text-transform: none;
+  }
+  .verse-card .deva { margin-bottom: 10px; }
+  .verse-card .iast { margin-bottom: 14px; }
+  .verse-tr { font-size: 0.98rem; line-height: 1.75; color: var(--text); border-top: 1px dashed var(--border); padding-top: 14px; }
+  .verse-note { font-size: 0.85rem; color: var(--text-muted); margin-top: 10px; line-height: 1.65; }
+
+  /* Master quotes */
+  .master-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 980px; }
+  .master-card {
+    background: var(--bg-card); border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg); padding: 24px 26px; box-shadow: var(--shadow-sm);
+  }
+  .master-card h4 { font-family: var(--font-heading); font-size: 1.08rem; margin-bottom: 10px; color: var(--accent-dark); }
+  .master-card p { font-size: 0.93rem; color: var(--text); line-height: 1.7; margin-bottom: 8px; }
+  .master-card p:last-child { margin-bottom: 0; }
+
+  /* Accordion (site pattern) */
+  .acc { max-width: 900px; }
+  .acc-controls { display: flex; gap: 10px; margin-bottom: 18px; }
+  .acc-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 12px; overflow: hidden; }
+  .acc-head {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 18px 22px; text-align: left; font-size: 1rem; font-weight: 500; color: var(--text);
+    transition: var(--transition);
+  }
+  .acc-head:hover { background: var(--bg-surface); }
+  .acc-head .acc-ico { color: var(--accent); font-size: 1.1rem; transition: transform var(--transition); flex-shrink: 0; }
+  .acc-item.open .acc-ico { transform: rotate(45deg); }
+  .acc-body { display: none; padding: 4px 22px 22px; border-top: 1px solid var(--border-light); }
+  .acc-item.open .acc-body { display: block; }
+  .acc-body p { font-size: 0.95rem; color: var(--text); margin: 14px 0 0; line-height: 1.75; }
+  .acc-body p.muted { color: var(--text-muted); }
+  .acc-body ul.plain { margin-top: 12px; }
+  .acc-body ul.plain li { padding-left: 20px; position: relative; margin-bottom: 10px; font-size: 0.95rem; line-height: 1.7; }
+  .acc-body ul.plain li::before { content: "◦"; position: absolute; left: 4px; color: var(--accent); }
+
+  /* Do / Don't */
+  .dd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 980px; }
+  .dd-card { border-radius: var(--radius-lg); padding: 26px 28px; border: 1px solid var(--border); background: var(--bg-card); }
+  .dd-card.do { border-top: 4px solid var(--sattva-color); }
+  .dd-card.dont { border-top: 4px solid var(--rajas-color); }
+  .dd-card h3 { font-size: 1.15rem; margin-bottom: 16px; }
+  .dd-card.do h3 { color: #2E7D32; }
+  .dd-card.dont h3 { color: #C62828; }
+  .dd-card li { padding-left: 26px; position: relative; margin-bottom: 13px; font-size: 0.93rem; line-height: 1.65; }
+  .dd-card.do li::before { content: "✓"; position: absolute; left: 0; color: #2E7D32; font-weight: 700; }
+  .dd-card.dont li::before { content: "✕"; position: absolute; left: 0; color: #C62828; font-weight: 700; }
+  .dd-card li strong { font-weight: 600; }
+
+  /* Confluence table */
+  .conf-wrap { overflow-x: auto; max-width: 1100px; }
+  .conf-table { width: 100%; border-collapse: collapse; background: var(--bg-card); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); min-width: 720px; }
+  .conf-table th, .conf-table td { padding: 15px 18px; border: 1px solid var(--border-light); font-size: 0.9rem; vertical-align: top; text-align: left; line-height: 1.65; }
+  .conf-table thead th { background: var(--bg-surface); font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+  .conf-table thead th.col-ved { color: var(--accent-dark); background: var(--accent-light); }
+  .conf-table thead th.col-sci { color: #1a5276; background: #EAF2F8; }
+  .conf-table thead th.col-diff { color: var(--text-muted); }
+  .conf-table tbody th { font-weight: 600; background: var(--bg); white-space: nowrap; }
+
+  /* Method / ladder */
+  .ladder { max-width: 860px; counter-reset: step; }
+  .ladder-step { display: flex; gap: 20px; padding: 20px 0; border-bottom: 1px dashed var(--border); }
+  .ladder-step:last-child { border-bottom: none; }
+  .ladder-num {
+    counter-increment: step; flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%;
+    background: var(--accent-light); color: var(--accent-dark); font-family: var(--font-heading);
+    font-size: 1.05rem; font-weight: 600; display: flex; align-items: center; justify-content: center;
+  }
+  .ladder-num::before { content: counter(step); }
+  .ladder-body h4 { font-family: var(--font-heading); font-size: 1.08rem; margin-bottom: 6px; }
+  .ladder-body p { font-size: 0.93rem; color: var(--text-muted); line-height: 1.7; }
+  .ladder-body p em, .ladder-body h4 em { color: var(--accent-dark); }
+
+  /* Alternate section backgrounds */
+  .section-alt { background: var(--bg-surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+  /* Footer */
+  .page-footer { padding: 40px 0; border-top: 1px solid var(--border); }
+  .page-footer p { font-size: 0.82rem; color: var(--text-light); line-height: 1.7; max-width: 820px; }
+
+  @media (max-width: 768px) {
+    .master-grid, .dd-grid { grid-template-columns: 1fr; }
+    .verse-card { padding: 22px 20px; }
+    .deva { font-size: 1.05rem; }
+  }
+</style>
+  <link rel="stylesheet" href="../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+<body>
+
+<!-- ── Header ── --><!-- ── Announcement Bar ─────────────────────────────── -->
+<div class="announcement-bar" id="announcementBar">
+  <span>&#x1F514; Online Vedanta Classes Now Enrolling &mdash;
+    <a href="#" onclick="openModal(); return false;">Know More &rarr;</a>
+  </span>
+  <button class="announcement-close" onclick="closeAnnouncement()" aria-label="Close announcement">&#x2715;</button>
+</div>
+
+<!-- ── Header ──────────────────────────────────────── -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../blog.html" class="nav-link active" data-nav="blogs">Blogs</a>
+      <a href="../research.html" class="nav-link" data-nav="research">Research</a>
+      <a href="../activity.html" class="nav-link" data-nav="activity">Activity</a>
+      <a href="../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Breathing room below the sticky header before page content begins -->
+<div class="header-spacer" aria-hidden="true"></div>
+
+<div class="page-subnav">
+  <div class="container page-subnav-inner">
+    <span class="page-subnav-crumb"><a href="../blog.html">Writings</a> / <span>Māyā</span></span>
+  </div>
+</div>
+<!-- ── Hero ── -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner" style="grid-template-columns: 1fr; max-width: 900px;">
+      <div>
+        <span class="hero-label">Concept Study · Advaita Vedānta</span>
+        <h1 class="hero-title">Māyā — The Veil and the Doorway</h1>
+        <div class="hero-meta">
+          <span>श्रुति · स्मृति · प्रकरण</span> <span>•</span>
+          <span>18 primary verses</span> <span>•</span>
+          <span>Vedānta × Modern Physics</span>
+        </div>
+        <p class="hero-excerpt" style="max-width: 760px;">
+          What the ṛṣis called <em>māyā</em> is not a poetic sigh that "life is an illusion." It is a precise,
+          rigorous claim about the status of the world we experience — a claim the masters staked their lives on,
+          and one that modern physics, from its own side, keeps circling. This companion gathers the primary
+          scriptural sources with Devanāgarī and translation, the intent of the self-realised teachers, the
+          practical sādhana, and the confluence with science — ending with the traditional method of crossing over.
+        </p>
+        <nav class="jump-nav" aria-label="Page sections">
+          <a class="jump-chip" href="#what">1 · What is Māyā</a>
+          <a class="jump-chip" href="#masters">2 · The Masters' Intent</a>
+          <a class="jump-chip" href="#modern">3 · Modern Context</a>
+          <a class="jump-chip" href="#sadhana">4 · Sādhana: Do's &amp; Don'ts</a>
+          <a class="jump-chip" href="#thought">5 · As You Think, So You Become</a>
+          <a class="jump-chip" href="#objectivity">6 · Māyā &amp; Objectivity</a>
+          <a class="jump-chip" href="#verses">7 · Verse Anthology</a>
+          <a class="jump-chip" href="#science">8 · Science &amp; Māyā</a>
+          <a class="jump-chip" href="#confluence">9 · The Confluence</a>
+          <a class="jump-chip" href="#method">10 · Crossing Over</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 1 · WHAT IS MĀYĀ ══════════════ -->
+<section class="section" id="what">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-label">Section 1</span>
+        <h2 class="section-title">What is Māyā?</h2>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>
+        The word derives from the root <span class="term">mā</span> — "to measure, to build, to form."
+        Māyā is <em>that by which the Immeasurable appears measured</em>: the power (<span class="term">śakti</span>)
+        by which the one, partless, changeless Brahman appears as a universe of names and forms, times and places,
+        seers and seen. In the earliest Vedic usage (Ṛg Veda 6.47.18, quoted in Bṛhadāraṇyaka 2.5.19) māyā means the
+        creative, shape-shifting power of the Lord — <em>"Indra, through his māyās, moves in many forms."</em>
+        Only later, in Advaita's technical vocabulary, does the emphasis shift to its veiling face.
+      </p>
+      <p>
+        Śaṅkara's tradition defines māyā with surgical care. It is <span class="term">anirvacanīyā</span> —
+        "that which cannot be categorically stated" as real or unreal. Not <em>real</em> (sat), because it vanishes
+        upon knowledge of Brahman, as the snake vanishes when the rope is seen. Not <em>unreal</em> (asat), like a
+        hare's horn, because it is experienced — the world does appear, work, and bind. It is
+        <span class="term">sadasad-vilakṣaṇa</span>: distinct from both the real and the unreal. This is the exact
+        force of the word <span class="term">mithyā</span> in <em>brahma satyaṃ jagan mithyā</em> — not "false"
+        but <em>dependently apparent</em>: having no independent existence apart from its substratum.
+      </p>
+
+      <h3>The two powers of Māyā</h3>
+      <p>
+        The prakaraṇa texts (Vedāntasāra, Vivekacūḍāmaṇi, Pañcadaśī) analyse māyā into two functions:
+        <span class="term">āvaraṇa-śakti</span>, the veiling power that conceals the true nature of the Self and of
+        the world's substratum, and <span class="term">vikṣepa-śakti</span>, the projecting power that superimposes
+        the manifold upon that concealed ground. The classic illustration: in dim light the rope's true nature is
+        first <em>covered</em> (āvaraṇa), and only then a snake is <em>projected</em> (vikṣepa) upon it. Fear,
+        flight, a racing heart — real effects from an unreal snake. So too saṃsāra: real suffering from a
+        misread substratum.
+      </p>
+
+      <h3>Three orders of reality</h3>
+      <p>
+        Advaita does not flatten experience into a single verdict of "illusion." It grades reality:
+        <span class="term">pāramārthika satya</span> — absolute reality, Brahman alone, never sublated;
+        <span class="term">vyāvahārika satya</span> — transactional reality, this coherent, law-governed empirical
+        world, valid until Self-knowledge; and <span class="term">prātibhāsika satya</span> — apparent reality,
+        the dream, the mirage, the rope-snake, sublated within the empirical order itself. Māyā is what accounts
+        for the second order. This three-tier scheme is why a jñānī still walks around the well rather than into
+        it: transactional reality retains full transactional validity. The teaching method itself —
+        <span class="term">adhyāropa-apavāda</span>, deliberate superimposition followed by retraction — assumes
+        this grading: the śāstra first speaks the world's language, then dissolves it.
+      </p>
+
+      <h3>Māyā and avidyā</h3>
+      <p>
+        Later Advaita distinguishes cosmic and individual aspects: māyā as the universal power wielded by Īśvara
+        (who is its master, never deluded by it — Śvetāśvatara's <em>māyinaṃ tu maheśvaram</em>), and
+        <span class="term">avidyā</span> as ignorance operating in the jīva (who is caught in it —
+        <em>tasmiṃś cānyo māyayā sanniruddhaḥ</em>). In Vivekacūḍāmaṇi 108 the two collapse into one description:
+        māyā is <em>anādy-avidyā</em>, beginningless ignorance, triguṇātmikā — woven of sattva, rajas and tamas —
+        and knowable only through her effects. Māyā has no beginning in time (time itself is her product), but she
+        has an end in knowledge.
+      </p>
+
+      <div class="keynote">
+        <span class="kn-label">The essential point</span>
+        <p>
+          Māyā is not a thing to be found in the world; it is the <em>status</em> of the world. The teaching does
+          not ask you to disbelieve your eyes — it asks you to re-examine what the seen is <em>made of</em>, the
+          way wave is made of water and ornament is made of gold. Nothing needs to disappear for māyā to be
+          crossed; only the misreading needs to end.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 2 · THE MASTERS' INTENT ══════════════ -->
+<section class="section section-alt" id="masters">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-label">Section 2</span>
+        <h2 class="section-title">What the Self-Realised Masters Are Telling Humanity</h2>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>
+        Why do realised teachers keep returning to this doctrine, generation after generation? Not to breed
+        world-weariness. Their message, read across the tradition, is a single urgent communication:
+        <em>you are suffering from a case of mistaken identity, and the mistake is correctable.</em>
+        Māyā-vāda is the diagnosis that makes the cure — Self-knowledge — intelligible.
+      </p>
+    </div>
+
+    <div class="master-grid" style="margin-top: 28px;">
+      <div class="master-card">
+        <h4>Śaṅkarācārya</h4>
+        <p>His entire teaching architecture rests on one move: distinguishing the seer from the seen
+        (<em>dṛg-dṛśya-viveka</em>). Māyā names everything on the "seen" side — body, mind, world — so that the
+        student stops searching for the Self among objects. His thundering summary: Brahman is the reality, the
+        world is a dependent appearance, and the jīva is nothing other than Brahman.</p>
+      </div>
+      <div class="master-card">
+        <h4>Swami Vivekananda</h4>
+        <p>He insisted that māyā is "simply a statement of facts as they exist" — not a theory to be believed but
+        an honest description of our condition: every fact of life is shot through with contradiction, every
+        pleasure paired with pain, every birth with death. Facing this squarely, without anaesthesia, is what
+        drives the mind to seek what is beyond the pairs.</p>
+      </div>
+      <div class="master-card">
+        <h4>Swami Rama Tirtha</h4>
+        <p>Across the lectures of <em>In Woods of God-Realization</em>, Rama Tirtha treats the world as objectified
+        idea — a projection standing on the Self as a dream stands on the dreamer — and māyā as the habit of
+        forgetting the projector. His prescription is characteristically fearless: live as the Light in which the
+        world-picture appears, and the picture loses all power to frighten. <span style="color:var(--text-muted); font-size:0.85rem;">(Cross-link specific chapters from the IWGR index as a follow-up.)</span></p>
+      </div>
+      <div class="master-card">
+        <h4>Sri Ramakrishna</h4>
+        <p>He humanised the doctrine with his distinction between <em>avidyā-māyā</em> — the deluding currents of
+        lust, greed and egoism that bind — and <em>vidyā-māyā</em> — devotion, discrimination, compassion, the
+        currents within māyā that lead <em>out</em> of māyā. One uses a thorn to remove a thorn, then throws
+        both away.</p>
+      </div>
+      <div class="master-card">
+        <h4>Ramana Maharshi</h4>
+        <p>Asked whether the world is real, he refused both naive realism and nihilism: the world is unreal
+        <em>as world</em> — as independent, self-standing multiplicity — and perfectly real <em>as Brahman</em>,
+        its substance. His method bypasses cosmology altogether: find the one to whom the world appears. When the
+        seer is traced to its source, māyā is not defeated but found never to have been.</p>
+      </div>
+      <div class="master-card">
+        <h4>Yogavāsiṣṭha's Vasiṣṭha</h4>
+        <p>The sage's refrain to Rāma across the six prakaraṇas: this world-appearance is a long dream arisen in
+        infinite consciousness; it neither was created nor will be destroyed in truth (<em>ajāti</em>). Yet within
+        the dream, self-effort (<em>puruṣārtha</em>) and right understanding are supreme — the dream is dissolved
+        not by sleeping harder but by waking.</p>
+      </div>
+    </div>
+
+    <div class="prose" style="margin-top: 32px;">
+      <div class="keynote">
+        <span class="kn-label">Their single message</span>
+        <p>
+          The masters are not saying <em>"nothing matters."</em> They are saying: <em>"nothing here is what
+          finally IS — and what finally IS, is you."</em> Māyā-teaching is a compassion strategy. It loosens the
+          world's absolute grip on the heart precisely so that fear, grasping and grief lose their metaphysical
+          license — and so that the search turns inward, where it can actually succeed.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 3 · MODERN CONTEXT ══════════════ -->
+<section class="section" id="modern">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-label">Section 3</span>
+        <h2 class="section-title">Understanding Māyā in the Modern Context</h2>
+      </div>
+    </div>
+
+    <div class="acc" id="accModern">
+      <div class="acc-controls">
+        <button class="btn btn-ghost" data-acc-expand="accModern">Expand all</button>
+        <button class="btn btn-ghost" data-acc-collapse="accModern">Collapse all</button>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head">The interface, not the territory<span class="acc-ico">＋</span></button>
+        <div class="acc-body">
+          <p>Your screen shows a blue folder icon; there is no blue folder inside the computer — only voltages.
+          The icon is not a lie, it is a <em>useful compression</em> that hides the truth in order to let you act.
+          Perception works the same way: colour, solidity, flavour are the mind's rendering of what physics
+          describes as colourless fields and mostly empty space. This is māyā's āvaraṇa-vikṣepa in modern dress —
+          the territory is veiled, an interface is projected. Vedānta simply presses one step further than
+          cognitive science: even the "physical territory" behind the icons is itself an appearance in
+          consciousness.</p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head">Consensus fictions: money, status, borders<span class="acc-ico">＋</span></button>
+        <div class="acc-body">
+          <p>A currency note is paper; its value exists only in collective agreement — yet people genuinely suffer
+          and rejoice over it. Nations, titles, market caps, follower counts: none can be found in the atoms, all
+          govern lives. Modern life is a nested stack of vyāvahārika conventions mistaken for absolutes. Vedānta
+          does not ask you to burn the currency; it asks you to remember what it is — exactly as Chāndogya's clay
+          teaching does: the modification is "a name arising from speech"; the substance alone is real.</p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head">The attention economy as vikṣepa engineering<span class="acc-ico">＋</span></button>
+        <div class="acc-body">
+          <p>Feeds, notifications and recommendation engines are, quite literally, industrial-scale
+          <em>vikṣepa</em> — projection and distraction optimised for engagement. They amplify the mind's native
+          outgoing tendency that Kaṭha Upaniṣad already diagnosed: the senses are carved facing outward. Nothing
+          in the tradition anticipated the smartphone, but everything in the tradition anticipated the mind that
+          cannot stop scrolling. The counter-practice (pratyāhāra, one-pointedness) is more relevant now, not
+          less.</p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head">Dream, deepfake, and the epistemology of appearance<span class="acc-ico">＋</span></button>
+        <div class="acc-body">
+          <p>A generation that has watched photorealistic video be synthesised from noise has direct, visceral
+          proof that <em>compelling appearance is no guarantee of corresponding reality</em>. Gauḍapāda's argument
+          in the Māṇḍūkya Kārikā — that waking experience carries no internal mark distinguishing it from dream
+          while it lasts — has stopped sounding like sophistry. The modern mind is being prepared, by its own
+          technology, for the ancient question: what is the criterion of the Real? Vedānta's answer:
+          <em>that which is never sublated</em> (abādhita), in any state — and only the witness-consciousness
+          passes that test.</p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head">What māyā does NOT mean today<span class="acc-ico">＋</span></button>
+        <div class="acc-body">
+          <ul class="plain">
+            <li><strong>Not solipsism.</strong> The world is not your private hallucination; it is a shared
+            appearance with a real substratum — Brahman. Others are as real as you are, and at the deepest level,
+            they are you.</li>
+            <li><strong>Not an excuse.</strong> "It's all māyā" applied to ethics, debts, or duties is a category
+            error — those belong to the vyāvahārika order, where they are fully binding on a vyāvahārika ego.</li>
+            <li><strong>Not pessimism.</strong> The doctrine devalues the world's <em>absoluteness</em>, not its
+            wonder. Seen rightly, the world becomes līlā — the play of the Infinite — and more beautiful, not less.</li>
+            <li><strong>Not anti-science.</strong> Science is the most refined map of the vyāvahārika ever drawn.
+            Vedānta questions the map's metaphysical finality, never its transactional precision.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 4 · SĀDHANA: DO'S AND DON'TS ══════════════ -->
+<section class="section section-alt" id="sadhana">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-label">Section 4</span>
+        <h2 class="section-title">Applying It: The Spiritual Path — Do's and Don'ts</h2>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>
+        The tradition front-loads qualification. Before the mahāvākyas can do their work, the mind is prepared
+        through the <span class="term">sādhana-catuṣṭaya</span>: viveka (discrimination between the eternal and
+        the passing), vairāgya (dispassion born of that discrimination — not forced renunciation), the six inner
+        disciplines (śama, dama, uparati, titikṣā, śraddhā, samādhāna), and mumukṣutva — burning desire for
+        liberation. Everything below is an unpacking of these four.
+      </p>
+    </div>
+
+    <div class="dd-grid" style="margin-top: 24px;">
+      <div class="dd-card do">
+        <h3>Do</h3>
+        <ul>
+          <li><strong>Practice viveka daily.</strong> In each strong reaction, ask: is this about the changeless
+          or the changing? The question itself is the discipline (nitya-anitya-vastu-viveka).</li>
+          <li><strong>Honour the vyāvahārika fully.</strong> Pay debts, keep promises, do your duty with
+          excellence. Karma-yoga — action offered without claim on results — is how māyā's own field purifies
+          the mind (antaḥ-karaṇa-śuddhi).</li>
+          <li><strong>Take the traditional method seriously:</strong> śravaṇa (systematic listening to śruti
+          through a teacher), manana (resolving doubts by reasoning), nididhyāsana (sustained abidance in the
+          teaching until it is your default vision).</li>
+          <li><strong>Cultivate the witness-stance.</strong> Several times a day, shift from "I am anxious" to
+          "anxiety is appearing in awareness." This is sākṣī-bhāva in miniature.</li>
+          <li><strong>Keep satsaṅga.</strong> Study, teachers, and company that keep the pāramārthika in view —
+          the mind becomes what it repeatedly touches.</li>
+          <li><strong>Use devotion.</strong> Gītā 7.14 is explicit: māyā is <em>duratyayā</em>, hard to cross —
+          "but those who take refuge in Me cross over it." Surrender is not a lesser path; it is the softening
+          without which inquiry stays intellectual.</li>
+          <li><strong>Be patient with the process.</strong> Vāsanās thin gradually; nididhyāsana is measured in
+          years of quiet consistency, not weekends of intensity.</li>
+        </ul>
+      </div>
+      <div class="dd-card dont">
+        <h3>Don't</h3>
+        <ul>
+          <li><strong>Don't deny the world prematurely.</strong> Announcing "all is Brahman" while the mind still
+          burns with craving is called <em>only speech</em> in Vivekacūḍāmaṇi — moksha is not attained by words.</li>
+          <li><strong>Don't weaponise māyā.</strong> Using "it's all illusion" to dodge responsibility, grief-work,
+          or others' pain is spiritual bypassing — tamas wearing jñāna's clothes.</li>
+          <li><strong>Don't confuse vairāgya with aversion.</strong> Dispassion is the fading of compulsion, not
+          hatred of the world. Disgust is rajas inverted, and it binds equally.</li>
+          <li><strong>Don't chase experiences.</strong> Visions, bliss-states and energetic phenomena are still
+          objects — still within māyā. The Self is the experiencer, never an experience.</li>
+          <li><strong>Don't skip the qualification stage.</strong> Inquiry without śama and dama becomes rumination;
+          the same sentence that liberates a prepared mind merely entertains an unprepared one.</li>
+          <li><strong>Don't abandon action before its work is done.</strong> The Gītā's warning: renunciation of
+          action without purity of mind is stagnation, not transcendence.</li>
+          <li><strong>Don't study alone what tradition transmits relationally.</strong> The śruti is a mirror
+          angled by a teacher; self-angled mirrors mostly reflect the ego back to itself.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 5 · AS YOU THINK, SO YOU BECOME ══════════════ -->
+<section class="section" id="thought">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-label">Section 5</span>
+        <h2 class="section-title">"As You Think, So You Become" — Thought, Self, and the Crossing of Māyā</h2>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>
+        This law is not a modern motivational slogan; it is stated in the śruti itself, and its scriptural form is
+        far more radical than its self-help form. Chāndogya 3.14.1 — the Śāṇḍilya-vidyā — declares:
+        <em>kratumayaḥ puruṣaḥ</em>, "a person is made of resolve; as is one's resolve in this world, so does one
+        become on departing from it." Bṛhadāraṇyaka 4.4.5 traces the full causal chain: as is desire, so is will;
+        as is will, so is deed; as is deed, so is destiny. The Gītā (8.6) extends it across death itself: whatever
+        state of being one remembers at the end, that alone one attains, <em>being ever formed by that thought</em>.
+      </p>
+
+      <h3>Why the law works: it is māyā's own mechanics</h3>
+      <p>
+        Within the vyāvahārika order, mind is the shaping instrument. The world you inhabit is filtered,
+        selected, coloured and reacted-to through thought; identity itself is a sustained thought-pattern
+        (<span class="term">vṛtti</span>) taken as "me." The Yogavāsiṣṭha pushes this to its limit: mind alone is
+        the world-appearance; as the mind, so the experience; when mind moves, world moves. The law
+        "as you think, so you become" is therefore not magic imposed on māyā — it is a description of
+        <em>how māyā operates</em>. Māyā binds through thought; and precisely for that reason, it can be
+        unwound through thought.
+      </p>
+
+      <h3>The ladder: thought as the instrument of its own transcendence</h3>
+      <p>
+        Amṛtabindu Upaniṣad 2 gives the hinge verse: mind alone is the cause of bondage and liberation — attached
+        to objects, it binds; emptied of objects, it frees. The tradition uses the becoming-law as a ladder:
+      </p>
+    </div>
+
+    <div class="ladder">
+      <div class="ladder-step">
+        <div class="ladder-num"></div>
+        <div class="ladder-body">
+          <h4>Purify thought</h4>
+          <p>Karma-yoga and ethical living replace rajasic-tamasic vṛttis with sattvic ones. You become calmer
+          because you think calmer — the law working at its coarsest, most verifiable level.</p>
+        </div>
+      </div>
+      <div class="ladder-step">
+        <div class="ladder-num"></div>
+        <div class="ladder-body">
+          <h4>Gather thought</h4>
+          <p>Upāsanā and meditation converge the many streams into one. "As you think" now means: think one
+          thing. The scattered mind that māyā requires begins to lose its dispersion.</p>
+        </div>
+      </div>
+      <div class="ladder-step">
+        <div class="ladder-num"></div>
+        <div class="ladder-body">
+          <h4>Turn thought upon the Real</h4>
+          <p>Nididhyāsana: the sustained bhāvanā "I am the witness, unattached, of the nature of awareness."
+          Muṇḍaka 3.2.9 states the law's supreme case — <em>brahma veda brahmaiva bhavati</em>, the knower of
+          Brahman becomes Brahman. To "think" Brahman with total assimilation is to be what you already are.</p>
+        </div>
+      </div>
+      <div class="ladder-step">
+        <div class="ladder-num"></div>
+        <div class="ladder-body">
+          <h4>Let thought dissolve</h4>
+          <p>Here the law transcends itself. The Self is not a thought-product; you do not <em>become</em> Brahman
+          the way you become confident or wealthy. The final "becoming" is the removal of the notion that you
+          were ever otherwise — apavāda. Thought delivers you to the doorway it cannot itself enter
+          (Kena: "that which the mind cannot think, but by which the mind thinks").</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose" style="margin-top: 28px;">
+      <div class="keynote">
+        <span class="kn-label">The crucial distinction</span>
+        <p>
+          Modern "manifestation" uses the law to redecorate the dream — better objects, within māyā.
+          Vedānta uses the same law to <em>end the dreaming</em> — thought trained upon the Self until the
+          thinker's false identity dissolves. Same mechanics, opposite direction. One deepens identification
+          with becoming; the other rides becoming back to Being.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 6 · MĀYĀ AND OBJECTIVITY ══════════════ -->
+<section class="section section-alt" id="objectivity">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-label">Section 6</span>
+        <h2 class="section-title">How Māyā Gives Objectivity in Life</h2>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>
+        Paradoxically, the doctrine most accused of "denying reality" is the tradition's chief instrument of
+        clear seeing. Objectivity means: perceiving without the distortion of compulsive personal stake. The
+        māyā-teaching manufactures exactly that distance, in four ways.
+      </p>
+
+      <h4>1 · The witness-stance (sākṣī-bhāva)</h4>
+      <p>
+        Knowing the field of experience to be appearance, you naturally step back from it into the position of
+        its observer. Emotions, outcomes and opinions are then seen as <em>data in awareness</em> rather than as
+        commands. A person established even slightly in sākṣī-bhāva reads a hostile email the way a scientist
+        reads an instrument — noting, weighing, responding — because the absolute "me" that was under attack has
+        been recognised as part of the display.
+      </p>
+
+      <h4>2 · Right-sizing every event (the three orders)</h4>
+      <p>
+        The pāramārthika/vyāvahārika/prātibhāsika grading is a precision tool. Loss of money is vyāvahārika —
+        act on it seriously, grieve it proportionately, but do not grant it pāramārthika weight, for nothing
+        vyāvahārika touches what you are. Most human over-reaction is a category error: giving absolute status
+        to transactional events. Māyā-viveka is the correction of that error in real time — equanimity
+        (<span class="term">samatva</span>) not as suppression but as accurate accounting.
+      </p>
+
+      <h4>3 · Epistemic humility — the root of the scientific temper</h4>
+      <p>
+        To know that perception is an interface is to hold every appearance as provisional — to check, test,
+        and revise. The māyā doctrine is thus, structurally, the ancestor of scientific objectivity: both begin
+        from the admission that <em>the world is not as it appears</em>. It also explains disagreement without
+        rancour: each jīva sees through its own upādhi (conditioning); of course honest people differ. One argues
+        positions less violently once one knows all positions are perspectives within the display.
+      </p>
+
+      <h4>4 · From tragedy to līlā</h4>
+      <p>
+        An actor who forgets he is acting suffers the villain's blows as real; remembering, he plays the same
+        scene wholeheartedly and walks off stage untouched. Māyā-knowledge converts fate into role. This is not
+        detachment as coldness — the jñānī's compassion is famously greater, not less, because nothing personal
+        obstructs it. When the wave knows itself as water, it can crash fully, without fear of dying.
+      </p>
+
+      <div class="keynote">
+        <span class="kn-label">In one line</span>
+        <p>Māyā-teaching gives objectivity because it relocates your identity from a stake-holder inside the
+        picture to the screen on which the picture plays — total engagement, zero entanglement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 7 · VERSE ANTHOLOGY ══════════════ -->
+<section class="section" id="verses">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-label">Section 7</span>
+        <h2 class="section-title">Verse Anthology — Māyā in the Śruti and Prakaraṇa Texts</h2>
+      </div>
+    </div>
+    <div class="prose"><p class="muted">Devanāgarī · IAST · working translation. Renderings are original, made for study; always confirm against your preferred critical edition and bhāṣya.</p></div>
+
+    <h3 style="margin: 26px 0 6px; font-family: var(--font-heading);">A · Māyā named</h3>
+
+    <div class="verse-card">
+      <div class="verse-src">Ṛg Veda 6.47.18 · quoted in Bṛhadāraṇyaka Up. 2.5.19 <span class="vtag">Śruti — earliest usage</span></div>
+      <p class="deva">रूपं रूपं प्रतिरूपो बभूव तदस्य रूपं प्रतिचक्षणाय ।<br>इन्द्रो मायाभिः पुरुरूप ईयते युक्ता ह्यस्य हरयः शता दश ॥</p>
+      <p class="iast">rūpaṃ rūpaṃ pratirūpo babhūva tad asya rūpaṃ praticakṣaṇāya |<br>indro māyābhiḥ pururūpa īyate yuktā hy asya harayaḥ śatā daśa ||</p>
+      <p class="verse-tr">He became the counterpart of every form — that form of His was for making Himself known.
+      Indra, through his māyās, moves about in many forms; yoked indeed are his ten hundred steeds.</p>
+      <p class="verse-note">Māyā here is the Lord's shape-assuming power. Śaṅkara reads the mantra as śruti's own
+      declaration that the One appears as the many without ceasing to be One.</p>
+    </div>
+
+    <div class="verse-card">
+      <div class="verse-src">Śvetāśvatara Upaniṣad 4.10 <span class="vtag">Śruti — the definition</span></div>
+      <p class="deva">मायां तु प्रकृतिं विद्यान्मायिनं तु महेश्वरम् ।<br>तस्यावयवभूतैस्तु व्याप्तं सर्वमिदं जगत् ॥</p>
+      <p class="iast">māyāṃ tu prakṛtiṃ vidyān māyinaṃ tu maheśvaram |<br>tasyāvayava-bhūtais tu vyāptaṃ sarvam idaṃ jagat ||</p>
+      <p class="verse-tr">Know māyā to be prakṛti, and the wielder of māyā to be the Great Lord.
+      This whole world is pervaded by what are, as it were, His limbs.</p>
+      <p class="verse-note">The locus classicus equating māyā with primordial nature — and, crucially, subordinating
+      it to Īśvara, its māyin. Māyā is power, never an independent second principle.</p>
+    </div>
+
+    <div class="verse-card">
+      <div class="verse-src">Śvetāśvatara Upaniṣad 4.9 <span class="vtag">Śruti</span></div>
+      <p class="deva">छन्दांसि यज्ञाः क्रतवो व्रतानि भूतं भव्यं यच्च वेदा वदन्ति ।<br>अस्मान्मायी सृजते विश्वमेतत्तस्मिंश्चान्यो मायया सन्निरुद्धः ॥</p>
+      <p class="iast">chandāṃsi yajñāḥ kratavo vratāni bhūtaṃ bhavyaṃ yac ca vedā vadanti |<br>asmān māyī sṛjate viśvam etat tasmiṃś cānyo māyayā sanniruddhaḥ ||</p>
+      <p class="verse-tr">The metres, sacrifices, rites, vows, what has been and what shall be, and what the Vedas
+      declare — out of this the māyā-wielder projects this universe; and in it the other — the jīva — is held
+      bound by māyā.</p>
+      <p class="verse-note">One verse, both faces: the same power that is creative freedom for Īśvara is bondage
+      for the jīva who forgets its source.</p>
+    </div>
+
+    <div class="verse-card">
+      <div class="verse-src">Vivekacūḍāmaṇi 108 · attrib. Śaṅkara <span class="vtag">Prakaraṇa — technical definition</span></div>
+      <p class="deva">अव्यक्तनाम्नी परमेशशक्तिरनाद्यविद्या त्रिगुणात्मिका परा ।<br>कार्यानुमेया सुधियैव माया यया जगत्सर्वमिदं प्रसूयते ॥</p>
+      <p class="iast">avyakta-nāmnī parameśa-śaktir anādy-avidyā triguṇātmikā parā |<br>kāryānumeyā sudhiyaiva māyā yayā jagat sarvam idaṃ prasūyate ||</p>
+      <p class="verse-tr">Māyā, named the Unmanifest, is the power of the supreme Lord — beginningless ignorance,
+      constituted of the three guṇas, transcendent, to be inferred from her effects by the clear-minded alone —
+      she by whom this entire world is brought forth.</p>
+    </div>
+
+    <div class="verse-card">
+      <div class="verse-src">Vivekacūḍāmaṇi 109 <span class="vtag">Prakaraṇa — anirvacanīyatva</span></div>
+      <p class="deva">सन्नाप्यसन्नाप्युभयात्मिका नो भिन्नाप्यभिन्नाप्युभयात्मिका नो ।<br>साङ्गाप्यनङ्गाप्युभयात्मिका नो महाद्भुतानिर्वचनीयरूपा ॥</p>
+      <p class="iast">sann āpy asann āpy ubhayātmikā no bhinnāpy abhinnāpy ubhayātmikā no |<br>sāṅgāpy anaṅgāpy ubhayātmikā no mahādbhutā 'nirvacanīya-rūpā ||</p>
+      <p class="verse-tr">Not real, not unreal, not both; not different from Brahman, not non-different, not both;
+      not composed of parts, not partless, not both — most wondrous is she, of a nature that defies all
+      categorical description.</p>
+      <p class="verse-note">The formal statement of anirvacanīyatā: māyā frustrates every ontological pigeonhole —
+      which is itself the clue that she is appearance, not entity.</p>
+    </div>
+
+    <h3 style="margin: 40px 0 6px; font-family: var(--font-heading);">B · The world as appearance</h3>
+
+    <div class="verse-card">
+      <div class="verse-src">Chāndogya Upaniṣad 6.1.4 <span class="vtag">Śruti — the clay teaching</span></div>
+      <p class="deva">यथा सोम्यैकेन मृत्पिण्डेन सर्वं मृन्मयं विज्ञातं स्याद् वाचारम्भणं विकारो नामधेयं मृत्तिकेत्येव सत्यम् ॥</p>
+      <p class="iast">yathā somyaikena mṛt-piṇḍena sarvaṃ mṛnmayaṃ vijñātaṃ syād vācārambhaṇaṃ vikāro nāmadheyaṃ mṛttikety eva satyam ||</p>
+      <p class="verse-tr">Just as, dear one, by a single lump of clay all that is made of clay is known — the
+      modification is a name, a device of speech; "clay" alone is the truth.</p>
+      <p class="verse-note">Uddālaka's teaching to Śvetaketu: pot, plate and jug are clay appearing under names.
+      So the universe: names and forms on Sat. This single line carries the whole metaphysics of mithyātva.</p>
+    </div>
+
+    <div class="verse-card">
+      <div class="verse-src">Īśāvāsya Upaniṣad 15 <span class="vtag">Śruti — the golden veil</span></div>
+      <p class="deva">हिरण्मयेन पात्रेण सत्यस्यापिहितं मुखम् ।<br>तत्त्वं पूषन्नपावृणु सत्यधर्माय दृष्टये ॥</p>
+      <p class="iast">hiraṇmayena pātreṇa satyasyāpihitaṃ mukham |<br>tat tvaṃ pūṣann apāvṛṇu satya-dharmāya dṛṣṭaye ||</p>
+      <p class="verse-tr">The face of Truth is covered by a golden vessel. O Nourisher, remove it, that I,
+      devoted to truth, may behold It.</p>
+      <p class="verse-note">Māyā as the <em>golden</em> lid — the veil is not ugly; it dazzles. The world's very
+      beauty is what makes the covering so effective, and the prayer is for its removal, not its improvement.</p>
+    </div>
+
+    <div class="verse-card">
+      <div class="verse-src">Māṇḍūkya Kārikā 2.31 · Gauḍapāda <span class="vtag">Prakaraṇa</span></div>
+      <p class="deva">स्वप्नमाये यथा दृष्टे गन्धर्वनगरं यथा ।<br>तथा विश्वमिदं दृष्टं वेदान्तेषु विचक्षणैः ॥</p>
+      <p class="iast">svapna-māye yathā dṛṣṭe gandharva-nagaraṃ yathā |<br>tathā viśvam idaṃ dṛṣṭaṃ vedānteṣu vicakṣaṇaiḥ ||</p>
+      <p class="verse-tr">As dream and magic are seen to be, as a city of the gandharvas appears in the sky —
+      so is this universe seen by the wise in the Vedāntas.</p>
+    </div>
+
+    <h3 style="margin: 40px 0 6px; font-family: var(--font-heading);">C · Beyond plurality</h3>
+
+    <div class="verse-card">
+      <div class="verse-src">Kaṭha Upaniṣad 2.1.11 (4.11) <span class="vtag">Śruti — the warning</span></div>
+      <p class="deva">मनसैवेदमाप्तव्यं नेह नानास्ति किञ्चन ।<br>मृत्योः स मृत्युं गच्छति य इह नानेव पश्यति ॥</p>
+      <p class="iast">manasaivedam āptavyaṃ neha nānāsti kiñcana |<br>mṛtyoḥ sa mṛtyuṃ gacchati ya iha nāneva paśyati ||</p>
+      <p class="verse-tr">By the purified mind alone is This to be attained: here there is no plurality whatsoever.
+      From death to death goes the one who sees here, as it were, plurality.</p>
+      <p class="verse-note">Note the śruti's own precision — <em>nāneva</em>, "plurality <strong>as it were</strong>."
+      Even in denying the many, the text marks the many as appearance, not as a thing that exists to be denied.</p>
+    </div>
+
+    <div class="verse-card">
+      <div class="verse-src">Māṇḍūkya Kārikā 2.32 · Gauḍapāda <span class="vtag">Prakaraṇa — ajāti-vāda</span></div>
+      <p class="deva">न निरोधो न चोत्पत्तिर्न बद्धो न च साधकः ।<br>न मुमुक्षुर्न वै मुक्त इत्येषा परमार्थता ॥</p>
+      <p class="iast">na nirodho na cotpattir na baddho na ca sādhakaḥ |<br>na mumukṣur na vai mukta ity eṣā paramārthatā ||</p>
+      <p class="verse-tr">No dissolution, no origination; no one bound, no aspirant; no seeker of liberation,
+      none liberated — this is the highest truth.</p>
+      <p class="verse-note">The summit-view: from the pāramārthika standpoint māyā never happened. Bondage and
+      liberation are both stations within the appearance — which is precisely why liberation is possible.</p>
+    </div>
+
+    <div class="verse-card">
+      <div class="verse-src">Brahma-jñānāvalī-mālā 20 · attrib. Śaṅkara <span class="vtag">Prakaraṇa — the ḍiṇḍima</span></div>
+      <p class="deva">ब्रह्म सत्यं जगन्मिथ्या जीवो ब्रह्मैव नापरः ।<br>अनेन वेद्यं सच्छास्त्रमिति वेदान्तडिण्डिमः ॥</p>
+      <p class="iast">brahma satyaṃ jagan mithyā jīvo brahmaiva nāparaḥ |<br>anena vedyaṃ sac-chāstram iti vedānta-ḍiṇḍimaḥ ||</p>
+      <p class="verse-tr">Brahman is the Real; the world is mithyā — dependent appearance; the jīva is Brahman
+      itself, not other. That teaching by which this is known is true śāstra: thus beats the drum of Vedānta.</p>
+    </div>
+
+    <h3 style="margin: 40px 0 6px; font-family: var(--font-heading);">D · Mind and becoming</h3>
+
+    <div class="verse-card">
+      <div class="verse-src">Chāndogya Upaniṣad 3.14.1 <span class="vtag">Śruti — Śāṇḍilya-vidyā</span></div>
+      <p class="deva">सर्वं खल्विदं ब्रह्म तज्जलानिति शान्त उपासीत ।<br>अथ खलु क्रतुमयः पुरुषो यथाक्रतुरस्मिँल्लोके पुरुषो भवति तथेतः प्रेत्य भवति स क्रतुं कुर्वीत ॥</p>
+      <p class="iast">sarvaṃ khalv idaṃ brahma tajjalān iti śānta upāsīta |<br>atha khalu kratumayaḥ puruṣo yathā-kratur asmiṃl loke puruṣo bhavati tathetaḥ pretya bhavati sa kratuṃ kurvīta ||</p>
+      <p class="verse-tr">All this, verily, is Brahman — from That it is born, into That it dissolves, in That it
+      breathes: so let one meditate, tranquil. Now, a person is made of resolve. As is a person's resolve in this
+      world, so does that person become on departing hence. Let one therefore form resolve.</p>
+    </div>
+
+    <div class="verse-card">
+      <div class="verse-src">Bṛhadāraṇyaka Upaniṣad 4.4.5 <span class="vtag">Śruti — the causal chain</span></div>
+      <p class="deva">अथो खल्वाहुः काममय एवायं पुरुष इति । स यथाकामो भवति तत्क्रतुर्भवति ।<br>यत्क्रतुर्भवति तत्कर्म कुरुते । यत्कर्म कुरुते तदभिसम्पद्यते ॥</p>
+      <p class="iast">atho khalv āhuḥ kāmamaya evāyaṃ puruṣa iti | sa yathā-kāmo bhavati tat-kratur bhavati |<br>yat-kratur bhavati tat karma kurute | yat karma kurute tad abhisampadyate ||</p>
+      <p class="verse-tr">Now indeed they say: a person is made of desire. As one's desire is, so is one's resolve;
+      as the resolve, so the deed one performs; as the deed one performs, that one attains.</p>
+    </div>
+
+    <div class="verse-card">
+      <div class="verse-src">Amṛtabindu Upaniṣad 2 <span class="vtag">Śruti — the hinge</span></div>
+      <p class="deva">मन एव मनुष्याणां कारणं बन्धमोक्षयोः ।<br>बन्धाय विषयासक्तं मुक्त्यै निर्विषयं स्मृतम् ॥</p>
+      <p class="iast">mana eva manuṣyāṇāṃ kāraṇaṃ bandha-mokṣayoḥ |<br>bandhāya viṣayāsaktaṃ muktyai nirviṣayaṃ smṛtam ||</p>
+      <p class="verse-tr">Mind alone is, for human beings, the cause of bondage and of liberation: attached to
+      objects, it makes for bondage; freed of objects, it is declared to make for liberation.</p>
+    </div>
+
+    <div class="verse-card">
+      <div class="verse-src">Bhagavad Gītā 8.6 <span class="vtag">Smṛti</span></div>
+      <p class="deva">यं यं वापि स्मरन्भावं त्यजत्यन्ते कलेवरम् ।<br>तं तमेवैति कौन्तेय सदा तद्भावभावितः ॥</p>
+      <p class="iast">yaṃ yaṃ vāpi smaran bhāvaṃ tyajaty ante kalevaram |<br>taṃ tam evaiti kaunteya sadā tad-bhāva-bhāvitaḥ ||</p>
+      <p class="verse-tr">Whatever state of being one remembers while leaving the body at the end, that very state
+      one attains, O son of Kuntī — being ever formed in that state of being.</p>
+    </div>
+
+    <div class="verse-card">
+      <div class="verse-src">Muṇḍaka Upaniṣad 3.2.9 <span class="vtag">Śruti — the law's supreme case</span></div>
+      <p class="deva">स यो ह वै तत्परमं ब्रह्म वेद ब्रह्मैव भवति ॥</p>
+      <p class="iast">sa yo ha vai tat paramaṃ brahma veda brahmaiva bhavati ||</p>
+      <p class="verse-tr">Whoever, verily, knows that supreme Brahman becomes Brahman indeed.</p>
+      <p class="verse-note">"Becomes" here is apavāda-language: not a production but a recognition — the falling
+      away of the notion of ever having been otherwise.</p>
+    </div>
+
+    <h3 style="margin: 40px 0 6px; font-family: var(--font-heading);">E · Crossing over</h3>
+
+    <div class="verse-card">
+      <div class="verse-src">Bhagavad Gītā 7.14 <span class="vtag">Smṛti — diagnosis and cure in one verse</span></div>
+      <p class="deva">दैवी ह्येषा गुणमयी मम माया दुरत्यया ।<br>मामेव ये प्रपद्यन्ते मायामेतां तरन्ति ते ॥</p>
+      <p class="iast">daivī hy eṣā guṇa-mayī mama māyā duratyayā |<br>mām eva ye prapadyante māyām etāṃ taranti te ||</p>
+      <p class="verse-tr">Divine indeed is this māyā of Mine, constituted of the guṇas, hard to cross over.
+      Those who take refuge in Me alone — they cross beyond this māyā.</p>
+      <p class="verse-note">Three facts in one verse: māyā belongs to the Lord (it is not a rival power); it is
+      guṇamayī (it operates as the three guṇas — hence guṇa-mastery is māyā-work); and it is crossed by
+      refuge, not by struggle from within it.</p>
+    </div>
+
+    <div class="verse-card">
+      <div class="verse-src">Bhagavad Gītā 7.25 <span class="vtag">Smṛti</span></div>
+      <p class="deva">नाहं प्रकाशः सर्वस्य योगमायासमावृतः ।<br>मूढोऽयं नाभिजानाति लोको मामजमव्ययम् ॥</p>
+      <p class="iast">nāhaṃ prakāśaḥ sarvasya yoga-māyā-samāvṛtaḥ |<br>mūḍho 'yaṃ nābhijānāti loko mām ajam avyayam ||</p>
+      <p class="verse-tr">I am not manifest to all, veiled as I am by yoga-māyā. This deluded world does not
+      recognise Me, the unborn, the imperishable.</p>
+    </div>
+
+    <div class="verse-card">
+      <div class="verse-src">Bṛhadāraṇyaka Upaniṣad 1.3.28 <span class="vtag">Śruti — the direction of the whole path</span></div>
+      <p class="deva">असतो मा सद्गमय । तमसो मा ज्योतिर्गमय । मृत्योर्मा अमृतं गमय ॥</p>
+      <p class="iast">asato mā sad gamaya | tamaso mā jyotir gamaya | mṛtyor mā amṛtaṃ gamaya ||</p>
+      <p class="verse-tr">From the unreal, lead me to the Real. From darkness, lead me to the Light.
+      From death, lead me to Immortality.</p>
+      <p class="verse-note">The pavamāna prayer is the māyā-doctrine in the optative mood: asat → sat is exactly
+      the movement from appearance to substratum. It is the oldest one-line summary of the entire path.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 8 · SCIENCE & MĀYĀ ══════════════ -->
+<section class="section section-alt" id="science">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-label">Section 8</span>
+        <h2 class="section-title">Science and Māyā — The World Is Not As It Appears</h2>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>
+        Physics never set out to confirm Vedānta, and intellectual honesty demands that it not be conscripted
+        to. Yet across the twentieth century, physics kept demolishing — from within, by measurement — the
+        common-sense picture of a solid world in absolute space, ticking in absolute time, driven by local
+        billiard-ball causation. Each demolition lands on ground the ṛṣis had already surveyed. The accordion
+        below traces the parallels; the caveats at the end keep the reconciliation honest.
+      </p>
+    </div>
+
+    <div class="acc" id="accSci" style="margin-top: 20px;">
+      <div class="acc-controls">
+        <button class="btn btn-ghost" data-acc-expand="accSci">Expand all</button>
+        <button class="btn btn-ghost" data-acc-collapse="accSci">Collapse all</button>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head">Time is relative — kāla is within māyā<span class="acc-ico">＋</span></button>
+        <div class="acc-body">
+          <p>Special relativity (1905) dissolved absolute simultaneity: two observers in relative motion genuinely
+          disagree about which events are "now," and both are right. Clocks run slower at speed and in gravity —
+          time dilation is measured daily in GPS satellites. Einstein drew the philosophical consequence himself,
+          famously writing to a friend's family that the separation of past, present and future has the character
+          of a stubbornly persistent illusion.</p>
+          <p class="muted">Vedāntic resonance: kāla is not the container of Brahman but a feature of the projected
+          order — māyā's first product, by which the timeless appears serial. The Yogavāsiṣṭha's stories of whole
+          lifetimes lived inside moments (Līlā's story, Prakaraṇa 3) dramatise precisely the non-absoluteness of
+          time relative to the experiencing mind.</p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head">Space is relative — deśa too is within māyā<span class="acc-ico">＋</span></button>
+        <div class="acc-body">
+          <p>Lengths contract with motion; general relativity (1915) made space itself dynamical — curved, stretched
+          and rippled by mass-energy, expanding cosmically with no "outside" to expand into. More radically,
+          research programmes in quantum gravity and the holographic principle treat space as <em>emergent</em> —
+          a derived description of deeper informational structure, the way temperature emerges from molecular
+          motion and belongs to no single molecule.</p>
+          <p class="muted">Vedāntic resonance: ākāśa is the first element <em>born</em> in the projection sequence
+          (Taittirīya 2.1: ātmana ākāśaḥ sambhūtaḥ) — space is produced within the appearance, not presupposed by
+          the Real. What contains everything empirically is itself contained in consciousness.</p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head">Causation is relative — kārya-kāraṇa loosens<span class="acc-ico">＋</span></button>
+        <div class="acc-body">
+          <p>For spacelike-separated events, relativity already makes temporal order frame-dependent. Quantum
+          mechanics went further: individual outcomes are irreducibly probabilistic; Bell-test experiments
+          (Nobel Prize 2022) closed the loopholes on local hidden variables, showing entangled particles
+          correlated in ways no local causal story explains; and "indefinite causal order" experiments explore
+          superpositions of A-causes-B and B-causes-A.</p>
+          <p class="muted">Vedāntic resonance: Gauḍapāda's ajāti-vāda argued on purely logical grounds that
+          production is finally unintelligible — no effect truly <em>originates</em>. Śaṅkara's vivarta-vāda holds
+          causation valid only within vyavahāra: the rope never actually produced a snake. Physics has not proven
+          this; it has, however, stripped causation of the absoluteness common sense gave it.</p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head">Matter dissolves — the "solid" world is mostly not there<span class="acc-ico">＋</span></button>
+        <div class="acc-body">
+          <p>The atom is overwhelmingly empty space; its "particles" are excitations of quantum fields —
+          patterns, not pellets. Most of the proton's mass is binding energy (E = mc²): what you weigh is largely
+          trapped movement. Solidity is electromagnetic repulsion rendered by the nervous system as touch.</p>
+          <p class="muted">Vedāntic resonance: nāma-rūpa — the world as names and forms without independent
+          substance, Chāndogya's "the modification is a device of speech." Physics dematerialised matter,
+          as N. C. Panda puts it, exactly where Vedānta had demystified it.</p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head">The observer enters — measurement and participation<span class="acc-ico">＋</span></button>
+        <div class="acc-body">
+          <p>In quantum mechanics the unmeasured system is a superposition of possibilities; definite outcomes
+          appear only relative to measurement — and what counts as "measurement" remains the discipline's deepest
+          open problem. John Archibald Wheeler radicalised this into a "participatory universe" and the slogan
+          <em>it from bit</em>: every "it" — particle, field, spacetime itself — derives its existence from
+          information, from answers to yes/no questions elicited by observation. Max Planck, father of quantum
+          theory, stated flatly: "I regard consciousness as fundamental" — matter, for him, was derivative.
+          Schrödinger, who read the Upaniṣads closely, argued in his epilogue to <em>What is Life?</em> that
+          consciousness is a singular of which the plural is unknown — the multiplicity of minds being apparent
+          only. Eddington and Jeans made similar moves; Jeans suggested the universe looks more like a great
+          thought than a great machine.</p>
+          <p class="muted">Vedāntic resonance: dṛg-dṛśya-viveka — no seen without a seer; the world is never
+          encountered outside consciousness. Caution is also due: "observation" in physics need not mean a
+          conscious mind, and most physicists read it as interaction/decoherence. The parallel is structural,
+          not a proof.</p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head">Perception as interface — evolution hid the territory<span class="acc-ico">＋</span></button>
+        <div class="acc-body">
+          <p>Cognitive scientist Donald Hoffman's "interface theory of perception" argues from evolutionary game
+          simulations that perceptual systems tuned to <em>fitness</em> outcompete those tuned to <em>truth</em>:
+          our senses evolved as a species-specific desktop of icons, not a window on reality. Critics counter
+          that perception approximates reality well enough — the debate is live — but the once-naive assumption
+          that "seeing is reality-reporting" is no longer scientifically respectable in its simple form.</p>
+          <p class="muted">Vedāntic resonance: the upādhi — each jīva's conditioned apparatus determines each
+          jīva's world. The doctrine of adhyāsa (superimposition) with which Śaṅkara opens the Brahma-sūtra-bhāṣya
+          is, structurally, an interface theory: we mix the seer's reality into the seen's display.</p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head">The simulation hypothesis — māyā in silicon vocabulary<span class="acc-ico">＋</span></button>
+        <div class="acc-body">
+          <p>Nick Bostrom's 2003 trilemma argues that at least one must hold: civilisations die before gaining
+          vast computing power; or they don't run ancestor-simulations; or we almost certainly live in one.
+          Physicists have noted suggestive features — a maximum speed (like a processor limit), Planck-scale
+          discreteness (like pixel resolution), entanglement (like shared memory addresses), information-first
+          formulations of physics — while others propose tests and most remain sceptical.</p>
+          <p class="muted">Vedāntic resonance — and correction: the simulation hypothesis is māyā <em>minus the
+          liberation teaching</em>. It relocates the "real world" one level up, to a programmer's universe that
+          faces the same question again (infinite regress). Vedānta terminates the regress differently: the
+          substratum is not another world but pure Being-Consciousness, and — decisively — <em>you are not a
+          character in the render; you are the awareness in which the render appears.</em> No simulator can
+          simulate the one to whom the simulation is present.</p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head">Honest caveats — where the parallel must stop<span class="acc-ico">＋</span></button>
+        <div class="acc-body">
+          <ul class="plain">
+            <li>Physics revises; śruti's subject-matter (the Self) is not open to instrumental test. Tying Vedānta's
+            truth to today's physics would falsify Vedānta with tomorrow's physics.</li>
+            <li>Relativity makes time <em>relational</em>, not unreal; quantum mechanics makes outcomes
+            <em>contextual</em>, not mind-made. The stronger reading is interpretation, not result.</li>
+            <li>Science operates wholly within pramāṇas that presuppose the subject-object split; it can erode the
+            naive picture of the object-side but cannot, in principle, pronounce on the seer.</li>
+            <li>The correct claim is modest and strong at once: science and Vedānta <em>agree that the world is not
+            what it appears to be</em>; they differ on what to do about it. Science refines the appearance;
+            Vedānta points through it.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose" style="margin-top: 34px;">
+      <h3>The reference text: N. C. Panda, <em>Māyā in Physics</em> (Motilal Banarsidass, 1991)</h3>
+      <p>
+        Panda's project is exactly this page's project, executed at book length in three movements: Part I surveys
+        classical physics, thermodynamics, relativity, quantum and particle physics, and cosmology; Part II
+        presents Advaita Vedānta in a modern format; Part III is the "confluence," with chapters like
+        <em>Substratum</em> and <em>Seed and Sprout</em>. His summary formula is worth memorising: in the meeting,
+        <strong>Vedānta is demystified and physics is dematerialized</strong>. His constructive thesis assigns
+        māyā a genuine metaphysical status — the Primordial Unmanifest, the power of Brahman — so that the entire
+        cosmos is seen as dependent on the one non-dual Reality, without violating traditional Vedānta.
+        The chapters to read first, for this page's themes: <em>Relativity</em>, <em>Quantum Physics</em>,
+        <em>Reality versus Appearance</em>, and <em>Substratum</em>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 9 · CONFLUENCE TABLE ══════════════ -->
+<section class="section" id="confluence">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-label">Section 9</span>
+        <h2 class="section-title">The Confluence at a Glance</h2>
+      </div>
+    </div>
+
+    <div class="conf-wrap">
+      <table class="conf-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th class="col-ved">Vedānta says</th>
+            <th class="col-sci">Science says</th>
+            <th class="col-diff">Where they differ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Time</th>
+            <td>Kāla is a product within māyā; the substratum is timeless (nitya).</td>
+            <td>No absolute time; simultaneity and duration are observer-relative; time may be emergent.</td>
+            <td>Physics relativises time between frames; Vedānta subordinates all frames to the timeless witness.</td>
+          </tr>
+          <tr>
+            <th>Space</th>
+            <td>Ākāśa is the first "born" element — projected, not presupposed (Taittirīya 2.1).</td>
+            <td>Space is dynamical, expanding, possibly emergent from information (holography).</td>
+            <td>Emergent from <em>what</em>? Physics: deeper physical/informational structure. Vedānta: consciousness.</td>
+          </tr>
+          <tr>
+            <th>Causation</th>
+            <td>Valid only in vyavahāra (vivarta-vāda); finally, nothing originates (ajāti).</td>
+            <td>Fundamentally probabilistic; non-local correlations; causal order can be frame-dependent or indefinite.</td>
+            <td>Science weakens causation empirically; Vedānta sublates it metaphysically.</td>
+          </tr>
+          <tr>
+            <th>Matter</th>
+            <td>Nāma-rūpa: name-form on Being, as pot on clay; no independent substance.</td>
+            <td>Field excitations, mostly vacuum, mass as bound energy; "it from bit."</td>
+            <td>Physics finds subtler stuff beneath stuff; Vedānta says the regress ends only in the non-stuff: Sat.</td>
+          </tr>
+          <tr>
+            <th>Observer</th>
+            <td>The seer is never the seen; the world exists as known — dṛg-dṛśya-viveka.</td>
+            <td>Measurement is constitutive of definite outcomes; participatory universe (Wheeler).</td>
+            <td>Physics' "observer" may be any interaction; Vedānta's sākṣī is consciousness itself, unobservable in principle.</td>
+          </tr>
+          <tr>
+            <th>Appearance</th>
+            <td>Mithyā: really experienced, not really existent — sublated in knowledge.</td>
+            <td>Perception is an evolved interface; the manifest image differs radically from the scientific image.</td>
+            <td>Science swaps one image for a better image; Vedānta asks after the light in which all images appear.</td>
+          </tr>
+          <tr>
+            <th>Escape</th>
+            <td>Yes — mokṣa: knowledge dissolves the misreading; the Real remains as oneself.</td>
+            <td>None on offer; even simulation theory only relocates the problem one level up.</td>
+            <td>This is the decisive difference: Vedānta is soteriology, not just description.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 10 · CROSSING OVER ══════════════ -->
+<section class="section section-alt" id="method">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-label">Section 10 · Conclusion</span>
+        <h2 class="section-title">Scriptural Direction: The Method of Crossing Māyā</h2>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>
+        The scriptures converge on one direction — <em>asato mā sad gamaya</em> — and one method, stated with
+        two accents. The jñāna accent: māyā is ignorance, therefore only knowledge ends it; no action, however
+        vast, removes a misunderstanding, just as no amount of running dispels a mirage — only seeing does.
+        The bhakti accent (Gītā 7.14): māyā is the Lord's own power, therefore it is crossed by refuge in its
+        Master. The tradition treats these as one medicine with two flavours: surrender ripens the mind that
+        knowledge then illumines.
+      </p>
+    </div>
+
+    <div class="ladder" style="margin-top: 12px;">
+      <div class="ladder-step">
+        <div class="ladder-num"></div>
+        <div class="ladder-body">
+          <h4>Karma-yoga — purify</h4>
+          <p>Act fully, offer results. This burns the rajas-tamas that give māyā its grip
+          (<em>antaḥ-karaṇa-śuddhi</em>). The world itself becomes the first āśrama of the path.</p>
+        </div>
+      </div>
+      <div class="ladder-step">
+        <div class="ladder-num"></div>
+        <div class="ladder-body">
+          <h4>Upāsanā &amp; bhakti — gather and soften</h4>
+          <p>One-pointedness plus surrender. <em>Mām eva ye prapadyante</em> — the guṇa-machine cannot be
+          out-muscled from inside; it is handed back to its Wielder.</p>
+        </div>
+      </div>
+      <div class="ladder-step">
+        <div class="ladder-num"></div>
+        <div class="ladder-body">
+          <h4>Śravaṇa — hear the truth from śruti through a guru</h4>
+          <p>Muṇḍaka 1.2.12: approach a teacher established in Brahman. The mahāvākya (<em>tat tvam asi</em>)
+          is an operating instruction, not information — it must be wielded on you by one who knows its use.</p>
+        </div>
+      </div>
+      <div class="ladder-step">
+        <div class="ladder-num"></div>
+        <div class="ladder-body">
+          <h4>Manana — remove doubt</h4>
+          <p>Reason until the teaching is not merely believed but seen to be un-refutable: the seer cannot be the
+          seen; the sublatable cannot be the Real; the Real cannot be absent.</p>
+        </div>
+      </div>
+      <div class="ladder-step">
+        <div class="ladder-num"></div>
+        <div class="ladder-body">
+          <h4>Nididhyāsana — abide until it is your vision</h4>
+          <p>Sustained dwelling as the witness; the world re-cognised, moment after moment, as name-form on
+          Being. This is where "as you think, so you become" performs its final, self-dissolving service.</p>
+        </div>
+      </div>
+      <div class="ladder-step">
+        <div class="ladder-num"></div>
+        <div class="ladder-body">
+          <h4>Jñāna-niṣṭhā — the crossing that reveals there was no river</h4>
+          <p>Māyā is not destroyed — it is <em>seen through</em>, and continues, if prārabdha continues, as līlā:
+          harmless as a mirage known to be a mirage, a movie enjoyed from the seat, not from inside the screen.
+          <em>Brahmaiva bhavati</em>: what remains is what always was — you.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose" style="margin-top: 30px;">
+      <div class="keynote">
+        <span class="kn-label">The last word</span>
+        <p>
+          Science, at its frontier, keeps discovering that the world is not what it seems — that time bends,
+          space emerges, matter dissolves into information, and the observer cannot be removed from the account.
+          Vedānta agrees, then asks the one question physics cannot: <em>to whom does the appearance appear?</em>
+          Trace that, says the śruti — and the golden lid lifts by itself: <em>tat tvaṃ pūṣann apāvṛṇu.</em>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer class="page-footer">
+  <div class="container">
+    <p>
+      vedanta.study · Māyā concept study. Translations are original working renderings prepared for study;
+      verify against critical editions and traditional bhāṣyas. Science material summarises published positions
+      (Wheeler's "it from bit," Bostrom's 2003 simulation argument, Hoffman's interface theory, Bell-test
+      results) and N. C. Panda's <em>Māyā in Physics</em> (Motilal Banarsidass, 1991) — parallels are offered
+      as parallels, never as proofs.
+    </p>
+  </div>
+</footer>
+
+<script>
+  // Accordion behaviour (site pattern: toggle, expand/collapse all)
+  document.querySelectorAll('.acc-item .acc-head').forEach(function (head) {
+    head.addEventListener('click', function () {
+      head.parentElement.classList.toggle('open');
+    });
+  });
+  document.querySelectorAll('[data-acc-expand]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('#' + btn.dataset.accExpand + ' .acc-item').forEach(function (i) { i.classList.add('open'); });
+    });
+  });
+  document.querySelectorAll('[data-acc-collapse]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('#' + btn.dataset.accCollapse + ' .acc-item').forEach(function (i) { i.classList.remove('open'); });
+    });
+  });
+
+  // Mobile menu
+  var toggle = document.getElementById('menuToggle');
+  if (toggle) toggle.addEventListener('click', function () {
+    document.getElementById('siteNav').classList.toggle('open');
+  });
+
+  // Header shadow on scroll
+  window.addEventListener('scroll', function () {
+    document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 8);
+  });
+
+  // Deep-link: open accordion item if hash targets a section containing it
+  if (location.hash) {
+    var target = document.querySelector(location.hash);
+    if (target) {
+      var item = target.closest ? target.closest('.acc-item') : null;
+      if (item) item.classList.add('open');
+    }
+  }
+</script><!-- ── Footer ───────────────────────────────────────── -->
+<footer class="footer" id="contact" aria-label="Site footer">
+  <div class="container">
+
+    <!-- Contact Form -->
+    <div class="footer-form-section fade-up">
+      <h3>Get in Touch</h3>
+      <p>
+        Interested in classes, speaking engagements,
+        or just want to connect? Would love to hear from you.
+      </p>
+
+      <form
+        class="contact-form"
+        id="footerContactForm"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+        method="POST"
+        target="hidden_iframe_footer"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="footerName">Name</label>
+          <input type="text" id="footerName" name="entry.1359782157" class="form-input" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMobile">Mobile</label>
+          <input type="tel" id="footerMobile" name="entry.868180908" class="form-input" placeholder="+91 00000 00000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerEmail">Email</label>
+          <input type="email" id="footerEmail" name="entry.1850310232" class="form-input" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMessage">Message</label>
+          <textarea id="footerMessage" name="entry.1412291420" class="form-input" placeholder="Write your message" rows="2" style="resize:vertical;padding-top:12px;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="sr-only" for="footerSubmit">Submit</label>
+          <button type="submit" id="footerSubmit" class="btn btn-accent" style="height:44px;border-radius:8px;white-space:nowrap;">Send Message</button>
+        </div>
+      </form>
+
+      <iframe name="hidden_iframe_footer" style="display:none;"></iframe>
+
+      <div id="footerSuccessMessage" style="display:none;margin-top:16px;">
+        <div style="background:#ecfdf3;color:#027a48;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;">
+          &#10003; Thank you! Your message has been submitted successfully.
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Grid -->
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" aria-label="Vedanta Study">
+          <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+        </a>
+        <p>
+          Bringing the timeless wisdom of Vedanta to modern life. Explore ancient philosophy
+          through writings, lectures, and interactive online classes.
+        </p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="mailto:info.vedanta.study@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../blog.html">Blogs</a></li>
+          <li><a href="../research.html">Research</a></li>
+          <li><a href="../activity.html">Activity</a></li>
+          <li><a href="../about.html">About Sekharendu</a></li>
+          <li><a href="../index.html#classes" onclick="openModal(); return false;">Online Classes</a></li>
+          <li><a href="#" onclick="openLoginModal(); return false;">Login</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
+          <li><a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer">Instagram Reels</a></li>
+          <li><a href="https://vedantaworld.org" target="_blank" rel="noopener noreferrer">Vedanta World</a></li>
+          <li><a href="mailto:info.vedanta.study@gmail.com">info.vedanta.study@gmail.com</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div style="display:flex;gap:20px;">
+        <a href="../privacy.html">Privacy Policy</a>
+          <a href="../cookies.html">Cookie Policy</a>
+        <a href="../terms.html">Terms of Use</a><a href="../sitemap.html">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Modal: Online Class Enquiry ──────────────── -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div class="modal-badge">Online Classes</div>
+    <h3 id="modalTitle">Know More About Classes</h3>
+    <p>Fill in your details and we&rsquo;ll reach out with class schedule, fees, and more.</p>
+
+    <form
+      class="modal-form"
+      id="enquiryForm"
+      action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+      method="POST"
+      target="hidden_iframe"
+    >
+      <input type="text" name="entry.1359782157" placeholder="Your Full Name *" required autocomplete="name">
+      <input type="email" name="entry.1850310232" placeholder="Email Address *" required autocomplete="email">
+      <input type="tel" name="entry.868180908" placeholder="Phone Number *" required autocomplete="tel">
+      <select name="entry.318502905" required aria-label="How did you come to know about us?">
+        <option value="" disabled selected>How did you come to know about us?</option>
+        <option value="Google Ads / Search">Google Ads / Search</option>
+        <option value="Social Media">Social Media</option>
+        <option value="Word-of-mouth">Word-of-mouth</option>
+      </select>
+      <button type="submit" class="btn btn-accent">Submit Enquiry</button>
+    </form>
+
+    <iframe name="hidden_iframe" style="display:none;"></iframe>
+
+    <div class="modal-success" id="successMessage" style="display:none;">
+      <div class="modal-success-icon">&#10003;</div>
+      <h4>Thank you!</h4>
+      <p>We&rsquo;ve received your enquiry and will get back to you within 24 hours.</p>
+    </div>
+  </div>
+</div>
+<script src="../common/js/cookieconsent.umd.js"></script>
+<script src="../common/js/cookieconsent-init.js"></script>
+<script src="../common/js/main.js"></script>
+<script src="../common/js/formguard.js" defer></script>
+</body>
+</html>

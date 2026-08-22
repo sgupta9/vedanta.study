@@ -1,0 +1,49 @@
+<!-- ============================================================
+     PASTE INTO research.html
+     Location: inside <div class="blogs-page-grid" id="blogGrid">,
+     immediately after the Dṛg-Dṛśya-Viveka <article> block —
+     it belongs with the other prakaraṇa-grantha study companions.
+     ============================================================ -->
+
+<!--section starts here -->
+<article class="blog-card fade-up"
+  data-title="vivekachudamani vivekacudamani crest jewel of discrimination shankaracharya"
+  data-excerpt="vivekachudamani 580 verses shankaracharya viveka vairagya sadhana chatushtaya panchakosha maya adhyasa mahavakya tat tvam asi jivanmukti sanskrit iast verse by verse"
+  data-category="research">
+  <a href="research/vivekachudamani.html" tabindex="-1" aria-hidden="true">
+    <div class="blog-card-img"><img src="common/images/wordcloud-bg-4.jpg" alt="Vivekacūḍāmaṇi" loading="lazy"></div>
+  </a>
+  <div class="blog-card-body">
+    <div class="blog-card-meta"><span class="blog-card-category">Primer</span></div>
+    <h3><a href="research/vivekachudamani.html">Vivekac&#363;&#7693;&#257;ma&#7751;i</a></h3>
+    <p>All 580 verses of &#346;a&#7749;kar&#257;c&#257;rya&rsquo;s crest-jewel of discrimination &mdash; Devan&#257;gar&#299;, IAST, translation and concept tags, arranged by topic.</p>
+    <a href="research/vivekachudamani.html" class="blog-card-link">Explore &rarr;</a>
+  </div>
+</article>
+<!--section ends here -->
+
+
+<!-- ============================================================
+     NOTE ON THE IMAGE
+     The src above points at common/images/wordcloud-bg-4.jpg. Check
+     that this file exists; the other cards use wordcloud-bg-1/2/3/5,
+     blog-1.jpg, blog2.jpg and insta3.jpg. Swap in whichever you
+     prefer — nothing else in the snippet depends on it.
+     ============================================================ -->
+
+
+<!-- ============================================================
+     TWO EXISTING BUGS IN research.html, WHILE YOU ARE IN THERE
+     (both pre-date this page; flagging so they don't get missed)
+
+     1. Yoga Sutra card — the <h3> link and the "Explore" link both
+        point to research/tatvabodha-study.html, though the card's
+        wrapper <a> correctly points to research/yoga-sutra.html.
+        Fix: change both to research/yoga-sutra.html.
+
+     2. Avadhuta Gita card — the wrapper <a> points to
+        research/avadhuta-gita-study.html, but the <h3> link and the
+        "Explore" link both point to research/tatvabodha-study.html.
+        Fix: change both to research/avadhuta-gita-study.html.
+     ============================================================ -->
+<div class="footer-bottom" style="padding:24px;text-align:center;font-size:14px;"><div class="footer-legal" style="display:flex;gap:20px;flex-wrap:wrap;"><a href="../privacy.html">Privacy Policy</a><a href="../terms.html">Terms of Use</a></div></div>

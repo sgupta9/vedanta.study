@@ -1,0 +1,2344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Tatvabodha — vedanta.study</title>
+<link rel="stylesheet" href="../common/css/styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── CSS Variables from vedanta.study styles.css ── */
+:root {
+  --bg:#FAF8F5; --bg-surface:#F0EDE7; --bg-card:#FFFFFF;
+  --border:#E0D9D0; --border-light:#EDE8E2;
+  --text:#1C1C1C; --text-muted:#6B6560; --text-light:#9B9590;
+  --accent:#B5621D; --accent-dark:#8F4A10;
+  --accent-light:#FDF0E3; --accent-mid:#E8923A;
+  --white:#FFFFFF; --black:#111111;
+  --font-heading:'Playfair Display',Georgia,serif;
+  --font-body:'Inter',system-ui,sans-serif;
+  --font-skt:'Noto Serif Devanagari',serif;
+  --radius-sm:4px; --radius:8px; --radius-lg:16px; --radius-xl:24px;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.06);
+  --shadow:0 4px 16px rgba(0,0,0,.08);
+  --shadow-lg:0 8px 32px rgba(0,0,0,.12);
+  --transition:.25s ease;
+  --sattva-color:#90C695; --sattva-bg:#E8F5E9;
+  --rajas-color:#E57373; --rajas-bg:#FFEBEE;
+  --tamas-color:#616161; --tamas-bg:#EEEEEE;
+  --sidebar-w:280px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{cursor:pointer;border:none;background:none;font-family:var(--font-body)}
+input{font-family:var(--font-body);font-size:1rem;outline:none}
+h1,h2,h3,h4,h5{font-family:var(--font-heading);font-weight:500;line-height:1.25}
+
+/* ── HEADER ── */
+.tb-toolbar{position:sticky;top:0;z-index:900;background:var(--bg);border-bottom:1px solid var(--border);transition:box-shadow var(--transition)}
+.tb-toolbar.scrolled{box-shadow:var(--shadow)}
+.tb-toolbar-inner{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 24px;max-width:1400px;margin:0 auto}
+.tb-logo{display:flex;align-items:center;gap:8px}
+.tb-logo-text{font-family:var(--font-heading);font-size:1.35rem;font-weight:600;color:var(--text)}
+.tb-logo-accent{color:var(--accent)}
+.tb-logo-sub{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);margin-left:4px;padding-left:8px;border-left:1px solid var(--border)}
+.tb-toolbar-right{display:flex;align-items:center;gap:12px}
+.progress-pill{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--text-muted);padding:6px 14px;border-radius:100px;border:1px solid var(--border);background:var(--bg-card)}
+.progress-bar-wrap{width:80px;height:5px;background:var(--border);border-radius:3px;overflow:hidden}
+.progress-bar-fill{height:100%;background:var(--accent);border-radius:3px;transition:width .4s}
+.btn-outline-sm{padding:7px 16px;border-radius:100px;font-size:.8rem;font-weight:500;border:1.5px solid var(--border);color:var(--text-muted);transition:var(--transition)}
+.btn-outline-sm:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ── STUDY LAYOUT ── */
+.study-layout{display:flex;min-height:calc(100vh - 64px);max-width:1400px;margin:0 auto}
+
+/* ── SIDEBAR ── */
+.sidebar{width:var(--sidebar-w);flex-shrink:0;border-right:1px solid var(--border);position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto;padding:20px 0;background:var(--bg)}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.sidebar-search{padding:0 16px 16px;border-bottom:1px solid var(--border-light)}
+.search-wrap{display:flex;align-items:center;gap:8px;border:1.5px solid var(--border);border-radius:var(--radius);padding:8px 12px;background:var(--bg-card);transition:border-color var(--transition)}
+.search-wrap:focus-within{border-color:var(--accent)}
+.search-icon{color:var(--text-light);font-size:.9rem;flex-shrink:0}
+.search-wrap input{border:none;background:transparent;font-size:.85rem;color:var(--text);width:100%}
+.search-wrap input::placeholder{color:var(--text-light)}
+.sidebar-section{padding:16px 16px 4px;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--text-light)}
+.toc-chapter{margin-bottom:2px}
+.toc-ch-btn{width:100%;display:flex;align-items:center;justify-content:space-between;padding:8px 16px;font-size:.82rem;font-weight:500;color:var(--text-muted);border-radius:var(--radius-sm);transition:var(--transition);cursor:pointer;background:none;border:none;font-family:var(--font-body)}
+.toc-ch-btn:hover{background:var(--bg-surface);color:var(--text)}
+.toc-ch-btn.active-ch{color:var(--accent);background:var(--accent-light)}
+.toc-ch-icon{font-size:.7rem;transition:transform .2s}
+.toc-ch-btn.open .toc-ch-icon{transform:rotate(90deg)}
+.toc-items{display:none;padding-left:8px}
+.toc-ch-btn.open+.toc-items{display:block}
+.toc-item{display:flex;align-items:center;gap:6px;padding:5px 12px 5px 16px;font-size:.78rem;color:var(--text-muted);cursor:pointer;border-radius:var(--radius-sm);transition:var(--transition);border-left:2px solid transparent}
+.toc-item:hover{background:var(--bg-surface);color:var(--text)}
+.toc-item.active-item{color:var(--accent);border-left-color:var(--accent);background:var(--accent-light)}
+.toc-dot{width:5px;height:5px;border-radius:50%;background:var(--border);flex-shrink:0}
+.toc-item.active-item .toc-dot{background:var(--accent)}
+.sidebar-divider{height:1px;background:var(--border-light);margin:12px 16px}
+.concept-filter-wrap{padding:0 16px}
+.concept-chips{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:8px}
+.chip{font-size:.7rem;font-weight:500;padding:4px 10px;border-radius:100px;border:1px solid var(--border);color:var(--text-muted);cursor:pointer;transition:var(--transition);background:var(--bg-card)}
+.chip:hover{border-color:var(--accent-mid);color:var(--accent)}
+.chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* ── MAIN CONTENT ── */
+.study-main{flex:1;min-width:0;padding:0}
+.main-toolbar{display:flex;align-items:center;justify-content:space-between;padding:16px 32px;border-bottom:1px solid var(--border-light);background:var(--bg-card);position:sticky;top:64px;z-index:50}
+.view-tabs{display:flex;gap:4px;background:var(--bg-surface);padding:3px;border-radius:var(--radius)}
+.view-tab{padding:6px 14px;border-radius:calc(var(--radius) - 2px);font-size:.78rem;font-weight:500;color:var(--text-muted);cursor:pointer;transition:var(--transition);border:none;background:none;font-family:var(--font-body)}
+.view-tab.active{background:var(--bg-card);color:var(--text);box-shadow:var(--shadow-sm)}
+.toolbar-right{display:flex;align-items:center;gap:10px;font-size:.8rem;color:var(--text-muted)}
+.sort-select{font-size:.78rem;padding:5px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-card);color:var(--text);cursor:pointer}
+.results-count{font-size:.78rem;color:var(--text-light)}
+
+.main-content{padding:24px 32px 60px}
+
+/* ── CHAPTER BLOCK ── */
+.chapter-block{margin-bottom:32px}
+.chapter-header{display:flex;align-items:center;gap:14px;padding:18px 0 14px;border-bottom:2px solid var(--border-light);margin-bottom:16px;cursor:pointer;user-select:none}
+.chapter-num{width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:600;flex-shrink:0}
+.chapter-title-wrap{flex:1}
+.chapter-title{font-family:var(--font-heading);font-size:1.3rem;color:var(--text);margin-bottom:2px}
+.chapter-subtitle{font-size:.8rem;color:var(--text-muted);font-style:italic}
+.chapter-meta{display:flex;align-items:center;gap:10px}
+.ch-count{font-size:.72rem;color:var(--text-light);padding:3px 10px;border-radius:100px;border:1px solid var(--border-light)}
+.chapter-toggle{font-size:.8rem;color:var(--text-light);transition:transform .25s}
+.chapter-block.collapsed .chapter-toggle{transform:rotate(-90deg)}
+.chapter-body{transition:none}
+.chapter-block.collapsed .chapter-body{display:none}
+
+/* ── VERSE / TOPIC CARD ── */
+.verse-card{background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius-lg);margin-bottom:14px;overflow:hidden;transition:box-shadow var(--transition);scroll-margin-top:130px}
+.verse-card:hover{box-shadow:var(--shadow)}
+.verse-card-header{display:flex;align-items:flex-start;gap:14px;padding:18px 20px;cursor:pointer}
+.verse-badge{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:44px}
+.verse-num{width:36px;height:36px;border-radius:var(--radius-sm);background:var(--bg-surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:600;color:var(--text-muted)}
+.verse-card.studied .verse-num{background:var(--sattva-bg);border-color:var(--sattva-color);color:#2e7d32}
+.concept-dot{width:8px;height:8px;border-radius:50%}
+.verse-header-content{flex:1;min-width:0}
+.verse-card-top{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.concept-badge{font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;padding:2px 8px;border-radius:100px}
+.verse-devanagari{font-family:var(--font-skt);font-size:1.1rem;color:var(--accent-dark);line-height:1.5;margin-bottom:4px;font-weight:500}
+.verse-title-en{font-size:.92rem;font-weight:600;color:var(--text);margin-bottom:4px}
+.verse-summary{font-size:.82rem;color:var(--text-muted);line-height:1.5}
+.verse-expand-icon{margin-left:auto;color:var(--text-light);font-size:.85rem;transition:transform .25s;padding-top:2px;flex-shrink:0}
+.verse-card.open .verse-expand-icon{transform:rotate(180deg)}
+
+/* ── VERSE BODY ── */
+.verse-body{display:none;padding:0 20px 20px;border-top:1px solid var(--border-light);margin-top:0}
+.verse-card.open .verse-body{display:block}
+
+/* Sanskrit Block */
+.skt-block{background:linear-gradient(135deg,#1C1007,#2E1A0A);border-radius:var(--radius-lg);padding:20px 24px;margin:16px 0;position:relative;overflow:hidden}
+.skt-block::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='1' fill='%23B5621D' opacity='0.1'/%3E%3C/svg%3E")}
+.skt-verse{font-family:var(--font-skt);font-size:1.4rem;color:#F5E6C8;line-height:1.8;position:relative;z-index:1;margin-bottom:8px}
+.skt-transliteration{font-family:Georgia,serif;font-style:italic;font-size:.92rem;color:rgba(245,230,200,.65);position:relative;z-index:1;line-height:1.7}
+.skt-label{font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:rgba(181,98,29,.8);margin-bottom:6px;position:relative;z-index:1}
+
+/* QA Format */
+.qa-block{background:var(--bg-surface);border-radius:var(--radius);padding:14px 18px;margin:14px 0;border-left:3px solid var(--accent-mid)}
+.qa-q{font-size:.82rem;font-weight:600;color:var(--accent-dark);margin-bottom:6px;display:flex;align-items:baseline;gap:6px}
+.qa-q::before{content:'प्रश्नः';font-size:.65rem;background:var(--accent-light);color:var(--accent);padding:2px 7px;border-radius:100px;letter-spacing:.08em;font-family:var(--font-skt);flex-shrink:0}
+.qa-a{font-size:.82rem;color:var(--text);display:flex;align-items:baseline;gap:6px}
+.qa-a::before{content:'उत्तरम्';font-size:.65rem;background:var(--sattva-bg);color:#2e7d32;padding:2px 7px;border-radius:100px;letter-spacing:.08em;font-family:var(--font-skt);flex-shrink:0}
+.qa-skt{font-family:var(--font-skt);font-size:1rem;line-height:1.6}
+
+/* Word Table */
+.word-table-wrap{margin:14px 0;border:1px solid var(--border-light);border-radius:var(--radius);overflow:hidden}
+.word-table-head{background:var(--accent);color:#fff;display:grid;grid-template-columns:1fr 1fr 2fr;padding:8px 14px;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;gap:8px}
+.word-row{display:grid;grid-template-columns:1fr 1fr 2fr;padding:9px 14px;border-bottom:1px solid var(--border-light);align-items:start;gap:8px;font-size:.82rem}
+.word-row:last-child{border-bottom:none}
+.word-row:nth-child(even){background:var(--bg-surface)}
+.wd-skt{font-family:var(--font-skt);color:var(--accent-dark);font-size:.95rem}
+.wd-roman{font-style:italic;color:var(--text-muted);font-size:.8rem}
+.wd-meaning{color:var(--text);line-height:1.5}
+
+/* Overall meaning */
+.overall-box{background:var(--accent-light);border-radius:var(--radius);padding:14px 18px;margin:14px 0;font-size:.9rem;line-height:1.75;border-left:3px solid var(--accent)}
+.overall-box strong{color:var(--accent-dark)}
+
+/* Commentary */
+.commentary-section{margin:16px 0}
+.comm-section-label{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--text-light);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.comm-section-label::after{content:'';flex:1;height:1px;background:var(--border-light)}
+.comm-card{border:1px solid var(--border-light);border-radius:var(--radius);margin-bottom:8px;overflow:hidden}
+.comm-header{display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;transition:background var(--transition)}
+.comm-header:hover{background:var(--bg-surface)}
+.comm-avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-skt);font-size:.95rem;font-weight:700;color:#fff;flex-shrink:0}
+.comm-name{font-size:.85rem;font-weight:600;color:var(--text)}
+.comm-dates{font-size:.72rem;color:var(--text-light);font-style:italic}
+.comm-toggle{margin-left:auto;font-size:.7rem;color:var(--text-light);transition:transform .25s}
+.comm-card.open .comm-toggle{transform:rotate(180deg)}
+.comm-body{display:none;padding:14px;border-top:1px solid var(--border-light);background:rgba(250,248,245,.6)}
+.comm-card.open .comm-body{display:block}
+.comm-quote{font-family:Georgia,serif;font-style:italic;font-size:.92rem;color:var(--accent-dark);border-left:3px solid var(--accent-mid);padding:10px 14px;margin-bottom:10px;background:var(--accent-light);border-radius:0 var(--radius-sm) var(--radius-sm) 0;line-height:1.65}
+.comm-text{font-size:.84rem;color:var(--text-muted);line-height:1.75}
+.comm-text strong{color:var(--text)}
+
+/* Tags */
+.verse-tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.tag{font-size:.7rem;padding:3px 10px;border-radius:100px;background:var(--bg-surface);color:var(--text-muted);border:1px solid var(--border-light)}
+.tag:hover{background:var(--accent-light);color:var(--accent);cursor:pointer;border-color:var(--accent-light)}
+
+/* Study checkbox */
+.study-check-row{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border-light)}
+.study-check{accent-color:var(--accent);width:16px;height:16px;cursor:pointer}
+.study-check-label{font-size:.78rem;color:var(--text-muted);cursor:pointer}
+
+/* Diagrams */
+.diagram-wrap{margin:14px 0;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border-light)}
+.diagram-label{background:var(--bg-surface);padding:7px 14px;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);border-bottom:1px solid var(--border-light)}
+
+/* Info callout */
+.callout{border-radius:var(--radius);padding:12px 16px;margin:12px 0;font-size:.84rem;line-height:1.7}
+.callout-info{background:#EFF6FF;border-left:3px solid #3B82F6;color:#1E40AF}
+.callout-deep{background:var(--tamas-bg);border-left:3px solid var(--tamas-color);color:#333}
+.callout-vedanta{background:var(--sattva-bg);border-left:3px solid var(--sattva-color);color:#1B5E20}
+
+/* View: Concept grid */
+.concept-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;padding:24px 32px}
+
+/* Empty state */
+.empty-state{text-align:center;padding:64px 24px;color:var(--text-muted)}
+.empty-state h3{font-family:var(--font-heading);font-size:1.5rem;margin-bottom:8px}
+
+/* Sticky verse nav */
+.verse-nav-strip{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;background:var(--bg-surface);border-top:1px solid var(--border-light);margin-top:8px;border-radius:0 0 var(--radius-lg) var(--radius-lg)}
+.nav-strip-btn{font-size:.75rem;color:var(--accent);font-weight:500;cursor:pointer;transition:var(--transition);padding:4px 8px;border-radius:var(--radius-sm)}
+.nav-strip-btn:hover{background:var(--accent-light)}
+
+/* Scroll to top */
+.scroll-top{position:fixed;bottom:24px;right:24px;width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;border:none;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity .3s;z-index:500}
+.scroll-top.visible{opacity:1;pointer-events:auto}
+
+/* Responsive */
+@media(max-width:900px){
+  .sidebar{display:none}
+  .study-main{width:100%}
+  .main-content{padding:16px}
+  .main-toolbar{padding:12px 16px}
+  .chapter-title{font-size:1.1rem}
+}
+@media(max-width:600px){
+  .word-table-head,.word-row{grid-template-columns:1fr 1.5fr}
+  .wd-roman{display:none}
+}
+</style>
+  <link rel="stylesheet" href="../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+<body><!-- ── Announcement Bar ─────────────────────────────── -->
+<div class="announcement-bar" id="announcementBar">
+  <span>&#x1F514; Online Vedanta Classes Now Enrolling &mdash;
+    <a href="#" onclick="openModal(); return false;">Know More &rarr;</a>
+  </span>
+  <button class="announcement-close" onclick="closeAnnouncement()" aria-label="Close announcement">&#x2715;</button>
+</div>
+
+<!-- ── Header ──────────────────────────────────────── -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="../research.html" class="nav-link active" data-nav="research">Research</a>
+      <a href="../activity.html" class="nav-link" data-nav="activity">Activity</a>
+      <a href="../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Breathing room below the sticky header before page content begins -->
+<div class="header-spacer" aria-hidden="true"></div>
+
+<div class="page-subnav">
+  <div class="container page-subnav-inner">
+    <span class="page-subnav-crumb"><a href="../research.html">Research</a> / <span>Tatvabodha</span></span>
+  </div>
+</div>
+<!-- ═══ HEADER ═══ -->
+<div class="tb-toolbar" id="tbToolbar">
+  <div class="tb-toolbar-inner">
+    <div class="tb-logo">
+      <span class="tb-logo-text">vedanta<span class="tb-logo-accent">.study</span></span>
+      <span class="tb-logo-sub">Tatvabodha</span>
+    </div>
+    <div class="tb-toolbar-right">
+      <div class="progress-pill">
+        <span id="progressText">0 / 25 studied</span>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill" style="width:0%"></div></div>
+      </div>
+      <button class="btn-outline-sm" onclick="expandAll()">Expand All</button>
+      <button class="btn-outline-sm" onclick="collapseAll()">Collapse All</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ LAYOUT ═══ -->
+<div class="study-layout">
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside class="sidebar" id="sidebar">
+
+  <!-- Search -->
+  <div class="sidebar-search">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Search verses, concepts…" oninput="handleSearch(this.value)">
+    </div>
+  </div>
+
+  <!-- Concept filters -->
+  <div class="sidebar-section">Filter by Concept</div>
+  <div class="concept-filter-wrap">
+    <div class="concept-chips" id="conceptChips">
+      <span class="chip active" onclick="setConceptFilter('all',this)">All</span>
+      <span class="chip" onclick="setConceptFilter('sadhana',this)">Sādhana</span>
+      <span class="chip" onclick="setConceptFilter('sharira',this)">Śarīra</span>
+      <span class="chip" onclick="setConceptFilter('kosha',this)">Kośa</span>
+      <span class="chip" onclick="setConceptFilter('avastha',this)">Avasthā</span>
+      <span class="chip" onclick="setConceptFilter('creation',this)">Creation</span>
+      <span class="chip" onclick="setConceptFilter('jiva',this)">Jīva</span>
+      <span class="chip" onclick="setConceptFilter('brahman',this)">Brahman</span>
+      <span class="chip" onclick="setConceptFilter('moksha',this)">Mokṣa</span>
+      <span class="chip" onclick="setConceptFilter('karma',this)">Karma</span>
+    </div>
+  </div>
+
+  <div class="sidebar-divider"></div>
+
+  <!-- Table of Contents -->
+  <div class="sidebar-section">Table of Contents</div>
+
+  <!-- Ch 1 -->
+  <div class="toc-chapter">
+    <button class="toc-ch-btn open" onclick="toggleTocCh(this)">
+      <span>I · Adhikāri</span><span class="toc-ch-icon">▶</span>
+    </button>
+    <div class="toc-items">
+      <div class="toc-item" onclick="scrollToVerse('v-mangala')"><span class="toc-dot"></span>Maṅgalācaraṇa</div>
+      <div class="toc-item" onclick="scrollToVerse('v-sadhana-intro')"><span class="toc-dot"></span>Sādhana Catuṣṭaya</div>
+      <div class="toc-item" onclick="scrollToVerse('v-viveka')"><span class="toc-dot"></span>Nitya-Anitya Viveka</div>
+      <div class="toc-item" onclick="scrollToVerse('v-vairagya')"><span class="toc-dot"></span>Vairāgya</div>
+      <div class="toc-item" onclick="scrollToVerse('v-shatsampat')"><span class="toc-dot"></span>Ṣaṭ-Sampat (6 Virtues)</div>
+      <div class="toc-item" onclick="scrollToVerse('v-mumukshutva')"><span class="toc-dot"></span>Mumukṣutva</div>
+    </div>
+  </div>
+
+  <!-- Ch 2 -->
+  <div class="toc-chapter">
+    <button class="toc-ch-btn open" onclick="toggleTocCh(this)">
+      <span>II · Ātma Tattva</span><span class="toc-ch-icon">▶</span>
+    </button>
+    <div class="toc-items">
+      <div class="toc-item" onclick="scrollToVerse('v-tattva-viveka')"><span class="toc-dot"></span>Tattva Viveka</div>
+      <div class="toc-item" onclick="scrollToVerse('v-atma-def')"><span class="toc-dot"></span>Ātmā — Definition</div>
+      <div class="toc-item" onclick="scrollToVerse('v-sthula')"><span class="toc-dot"></span>Sthūla Śarīra</div>
+      <div class="toc-item" onclick="scrollToVerse('v-sukshma')"><span class="toc-dot"></span>Sūkṣma Śarīra</div>
+      <div class="toc-item" onclick="scrollToVerse('v-jnanendriyas')"><span class="toc-dot"></span>Jñānendriyas</div>
+      <div class="toc-item" onclick="scrollToVerse('v-karmendriyas')"><span class="toc-dot"></span>Karmendriyas</div>
+      <div class="toc-item" onclick="scrollToVerse('v-panchaprana')"><span class="toc-dot"></span>Pañca Prāṇa</div>
+      <div class="toc-item" onclick="scrollToVerse('v-karana')"><span class="toc-dot"></span>Kāraṇa Śarīra</div>
+      <div class="toc-item" onclick="scrollToVerse('v-avastha')"><span class="toc-dot"></span>Avasthā Traya</div>
+      <div class="toc-item" onclick="scrollToVerse('v-panchakosha')"><span class="toc-dot"></span>Pañca Kośa</div>
+      <div class="toc-item" onclick="scrollToVerse('v-satchidananda')"><span class="toc-dot"></span>Sat-Chit-Ānanda</div>
+    </div>
+  </div>
+
+  <!-- Ch 3 -->
+  <div class="toc-chapter">
+    <button class="toc-ch-btn open" onclick="toggleTocCh(this)">
+      <span>III · Jagat Utpatti</span><span class="toc-ch-icon">▶</span>
+    </button>
+    <div class="toc-items">
+      <div class="toc-item" onclick="scrollToVerse('v-maya')"><span class="toc-dot"></span>Māyā & Three Guṇas</div>
+      <div class="toc-item" onclick="scrollToVerse('v-panchmahabhuta')"><span class="toc-dot"></span>Pañca Mahābhūta</div>
+      <div class="toc-item" onclick="scrollToVerse('v-sattvic-evolution')"><span class="toc-dot"></span>Sāttvic Evolution</div>
+      <div class="toc-item" onclick="scrollToVerse('v-rajasic-evolution')"><span class="toc-dot"></span>Rājasic Evolution</div>
+      <div class="toc-item" onclick="scrollToVerse('v-panchikarana')"><span class="toc-dot"></span>Pañcīkaraṇa</div>
+      <div class="toc-item" onclick="scrollToVerse('v-micromacro')"><span class="toc-dot"></span>Piṇḍa-Brahmāṇḍa</div>
+    </div>
+  </div>
+
+  <!-- Ch 4 -->
+  <div class="toc-chapter">
+    <button class="toc-ch-btn open" onclick="toggleTocCh(this)">
+      <span>IV · Jīva-Brahma Aikya</span><span class="toc-ch-icon">▶</span>
+    </button>
+    <div class="toc-items">
+      <div class="toc-item" onclick="scrollToVerse('v-jiva-def')"><span class="toc-dot"></span>Jīva — Definition</div>
+      <div class="toc-item" onclick="scrollToVerse('v-ishvara-def')"><span class="toc-dot"></span>Īśvara — Definition</div>
+      <div class="toc-item" onclick="scrollToVerse('v-tat-tvam-asi')"><span class="toc-dot"></span>Tat Tvam Asi</div>
+      <div class="toc-item" onclick="scrollToVerse('v-mahavakya')"><span class="toc-dot"></span>Mahāvākya Analysis</div>
+    </div>
+  </div>
+
+  <!-- Ch 5 -->
+  <div class="toc-chapter">
+    <button class="toc-ch-btn open" onclick="toggleTocCh(this)">
+      <span>V · Jīvanmukta</span><span class="toc-ch-icon">▶</span>
+    </button>
+    <div class="toc-items">
+      <div class="toc-item" onclick="scrollToVerse('v-jivanmukta')"><span class="toc-dot"></span>Who is Jīvanmukta?</div>
+      <div class="toc-item" onclick="scrollToVerse('v-three-karmas')"><span class="toc-dot"></span>Three Types of Karma</div>
+      <div class="toc-item" onclick="scrollToVerse('v-karma-destruction')"><span class="toc-dot"></span>Liberation from Karma</div>
+    </div>
+  </div>
+
+</aside>
+<!-- ═══ END SIDEBAR ═══ -->
+
+<!-- ═══ MAIN CONTENT ═══ -->
+<main class="study-main">
+
+  <!-- Toolbar -->
+  <div class="main-toolbar">
+    <div class="view-tabs">
+      <button class="view-tab active" onclick="setView('verse',this)">Verse Order</button>
+      <button class="view-tab" onclick="setView('chapter',this)">By Chapter</button>
+      <button class="view-tab" onclick="setView('concept',this)">By Concept</button>
+    </div>
+    <div class="toolbar-right">
+      <span class="results-count" id="resultsCount">Showing 25 sections</span>
+      <select class="sort-select" onchange="handleSort(this.value)">
+        <option value="default">Default Order</option>
+        <option value="alpha">Alphabetical</option>
+        <option value="chapter">By Chapter</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Content area -->
+  <div class="main-content" id="mainContent">
+
+
+<!-- ═══ CHAPTER 1: ADHIKARI ═══ -->
+<div class="chapter-block" data-chapter="1" id="ch-1">
+  <div class="chapter-header" onclick="toggleChapter(this)">
+    <div class="chapter-num">I</div>
+    <div class="chapter-title-wrap">
+      <div class="chapter-title">Adhikāri — The Qualified Student</div>
+      <div class="chapter-subtitle">Sādhana Catuṣṭaya · Fourfold Qualification for Vedāntic Study</div>
+    </div>
+    <div class="chapter-meta">
+      <span class="ch-count">6 sections</span>
+      <span class="chapter-toggle">▾</span>
+    </div>
+  </div>
+  <div class="chapter-body">
+
+    <!-- 1.1 Mangalacharana -->
+    <div class="verse-card" id="v-mangala" data-concepts="tattva mangala">
+      <div class="verse-card-header" onclick="toggleVerse(this)">
+        <div class="verse-badge">
+          <div class="verse-num">1.1</div>
+          <div class="concept-dot" style="background:#B5621D"></div>
+        </div>
+        <div class="verse-header-content">
+          <div class="verse-card-top">
+            <span class="concept-badge" style="background:#FDF0E3;color:#B5621D">Opening Verse</span>
+          </div>
+          <div class="verse-devanagari">मङ्गलाचरणम्</div>
+          <div class="verse-title-en">Maṅgalācaraṇa — Benedictory Verse</div>
+          <div class="verse-summary">The author's invocation to the Guru and statement of the text's purpose for mumukṣus.</div>
+        </div>
+        <span class="verse-expand-icon">▾</span>
+      </div>
+      <div class="verse-body">
+        <div class="skt-block">
+          <div class="skt-label">Sanskrit</div>
+          <div class="skt-verse">वासुदेवेन्द्रयोगीन्द्रं नत्वा ज्ञानप्रदं गुरुम् ।<br>मुमुक्षूणां हितार्थाय तत्त्वबोधोऽभिधीयते ॥</div>
+          <div class="skt-transliteration">vāsudevendrayogīndraṃ natvā jñānapradaṃ gurum |<br>mumukṣūṇāṃ hitārthāya tattvabodho'bhidhīyate ||</div>
+        </div>
+        <div class="word-table-wrap">
+          <div class="word-table-head"><span>Sanskrit</span><span>Roman</span><span>Meaning</span></div>
+          <div class="word-row"><span class="wd-skt">वासुदेवेन्द्रयोगीन्द्रम्</span><span class="wd-roman">vāsudevendrayogīndram</span><span class="wd-meaning">Sri Vasudevendrā — the king (indra) among Yogins</span></div>
+          <div class="word-row"><span class="wd-skt">नत्वा</span><span class="wd-roman">natvā</span><span class="wd-meaning">having saluted / prostrated (gerund of √nam)</span></div>
+          <div class="word-row"><span class="wd-skt">ज्ञानप्रदम्</span><span class="wd-roman">jñānapradam</span><span class="wd-meaning">bestower of Knowledge (jñāna = knowledge, prada = giver)</span></div>
+          <div class="word-row"><span class="wd-skt">गुरुम्</span><span class="wd-roman">gurum</span><span class="wd-meaning">the Teacher (gu = darkness, ru = remover)</span></div>
+          <div class="word-row"><span class="wd-skt">मुमुक्षूणाम्</span><span class="wd-roman">mumukṣūṇām</span><span class="wd-meaning">for the seekers of Liberation (mumukṣu = one desiring mokṣa)</span></div>
+          <div class="word-row"><span class="wd-skt">हितार्थाय</span><span class="wd-roman">hitārthāya</span><span class="wd-meaning">for the benefit / welfare of</span></div>
+          <div class="word-row"><span class="wd-skt">तत्त्वबोधः</span><span class="wd-roman">tattvabodhaḥ</span><span class="wd-meaning">Knowledge of Truth (tattva = that-ness/essence, bodha = knowledge)</span></div>
+          <div class="word-row"><span class="wd-skt">अभिधीयते</span><span class="wd-roman">abhidhīyate</span><span class="wd-meaning">is being stated / expounded</span></div>
+        </div>
+        <div class="overall-box"><strong>Translation:</strong> Having saluted Śrī Vasudevendrā, the king of Yogins, the Guru who bestows Knowledge — Tatvabodha is being expounded for the benefit of all seekers of Liberation.</div>
+        <div class="callout callout-vedanta">The opening prostration establishes the Guru-Śiṣya paramparā — the unbroken lineage of transmission. Without this, Vedānta remains an intellectual exercise. The word <strong>hita</strong> (welfare) reveals that this teaching flows from unconditional compassion, not mere scholarship.</div>
+        <div class="commentary-section">
+          <div class="comm-section-label">Commentaries</div>
+          <div class="comm-card" id="comm-mangala-shankara">
+            <div class="comm-header" onclick="toggleComm(this)">
+              <div class="comm-avatar" style="background:#8F4A10">आ</div>
+              <div><div class="comm-name">Ādi Śaṅkarācārya</div><div class="comm-dates">788–820 CE · Advaita Vedānta</div></div>
+              <span class="comm-toggle">▾</span>
+            </div>
+            <div class="comm-body">
+              <div class="comm-quote">"Before any auspicious undertaking, salutation to the Guru who, like a lamp, illumines the darkness of ignorance."</div>
+              <div class="comm-text">The Maṅgalācaraṇa serves a dual function: it removes obstacles through auspiciousness (<em>apavāda</em>) and states the text's intent (<em>prayojana</em>). The word <strong>mumukṣu</strong> is critical — this text is not for the merely curious. It is for one already scorched by the fire of saṃsāra, who recognizes that worldly existence cannot yield lasting fulfillment. The Guru here is the Paramparā itself, not merely an individual teacher — the unbroken current of realization flowing from Brahman through the lineage.</div>
+            </div>
+          </div>
+          <div class="comm-card">
+            <div class="comm-header" onclick="toggleComm(this)">
+              <div class="comm-avatar" style="background:#2D6A4F">ते</div>
+              <div><div class="comm-name">Swami Tejomayananda</div><div class="comm-dates">1950–present · Chinmaya Mission</div></div>
+              <span class="comm-toggle">▾</span>
+            </div>
+            <div class="comm-body">
+              <div class="comm-quote">"Tatvabodha is the first textbook of Vedānta — it provides the entire technical vocabulary required before approaching the Upaniṣads."</div>
+              <div class="comm-text">The three prerequisites embedded in this verse are: (1) a qualified teacher (jñānaprada guru), (2) a qualified student (mumukṣu), and (3) a qualified text (the Śāstra itself). Without all three, the transmission fails. Tatvabodha fulfills the role of a dictionary — until you understand what "Ātman," "Brahman," "Avidyā," "Koṣa," and "Upādhi" mean, no Upaniṣadic mahāvākya can land properly. This is the text's gift to the student.</div>
+            </div>
+          </div>
+        </div>
+        <div class="verse-tags">
+          <span class="tag">Guru-Śiṣya Paramparā</span>
+          <span class="tag">Mumukṣu</span>
+          <span class="tag">Maṅgalācaraṇa</span>
+          <span class="tag">Prayojana — Purpose</span>
+        </div>
+        <div class="study-check-row">
+          <input type="checkbox" class="study-check" id="check-mangala" onchange="markStudied('v-mangala',this)">
+          <label class="study-check-label" for="check-mangala">Mark as studied</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1.2 Sadhana Chatustaya -->
+    <div class="verse-card" id="v-sadhana-intro" data-concepts="sadhana adhikara">
+      <div class="verse-card-header" onclick="toggleVerse(this)">
+        <div class="verse-badge">
+          <div class="verse-num">1.2</div>
+          <div class="concept-dot" style="background:#E8923A"></div>
+        </div>
+        <div class="verse-header-content">
+          <div class="verse-card-top">
+            <span class="concept-badge" style="background:#FDF0E3;color:#B5621D">Sādhana</span>
+          </div>
+          <div class="verse-devanagari">साधनचतुष्टयम्</div>
+          <div class="verse-title-en">Sādhana Catuṣṭaya — Fourfold Qualification</div>
+          <div class="verse-summary">The four prerequisites without which Vedāntic enquiry cannot bear fruit.</div>
+        </div>
+        <span class="verse-expand-icon">▾</span>
+      </div>
+      <div class="verse-body">
+        <div class="skt-block">
+          <div class="skt-label">Sanskrit</div>
+          <div class="skt-verse">साधनचतुष्टयसम्पन्नाधिकारिणामेव मोक्षसाधनभूतं<br>तत्त्वविवेकप्रकारं वक्ष्यामः ।</div>
+          <div class="skt-transliteration">sādhanacatuṣṭayasampannādhikāriṇāmeva mokṣasādhanabhūtaṃ<br>tattvavivekaprakāraṃ vakṣyāmaḥ |</div>
+        </div>
+        <div class="overall-box"><strong>Translation:</strong> We shall explain the mode of discrimination of Truth — which constitutes the means to Liberation — for those who are endowed with the fourfold qualification alone (Sādhana Catuṣṭaya).</div>
+        <div class="qa-block">
+          <div class="qa-q">What are the four qualifications? (साधनचतुष्टयं किम्?)</div>
+          <div class="qa-a"><span class="qa-skt">नित्यानित्यवस्तुविवेकः, इहामुत्रार्थफलभोगविरागः, शमादिषट्कसम्पत्तिः, मुमुक्षुत्वं च ।</span></div>
+        </div>
+        <div class="diagram-wrap">
+          <div class="diagram-label">Diagram: Sādhana Catuṣṭaya Tree</div>
+          <svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" style="background:#FAF8F5;width:100%;height:auto">
+            <rect x="290" y="240" width="120" height="40" rx="6" fill="#B5621D"/>
+            <text x="350" y="265" font-family="Inter,sans-serif" font-size="11" fill="white" text-anchor="middle" font-weight="600">SĀDHAKA</text>
+            <line x1="350" y1="240" x2="350" y2="195" stroke="#B5621D" stroke-width="2"/>
+            <rect x="270" y="160" width="160" height="35" rx="5" fill="#8F4A10"/>
+            <text x="350" y="182" font-family="Inter,sans-serif" font-size="10.5" fill="white" text-anchor="middle">SĀDHANA CATUṢṬAYA</text>
+            <line x1="280" y1="160" x2="100" y2="110" stroke="#8F4A10" stroke-width="1.5"/>
+            <line x1="320" y1="160" x2="250" y2="110" stroke="#8F4A10" stroke-width="1.5"/>
+            <line x1="380" y1="160" x2="460" y2="110" stroke="#8F4A10" stroke-width="1.5"/>
+            <line x1="420" y1="160" x2="610" y2="110" stroke="#8F4A10" stroke-width="1.5"/>
+            <rect x="30" y="75" width="140" height="38" rx="5" fill="#E8923A"/>
+            <text x="100" y="90" font-family="Inter,sans-serif" font-size="9.5" fill="white" text-anchor="middle" font-weight="600">VIVEKA</text>
+            <text x="100" y="104" font-family="Inter,sans-serif" font-size="8" fill="rgba(255,255,255,0.85)" text-anchor="middle">Nitya–Anitya Discrimination</text>
+            <rect x="180" y="75" width="140" height="38" rx="5" fill="#D4700A"/>
+            <text x="250" y="90" font-family="Inter,sans-serif" font-size="9.5" fill="white" text-anchor="middle" font-weight="600">VAIRĀGYA</text>
+            <text x="250" y="104" font-family="Inter,sans-serif" font-size="8" fill="rgba(255,255,255,0.85)" text-anchor="middle">Dispassion (iha + amutra)</text>
+            <rect x="385" y="75" width="150" height="38" rx="5" fill="#7A8C6E"/>
+            <text x="460" y="90" font-family="Inter,sans-serif" font-size="9.5" fill="white" text-anchor="middle" font-weight="600">ṢAṬ-SAMPAT</text>
+            <text x="460" y="104" font-family="Inter,sans-serif" font-size="8" fill="rgba(255,255,255,0.85)" text-anchor="middle">Six Inner Virtues</text>
+            <rect x="545" y="75" width="140" height="38" rx="5" fill="#2D6A4F"/>
+            <text x="615" y="90" font-family="Inter,sans-serif" font-size="9.5" fill="white" text-anchor="middle" font-weight="600">MUMUKṢUTVA</text>
+            <text x="615" y="104" font-family="Inter,sans-serif" font-size="8" fill="rgba(255,255,255,0.85)" text-anchor="middle">Burning desire for Mokṣa</text>
+            <text x="350" y="20" font-family="Playfair Display,serif" font-size="13" fill="#1C1C1C" text-anchor="middle">The Four Qualifications for Vedāntic Enquiry</text>
+          </svg>
+        </div>
+        <div class="commentary-section">
+          <div class="comm-section-label">Commentaries</div>
+          <div class="comm-card">
+            <div class="comm-header" onclick="toggleComm(this)">
+              <div class="comm-avatar" style="background:#8F4A10">आ</div>
+              <div><div class="comm-name">Ādi Śaṅkarācārya</div><div class="comm-dates">788–820 CE</div></div>
+              <span class="comm-toggle">▾</span>
+            </div>
+            <div class="comm-body">
+              <div class="comm-quote">"As fire cannot be kindled without proper fuel, Vedānta cannot illuminate a mind lacking these four qualifications."</div>
+              <div class="comm-text">Śaṅkara insists on <em>adhikāritā</em> — fitness for enquiry. The four qualifications are not entry barriers arbitrarily imposed, but natural prerequisites of maturity. They grow together, each supporting the others: <strong>Viveka</strong> cultivates Vairāgya; Vairāgya enables Ṣaṭ-sampat; Ṣaṭ-sampat intensifies Mumukṣutva. They are a synergistic ecosystem of inner preparation. Without this ecosystem, even the most brilliant intellect will turn the Upaniṣads into merely another system of concepts — which is not liberation but a more refined bondage.</div>
+            </div>
+          </div>
+          <div class="comm-card">
+            <div class="comm-header" onclick="toggleComm(this)">
+              <div class="comm-avatar" style="background:#1A5276">चि</div>
+              <div><div class="comm-name">Swami Chinmayananda</div><div class="comm-dates">1916–1993 · Chinmaya Mission</div></div>
+              <span class="comm-toggle">▾</span>
+            </div>
+            <div class="comm-body">
+              <div class="comm-quote">"A radio must be properly tuned to receive the signal. The four qualifications are not entry barriers but the tuning process itself."</div>
+              <div class="comm-text">Brahman is broadcasting always — it is our noise level (Avidyā + Rāgas/Dveṣas) that blocks reception. These four qualifications progressively reduce that noise. Chinmayanandaji was emphatic: these are not sequential checkboxes to be completed before study begins. Rather, the study of Vedānta itself deepens these qualifications simultaneously. "Vedānta study and the development of Sādhana Catuṣṭaya are not sequential — they are simultaneous and mutually reinforcing."</div>
+            </div>
+          </div>
+        </div>
+        <div class="verse-tags">
+          <span class="tag">Sādhana Catuṣṭaya</span><span class="tag">Adhikāri</span><span class="tag">Viveka</span><span class="tag">Vairāgya</span><span class="tag">Mumukṣutva</span>
+        </div>
+        <div class="study-check-row">
+          <input type="checkbox" class="study-check" id="check-sadhana-intro" onchange="markStudied('v-sadhana-intro',this)">
+          <label class="study-check-label" for="check-sadhana-intro">Mark as studied</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1.3 Viveka -->
+    <div class="verse-card" id="v-viveka" data-concepts="sadhana viveka">
+      <div class="verse-card-header" onclick="toggleVerse(this)">
+        <div class="verse-badge"><div class="verse-num">1.3</div><div class="concept-dot" style="background:#E8923A"></div></div>
+        <div class="verse-header-content">
+          <div class="verse-card-top"><span class="concept-badge" style="background:#FDF0E3;color:#B5621D">1st Qualification</span></div>
+          <div class="verse-devanagari">नित्यानित्यवस्तुविवेकः</div>
+          <div class="verse-title-en">Nitya-Anitya Vastu Viveka — Discrimination of Eternal and Transient</div>
+          <div class="verse-summary">Brahman alone is eternal. Everything else — including heaven — is transient.</div>
+        </div>
+        <span class="verse-expand-icon">▾</span>
+      </div>
+      <div class="verse-body">
+        <div class="skt-block">
+          <div class="skt-label">Q&A Format (Praśna-Uttara)</div>
+          <div class="skt-verse">नित्यानित्यवस्तुविवेकः कः ?<br>नित्यं वस्तु एकं ब्रह्म, तद्विलक्षणमनित्यम् ।<br>अयमेव नित्यानित्यवस्तुविवेकः ।</div>
+          <div class="skt-transliteration">nityānityavastuvivekaḥ kaḥ ? | nityaṃ vastu ekaṃ brahma, tadvīlakṣaṇamanityam | ayameva nityānityavastuvivekaḥ |</div>
+        </div>
+        <div class="word-table-wrap">
+          <div class="word-table-head"><span>Sanskrit</span><span>Roman</span><span>Meaning</span></div>
+          <div class="word-row"><span class="wd-skt">नित्यम्</span><span class="wd-roman">nityam</span><span class="wd-meaning">eternal / permanent — that which exists in all three periods of time unchanged</span></div>
+          <div class="word-row"><span class="wd-skt">अनित्यम्</span><span class="wd-roman">anityam</span><span class="wd-meaning">non-eternal / transient — that which has a beginning and an end</span></div>
+          <div class="word-row"><span class="wd-skt">वस्तु</span><span class="wd-roman">vastu</span><span class="wd-meaning">entity / reality / thing</span></div>
+          <div class="word-row"><span class="wd-skt">विवेकः</span><span class="wd-roman">vivekaḥ</span><span class="wd-meaning">discrimination / discernment / the power of proper distinction</span></div>
+          <div class="word-row"><span class="wd-skt">एकम् ब्रह्म</span><span class="wd-roman">ekam brahma</span><span class="wd-meaning">Brahman alone — the one, non-dual Absolute Reality</span></div>
+          <div class="word-row"><span class="wd-skt">तद्-विलक्षणम्</span><span class="wd-roman">tad-vilakṣaṇam</span><span class="wd-meaning">of a different character from That (Brahman)</span></div>
+        </div>
+        <div class="overall-box"><strong>Translation:</strong> What is Nitya-Anitya Vastu Viveka? Brahman alone is the one eternal entity. Everything different from That is non-eternal. This discriminative understanding is Viveka.</div>
+        <div class="callout callout-deep">⚡ <strong>Mature Vedāntic Insight:</strong> Notice that the text says <em>everything</em> other than Brahman is Anitya — including Svarga (heaven), even the highest meditative experiences, even the subtlest spiritual feelings. This is why Viveka is the foundation: without it, a seeker can spend lifetimes accumulating subtle spiritual experiences while still being bound by them.</div>
+        <div class="commentary-section">
+          <div class="comm-section-label">Commentaries</div>
+          <div class="comm-card">
+            <div class="comm-header" onclick="toggleComm(this)">
+              <div class="comm-avatar" style="background:#8F4A10">आ</div>
+              <div><div class="comm-name">Ādi Śaṅkarācārya</div><div class="comm-dates">788–820 CE</div></div>
+              <span class="comm-toggle">▾</span>
+            </div>
+            <div class="comm-body">
+              <div class="comm-quote">"As long as one mistakes the rope for a snake, fear persists. Viveka removes this primal error at its root."</div>
+              <div class="comm-text">Viveka at its deepest is not an intellectual classification exercise. It is a sustained meditation on the nature of existence itself. The seeker must reach the live understanding — not just the conceptual acceptance — that <em>only Brahman exists without dependence on anything else</em>. Everything else exists dependently, conditionally, temporarily. A human being, a galaxy, a moment of samādhi — all are anitya. This understanding is not nihilism; it is the recognition of a deeper, unconditional Reality behind all conditional appearances. From this recognition flows natural Vairāgya — not forced renunciation but the spontaneous dissolution of interest in what is known to be temporary.</div>
+            </div>
+          </div>
+          <div class="comm-card">
+            <div class="comm-header" onclick="toggleComm(this)">
+              <div class="comm-avatar" style="background:#7B241C">र</div>
+              <div><div class="comm-name">Ramana Maharshi</div><div class="comm-dates">1879–1950 · Aruṇācala</div></div>
+              <span class="comm-toggle">▾</span>
+            </div>
+            <div class="comm-body">
+              <div class="comm-quote">"The only permanence is the I AM. Everything else, including the sense of 'I', appears and disappears in That."</div>
+              <div class="comm-text">For Ramana, Viveka reached its highest expression in the inquiry: "Who am I?" When you see that everything you have ever known — every thought, emotion, sensation, memory, even your deepest spiritual experience — has risen and set in your awareness, you begin to notice the Awareness itself, which never rose and never set. That Awareness is Brahman. That is Nitya. Viveka is therefore not just intellectual sorting but a meditative investigation that culminates in the recognition of one's own nature as the only Nitya Vastu.</div>
+            </div>
+          </div>
+          <div class="comm-card">
+            <div class="comm-header" onclick="toggleComm(this)">
+              <div class="comm-avatar" style="background:#4A235A">त</div>
+              <div><div class="comm-name">Swami Tapovan Maharaj</div><div class="comm-dates">1889–1957 · Uttarkāśī</div></div>
+              <span class="comm-toggle">▾</span>
+            </div>
+            <div class="comm-body">
+              <div class="comm-quote">"Stand in the Himalayas and watch kingdoms rise and fall, rivers change course, religions appear and vanish. The silence that witnesses all — that alone is Nitya."</div>
+              <div class="comm-text">Tapovan Maharaj, whose decades of Himalayan solitude were a sustained Viveka meditation, taught directly: "Remove every layer of identity — you are not your name, not your body, not your mind, not your spiritual experiences. What remains? That which cannot be removed — pure witnessing Awareness. That is Brahman. That is Nitya." His student Chinmayananda would later systematize this teaching; but the raw, direct transmission was this — that Viveka is not philosophy but a precise surgical operation on the false self.</div>
+            </div>
+          </div>
+        </div>
+        <div class="verse-tags"><span class="tag">Nitya-Anitya</span><span class="tag">Vivartavāda</span><span class="tag">Brahman as only Reality</span><span class="tag">Foundation of enquiry</span></div>
+        <div class="study-check-row">
+          <input type="checkbox" class="study-check" id="check-viveka" onchange="markStudied('v-viveka',this)">
+          <label class="study-check-label" for="check-viveka">Mark as studied</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1.4 Vairagya -->
+    <div class="verse-card" id="v-vairagya" data-concepts="sadhana vairagya">
+      <div class="verse-card-header" onclick="toggleVerse(this)">
+        <div class="verse-badge"><div class="verse-num">1.4</div><div class="concept-dot" style="background:#D4700A"></div></div>
+        <div class="verse-header-content">
+          <div class="verse-card-top"><span class="concept-badge" style="background:#FDF0E3;color:#B5621D">2nd Qualification</span></div>
+          <div class="verse-devanagari">वैराग्यम्</div>
+          <div class="verse-title-en">Vairāgya — Non-attachment / Dispassion</div>
+          <div class="verse-summary">Dispassion not just to worldly pleasures but even to the enjoyments of Svarga — heaven itself.</div>
+        </div>
+        <span class="verse-expand-icon">▾</span>
+      </div>
+      <div class="verse-body">
+        <div class="skt-block">
+          <div class="skt-label">Sanskrit</div>
+          <div class="skt-verse">विरागः कः ? इह स्वर्गादिभोगेषु इच्छारहितत्वम् ।</div>
+          <div class="skt-transliteration">virāgaḥ kaḥ ? iha svargādibhogeṣu icchārahitatvam |</div>
+        </div>
+        <div class="word-table-wrap">
+          <div class="word-table-head"><span>Sanskrit</span><span>Roman</span><span>Meaning</span></div>
+          <div class="word-row"><span class="wd-skt">वैराग्यम्</span><span class="wd-roman">vairāgyam</span><span class="wd-meaning">dispassion / non-attachment (vi = without, rāga = colour/passion)</span></div>
+          <div class="word-row"><span class="wd-skt">इह</span><span class="wd-roman">iha</span><span class="wd-meaning">here — in this world (Bhūloka)</span></div>
+          <div class="word-row"><span class="wd-skt">स्वर्ग-आदि</span><span class="wd-roman">svarga-ādi</span><span class="wd-meaning">heaven and other higher realms (Svarga, Brahmaloka etc.)</span></div>
+          <div class="word-row"><span class="wd-skt">भोगेषु</span><span class="wd-roman">bhogeṣu</span><span class="wd-meaning">in enjoyments / sensory experiences</span></div>
+          <div class="word-row"><span class="wd-skt">इच्छा-रहितत्वम्</span><span class="wd-roman">icchā-rahitatvam</span><span class="wd-meaning">the state of being free from desire (icchā = desire, rahita = devoid)</span></div>
+        </div>
+        <div class="overall-box"><strong>Translation:</strong> What is Vairāgya? Freedom from desire for enjoyments here (in this world) as well as in Svarga (heaven) and other higher realms.</div>
+        <div class="callout callout-deep">⚡ <strong>The Revolutionary Claim:</strong> The text explicitly includes <em>svargādibhogeṣu</em> — enjoyments in heaven. This disqualifies most religious seeking as still being desire-driven! True Vairāgya extends beyond even the most exalted spiritual rewards. This is why Viveka must precede Vairāgya: only when you <em>see</em> that even Svarga is anitya can you naturally release your hold on it.</div>
+        <div class="commentary-section">
+          <div class="comm-section-label">Commentaries</div>
+          <div class="comm-card">
+            <div class="comm-header" onclick="toggleComm(this)">
+              <div class="comm-avatar" style="background:#1A5276">चि</div>
+              <div><div class="comm-name">Swami Chinmayananda</div><div class="comm-dates">1916–1993</div></div>
+              <span class="comm-toggle">▾</span>
+            </div>
+            <div class="comm-body">
+              <div class="comm-quote">"Vairāgya does not mean we cannot enjoy. It means our happiness is no longer conditioned by whether we get the enjoyment or not."</div>
+              <div class="comm-text">A Vairāgī can eat a good meal and appreciate it, or go without food and be equally at ease. The inner equanimity — that is Vairāgya. Chinmayanandaji also warned against mistaking tāmasic withdrawal (depression, disgust, inertia) for true Vairāgya. True Vairāgya is a <em>positive fullness</em> arising from inner richness, not a negative depletion. It is not the coldness of the stone but the warmth of one who has tasted something deeper and no longer compulsively needs external validation.</div>
+            </div>
+          </div>
+          <div class="comm-card">
+            <div class="comm-header" onclick="toggleComm(this)">
+              <div class="comm-avatar" style="background:#7B241C">र</div>
+              <div><div class="comm-name">Ramana Maharshi</div><div class="comm-dates">1879–1950</div></div>
+              <span class="comm-toggle">▾</span>
+            </div>
+            <div class="comm-body">
+              <div class="comm-quote">"Vairāgya comes naturally to one who truly investigates. When you see that the 'enjoyer' is a fiction, what is there to enjoy or not enjoy?"</div>
+              <div class="comm-text">Ramana pointed to a subtler understanding: Vairāgya is not manufactured through willpower — it arises naturally when Viveka matures. "Ask yourself: I desire this or that — who is this 'I' that desires? The desire and the desirer are both objects appearing in your awareness. You, the Awareness, neither desire nor not-desire." From this recognition flows a natural, effortless non-attachment that is not the cold indifference of suppression but the warm silence of completeness.</div>
+            </div>
+          </div>
+        </div>
+        <div class="verse-tags"><span class="tag">Vairāgya</span><span class="tag">Iha-amutra bhoga</span><span class="tag">Non-attachment</span><span class="tag">Beyond religious reward</span></div>
+        <div class="study-check-row">
+          <input type="checkbox" class="study-check" id="check-vairagya" onchange="markStudied('v-vairagya',this)">
+          <label class="study-check-label" for="check-vairagya">Mark as studied</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1.5 Shat-Sampat -->
+    <div class="verse-card" id="v-shatsampat" data-concepts="sadhana shatsampat">
+      <div class="verse-card-header" onclick="toggleVerse(this)">
+        <div class="verse-badge"><div class="verse-num">1.5</div><div class="concept-dot" style="background:#7A8C6E"></div></div>
+        <div class="verse-header-content">
+          <div class="verse-card-top"><span class="concept-badge" style="background:#E8F5E9;color:#2E7D32">3rd Qualification</span></div>
+          <div class="verse-devanagari">षट्सम्पत् — शमो दमः उपरतिः तितिक्षा श्रद्धा समाधानम्</div>
+          <div class="verse-title-en">Ṣaṭ-Sampat — Six-fold Inner Wealth</div>
+          <div class="verse-summary">Śama, Dama, Uparama, Titikṣā, Śraddhā, Samādhāna — the sixfold virtues that constitute inner wealth.</div>
+        </div>
+        <span class="verse-expand-icon">▾</span>
+      </div>
+      <div class="verse-body">
+        <div class="skt-block">
+          <div class="skt-label">Sanskrit</div>
+          <div class="skt-verse">शमो दमः उपरतिः तितिक्षा श्रद्धा समाधानम् च इति षट्सम्पत् ।</div>
+          <div class="skt-transliteration">śamo damaḥ uparatiḥ titikṣā śraddhā samādhānam ca iti ṣaṭsampat |</div>
+        </div>
+        <div class="word-table-wrap">
+          <div class="word-table-head"><span>Virtue</span><span>Sanskrit</span><span>Definition from Text</span></div>
+          <div class="word-row"><span class="wd-skt">शमः</span><span class="wd-roman">Śama</span><span class="wd-meaning"><strong>मनोनिग्रहः</strong> — Control / mastery over the mind (antaḥkaraṇa nigraha)</span></div>
+          <div class="word-row"><span class="wd-skt">दमः</span><span class="wd-roman">Dama</span><span class="wd-meaning"><strong>बाह्येन्द्रियनिग्रहः</strong> — Control of the external sense organs (cakṣurādi)</span></div>
+          <div class="word-row"><span class="wd-skt">उपरतिः</span><span class="wd-roman">Uparama</span><span class="wd-meaning"><strong>स्वधर्मानुष्ठानमेव</strong> — Strict observance of one's own dharma; withdrawal from what is not one's duty</span></div>
+          <div class="word-row"><span class="wd-skt">तितिक्षा</span><span class="wd-roman">Titikṣā</span><span class="wd-meaning"><strong>शीतोष्णसुखदुःखादिसहिष्णुत्वम्</strong> — Endurance of heat/cold, pleasure/pain without being elated or depressed</span></div>
+          <div class="word-row"><span class="wd-skt">श्रद्धा</span><span class="wd-roman">Śraddhā</span><span class="wd-meaning"><strong>गुरुवेदान्तवाक्यादिषु विश्वासः</strong> — Faith in the words of Guru and Vedāntic Śāstra</span></div>
+          <div class="word-row"><span class="wd-skt">समाधानम्</span><span class="wd-roman">Samādhāna</span><span class="wd-meaning"><strong>चित्तैकाग्रता</strong> — Single-pointedness of the mind on the subject of enquiry</span></div>
+        </div>
+        <div class="overall-box"><strong>Note:</strong> Śama and Dama work as a pair — the inner instrument (mind) and outer instruments (senses) must both be disciplined. Uparama prevents dispersion of energy into unrelated pursuits. Titikṣā provides psychological resilience. Śraddhā provides navigational trust. Samādhāna is the natural result of all five maturing together.</div>
+        <div class="commentary-section">
+          <div class="comm-section-label">Commentaries</div>
+          <div class="comm-card">
+            <div class="comm-header" onclick="toggleComm(this)">
+              <div class="comm-avatar" style="background:#8F4A10">आ</div>
+              <div><div class="comm-name">Ādi Śaṅkarācārya</div><div class="comm-dates">788–820 CE</div></div>
+              <span class="comm-toggle">▾</span>
+            </div>
+            <div class="comm-body">
+              <div class="comm-quote">"As a flame in a windless place does not flicker, so the mind established in Śama becomes fit for Self-knowledge."</div>
+              <div class="comm-text">The six virtues form a carefully designed inner architecture. <strong>Śama</strong> is not suppression of the mind but its natural settling when it stops chasing sense objects. <strong>Dama</strong> is the training of sense organs to not run toward their objects compulsively. <strong>Uparama</strong> specifically means cessation from external activities because one has taken refuge in Vedāntic enquiry as one's primary dharma. <strong>Titikṣā</strong> — note that enduring pleasure is just as important as enduring pain: getting carried away by pleasure is a noose that binds. <strong>Śraddhā</strong> is not blind faith but provisional trust — like a chemistry student who trusts the textbook before direct verification through experiment. <strong>Samādhāna</strong> is the capacity to direct the mind fully to the subject of enquiry without dispersal.</div>
+            </div>
+          </div>
+          <div class="comm-card">
+            <div class="comm-header" onclick="toggleComm(this)">
+              <div class="comm-avatar" style="background:#2D6A4F">ते</div>
+              <div><div class="comm-name">Swami Tejomayananda</div><div class="comm-dates">1950–present</div></div>
+              <span class="comm-toggle">▾</span>
+            </div>
+            <div class="comm-body">
+              <div class="comm-quote">"Look at Arjuna at the beginning of the Gītā — no Śama, no Dama, no Uparama, no Titikṣā, shaken Śraddhā, no Samādhāna. The entire Gītā is Kṛṣṇa methodically restoring all six to Arjuna."</div>
+              <div class="comm-text">These six are not ethical rules imposed from outside. They are precision instruments for the scientist of the Self. Each removes a specific category of mental noise: Śama removes the noise of uncontrolled thoughts. Dama removes the noise of compulsive sense-seeking. Uparama removes the noise of dharmic diffusion. Titikṣā removes the noise of reactivity to circumstances. Śraddhā removes the noise of scepticism that paralyzes practice. Samādhāna removes the noise of dispersal — giving you the laser focus the enquiry demands.</div>
+            </div>
+          </div>
+        </div>
+        <div class="verse-tags"><span class="tag">Śama</span><span class="tag">Dama</span><span class="tag">Uparama</span><span class="tag">Titikṣā</span><span class="tag">Śraddhā</span><span class="tag">Samādhāna</span><span class="tag">Inner discipline</span></div>
+        <div class="study-check-row">
+          <input type="checkbox" class="study-check" id="check-shatsampat" onchange="markStudied('v-shatsampat',this)">
+          <label class="study-check-label" for="check-shatsampat">Mark as studied</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1.6 Mumukshutva -->
+    <div class="verse-card" id="v-mumukshutva" data-concepts="sadhana moksha">
+      <div class="verse-card-header" onclick="toggleVerse(this)">
+        <div class="verse-badge"><div class="verse-num">1.6</div><div class="concept-dot" style="background:#2D6A4F"></div></div>
+        <div class="verse-header-content">
+          <div class="verse-card-top"><span class="concept-badge" style="background:#E8F5E9;color:#2E7D32">4th Qualification</span></div>
+          <div class="verse-devanagari">मुमुक्षुत्वम्</div>
+          <div class="verse-title-en">Mumukṣutva — The Burning Desire for Liberation</div>
+          <div class="verse-summary">The most essential of the four — the intense, consuming longing to be free from saṃsāra once and for all.</div>
+        </div>
+        <span class="verse-expand-icon">▾</span>
+      </div>
+      <div class="verse-body">
+        <div class="skt-block">
+          <div class="skt-label">Sanskrit</div>
+          <div class="skt-verse">मुमुक्षुत्वं किम् ? मोक्षो मे भूयादिति इच्छा ।</div>
+          <div class="skt-transliteration">mumukṣutvaṃ kim ? mokṣo me bhūyāditi icchā |</div>
+        </div>
+        <div class="word-table-wrap">
+          <div class="word-table-head"><span>Sanskrit</span><span>Roman</span><span>Meaning</span></div>
+          <div class="word-row"><span class="wd-skt">मुमुक्षुत्वम्</span><span class="wd-roman">mumukṣutvam</span><span class="wd-meaning">the state of being a mumukṣu; the quality of intense desire for Liberation</span></div>
+          <div class="word-row"><span class="wd-skt">मोक्षः मे भूयात्</span><span class="wd-roman">mokṣo me bhūyāt</span><span class="wd-meaning">"May Liberation be mine" — the operative inner statement of the mumukṣu</span></div>
+          <div class="word-row"><span class="wd-skt">इति इच्छा</span><span class="wd-roman">iti icchā</span><span class="wd-meaning">this intense yearning / desire</span></div>
+        </div>
+        <div class="overall-box"><strong>Translation:</strong> What is Mumukṣutva? The intense longing: "May Liberation be mine." This burning desire is called Mumukṣutva.</div>
+        <div class="callout callout-info">🔥 The Vivekacūḍāmaṇi (Śaṅkara) describes the quality of Mumukṣutva: <em>"Just as one whose turban is on fire does not stop to admire the flowers on the roadside, so the Mumukṣu does not rest until Liberation is attained."</em> It is not a polite preference for spirituality. It is an existential urgency — the recognition that worldly existence is fundamentally insufficient.</div>
+        <div class="commentary-section">
+          <div class="comm-section-label">Commentaries</div>
+          <div class="comm-card">
+            <div class="comm-header" onclick="toggleComm(this)">
+              <div class="comm-avatar" style="background:#1A5276">चि</div>
+              <div><div class="comm-name">Swami Chinmayananda</div><div class="comm-dates">1916–1993</div></div>
+              <span class="comm-toggle">▾</span>
+            </div>
+            <div class="comm-body">
+              <div class="comm-quote">"The real definition of Mumukṣutva is not wanting Mokṣa in addition to everything else. It is wanting Mokṣa instead of everything else."</div>
+              <div class="comm-text">This characteristically sharp observation cuts through spiritual materialism. Many people want Liberation as a kind of premium spiritual acquisition — along with health, wealth, respect, and pleasant experiences. True Mumukṣutva recognizes that these two orientations are incompatible at the deepest level. The turning point in a seeker's life is when they stop treating Mokṣa as the most important item on their shopping list and begin to see it as the <em>only</em> item. Everything else — career, relationships, health — continues in its natural course, but the inner center of gravity has irrevocably shifted.</div>
+            </div>
+          </div>
+          <div class="comm-card">
+            <div class="comm-header" onclick="toggleComm(this)">
+              <div class="comm-avatar" style="background:#7B241C">र</div>
+              <div><div class="comm-name">Ramana Maharshi</div><div class="comm-dates">1879–1950</div></div>
+              <span class="comm-toggle">▾</span>
+            </div>
+            <div class="comm-body">
+              <div class="comm-quote">"Longing for Liberation is the inner Guru. When you want the Self as desperately as a drowning man wants air, the barriers dissolve."</div>
+              <div class="comm-text">Ramana's own life embodied Mumukṣutva at its most absolute. At sixteen, without scriptural study or a formal Guru, the overwhelming desire to know the Truth of death and Self drove him into direct Self-enquiry. His transmission to seekers was itself a mirror of Mumukṣutva: in his presence, seekers felt the reflection of their own deepest longing — a longing so deep that most people are only dimly aware of it, having covered it with many layers of worldly ambition.</div>
+            </div>
+          </div>
+        </div>
+        <div class="verse-tags"><span class="tag">Mumukṣu</span><span class="tag">Mokṣa as sole goal</span><span class="tag">Jijñāsā</span><span class="tag">Existential urgency</span></div>
+        <div class="study-check-row">
+          <input type="checkbox" class="study-check" id="check-mumukshutva" onchange="markStudied('v-mumukshutva',this)">
+          <label class="study-check-label" for="check-mumukshutva">Mark as studied</label>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end chapter-body -->
+</div><!-- end chapter-block 1 -->
+
+
+<!-- ═══ CHAPTER 2: ATMA TATTVA ═══ -->
+<div class="chapter-block" data-chapter="2" id="ch-2">
+  <div class="chapter-header" onclick="toggleChapter(this)">
+    <div class="chapter-num" style="background:#2D6A4F">II</div>
+    <div class="chapter-title-wrap">
+      <div class="chapter-title">Ātma Tattva Viveka — The Nature of the Self</div>
+      <div class="chapter-subtitle">Śarīra Traya · Pañca Kośa · Avasthā Traya · Sat-Chit-Ānanda</div>
+    </div>
+    <div class="chapter-meta"><span class="ch-count">11 sections</span><span class="chapter-toggle">▾</span></div>
+  </div>
+  <div class="chapter-body">
+
+    <!-- 2.1 Tattva Viveka -->
+    <div class="verse-card" id="v-tattva-viveka" data-concepts="brahman tattva">
+      <div class="verse-card-header" onclick="toggleVerse(this)">
+        <div class="verse-badge"><div class="verse-num">2.1</div><div class="concept-dot" style="background:#2D6A4F"></div></div>
+        <div class="verse-header-content">
+          <div class="verse-card-top"><span class="concept-badge" style="background:#E8F5E9;color:#2E7D32">Brahman</span></div>
+          <div class="verse-devanagari">तत्त्वविवेकः</div>
+          <div class="verse-title-en">Tattva Viveka — The Essential Discrimination</div>
+          <div class="verse-summary">Ātman alone is real; everything other than Ātman is unreal (mithyā). This conviction is the entry into direct enquiry.</div>
+        </div>
+        <span class="verse-expand-icon">▾</span>
+      </div>
+      <div class="verse-body">
+        <div class="skt-block">
+          <div class="skt-label">Sanskrit</div>
+          <div class="skt-verse">तत्त्वविवेकः कः ? आत्मा सत्यं, तदन्यत् सर्वं मिथ्येति ।</div>
+          <div class="skt-transliteration">tattvavivekaḥ kaḥ ? ātmā satyaṃ, tadanyat sarvaṃ mithyeti |</div>
+        </div>
+        <div class="overall-box"><strong>Translation:</strong> What is Tattva Viveka? "The Ātman alone is real (Satya); everything other than That is unreal (Mithyā)." This firm conviction is Tattva Viveka.</div>
+        <div class="callout callout-deep">⚡ <strong>Mithyā ≠ Non-existent:</strong> The term <em>mithyā</em> does not mean the world does not exist at all. It means the world does not have independent, self-sustaining existence — it exists dependent on Brahman, just as a wave exists dependent on water. The wave is real as water but not real as an independent entity. This is the Vedāntic doctrine of <strong>Vivartavāda</strong>.</div>
+        <div class="commentary-section">
+          <div class="comm-section-label">Commentaries</div>
+          <div class="comm-card">
+            <div class="comm-header" onclick="toggleComm(this)">
+              <div class="comm-avatar" style="background:#8F4A10">आ</div>
+              <div><div class="comm-name">Ādi Śaṅkarācārya</div><div class="comm-dates">788–820 CE</div></div>
+              <span class="comm-toggle">▾</span>
+            </div>
+            <div class="comm-body">
+              <div class="comm-quote">"Brahmaiva satyam, jagat mithyā, jīvo brahmaiva nāparaḥ — Brahman alone is real; the world is appearance; the Jīva is Brahman itself, not anything else."</div>
+              <div class="comm-text">This is Śaṅkara's famous summation of all of Advaita Vedānta in three phrases. Tattva Viveka in this text is the personal application of the same principle: in your own enquiry, discriminate between the Ātman (which is eternally real — Satya) and the anātman (which is apparently real but ultimately mithyā). The word <em>tattva</em> literally means "that-ness" — the intrinsic nature of Reality. To ask "what is the tattva?" is to ask: "What truly IS?" The answer of all Vedānta: only Brahman-Ātman truly IS.</div>
+            </div>
+          </div>
+        </div>
+        <div class="verse-tags"><span class="tag">Satyam — Brahman</span><span class="tag">Mithyā — world</span><span class="tag">Vivartavāda</span><span class="tag">Core enquiry</span></div>
+        <div class="study-check-row">
+          <input type="checkbox" class="study-check" id="check-tattva-viveka" onchange="markStudied('v-tattva-viveka',this)">
+          <label class="study-check-label" for="check-tattva-viveka">Mark as studied</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2.2 Atma Definition -->
+    <div class="verse-card" id="v-atma-def" data-concepts="brahman atma kosha">
+      <div class="verse-card-header" onclick="toggleVerse(this)">
+        <div class="verse-badge"><div class="verse-num">2.2</div><div class="concept-dot" style="background:#2D6A4F"></div></div>
+        <div class="verse-header-content">
+          <div class="verse-card-top"><span class="concept-badge" style="background:#E8F5E9;color:#2E7D32">Ātma</span></div>
+          <div class="verse-devanagari">आत्मा कः ?</div>
+          <div class="verse-title-en">Ātman — Definition of the Self</div>
+          <div class="verse-summary">The Ātman is defined by negation (neti neti) and affirmation (Sat-Chit-Ānanda): beyond all three bodies, all five sheaths, witness of all three states.</div>
+        </div>
+        <span class="verse-expand-icon">▾</span>
+      </div>
+      <div class="verse-body">
+        <div class="skt-block">
+          <div class="skt-label">Sanskrit</div>
+          <div class="skt-verse">आत्मा कः ? स्थूलसूक्ष्मकारणशरीराद्व्यतिरिक्तः<br>पञ्चकोशातीतः सन् अवस्थात्रयसाक्षी<br>सच्चिदानन्दस्वरूपः सन् यस्तिष्ठति स आत्मा ।</div>
+          <div class="skt-transliteration">ātmā kaḥ ? sthūlasūkṣmakāraṇaśarīrādvyatiriktaḥ<br>pañcakośātītaḥ san avasthātrayasākṣī<br>saccidānandasvarūpaḥ san yastiṣṭhati sa ātmā |</div>
+        </div>
+        <div class="word-table-wrap">
+          <div class="word-table-head"><span>Sanskrit</span><span>Roman</span><span>Meaning</span></div>
+          <div class="word-row"><span class="wd-skt">स्थूल-सूक्ष्म-कारण-शरीरात्</span><span class="wd-roman">sthūla-sūkṣma-kāraṇa-śarīrāt</span><span class="wd-meaning">from the gross, subtle, and causal bodies</span></div>
+          <div class="word-row"><span class="wd-skt">व्यतिरिक्तः</span><span class="wd-roman">vyatiriktaḥ</span><span class="wd-meaning">distinct / separate from / transcending</span></div>
+          <div class="word-row"><span class="wd-skt">पञ्चकोश-अतीतः</span><span class="wd-roman">pañcakośa-atītaḥ</span><span class="wd-meaning">beyond the five sheaths (kośa = sheath; atīta = transcending)</span></div>
+          <div class="word-row"><span class="wd-skt">अवस्था-त्रय-साक्षी</span><span class="wd-roman">avasthā-traya-sākṣī</span><span class="wd-meaning">the Witness of the three states (waking, dream, deep sleep)</span></div>
+          <div class="word-row"><span class="wd-skt">सच्चिदानन्द-स्वरूपः</span><span class="wd-roman">saccidānanda-svarūpaḥ</span><span class="wd-meaning">of the essential nature of Sat (Existence)-Chit (Consciousness)-Ānanda (Bliss)</span></div>
+        </div>
+        <div class="overall-box"><strong>Translation:</strong> What is the Ātman? That which is distinct from the three bodies (gross, subtle, causal), beyond the five sheaths, the Witness of the three states of consciousness, and whose essential nature is Sat-Chit-Ānanda — <em>that</em> is the Ātman.</div>
+        <div class="callout callout-vedanta">The definition proceeds by both <strong>negation</strong> (neti — not body, not prāṇa, not mind, not intellect, not bliss-sheath) and <strong>affirmation</strong> (it is Sat-Chit-Ānanda, it is the Witness). This two-pronged approach prevents the twin errors: (1) confusing the Ātman with any of its instruments, and (2) concluding that Ātman is a blank nothingness after the negations.</div>
+        <div class="commentary-section">
+          <div class="comm-section-label">Commentaries</div>
+          <div class="comm-card">
+            <div class="comm-header" onclick="toggleComm(this)">
+              <div class="comm-avatar" style="background:#7B241C">र</div>
+              <div><div class="comm-name">Ramana Maharshi</div><div class="comm-dates">1879–1950</div></div>
+              <span class="comm-toggle">▾</span>
+            </div>
+            <div class="comm-body">
+              <div class="comm-quote">"Beyond the five sheaths — that is your true nature. But you do not need to go anywhere to find it. Strip away the false identifications and what remains is what you have always been."</div>
+              <div class="comm-text">Ramana guided seekers through the Pañcakośa enquiry as a direct method: "Are you the food body? It changes, grows, ages, dies — you cannot be it. Are you the prāṇa? Prāṇa comes and goes with breathing. Are you the mind? The mind is absent in deep sleep. Are you the intellect? Also absent in deep sleep. Are you the bliss of deep sleep? That bliss rises and sets. After all these are negated — what remains? The unbroken Awareness that knows waking, dream, and deep sleep from its throne as the ever-present Witness. That is you. That is Brahman."</div>
+            </div>
+          </div>
+          <div class="comm-card">
+            <div class="comm-header" onclick="toggleComm(this)">
+              <div class="comm-avatar" style="background:#1A5276">चि</div>
+              <div><div class="comm-name">Swami Chinmayananda</div><div class="comm-dates">1916–1993</div></div>
+              <span class="comm-toggle">▾</span>
+            </div>
+            <div class="comm-body">
+              <div class="comm-quote">"Each layer of the onion is not the onion's essence. Peel away — what is left? Nothing? Or Everything?"</div>
+              <div class="comm-text">Why do we suffer? Because we have contracted our infinite Self into identification with one or more of these five finite sheaths. The Ātman definition given here is the map back to our original infinite nature. As you withdraw identification from each kośa, your sense of self expands. From body to prāṇa, from prāṇa to mind, from mind to intellect, from intellect to the bliss of your own nature — and then beyond even that, to the Ātman, the pure Awareness in which all five appear. This is not philosophy. This is the direct experience of liberation, available here and now.</div>
+            </div>
+          </div>
+        </div>
+        <div class="verse-tags"><span class="tag">Ātman definition</span><span class="tag">Neti neti</span><span class="tag">Sākṣī — Witness</span><span class="tag">Sat-Chit-Ānanda</span><span class="tag">Beyond all upādhis</span></div>
+        <div class="study-check-row">
+          <input type="checkbox" class="study-check" id="check-atma-def" onchange="markStudied('v-atma-def',this)">
+          <label class="study-check-label" for="check-atma-def">Mark as studied</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2.3 Sthula Sharira -->
+    <div class="verse-card" id="v-sthula" data-concepts="sharira">
+      <div class="verse-card-header" onclick="toggleVerse(this)">
+        <div class="verse-badge"><div class="verse-num">2.3</div><div class="concept-dot" style="background:#B5621D"></div></div>
+        <div class="verse-header-content">
+          <div class="verse-card-top"><span class="concept-badge" style="background:#FDF0E3;color:#B5621D">Śarīra</span></div>
+          <div class="verse-devanagari">स्थूलशरीरम्</div>
+          <div class="verse-title-en">Sthūla Śarīra — The Gross Body</div>
+          <div class="verse-summary">The physical body: made of five grossified elements, born of karma, the vehicle for experiencing pleasure and pain. Subject to six modifications.</div>
+        </div>
+        <span class="verse-expand-icon">▾</span>
+      </div>
+      <div class="verse-body">
+        <div class="skt-block">
+          <div class="skt-label">Sanskrit</div>
+          <div class="skt-verse">स्थूलशरीरं किम् ? पञ्चीकृतपञ्चमहाभूतैः कृतं सत्कर्मजन्यं<br>सुखदुःखादिभोगायतनं षड्विकारवत् शरीरं तत् स्थूलशरीरम् ।<br>(षड्विकाराः — अस्ति जायते वर्धते विपरिणमते अपक्षीयते विनश्यति च)</div>
+          <div class="skt-transliteration">sthūlaśarīraṃ kim ? pañcīkṛtapañcamahābhūtaiḥ kṛtaṃ satkarmajannyaṃ<br>sukhaduḥkhādibhogāyatanaṃ ṣaḍvikāravat śarīraṃ tat sthūlaśarīram |</div>
+        </div>
+        <div class="word-table-wrap">
+          <div class="word-table-head"><span>Term</span><span>Roman</span><span>Meaning</span></div>
+          <div class="word-row"><span class="wd-skt">पञ्चीकृत-पञ्चमहाभूत</span><span class="wd-roman">pañcīkṛta-pañcamahābhūta</span><span class="wd-meaning">five great elements that have undergone quintuplication (Pañcīkaraṇa)</span></div>
+          <div class="word-row"><span class="wd-skt">सत्कर्म-जन्यम्</span><span class="wd-roman">satkarma-jannyam</span><span class="wd-meaning">born of meritorious past karma (Prārabdha)</span></div>
+          <div class="word-row"><span class="wd-skt">सुख-दुःख-आदि-भोग-आयतनम्</span><span class="wd-roman">sukha-duḥkha-ādi-bhoga-āyatanam</span><span class="wd-meaning">the abode (āyatana) for experiencing pleasure, pain, and other experiences</span></div>
+          <div class="word-row"><span class="wd-skt">षड्विकारवत्</span><span class="wd-roman">ṣaḍvikāravat</span><span class="wd-meaning">subject to six modifications: exists, is born, grows, matures/changes, decays, dies</span></div>
+        </div>
+        <div class="overall-box"><strong>Six Modifications (Ṣaḍ-vikāras):</strong> (1) <em>Asti</em> — exists; (2) <em>Jāyate</em> — is born; (3) <em>Vardhate</em> — grows; (4) <em>Vipariṇamate</em> — matures/changes; (5) <em>Apakṣīyate</em> — decays; (6) <em>Vinaśyati</em> — dies. The fact that the body undergoes all six proves it is anitya (transient) and cannot be the Ātman.</div>
+        <div class="commentary-section">
+          <div class="comm-section-label">Commentaries</div>
+          <div class="comm-card">
+            <div class="comm-header" onclick="toggleComm(this)">
+              <div class="comm-avatar" style="background:#8F4A10">आ</div>
+              <div><div class="comm-name">Ādi Śaṅkarācārya</div><div class="comm-dates">788–820 CE</div></div>
+              <span class="comm-toggle">▾</span>
+            </div>
+            <div class="comm-body">
+              <div class="comm-quote">"The gross body is borrowed matter — lent by the universe for a specific purpose, and returned when the purpose is served."</div>
+              <div class="comm-text">The body is not accidental. The specific form of the gross body — its capacities, constitution, circumstances — is the precise result of Prārabdha Karma (the portion of past karma currently fructifying). The concept of <strong>Pañcīkaraṇa</strong> (quintuplication) describes how five subtle elements are combined: each split in half, and each half combined with one-eighth of each other element — producing the gross elements that compose the physical universe. Thus even the physical body carries, within its very structure, the presence of all five elements. At death, each element returns to its source. The key Vedāntic insight: <em>if you are identifying with this borrowed matter as 'I am this body', you are making a categorical error.</em></div>
+            </div>
+          </div>
+        </div>
+        <div class="verse-tags"><span class="tag">Sthūla Śarīra</span><span class="tag">Pañcīkaraṇa</span><span class="tag">Six vikāras</span><span class="tag">Annamaya Kośa</span><span class="tag">Prārabdha body</span></div>
+        <div class="study-check-row">
+          <input type="checkbox" class="study-check" id="check-sthula" onchange="markStudied('v-sthula',this)">
+          <label class="study-check-label" for="check-sthula">Mark as studied</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2.4 Sukshma Sharira -->
+    <div class="verse-card" id="v-sukshma" data-concepts="sharira">
+      <div class="verse-card-header" onclick="toggleVerse(this)">
+        <div class="verse-badge"><div class="verse-num">2.4</div><div class="concept-dot" style="background:#B5621D"></div></div>
+        <div class="verse-header-content">
+          <div class="verse-card-top"><span class="concept-badge" style="background:#FDF0E3;color:#B5621D">Śarīra</span></div>
+          <div class="verse-devanagari">सूक्ष्मशरीरम् — १७ कलाः</div>
+          <div class="verse-title-en">Sūkṣma Śarīra — The Subtle Body (17 Components)</div>
+          <div class="verse-summary">The dream-body: 17 components — 5 Jñānendriyas + 5 Karmendriyas + 5 Prāṇas + Manas + Buddhi. Vehicle for personality, karma, and rebirth.</div>
+        </div>
+        <span class="verse-expand-icon">▾</span>
+      </div>
+      <div class="verse-body">
+        <div class="skt-block">
+          <div class="skt-label">Sanskrit</div>
+          <div class="skt-verse">सूक्ष्मशरीरं किम् ? अपञ्चीकृतपञ्चमहाभूतैः कृतं सत्कर्मजन्यं<br>सुखदुःखादिभोगसाधनं पञ्चज्ञानेन्द्रियाणि पञ्चकर्मेन्द्रियाणि<br>पञ्चप्राणादयः मनश्चैकं बुद्धिश्चैका एवं सप्तदशकलाभिः सह<br>यस्तिष्ठति तत् सूक्ष्मशरीरम् ।</div>
+          <div class="skt-transliteration">sūkṣmaśarīraṃ kim ? apañcīkṛtapañcamahābhūtaiḥ kṛtam satkarmajannyam<br>sukhaduḥkhādibhogasādhanam pañcajñānendriyāṇi pañcakarmendriyāṇi<br>pañcaprāṇādayaḥ manaścaikaṃ buddhiścaikā evaṃ saptadaśakalābhiḥ saha<br>yastiṣṭhati tat sūkṣmaśarīram |</div>
+        </div>
+        <div class="word-table-wrap">
+          <div class="word-table-head"><span>Component</span><span>Count</span><span>Function</span></div>
+          <div class="word-row"><span class="wd-skt">पञ्च ज्ञानेन्द्रियाणि</span><span class="wd-roman">5</span><span class="wd-meaning">Organs of Knowledge: Ear, Skin, Eye, Tongue, Nose</span></div>
+          <div class="word-row"><span class="wd-skt">पञ्च कर्मेन्द्रियाणि</span><span class="wd-roman">5</span><span class="wd-meaning">Organs of Action: Speech, Hands, Feet, Anus, Genitals</span></div>
+          <div class="word-row"><span class="wd-skt">पञ्च प्राणाः</span><span class="wd-roman">5</span><span class="wd-meaning">Vital Airs: Prāṇa, Apāna, Vyāna, Udāna, Samāna</span></div>
+          <div class="word-row"><span class="wd-skt">मनस्</span><span class="wd-roman">1</span><span class="wd-meaning">Mind: the doubting, emoting faculty (saṃkalpa-vikalpa = pros/cons, indecision)</span></div>
+          <div class="word-row"><span class="wd-skt">बुद्धिः</span><span class="wd-roman">1</span><span class="wd-meaning">Intellect: the deciding faculty (niścaya = determination, decision)</span></div>
+          <div class="word-row" style="background:var(--accent-light)"><span class="wd-skt" style="font-weight:700;color:var(--accent-dark)">कुल = १७</span><span class="wd-roman">Total</span><span class="wd-meaning">17 components of the Sūkṣma Śarīra (Liṅga Śarīra)</span></div>
+        </div>
+        <div class="overall-box"><strong>Key Insight:</strong> The subtle body is the vehicle for dream-state experience. Crucially, it is made of <em>apañcīkṛta</em> (non-grossified) elements — the subtle tanmātras (sound-essence, touch-essence, etc.). It carries the <em>vāsanās</em> (impressions) and <em>karma</em> from life to life. At physical death, the gross body dissolves but the subtle body migrates to the next birth, carrying all accumulated karma and personality.</div>
+        <div class="verse-tags"><span class="tag">Sūkṣma Śarīra</span><span class="tag">17 components</span><span class="tag">Liṅga Śarīra</span><span class="tag">Dream body</span><span class="tag">Karma vehicle</span></div>
+        <div class="study-check-row">
+          <input type="checkbox" class="study-check" id="check-sukshma" onchange="markStudied('v-sukshma',this)">
+          <label class="study-check-label" for="check-sukshma">Mark as studied</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2.5 Jnanendriyas -->
+    <div class="verse-card" id="v-jnanendriyas" data-concepts="sharira">
+      <div class="verse-card-header" onclick="toggleVerse(this)">
+        <div class="verse-badge"><div class="verse-num">2.5</div><div class="concept-dot" style="background:#7A8C6E"></div></div>
+        <div class="verse-header-content">
+          <div class="verse-card-top"><span class="concept-badge" style="background:#E8F5E9;color:#2E7D32">Sukshma</span></div>
+          <div class="verse-devanagari">पञ्च ज्ञानेन्द्रियाणि</div>
+          <div class="verse-title-en">Pañca Jñānendriyas — Five Organs of Knowledge</div>
+          <div class="verse-summary">Ear, Skin, Eye, Tongue, Nose — with their presiding deities and corresponding sense objects (tanmātras).</div>
+        </div>
+        <span class="verse-expand-icon">▾</span>
+      </div>
+      <div class="verse-body">
+        <div class="skt-block">
+          <div class="skt-label">Sanskrit</div>
+          <div class="skt-verse">श्रोत्रं त्वक् चक्षुः रसना घ्राणमिति पञ्चज्ञानेन्द्रियाणि ।</div>
+          <div class="skt-transliteration">śrotraṃ tvak cakṣuḥ rasanā ghrāṇamiti pañcajñānendriyāṇi |</div>
+        </div>
+        <div class="word-table-wrap">
+          <div class="word-table-head"><span>Organ</span><span>Element / Deity</span><span>Object (Tanmātra)</span></div>
+          <div class="word-row"><span class="wd-skt">श्रोत्रम् (Ear)</span><span class="wd-roman">Ākāśa / Dig (Space / Directions)</span><span class="wd-meaning">Śabda — Sound</span></div>
+          <div class="word-row"><span class="wd-skt">त्वक् (Skin)</span><span class="wd-roman">Vāyu / Wind</span><span class="wd-meaning">Sparśa — Touch</span></div>
+          <div class="word-row"><span class="wd-skt">चक्षुः (Eye)</span><span class="wd-roman">Agni / Sūrya (Sun)</span><span class="wd-meaning">Rūpa — Form/Sight</span></div>
+          <div class="word-row"><span class="wd-skt">रसना (Tongue)</span><span class="wd-roman">Jala / Varuṇa</span><span class="wd-meaning">Rasa — Taste</span></div>
+          <div class="word-row"><span class="wd-skt">घ्राणम् (Nose)</span><span class="wd-roman">Pṛthvī / Aśvinī Kumāras</span><span class="wd-meaning">Gandha — Smell</span></div>
+        </div>
+        <div class="callout callout-info">📌 <strong>Vedāntic Physics:</strong> The Jñānendriyas are not the physical sense organs but the subtle <em>śaktis</em> (powers) that operate through them. A person who is blind still has the power of sight (cākṣuṣendriya) — it is the physical eye that is damaged, not the subtle sense power. The devatā (presiding deity) concept indicates that a conscious principle mediates between subject and object — perception is not a mechanical process but requires the support of Consciousness.</div>
+        <div class="verse-tags"><span class="tag">Jñānendriya</span><span class="tag">Tanmātra</span><span class="tag">Devatā of senses</span><span class="tag">Perception process</span></div>
+        <div class="study-check-row">
+          <input type="checkbox" class="study-check" id="check-jnanendriyas" onchange="markStudied('v-jnanendriyas',this)">
+          <label class="study-check-label" for="check-jnanendriyas">Mark as studied</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2.6 Karmendriyas -->
+    <div class="verse-card" id="v-karmendriyas" data-concepts="sharira">
+      <div class="verse-card-header" onclick="toggleVerse(this)">
+        <div class="verse-badge"><div class="verse-num">2.6</div><div class="concept-dot" style="background:#7A8C6E"></div></div>
+        <div class="verse-header-content">
+          <div class="verse-card-top"><span class="concept-badge" style="background:#E8F5E9;color:#2E7D32">Sukshma</span></div>
+          <div class="verse-devanagari">पञ्च कर्मेन्द्रियाणि</div>
+          <div class="verse-title-en">Pañca Karmendriyas — Five Organs of Action</div>
+          <div class="verse-summary">Speech, Hands, Feet, Anus, Genitals — with presiding deities and their specific functions.</div>
+        </div>
+        <span class="verse-expand-icon">▾</span>
+      </div>
+      <div class="verse-body">
+        <div class="skt-block">
+          <div class="skt-label">Sanskrit</div>
+          <div class="skt-verse">वाक् पाणिः पादः पायुः उपस्थ इति पञ्चकर्मेन्द्रियाणि ।</div>
+          <div class="skt-transliteration">vāk pāṇiḥ pādaḥ pāyuḥ upastha iti pañcakarmendriyāṇi |</div>
+        </div>
+        <div class="word-table-wrap">
+          <div class="word-table-head"><span>Organ</span><span>Deity</span><span>Function</span></div>
+          <div class="word-row"><span class="wd-skt">वाक् (Speech)</span><span class="wd-roman">Agni (Fire)</span><span class="wd-meaning">Bhāṣaṇa — speaking, expression</span></div>
+          <div class="word-row"><span class="wd-skt">पाणिः (Hands)</span><span class="wd-roman">Indra</span><span class="wd-meaning">Vastu-grahaṇa — grasping, giving, crafting</span></div>
+          <div class="word-row"><span class="wd-skt">पादः (Feet)</span><span class="wd-roman">Viṣṇu</span><span class="wd-meaning">Gamana — locomotion, movement</span></div>
+          <div class="word-row"><span class="wd-skt">पायुः (Anus)</span><span class="wd-roman">Mṛtyu (Death)</span><span class="wd-meaning">Mala-tyāga — elimination of waste</span></div>
+          <div class="word-row"><span class="wd-skt">उपस्थः (Genitals)</span><span class="wd-roman">Prajāpati</span><span class="wd-meaning">Ānanda / Prajā — pleasure, procreation</span></div>
+        </div>
+        <div class="callout callout-vedanta">The correspondence between Jñānendriyas and Karmendriyas is precise: Ear (hearing) ↔ Voice (speaking) | Skin (touch) ↔ Hands (grasping) | Eye (sight) ↔ Feet (moving toward) | Tongue (taste) ↔ Genitals (pleasure) | Nose (smell) ↔ Anus (excretion). This symmetry reveals a deep design in the human instrument. The Ātman neither uses these organs nor is used by them — it simply witnesses their activity, like the sun that neither heats nor burns yet without which all activity is impossible.</div>
+        <div class="verse-tags"><span class="tag">Karmendriya</span><span class="tag">Action organs</span><span class="tag">Antaḥkaraṇa connection</span></div>
+        <div class="study-check-row">
+          <input type="checkbox" class="study-check" id="check-karmendriyas" onchange="markStudied('v-karmendriyas',this)">
+          <label class="study-check-label" for="check-karmendriyas">Mark as studied</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2.7 Pancha Prana -->
+    <div class="verse-card" id="v-panchaprana" data-concepts="sharira kosha">
+      <div class="verse-card-header" onclick="toggleVerse(this)">
+        <div class="verse-badge"><div class="verse-num">2.7</div><div class="concept-dot" style="background:#7A8C6E"></div></div>
+        <div class="verse-header-content">
+          <div class="verse-card-top"><span class="concept-badge" style="background:#FDF0E3;color:#B5621D">Sukshma</span></div>
+          <div class="verse-devanagari">पञ्च प्राणाः</div>
+          <div class="verse-title-en">Pañca Prāṇa — Five Vital Airs</div>
+          <div class="verse-summary">Prāṇa, Apāna, Vyāna, Udāna, Samāna — the five vital functions that animate the living being.</div>
+        </div>
+        <span class="verse-expand-icon">▾</span>
+      </div>
+      <div class="verse-body">
+        <div class="skt-block">
+          <div class="skt-label">Sanskrit</div>
+          <div class="skt-verse">प्राणोऽपानो व्यान उदानः समानश्च इति पञ्चवायवः ।</div>
+          <div class="skt-transliteration">prāṇo'pāno vyāna udānaḥ samānaśca iti pañcavāyavaḥ |</div>
+        </div>
+        <div class="word-table-wrap">
+          <div class="word-table-head"><span>Prāṇa</span><span>Location</span><span>Physiological Function</span></div>
+          <div class="word-row"><span class="wd-skt">प्राण</span><span class="wd-roman">Chest / Throat ↑</span><span class="wd-meaning">Respiration; all inward/upward movement; perception</span></div>
+          <div class="word-row"><span class="wd-skt">अपान</span><span class="wd-roman">Lower Abdomen ↓</span><span class="wd-meaning">Elimination; downward movement; excretion, reproduction</span></div>
+          <div class="word-row"><span class="wd-skt">व्यान</span><span class="wd-roman">Whole Body ↔</span><span class="wd-meaning">Circulation; distributes energy throughout the body</span></div>
+          <div class="word-row"><span class="wd-skt">उदान</span><span class="wd-roman">Throat ↑</span><span class="wd-meaning">Speech; deglutition; at death — carries subtle body upward</span></div>
+          <div class="word-row"><span class="wd-skt">समान</span><span class="wd-roman">Navel ↔</span><span class="wd-meaning">Digestion; equalizing; assimilation of nutrients</span></div>
+        </div>
+        <div class="callout callout-info">📌 Udāna has special Vedāntic significance: at the moment of death, it is Udāna that conducts the subtle body out of the gross body and determines its journey to the next birth. This is why the state of mind at the time of death (and the accumulated sādhana of a lifetime) is considered crucial in the tradition.</div>
+        <div class="verse-tags"><span class="tag">Pañca Prāṇa</span><span class="tag">Prāṇamaya Kośa</span><span class="tag">Vital energy</span><span class="tag">Udāna at death</span></div>
+        <div class="study-check-row">
+          <input type="checkbox" class="study-check" id="check-panchaprana" onchange="markStudied('v-panchaprana',this)">
+          <label class="study-check-label" for="check-panchaprana">Mark as studied</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2.8 Karana Sharira -->
+    <div class="verse-card" id="v-karana" data-concepts="sharira avastha">
+      <div class="verse-card-header" onclick="toggleVerse(this)">
+        <div class="verse-badge"><div class="verse-num">2.8</div><div class="concept-dot" style="background:#B5621D"></div></div>
+        <div class="verse-header-content">
+          <div class="verse-card-top"><span class="concept-badge" style="background:#FDF0E3;color:#B5621D">Śarīra</span></div>
+          <div class="verse-devanagari">कारणशरीरम्</div>
+          <div class="verse-title-en">Kāraṇa Śarīra — The Causal Body</div>
+          <div class="verse-summary">Beginningless Avidyā — the causal sheath of ignorance that is the seed (bīja) of both gross and subtle bodies.</div>
+        </div>
+        <span class="verse-expand-icon">▾</span>
+      </div>
+      <div class="verse-body">
+        <div class="skt-block">
+          <div class="skt-label">Sanskrit</div>
+          <div class="skt-verse">कारणशरीरं किम् ? अनिर्वाच्याऽनाद्यविद्यारूपं शरीरद्वयस्य<br>कारणमात्रं सत् स्वरूपाज्ञानं निर्विकल्परूपं यदस्ति<br>तत् कारणशरीरम् ।</div>
+          <div class="skt-transliteration">kāraṇaśarīraṃ kim ? anivācyānādyavidyārūpaṃ śarīradvayasya<br>kāraṇamātraṃ sat svarūpājñānaṃ nirvikalparūpaṃ yadasti<br>tat kāraṇaśarīram |</div>
+        </div>
+        <div class="word-table-wrap">
+          <div class="word-table-head"><span>Attribute</span><span>Sanskrit</span><span>Meaning</span></div>
+          <div class="word-row"><span class="wd-skt">अनिर्वाच्या</span><span class="wd-roman">anivācyā</span><span class="wd-meaning">inexplicable / indescribable (neither real nor unreal — anirvācana)</span></div>
+          <div class="word-row"><span class="wd-skt">अनादि</span><span class="wd-roman">anādi</span><span class="wd-meaning">beginningless — has no temporal origin, unlike the two other bodies</span></div>
+          <div class="word-row"><span class="wd-skt">अविद्या-रूपम्</span><span class="wd-roman">avidyā-rūpam</span><span class="wd-meaning">in the form of ignorance — specifically, ignorance of one's own true nature</span></div>
+          <div class="word-row"><span class="wd-skt">शरीर-द्वयस्य कारण</span><span class="wd-roman">śarīra-dvayasya kāraṇam</span><span class="wd-meaning">the sole cause of both other bodies (gross and subtle)</span></div>
+          <div class="word-row"><span class="wd-skt">निर्विकल्प-रूपम्</span><span class="wd-roman">nirvikalpa-rūpam</span><span class="wd-meaning">free from differentiation — undivided, in deep sleep (suṣupti) form</span></div>
+        </div>
+        <div class="overall-box"><strong>Correlation:</strong> Kāraṇa Śarīra = Ānandamaya Kośa = Suṣupti state = Prājña (the experiencer in deep sleep). It is called "causal" because it contains, in seed form (bīja), all the potential for the gross and subtle manifestations. Just as a tree is latent in a seed, the entire gross and subtle universe is latent in this causal Avidyā.</div>
+        <div class="verse-tags"><span class="tag">Kāraṇa Śarīra</span><span class="tag">Avidyā</span><span class="tag">Anādī ignorance</span><span class="tag">Suṣupti body</span><span class="tag">Ānandamaya</span></div>
+        <div class="study-check-row">
+          <input type="checkbox" class="study-check" id="check-karana" onchange="markStudied('v-karana',this)">
+          <label class="study-check-label" for="check-karana">Mark as studied</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2.9 Avastha Traya -->
+    <div class="verse-card" id="v-avastha" data-concepts="avastha atma">
+      <div class="verse-card-header" onclick="toggleVerse(this)">
+        <div class="verse-badge"><div class="verse-num">2.9</div><div class="concept-dot" style="background:#1A5276"></div></div>
+        <div class="verse-header-content">
+          <div class="verse-card-top"><span class="concept-badge" style="background:#EFF6FF;color:#1E40AF">Avasthā</span></div>
+          <div class="verse-devanagari">अवस्थात्रयम् — जाग्रत् स्वप्न सुषुप्ति</div>
+          <div class="verse-title-en">Avasthā Traya — Three States of Consciousness</div>
+          <div class="verse-summary">Jāgrat (waking), Svapna (dream), Suṣupti (deep sleep) — and Turīya, the Fourth that transcends and underlies all three.</div>
+        </div>
+        <span class="verse-expand-icon">▾</span>
+      </div>
+      <div class="verse-body">
+        <div class="skt-block">
+          <div class="skt-label">Sanskrit — Three States</div>
+          <div class="skt-verse">जाग्रदवस्था का ? श्रोत्रादिज्ञानेन्द्रियैः शब्दादिविषयान् जानाति इति सा जाग्रदवस्था ।<br>(स्थूलशरीराभिमानी आत्मा विश्व इत्युच्यते ।)<br><br>स्वप्नावस्था का ? जाग्रदवस्थायां दृष्टश्रुतानुभवान् स्वतन्त्रं जगत् सृजति सा स्वप्नावस्था ।<br>(सूक्ष्मशरीराभिमानी आत्मा तैजस इत्युच्यते ।)<br><br>सुषुप्त्यवस्था का ? अहं किमपि न जानामि सुखेन मया निद्रानुभूयते इति सुषुप्त्यवस्था ।<br>(कारणशरीराभिमानी आत्मा प्राज्ञ इत्युच्यते ।)</div>
+        </div>
+        <div class="diagram-wrap">
+          <div class="diagram-label">Diagram: Three States + Turīya</div>
+          <svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" style="background:#FAF8F5;width:100%;height:auto">
+            <rect x="20" y="30" width="190" height="140" rx="8" fill="#FDF0E3" stroke="#B5621D" stroke-width="1.5"/>
+            <text x="115" y="55" font-family="Noto Serif Devanagari,serif" font-size="16" fill="#8F4A10" text-anchor="middle">जाग्रत्</text>
+            <text x="115" y="72" font-family="Inter,sans-serif" font-size="10" fill="#B5621D" text-anchor="middle" font-weight="600">JĀGRAT · WAKING</text>
+            <text x="115" y="95" font-family="Inter,sans-serif" font-size="9" fill="#6B6560" text-anchor="middle">Gross body active</text>
+            <text x="115" y="110" font-family="Inter,sans-serif" font-size="9" fill="#6B6560" text-anchor="middle">External world perceived</text>
+            <text x="115" y="125" font-family="Inter,sans-serif" font-size="9" fill="#6B6560" text-anchor="middle">All 5 senses functioning</text>
+            <text x="115" y="155" font-family="Inter,sans-serif" font-size="9" fill="#8F4A10" text-anchor="middle" font-weight="600">VIŚVA (experiencer)</text>
+            <rect x="255" y="30" width="190" height="140" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+            <text x="350" y="55" font-family="Noto Serif Devanagari,serif" font-size="16" fill="#1E40AF" text-anchor="middle">स्वप्न</text>
+            <text x="350" y="72" font-family="Inter,sans-serif" font-size="10" fill="#3B82F6" text-anchor="middle" font-weight="600">SVAPNA · DREAM</text>
+            <text x="350" y="95" font-family="Inter,sans-serif" font-size="9" fill="#6B6560" text-anchor="middle">Subtle body active</text>
+            <text x="350" y="110" font-family="Inter,sans-serif" font-size="9" fill="#6B6560" text-anchor="middle">Self-projected world</text>
+            <text x="350" y="125" font-family="Inter,sans-serif" font-size="9" fill="#6B6560" text-anchor="middle">Mind alone creates all</text>
+            <text x="350" y="155" font-family="Inter,sans-serif" font-size="9" fill="#1E40AF" text-anchor="middle" font-weight="600">TAIJASA (experiencer)</text>
+            <rect x="490" y="30" width="190" height="140" rx="8" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.5"/>
+            <text x="585" y="55" font-family="Noto Serif Devanagari,serif" font-size="16" fill="#1B5E20" text-anchor="middle">सुषुप्ति</text>
+            <text x="585" y="72" font-family="Inter,sans-serif" font-size="10" fill="#2E7D32" text-anchor="middle" font-weight="600">SUṢUPTI · DEEP SLEEP</text>
+            <text x="585" y="95" font-family="Inter,sans-serif" font-size="9" fill="#6B6560" text-anchor="middle">Causal body — rest</text>
+            <text x="585" y="110" font-family="Inter,sans-serif" font-size="9" fill="#6B6560" text-anchor="middle">Undifferentiated bliss</text>
+            <text x="585" y="125" font-family="Inter,sans-serif" font-size="9" fill="#6B6560" text-anchor="middle">No world projected</text>
+            <text x="585" y="155" font-family="Inter,sans-serif" font-size="9" fill="#1B5E20" text-anchor="middle" font-weight="600">PRĀJÑA (experiencer)</text>
+            <line x1="20" y1="195" x2="680" y2="195" stroke="#B5621D" stroke-width="1.5" stroke-dasharray="6,3"/>
+            <text x="350" y="213" font-family="Inter,sans-serif" font-size="10" fill="#8F4A10" text-anchor="middle" font-weight="600" letter-spacing="1">TURĪYA — THE WITNESS · THE SUBSTRATUM · BRAHMAN</text>
+          </svg>
+        </div>
+        <div class="callout callout-deep">⚡ <strong>The Deep Sleep Argument:</strong> On waking from deep sleep, you say "I slept well — I knew nothing." Question: Who knows that you knew nothing? Who experienced the bliss of dreamless sleep? Something must have been present in deep sleep, conscious enough to register the experience. This "knower-in-deep-sleep" is the Ātman. Turīya is not a fourth state but the Awareness that underlies all three without entering into any of them.</div>
+        <div class="commentary-section">
+          <div class="comm-section-label">Commentaries</div>
+          <div class="comm-card">
+            <div class="comm-header" onclick="toggleComm(this)">
+              <div class="comm-avatar" style="background:#1A5276">चि</div>
+              <div><div class="comm-name">Swami Chinmayananda</div><div class="comm-dates">1916–1993</div></div>
+              <span class="comm-toggle">▾</span>
+            </div>
+            <div class="comm-body">
+              <div class="comm-quote">"The dream metaphor is Vedānta's most powerful teaching tool. Your dream last night proved to you that you can create an entire universe from your own consciousness. What then is this waking world?"</div>
+              <div class="comm-text">In dream, you create a world with full solidity, full cause-and-effect, full suffering and joy. While dreaming, you have no doubt it is real. Only upon waking do you recognize it as your own projection. Vedānta asks: is it not possible that upon the Great Awakening (Enlightenment), you might similarly recognize this waking world as an even subtler dream — a projection of the Cosmic Mind (Hiraṇyagarbha / Īśvara)? This is not nihilism — it is the recognition of a deeper Reality behind the appearance. The Cinema screen is unaffected by the scenes projected on it. Brahman is unaffected by the three states projected in it.</div>
+            </div>
+          </div>
+        </div>
+        <div class="verse-tags"><span class="tag">Jāgrat-Svapna-Suṣupti</span><span class="tag">Viśva-Taijasa-Prājña</span><span class="tag">Turīya — 4th</span><span class="tag">Witness consciousness</span></div>
+        <div class="study-check-row">
+          <input type="checkbox" class="study-check" id="check-avastha" onchange="markStudied('v-avastha',this)">
+          <label class="study-check-label" for="check-avastha">Mark as studied</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2.10 Panchakosha -->
+    <div class="verse-card" id="v-panchakosha" data-concepts="kosha atma">
+      <div class="verse-card-header" onclick="toggleVerse(this)">
+        <div class="verse-badge"><div class="verse-num">2.10</div><div class="concept-dot" style="background:#7A8C6E"></div></div>
+        <div class="verse-header-content">
+          <div class="verse-card-top"><span class="concept-badge" style="background:#E8F5E9;color:#2E7D32">Pañcakośa</span></div>
+          <div class="verse-devanagari">पञ्चकोशाः</div>
+          <div class="verse-title-en">Pañca Kośa — The Five Sheaths</div>
+          <div class="verse-summary">Annamaya, Prāṇamaya, Manomaya, Vijñānamaya, Ānandamaya — the five layers that veil the Ātman like concentric sheaths.</div>
+        </div>
+        <span class="verse-expand-icon">▾</span>
+      </div>
+      <div class="verse-body">
+        <div class="skt-block">
+          <div class="skt-label">Sanskrit</div>
+          <div class="skt-verse">अन्नमयः प्राणमयः मनोमयः विज्ञानमयः आनन्दमयश्च<br>इति पञ्चकोशाः ।</div>
+          <div class="skt-transliteration">annamayaḥ prāṇamayaḥ manomayaḥ vijñānamayaḥ ānandamayaśca<br>iti pañcakośāḥ |</div>
+        </div>
+        <div class="diagram-wrap">
+          <div class="diagram-label">Diagram: Pañcakośa — Five Concentric Sheaths</div>
+          <svg viewBox="0 0 500 340" xmlns="http://www.w3.org/2000/svg" style="background:#1C1007;width:100%;height:auto">
+            <ellipse cx="250" cy="175" rx="220" ry="148" fill="#8F4A10" opacity="0.45" stroke="#B5621D" stroke-width="1.5"/>
+            <text x="250" y="328" font-family="Inter,sans-serif" font-size="10" fill="#E8923A" text-anchor="middle" font-weight="600">ANNAMAYA KOŚA · Food Sheath · Gross Body</text>
+            <ellipse cx="250" cy="175" rx="175" ry="115" fill="#D4700A" opacity="0.4" stroke="#E8923A" stroke-width="1.5"/>
+            <text x="250" y="78" font-family="Inter,sans-serif" font-size="9.5" fill="#FAF8F5" text-anchor="middle">PRĀṆAMAYA KOŚA · Vital Air Sheath</text>
+            <ellipse cx="250" cy="175" rx="130" ry="84" fill="#2D6A4F" opacity="0.45" stroke="#4CAF78" stroke-width="1.5"/>
+            <text x="250" y="108" font-family="Inter,sans-serif" font-size="9.5" fill="#A8D8BE" text-anchor="middle">MANOMAYA KOŚA · Mental Sheath</text>
+            <ellipse cx="250" cy="175" rx="88" ry="56" fill="#1A5276" opacity="0.6" stroke="#5DADE2" stroke-width="1.5"/>
+            <text x="250" y="135" font-family="Inter,sans-serif" font-size="9" fill="#AED6F1" text-anchor="middle">VIJÑĀNAMAYA · Intellect</text>
+            <ellipse cx="250" cy="175" rx="48" ry="30" fill="#4A235A" opacity="0.7" stroke="#A569BD" stroke-width="1.5"/>
+            <text x="250" y="180" font-family="Inter,sans-serif" font-size="8.5" fill="#D7BDE2" text-anchor="middle">ĀNANDAMAYA</text>
+            <circle cx="250" cy="175" r="14" fill="#F5E6C8"/>
+            <text x="250" y="179" font-family="Noto Serif Devanagari,serif" font-size="13" fill="#1C1007" text-anchor="middle" font-weight="700">आ</text>
+            <text x="420" y="20" font-family="Inter,sans-serif" font-size="8.5" fill="#B5621D" text-anchor="end">ĀTMAN (innermost)</text>
+          </svg>
+        </div>
+        <div class="word-table-wrap">
+          <div class="word-table-head"><span>Kośa</span><span>Corresponds to</span><span>Definition from Text</span></div>
+          <div class="word-row"><span class="wd-skt">अन्नमय</span><span class="wd-roman">Sthūla Śarīra</span><span class="wd-meaning">Born of food, grows by food, dissolves into earth. The gross physical body.</span></div>
+          <div class="word-row"><span class="wd-skt">प्राणमय</span><span class="wd-roman">Sūkṣma (partial)</span><span class="wd-meaning">Five prāṇas + five karmendriyas. The bioenergetic layer.</span></div>
+          <div class="word-row"><span class="wd-skt">मनोमय</span><span class="wd-roman">Sūkṣma (partial)</span><span class="wd-meaning">Mind (manas) + five jñānendriyas. The emotional-perceptual sheath.</span></div>
+          <div class="word-row"><span class="wd-skt">विज्ञानमय</span><span class="wd-roman">Sūkṣma (partial)</span><span class="wd-meaning">Intellect (buddhi) + five jñānendriyas. The discriminative intelligence sheath.</span></div>
+          <div class="word-row"><span class="wd-skt">आनन्दमय</span><span class="wd-roman">Kāraṇa Śarīra</span><span class="wd-meaning">Causal body in the form of Avidyā — experienced as bliss in deep sleep.</span></div>
+        </div>
+        <div class="callout callout-vedanta">🔑 <strong>The Pañcakośa Viveka:</strong> "Just as bangles, earrings, and house are known as 'mine' — distinct from 'me' — so too the five sheaths known as 'my body, my prāṇa, my mind, my intellect, my bliss' cannot be the Ātman." (Tattvabodha §15). The logic is airtight: what is possessed cannot be the possessor. The Ātman that knows all five kośas is not any of them.</div>
+        <div class="verse-tags"><span class="tag">Pañcakośa</span><span class="tag">Annamaya</span><span class="tag">Prāṇamaya</span><span class="tag">Manomaya</span><span class="tag">Vijñānamaya</span><span class="tag">Ānandamaya</span></div>
+        <div class="study-check-row">
+          <input type="checkbox" class="study-check" id="check-panchakosha" onchange="markStudied('v-panchakosha',this)">
+          <label class="study-check-label" for="check-panchakosha">Mark as studied</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2.11 Sat-Chit-Ananda -->
+    <div class="verse-card" id="v-satchidananda" data-concepts="brahman atma">
+      <div class="verse-card-header" onclick="toggleVerse(this)">
+        <div class="verse-badge"><div class="verse-num">2.11</div><div class="concept-dot" style="background:#2D6A4F"></div></div>
+        <div class="verse-header-content">
+          <div class="verse-card-top"><span class="concept-badge" style="background:#E8F5E9;color:#2E7D32">Brahman</span></div>
+          <div class="verse-devanagari">सत् — चित् — आनन्द</div>
+          <div class="verse-title-en">Sat-Chit-Ānanda — The Nature of Ātman/Brahman</div>
+          <div class="verse-summary">The three affirmative descriptors of Brahman: Absolute Existence, Pure Consciousness, Intrinsic Bliss.</div>
+        </div>
+        <span class="verse-expand-icon">▾</span>
+      </div>
+      <div class="verse-body">
+        <div class="skt-block">
+          <div class="skt-label">Sanskrit</div>
+          <div class="skt-verse">सत् किम् ? कालत्रयेऽपि तिष्ठतीति सत् ।<br>चित् किम् ? ज्ञानस्वरूपः ।<br>आनन्दः कः ? सुखस्वरूपः ।</div>
+          <div class="skt-transliteration">sat kim ? kālatrayepi tiṣṭhatīti sat | cit kim ? jñānasvarūpaḥ | ānandaḥ kaḥ ? sukhasvarūpaḥ |</div>
+        </div>
+        <div class="word-table-wrap">
+          <div class="word-table-head"><span>Attribute</span><span>Definition</span><span>Philosophical Significance</span></div>
+          <div class="word-row"><span class="wd-skt">सत् (Sat)</span><span class="wd-roman">Exists in all three periods of time</span><span class="wd-meaning">Absolute Existence — that which never ceases to exist; not becoming or ceasing but IS. Even the notion of absence requires its presence.</span></div>
+          <div class="word-row"><span class="wd-skt">चित् (Chit)</span><span class="wd-roman">Of the nature of pure Knowledge</span><span class="wd-meaning">Self-luminous Consciousness — not an act of knowing but the very nature of Knowing itself. The light that illumines the mind, which itself needs no illumination.</span></div>
+          <div class="word-row"><span class="wd-skt">आनन्द (Ānanda)</span><span class="wd-roman">Of the nature of absolute Happiness</span><span class="wd-meaning">Intrinsic Bliss — not dependent on any object or condition. The happiness that is the very being of Brahman, not a feeling that comes and goes.</span></div>
+        </div>
+        <div class="callout callout-deep">⚡ <strong>Not three qualities but one Reality:</strong> Sat-Chit-Ānanda are not three separate attributes of Brahman like the colour, shape, and size of an object. They are three different angles of pointing to the same non-dual Reality. Sat points to Brahman's existence-dimension; Chit to its consciousness-dimension; Ānanda to its bliss-dimension. Three lamps illumining one room — the light is one.</div>
+        <div class="commentary-section">
+          <div class="comm-section-label">Commentaries</div>
+          <div class="comm-card">
+            <div class="comm-header" onclick="toggleComm(this)">
+              <div class="comm-avatar" style="background:#7B241C">र</div>
+              <div><div class="comm-name">Ramana Maharshi</div><div class="comm-dates">1879–1950</div></div>
+              <span class="comm-toggle">▾</span>
+            </div>
+            <div class="comm-body">
+              <div class="comm-quote">"That which IS before the thought 'I am' arises — that is Sat. That which knows the rising of 'I am' — that is Chit. That which is complete without anything added — that is Ānanda."</div>
+              <div class="comm-text">Ramana's approach was always to bring Sat-Chit-Ānanda into direct self-evident recognition rather than philosophical analysis. "You cannot say 'I was not' — because even the knowledge of absence requires your presence. That self-evident presence is Sat. You cannot doubt that you are aware — the very doubting is awareness. That self-luminous knowing is Chit. You are seeking happiness because happiness is your very nature — not something to be attained but recognized as what you already are. That is Ānanda." The path of Jñāna is simply the removal of what covers this already-present Sat-Chit-Ānanda.</div>
+            </div>
+          </div>
+        </div>
+        <div class="verse-tags"><span class="tag">Sat — Existence</span><span class="tag">Chit — Consciousness</span><span class="tag">Ānanda — Bliss</span><span class="tag">Svarūpa lakṣaṇa</span><span class="tag">Nature of Brahman</span></div>
+        <div class="study-check-row">
+          <input type="checkbox" class="study-check" id="check-satchidananda" onchange="markStudied('v-satchidananda',this)">
+          <label class="study-check-label" for="check-satchidananda">Mark as studied</label>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end ch-2 body -->
+</div><!-- end ch-2 -->
+
+
+<!-- ═══ CHAPTER 3: JAGAT UTPATTI ═══ -->
+<div class="chapter-block" data-chapter="3" id="ch-3">
+  <div class="chapter-header" onclick="toggleChapter(this)">
+    <div class="chapter-num" style="background:#B5620A">III</div>
+    <div class="chapter-title-wrap">
+      <div class="chapter-title">Jagat Utpatti — The Origin of the Universe</div>
+      <div class="chapter-subtitle">Māyā · Pañca Mahābhūta · Pañcīkaraṇa · 24 Tattvas · Piṇḍa-Brahmāṇḍa</div>
+    </div>
+    <div class="chapter-meta"><span class="ch-count">6 sections</span><span class="chapter-toggle">▾</span></div>
+  </div>
+  <div class="chapter-body">
+
+    <!-- 3.1 Maya -->
+    <div class="verse-card" id="v-maya" data-concepts="creation brahman">
+      <div class="verse-card-header" onclick="toggleVerse(this)">
+        <div class="verse-badge"><div class="verse-num">3.1</div><div class="concept-dot" style="background:#E8923A"></div></div>
+        <div class="verse-header-content">
+          <div class="verse-card-top"><span class="concept-badge" style="background:#FDF0E3;color:#B5621D">Creation</span></div>
+          <div class="verse-devanagari">माया — सत्त्वरजस्तमोगुणात्मिका</div>
+          <div class="verse-title-en">Māyā — Cosmic Creative Power and Three Guṇas</div>
+          <div class="verse-summary">Māyā, depending on Brahman, is constituted of three guṇas: Sattva, Rajas, Tamas. It is the material cause of all creation.</div>
+        </div>
+        <span class="verse-expand-icon">▾</span>
+      </div>
+      <div class="verse-body">
+        <div class="skt-block">
+          <div class="skt-label">Sanskrit</div>
+          <div class="skt-verse">ब्रह्माश्रया सत्त्वरजस्तमोगुणात्मिका माया अस्ति ।</div>
+          <div class="skt-transliteration">brahmāśrayā sattvarajastamogguṇātmikā māyā asti |</div>
+        </div>
+        <div class="word-table-wrap">
+          <div class="word-table-head"><span>Term</span><span>Roman</span><span>Meaning</span></div>
+          <div class="word-row"><span class="wd-skt">ब्रह्म-आश्रया</span><span class="wd-roman">brahma-āśrayā</span><span class="wd-meaning">depending on Brahman for its very existence (Brahman is the āśraya/substratum of Māyā)</span></div>
+          <div class="word-row"><span class="wd-skt">सत्त्व-गुण</span><span class="wd-roman">sattva-guṇa</span><span class="wd-meaning">Quality of clarity, luminosity, knowledge, harmony</span></div>
+          <div class="word-row"><span class="wd-skt">रजस्-गुण</span><span class="wd-roman">rajas-guṇa</span><span class="wd-meaning">Quality of activity, passion, restlessness, desire</span></div>
+          <div class="word-row"><span class="wd-skt">तमस्-गुण</span><span class="wd-roman">tamas-guṇa</span><span class="wd-meaning">Quality of inertia, heaviness, obscuration, dullness</span></div>
+          <div class="word-row"><span class="wd-skt">माया</span><span class="wd-roman">māyā</span><span class="wd-meaning">the cosmic creative power of Brahman — neither real nor unreal (anirvācana); the material cause of the universe</span></div>
+        </div>
+        <div class="overall-box"><strong>The Three Guṇas in Creation:</strong> The <strong>Sāttvic aspect</strong> of Māyā produces the organs of knowledge (Jñānendriyas), the Antaḥkaraṇa (mind-intellect complex), and the perceptive faculties. The <strong>Rājasic aspect</strong> produces the organs of action (Karmendriyas) and the five Prāṇas. The <strong>Tāmasic aspect</strong> undergoes Pañcīkaraṇa (quintuplication) to produce the five gross elements that make up the physical universe.</div>
+        <div class="callout callout-deep">⚡ <strong>Māyā is Anirvācana:</strong> Māyā cannot be described as real (sat) — because it is not eternal like Brahman. It cannot be described as unreal (asat) — because it has the verifiable power to project the world. It is therefore "inexplicable" (anirvācana). This is Śaṅkara's precise answer to: "Where did the world come from if Brahman is the only Reality?" Māyā is the cosmic power of Brahman — its Śakti — appearing as the world without ever actually modifying Brahman itself. This is Vivartavāda (apparent transformation, not real transformation).</div>
+        <div class="verse-tags"><span class="tag">Māyā</span><span class="tag">Triguṇa</span><span class="tag">Sattva-Rajas-Tamas</span><span class="tag">Material cause</span><span class="tag">Anirvācana</span></div>
+        <div class="study-check-row">
+          <input type="checkbox" class="study-check" id="check-maya" onchange="markStudied('v-maya',this)">
+          <label class="study-check-label" for="check-maya">Mark as studied</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3.2 Pancha Mahabhuta -->
+    <div class="verse-card" id="v-panchmahabhuta" data-concepts="creation sharira">
+      <div class="verse-card-header" onclick="toggleVerse(this)">
+        <div class="verse-badge"><div class="verse-num">3.2</div><div class="concept-dot" style="background:#E8923A"></div></div>
+        <div class="verse-header-content">
+          <div class="verse-card-top"><span class="concept-badge" style="background:#FDF0E3;color:#B5621D">Creation</span></div>
+          <div class="verse-devanagari">पञ्च महाभूत उत्पत्तिः</div>
+          <div class="verse-title-en">Pañca Mahābhūta — Origin of the Five Elements</div>
+          <div class="verse-summary">From Māyā, Ākāśa. From Ākāśa, Vāyu. From Vāyu, Agni. From Agni, Jala. From Jala, Pṛthvī. The cascading creation of the five elements.</div>
+        </div>
+        <span class="verse-expand-icon">▾</span>
+      </div>
+      <div class="verse-body">
+        <div class="skt-block">
+          <div class="skt-label">Sanskrit</div>
+          <div class="skt-verse">ततः आकाशः सम्भूतः । आकाशाद्वायुः । वायोस्तेजः ।<br>तेजस आपः । अद्भ्यः पृथिवी ।</div>
+          <div class="skt-transliteration">tataḥ ākāśaḥ sambhūtaḥ | ākāśādvāyuḥ | vāyosteja​ḥ |<br>tejasa āpaḥ | adbhyaḥ pṛthivī |</div>
+        </div>
+        <div class="word-table-wrap">
+          <div class="word-table-head"><span>Element</span><span>Quality (cumulative)</span><span>Sense Object</span></div>
+          <div class="word-row"><span class="wd-skt">आकाश (Space)</span><span class="wd-roman">Śabda (Sound)</span><span class="wd-meaning">The subtlest element — infinite, all-pervading, the first to manifest</span></div>
+          <div class="word-row"><span class="wd-skt">वायु (Air)</span><span class="wd-roman">Śabda + Sparśa</span><span class="wd-meaning">Movement, touch — carries sound and touch qualities</span></div>
+          <div class="word-row"><span class="wd-skt">अग्नि / तेजस् (Fire)</span><span class="wd-roman">Śabda + Sparśa + Rūpa</span><span class="wd-meaning">Light, heat, form — adds sight/form quality</span></div>
+          <div class="word-row"><span class="wd-skt">आप / जल (Water)</span><span class="wd-roman">Śabda + Sparśa + Rūpa + Rasa</span><span class="wd-meaning">Liquidity, flow — adds taste quality</span></div>
+          <div class="word-row"><span class="wd-skt">पृथ्वी (Earth)</span><span class="wd-roman">Śabda + Sparśa + Rūpa + Rasa + Gandha</span><span class="wd-meaning">Solidity — all five sense qualities present</span></div>
+        </div>
+        <div class="callout callout-info">📌 Each subsequent element carries all the qualities of all preceding elements. Earth — the grossest element — contains all five tanmātras. This is why the physical body (made of earth) can be perceived by all five senses. Also note: Īśvara is present in all — Māyā is in Brahman; space arises from Māyā with Brahman; air arises with Brahman+Māyā+space; and so on. Therefore, Brahman pervades the entire creation right down to a stone or a grain of sand.</div>
+        <div class="verse-tags"><span class="tag">Pañca Mahābhūta</span><span class="tag">Five elements</span><span class="tag">Tanmātra</span><span class="tag">Creation cascade</span></div>
+        <div class="study-check-row">
+          <input type="checkbox" class="study-check" id="check-panchmahabhuta" onchange="markStudied('v-panchmahabhuta',this)">
+          <label class="study-check-label" for="check-panchmahabhuta">Mark as studied</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3.3 Sattvic Evolution -->
+    <div class="verse-card" id="v-sattvic-evolution" data-concepts="creation sharira">
+      <div class="verse-card-header" onclick="toggleVerse(this)">
+        <div class="verse-badge"><div class="verse-num">3.3</div><div class="concept-dot" style="background:#E8923A"></div></div>
+        <div class="verse-header-content">
+          <div class="verse-card-top"><span class="concept-badge" style="background:#E8F5E9;color:#2E7D32">Sāttvic Evolution</span></div>
+          <div class="verse-devanagari">सात्त्विक-विकास</div>
+          <div class="verse-title-en">Sāttvic Aspect — Origin of Jñānendriyas and Antaḥkaraṇa</div>
+          <div class="verse-summary">From the Sāttvic aspect of the five elements arise the five organs of knowledge; from the total Sāttvic, the fourfold inner instrument (Manas, Buddhi, Chitta, Ahaṃkāra).</div>
+        </div>
+        <span class="verse-expand-icon">▾</span>
+      </div>
+      <div class="verse-body">
+        <div class="skt-block">
+          <div class="skt-label">Sanskrit</div>
+          <div class="skt-verse">एतेषां पञ्चतत्त्वानां मध्ये आकाशस्य सात्त्विकांशात् श्रोत्रेन्द्रियं सम्भूतम् ।<br>वायोः सात्त्विकांशात् त्वगिन्द्रियं सम्भूतम् ।<br>एतेषां समष्टिसात्त्विकांशान्मनो बुद्धिरहंकारचित्तान्तःकरणानि सम्भूतानि ।</div>
+        </div>
+        <div class="word-table-wrap">
+          <div class="word-table-head"><span>Element</span><span>Sāttvic Aspect →</span><span>Produces</span></div>
+          <div class="word-row"><span class="wd-skt">आकाश (Space)</span><span class="wd-roman">Sāttvic →</span><span class="wd-meaning">Ear (Śrotra-indriya) — organ of hearing</span></div>
+          <div class="word-row"><span class="wd-skt">वायु (Air)</span><span class="wd-roman">Sāttvic →</span><span class="wd-meaning">Skin (Tvag-indriya) — organ of touch</span></div>
+          <div class="word-row"><span class="wd-skt">अग्नि (Fire)</span><span class="wd-roman">Sāttvic →</span><span class="wd-meaning">Eye (Cakṣu-indriya) — organ of sight</span></div>
+          <div class="word-row"><span class="wd-skt">जल (Water)</span><span class="wd-roman">Sāttvic →</span><span class="wd-meaning">Tongue (Rasana-indriya) — organ of taste</span></div>
+          <div class="word-row"><span class="wd-skt">पृथ्वी (Earth)</span><span class="wd-roman">Sāttvic →</span><span class="wd-meaning">Nose (Ghrāṇa-indriya) — organ of smell</span></div>
+          <div class="word-row" style="background:var(--sattva-bg)"><span class="wd-skt">समष्टि-सात्त्विक</span><span class="wd-roman">Total Sāttvic →</span><span class="wd-meaning">Antaḥkaraṇa: Manas (doubt), Buddhi (decision), Ahaṃkāra (I-notion), Chitta (memory)</span></div>
+        </div>
+        <div class="overall-box"><strong>Antaḥkaraṇa — Four aspects of the Inner Instrument:</strong><br>
+        • <strong>Manas</strong> — saṃkalpa-vikalpa-rūpa: doubting, emoting, the yes-no faculty<br>
+        • <strong>Buddhi</strong> — niścayātmika: determining, deciding, discriminating<br>
+        • <strong>Ahaṃkāra</strong> — ahaṃkartā: the I-sense, sense of doership and ownership<br>
+        • <strong>Chitta</strong> — cintanakartā: memory, contemplation, recollection<br>
+        Deities: Manas ← Moon | Buddhi ← Brahmā | Ahaṃkāra ← Rudra | Chitta ← Vāsudeva</div>
+        <div class="verse-tags"><span class="tag">Sāttvic evolution</span><span class="tag">Jñānendriya origin</span><span class="tag">Antaḥkaraṇa catuṣṭaya</span><span class="tag">Manas-Buddhi</span></div>
+        <div class="study-check-row">
+          <input type="checkbox" class="study-check" id="check-sattvic-evolution" onchange="markStudied('v-sattvic-evolution',this)">
+          <label class="study-check-label" for="check-sattvic-evolution">Mark as studied</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3.4 Rajasic Evolution -->
+    <div class="verse-card" id="v-rajasic-evolution" data-concepts="creation sharira">
+      <div class="verse-card-header" onclick="toggleVerse(this)">
+        <div class="verse-badge"><div class="verse-num">3.4</div><div class="concept-dot" style="background:#E57373"></div></div>
+        <div class="verse-header-content">
+          <div class="verse-card-top"><span class="concept-badge" style="background:#FFEBEE;color:#C62828">Rājasic Evolution</span></div>
+          <div class="verse-devanagari">राजसिक-विकास</div>
+          <div class="verse-title-en">Rājasic Aspect — Origin of Karmendriyas and Five Prāṇas</div>
+          <div class="verse-summary">From the Rājasic aspect of the five elements arise the five organs of action; from the total Rājasic, the five Prāṇas.</div>
+        </div>
+        <span class="verse-expand-icon">▾</span>
+      </div>
+      <div class="verse-body">
+        <div class="word-table-wrap">
+          <div class="word-table-head"><span>Element</span><span>Rājasic Aspect →</span><span>Produces</span></div>
+          <div class="word-row"><span class="wd-skt">आकाश (Space)</span><span class="wd-roman">Rājasic →</span><span class="wd-meaning">Speech (Vāk) — organ of expression</span></div>
+          <div class="word-row"><span class="wd-skt">वायु (Air)</span><span class="wd-roman">Rājasic →</span><span class="wd-meaning">Hands (Pāṇi) — organ of grasping</span></div>
+          <div class="word-row"><span class="wd-skt">अग्नि (Fire)</span><span class="wd-roman">Rājasic →</span><span class="wd-meaning">Feet (Pāda) — organ of locomotion</span></div>
+          <div class="word-row"><span class="wd-skt">जल (Water)</span><span class="wd-roman">Rājasic →</span><span class="wd-meaning">Genitals (Upastha) — organ of procreation</span></div>
+          <div class="word-row"><span class="wd-skt">पृथ्वी (Earth)</span><span class="wd-roman">Rājasic →</span><span class="wd-meaning">Anus (Pāyu) — organ of excretion</span></div>
+          <div class="word-row" style="background:var(--rajas-bg)"><span class="wd-skt">समष्टि-राजसिक</span><span class="wd-roman">Total Rājasic →</span><span class="wd-meaning">Five Prāṇas: Prāṇa, Apāna, Vyāna, Udāna, Samāna</span></div>
+        </div>
+        <div class="verse-tags"><span class="tag">Rājasic evolution</span><span class="tag">Karmendriya origin</span><span class="tag">Prāṇa origin</span></div>
+        <div class="study-check-row">
+          <input type="checkbox" class="study-check" id="check-rajasic-evolution" onchange="markStudied('v-rajasic-evolution',this)">
+          <label class="study-check-label" for="check-rajasic-evolution">Mark as studied</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3.5 Panchikarana -->
+    <div class="verse-card" id="v-panchikarana" data-concepts="creation sharira">
+      <div class="verse-card-header" onclick="toggleVerse(this)">
+        <div class="verse-badge"><div class="verse-num">3.5</div><div class="concept-dot" style="background:#616161"></div></div>
+        <div class="verse-header-content">
+          <div class="verse-card-top"><span class="concept-badge" style="background:#EEEEEE;color:#424242">Tāmasic</span></div>
+          <div class="verse-devanagari">पञ्चीकरणम्</div>
+          <div class="verse-title-en">Pañcīkaraṇa — Quintuplication of Elements</div>
+          <div class="verse-summary">The precise process by which subtle elements become gross elements — each element shares itself with all others, creating the interpenetrating gross universe.</div>
+        </div>
+        <span class="verse-expand-icon">▾</span>
+      </div>
+      <div class="verse-body">
+        <div class="skt-block">
+          <div class="skt-label">Sanskrit</div>
+          <div class="skt-verse">एतेषां पञ्चमहाभूतानां तामसांशस्वरूपम् एकैकं भूतं द्विधा विभज्य<br>एकमेकमर्धं पृथक् व्यवस्थाप्यापरमर्धं चतुर्धा विभज्य<br>स्वार्धमन्येषु अर्धेषु स्वभागचतुष्यसंयोजनं कार्यम् ।<br>तदा पञ्चीकरणं भवति ।</div>
+        </div>
+        <div class="diagram-wrap">
+          <div class="diagram-label">Diagram: Pañcīkaraṇa — How gross elements form</div>
+          <svg viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg" style="background:#FAF8F5;width:100%;height:auto">
+            <text x="350" y="18" font-family="Playfair Display,serif" font-size="12" fill="#1C1C1C" text-anchor="middle">e.g. EARTH element after Pañcīkaraṇa</text>
+            <rect x="10" y="35" width="100" height="130" rx="5" fill="#B5621D" opacity="0.7"/>
+            <text x="60" y="90" font-family="Inter,sans-serif" font-size="9" fill="white" text-anchor="middle" font-weight="600">EARTH ½</text>
+            <text x="60" y="103" font-family="Inter,sans-serif" font-size="8" fill="rgba(255,255,255,0.8)" text-anchor="middle">(intact ½)</text>
+            <text x="60" y="148" font-family="Inter,sans-serif" font-size="8" fill="white" text-anchor="middle">= 50%</text>
+            <rect x="120" y="35" width="100" height="130" rx="5" fill="#B5621D" opacity="0.3"/>
+            <text x="170" y="60" font-family="Inter,sans-serif" font-size="8" fill="#1C1C1C" text-anchor="middle">+¹⁄₈ Space</text>
+            <text x="170" y="78" font-family="Inter,sans-serif" font-size="8" fill="#1C1C1C" text-anchor="middle">+¹⁄₈ Air</text>
+            <text x="170" y="96" font-family="Inter,sans-serif" font-size="8" fill="#1C1C1C" text-anchor="middle">+¹⁄₈ Fire</text>
+            <text x="170" y="114" font-family="Inter,sans-serif" font-size="8" fill="#1C1C1C" text-anchor="middle">+¹⁄₈ Water</text>
+            <text x="170" y="148" font-family="Inter,sans-serif" font-size="8" fill="#1C1C1C" text-anchor="middle">= 50%</text>
+            <text x="230" y="102" font-family="Inter,sans-serif" font-size="18" fill="#B5621D" text-anchor="middle">=</text>
+            <rect x="250" y="35" width="130" height="130" rx="5" fill="#8F4A10" opacity="0.15" stroke="#B5621D" stroke-width="1.5"/>
+            <text x="315" y="85" font-family="Inter,sans-serif" font-size="9.5" fill="#8F4A10" text-anchor="middle" font-weight="600">GROSS EARTH</text>
+            <text x="315" y="102" font-family="Inter,sans-serif" font-size="8.5" fill="#6B6560" text-anchor="middle">50% Earth</text>
+            <text x="315" y="116" font-family="Inter,sans-serif" font-size="8.5" fill="#6B6560" text-anchor="middle">12.5% each of</text>
+            <text x="315" y="130" font-family="Inter,sans-serif" font-size="8.5" fill="#6B6560" text-anchor="middle">Space/Air/Fire/Water</text>
+            <text x="315" y="150" font-family="Inter,sans-serif" font-size="8" fill="#B5621D" text-anchor="middle">= Smells, tastes, colour…</text>
+            <text x="450" y="70" font-family="Inter,sans-serif" font-size="9" fill="#6B6560">This is why:</text>
+            <text x="450" y="88" font-family="Inter,sans-serif" font-size="9" fill="#6B6560">• Water has smell (earth ¹⁄₈)</text>
+            <text x="450" y="104" font-family="Inter,sans-serif" font-size="9" fill="#6B6560">• Air has heat (fire ¹⁄₈)</text>
+            <text x="450" y="120" font-family="Inter,sans-serif" font-size="9" fill="#6B6560">• Brahman pervades all</text>
+            <text x="450" y="136" font-family="Inter,sans-serif" font-size="9" fill="#6B6560">  because Māyā is in all</text>
+          </svg>
+        </div>
+        <div class="overall-box"><strong>Process:</strong> Each of the 5 subtle elements: (1) divides into 2 equal halves; (2) one half stays intact; (3) the other half divides into 4 parts; (4) each quarter goes to one of the other 4 elements. Result: each gross element = ½ of itself + ⅛ each of the other four. The same process produces the gross universe including the physical human body.</div>
+        <div class="verse-tags"><span class="tag">Pañcīkaraṇa</span><span class="tag">Gross elements</span><span class="tag">Tāmasic evolution</span><span class="tag">Interpenetrating universe</span></div>
+        <div class="study-check-row">
+          <input type="checkbox" class="study-check" id="check-panchikarana" onchange="markStudied('v-panchikarana',this)">
+          <label class="study-check-label" for="check-panchikarana">Mark as studied</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3.6 Microcosm-Macrocosm -->
+    <div class="verse-card" id="v-micromacro" data-concepts="creation jiva brahman">
+      <div class="verse-card-header" onclick="toggleVerse(this)">
+        <div class="verse-badge"><div class="verse-num">3.6</div><div class="concept-dot" style="background:#2D6A4F"></div></div>
+        <div class="verse-header-content">
+          <div class="verse-card-top"><span class="concept-badge" style="background:#E8F5E9;color:#2E7D32">Piṇḍa-Brahmāṇḍa</span></div>
+          <div class="verse-devanagari">पिण्डब्रह्माण्डयोरैक्यम्</div>
+          <div class="verse-title-en">Piṇḍa-Brahmāṇḍa — Identity of Microcosm and Macrocosm</div>
+          <div class="verse-summary">"As the individual body, so the cosmic body." The same elements and forces that constitute the individual (Piṇḍa) also constitute the universe (Brahmāṇḍa).</div>
+        </div>
+        <span class="verse-expand-icon">▾</span>
+      </div>
+      <div class="verse-body">
+        <div class="skt-block">
+          <div class="skt-label">Sanskrit</div>
+          <div class="skt-verse">एवं पिण्डब्रह्माण्डयोरैक्यं सम्भूतम् ।</div>
+          <div class="skt-transliteration">evaṃ piṇḍabrahmāṇḍayoraikyaṃ sambhūtam |</div>
+        </div>
+        <div class="word-table-wrap">
+          <div class="word-table-head"><span>Individual (Piṇḍa)</span><span>↔</span><span>Cosmic (Brahmāṇḍa)</span></div>
+          <div class="word-row"><span class="wd-skt">Jīva (individual self)</span><span class="wd-roman">↔</span><span class="wd-meaning">Īśvara (cosmic Self)</span></div>
+          <div class="word-row"><span class="wd-skt">Avidyā (individual ignorance)</span><span class="wd-roman">↔</span><span class="wd-meaning">Māyā (cosmic ignorance)</span></div>
+          <div class="word-row"><span class="wd-skt">Sthūla Śarīra (gross body)</span><span class="wd-roman">↔</span><span class="wd-meaning">Sthūla Prapañca (gross universe)</span></div>
+          <div class="word-row"><span class="wd-skt">Sūkṣma Śarīra (subtle body)</span><span class="wd-roman">↔</span><span class="wd-meaning">Sūkṣma Prapañca (subtle universe)</span></div>
+          <div class="word-row"><span class="wd-skt">Kāraṇa Śarīra (causal body)</span><span class="wd-roman">↔</span><span class="wd-meaning">Kāraṇa Prapañca (unmanifest)</span></div>
+          <div class="word-row"><span class="wd-skt">Individual Mind</span><span class="wd-roman">↔</span><span class="wd-meaning">Hiraṇyagarbha / Cosmic Mind</span></div>
+        </div>
+        <div class="callout callout-vedanta">This is the deep import of the Vedic maxim: <em>Yathā piṇḍe tathā brahmāṇḍe</em> — as in the individual, so in the cosmos. And its reverse: <em>Yathā brahmāṇḍe tathā piṇḍe</em> — as in the cosmos, so in the individual. The same Ātman pervades both. To know the Self is therefore to know the universe — not by accumulating data about it, but by recognizing the single Consciousness that IS both the individual and the cosmos simultaneously.</div>
+        <div class="verse-tags"><span class="tag">Piṇḍa-Brahmāṇḍa</span><span class="tag">Microcosm-Macrocosm</span><span class="tag">Jīva-Īśvara parallel</span></div>
+        <div class="study-check-row">
+          <input type="checkbox" class="study-check" id="check-micromacro" onchange="markStudied('v-micromacro',this)">
+          <label class="study-check-label" for="check-micromacro">Mark as studied</label>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ CHAPTER 4: JIVA-BRAHMA AIKYA ═══ -->
+<div class="chapter-block" data-chapter="4" id="ch-4">
+  <div class="chapter-header" onclick="toggleChapter(this)">
+    <div class="chapter-num" style="background:#1A5276">IV</div>
+    <div class="chapter-title-wrap">
+      <div class="chapter-title">Jīva-Brahma Aikya — Identity of the Individual and Absolute</div>
+      <div class="chapter-subtitle">Tat Tvam Asi · Mahāvākya · Lakṣaṇā Vṛtti · Non-dual Recognition</div>
+    </div>
+    <div class="chapter-meta"><span class="ch-count">4 sections</span><span class="chapter-toggle">▾</span></div>
+  </div>
+  <div class="chapter-body">
+
+    <!-- 4.1 Jiva -->
+    <div class="verse-card" id="v-jiva-def" data-concepts="jiva brahman">
+      <div class="verse-card-header" onclick="toggleVerse(this)">
+        <div class="verse-badge"><div class="verse-num">4.1</div><div class="concept-dot" style="background:#1A5276"></div></div>
+        <div class="verse-header-content">
+          <div class="verse-card-top"><span class="concept-badge" style="background:#EFF6FF;color:#1E40AF">Jīva</span></div>
+          <div class="verse-devanagari">जीवः — अविद्योपाधिश्चैतन्यम्</div>
+          <div class="verse-title-en">Jīva — Definition of the Individual Self</div>
+          <div class="verse-summary">The Jīva is pure Consciousness (Caitanya) apparently limited by the upādhi (conditioning) of Avidyā.</div>
+        </div>
+        <span class="verse-expand-icon">▾</span>
+      </div>
+      <div class="verse-body">
+        <div class="skt-block">
+          <div class="skt-label">Sanskrit</div>
+          <div class="skt-verse">अविद्योपाधिश्चैतन्यं जीवः ।</div>
+          <div class="skt-transliteration">avidyopādhiścaitanyaṃ jīvaḥ |</div>
+        </div>
+        <div class="word-table-wrap">
+          <div class="word-table-head"><span>Sanskrit</span><span>Roman</span><span>Meaning</span></div>
+          <div class="word-row"><span class="wd-skt">अविद्या-उपाधिः</span><span class="wd-roman">avidyā-upādhiḥ</span><span class="wd-meaning">conditioned by Avidyā — Avidyā as the limiting adjunct (upādhi = superimposed condition)</span></div>
+          <div class="word-row"><span class="wd-skt">चैतन्यम्</span><span class="wd-roman">caitanyam</span><span class="wd-meaning">Pure Consciousness — the same Brahman</span></div>
+          <div class="word-row"><span class="wd-skt">जीवः</span><span class="wd-roman">jīvaḥ</span><span class="wd-meaning">the individual self — the apparent individual bound entity</span></div>
+        </div>
+        <div class="overall-box"><strong>Two Analogies for Jīva:</strong><br>
+        (1) <strong>Reflection (Abhāsa-vāda):</strong> Brahman is the Sun; the individual mind-intellect is the mirror; the Jīva is the reflection of the Sun in the mirror. The reflection is not a second Sun but the same Sun appearing limited by the mirror's quality.<br>
+        (2) <strong>Pot-space (Ghaṭākāśa-vāda):</strong> Brahman is all-pervasive space; the body-mind is a pot; "pot-space" seems separate but is not different from all-space. When the pot breaks, the apparent "pot-space" merges back into all-space. So does the Jīva at Mokṣa.</div>
+        <div class="verse-tags"><span class="tag">Jīva definition</span><span class="tag">Upādhi</span><span class="tag">Abhāsa-vāda</span><span class="tag">Ghaṭākāśa analogy</span></div>
+        <div class="study-check-row">
+          <input type="checkbox" class="study-check" id="check-jiva-def" onchange="markStudied('v-jiva-def',this)">
+          <label class="study-check-label" for="check-jiva-def">Mark as studied</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4.2 Ishvara -->
+    <div class="verse-card" id="v-ishvara-def" data-concepts="brahman jiva">
+      <div class="verse-card-header" onclick="toggleVerse(this)">
+        <div class="verse-badge"><div class="verse-num">4.2</div><div class="concept-dot" style="background:#B5621D"></div></div>
+        <div class="verse-header-content">
+          <div class="verse-card-top"><span class="concept-badge" style="background:#FDF0E3;color:#B5621D">Īśvara</span></div>
+          <div class="verse-devanagari">ईश्वरः — मायोपाधिश्चैतन्यम्</div>
+          <div class="verse-title-en">Īśvara — Definition of the Lord</div>
+          <div class="verse-summary">Īśvara is pure Consciousness conditioned by Māyā — omniscient, omnipotent, the Inner Controller of all existence.</div>
+        </div>
+        <span class="verse-expand-icon">▾</span>
+      </div>
+      <div class="verse-body">
+        <div class="skt-block">
+          <div class="skt-label">Sanskrit</div>
+          <div class="skt-verse">मायोपाधिश्चैतन्यमीश्वरः ।</div>
+          <div class="skt-transliteration">māyopādhiścaitanyamīśvaraḥ |</div>
+        </div>
+        <div class="word-table-wrap">
+          <div class="word-table-head"><span>Aspect</span><span>Jīva</span><span>Īśvara</span></div>
+          <div class="word-row"><span class="wd-skt">Common</span><span class="wd-roman">Caitanyam (Pure Consciousness)</span><span class="wd-meaning">Caitanyam (Pure Consciousness)</span></div>
+          <div class="word-row"><span class="wd-skt">Upādhi</span><span class="wd-roman">Avidyā (individual ignorance)</span><span class="wd-meaning">Māyā (cosmic creative power)</span></div>
+          <div class="word-row"><span class="wd-skt">Knowledge</span><span class="wd-roman">Alpa-jña (limited knowledge)</span><span class="wd-meaning">Sarvajña (omniscient)</span></div>
+          <div class="word-row"><span class="wd-skt">Power</span><span class="wd-roman">Alpa-śakta (limited power)</span><span class="wd-meaning">Sarvaśaktimān (omnipotent)</span></div>
+          <div class="word-row"><span class="wd-skt">Relation to Upādhi</span><span class="wd-roman">Controlled by Avidyā</span><span class="wd-meaning">Controls Māyā (Māyāvī)</span></div>
+        </div>
+        <div class="callout callout-info">🔑 <strong>The Crucial Difference:</strong> Both Jīva and Īśvara are "Caitanyam with an upādhi." The key distinction: Jīva is controlled by its upādhi (Avidyā controls the Jīva); Īśvara controls its upādhi (Māyā serves Īśvara). At Liberation, the Jīva's Avidyā dissolves — the Jīva recognizes itself as Brahman. The apparent Jīva-Īśvara-Brahman "trinity" collapses into the non-dual Brahman that was always the sole Reality.</div>
+        <div class="verse-tags"><span class="tag">Īśvara</span><span class="tag">Māyā-upādhi</span><span class="tag">Sarvajña</span><span class="tag">Jīva-Īśvara comparison</span></div>
+        <div class="study-check-row">
+          <input type="checkbox" class="study-check" id="check-ishvara-def" onchange="markStudied('v-ishvara-def',this)">
+          <label class="study-check-label" for="check-ishvara-def">Mark as studied</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4.3 Tat Tvam Asi -->
+    <div class="verse-card" id="v-tat-tvam-asi" data-concepts="brahman moksha jiva">
+      <div class="verse-card-header" onclick="toggleVerse(this)">
+        <div class="verse-badge"><div class="verse-num">4.3</div><div class="concept-dot" style="background:#2D6A4F"></div></div>
+        <div class="verse-header-content">
+          <div class="verse-card-top"><span class="concept-badge" style="background:#E8F5E9;color:#2E7D32">Mahāvākya</span></div>
+          <div class="verse-devanagari">तत् त्वम् असि</div>
+          <div class="verse-title-en">Tat Tvam Asi — That Thou Art</div>
+          <div class="verse-summary">The great sentence from Chāndogya Upaniṣad declaring the absolute identity of the Jīva (Tvam) and Brahman (Tat). The summit of all Vedāntic teaching.</div>
+        </div>
+        <span class="verse-expand-icon">▾</span>
+      </div>
+      <div class="verse-body">
+        <div class="skt-block">
+          <div class="skt-label">The Mahāvākya</div>
+          <div class="skt-verse">तत् त्वम् असि ।<br>जीवब्रह्मैक्यं बोधयति ।</div>
+          <div class="skt-transliteration">tat tvam asi | jīvabrahmaikyaṃ bodhayati |</div>
+        </div>
+        <div class="word-table-wrap">
+          <div class="word-table-head"><span>Word</span><span>Literal (Vācyārtha)</span><span>Implied (Lakṣyārtha)</span></div>
+          <div class="word-row"><span class="wd-skt">तत् (Tat)</span><span class="wd-roman">Īśvara with Māyā (omniscient Lord)</span><span class="wd-meaning">Pure Caitanyam free from all conditioning → Brahman</span></div>
+          <div class="word-row"><span class="wd-skt">त्वम् (Tvam)</span><span class="wd-roman">Jīva with Avidyā (individual self)</span><span class="wd-meaning">Pure Caitanyam free from all conditioning → Ātman</span></div>
+          <div class="word-row"><span class="wd-skt">असि (Asi)</span><span class="wd-roman">are (present tense of "to be")</span><span class="wd-meaning">the verb of absolute identity — not similarity, not oneness after effort, but fundamental non-difference</span></div>
+        </div>
+        <div class="callout callout-deep">⚡ <strong>Jahadajahallakṣaṇā — The Method of Implied Meaning:</strong> The surface meaning creates an apparent contradiction: infinite Brahman cannot be the finite Jīva. The resolution: Both "Tat" and "Tvam" are taken in their <em>implied</em> (lakṣaṇā) sense, not their <em>literal</em> (vācya) sense. Dropping the limiting adjuncts (Māyā from Tat, Avidyā from Tvam), the common factor — Pure Caitanyam — is recognized as identical. Like "that is this fire" (said of the same fire seen yesterday and today) — not "yesterday's fire at that location" = "today's fire at this location," but the fire-nature itself is one.</div>
+        <div class="commentary-section">
+          <div class="comm-section-label">Commentaries</div>
+          <div class="comm-card">
+            <div class="comm-header" onclick="toggleComm(this)">
+              <div class="comm-avatar" style="background:#8F4A10">आ</div>
+              <div><div class="comm-name">Ādi Śaṅkarācārya</div><div class="comm-dates">788–820 CE</div></div>
+              <span class="comm-toggle">▾</span>
+            </div>
+            <div class="comm-body">
+              <div class="comm-quote">"Tat tvam asi does not say 'Thou shalt become Brahman.' It says 'Thou ART Brahman.' The only work is the removal of the false notion that you are not."</div>
+              <div class="comm-text">The four Mahāvākyas from four Vedas all declare the same non-dual truth:<br>
+              • <em>Prajñānam Brahma</em> (Rig Veda) — Consciousness is Brahman<br>
+              • <em>Ahaṃ Brahmāsmi</em> (Yajur Veda) — I am Brahman<br>
+              • <em>Tat tvam asi</em> (Sāma Veda) — That thou art<br>
+              • <em>Ayam Ātmā Brahma</em> (Atharva Veda) — This Self is Brahman<br>
+              Each Veda contributes one Mahāvākya, each from a different grammatical perspective (3rd person, 1st person, 2nd person, demonstrative), together covering all possible angles of the single non-dual Realization.</div>
+            </div>
+          </div>
+          <div class="comm-card">
+            <div class="comm-header" onclick="toggleComm(this)">
+              <div class="comm-avatar" style="background:#1A5276">चि</div>
+              <div><div class="comm-name">Swami Chinmayananda</div><div class="comm-dates">1916–1993</div></div>
+              <span class="comm-toggle">▾</span>
+            </div>
+            <div class="comm-body">
+              <div class="comm-quote">"The Mahāvākyas are not philosophical propositions to be argued about. They are surgical instructions for removing a cataract from your spiritual eye."</div>
+              <div class="comm-text">When you have a cataract, you look at the sun and see a hazy glow. After surgery, you see the sun directly. The sun didn't change — your capacity to see it changed. Tat tvam asi is not changing Reality (Reality is always "That thou art") — it is removing the cataract of Avidyā so you can directly perceive what has always been the case. The three stages for processing the Mahāvākya until it becomes <em>aparokṣānubhava</em> (direct experience): <strong>Śravaṇa</strong> (hearing the teaching from a qualified teacher), <strong>Manana</strong> (reflective enquiry resolving all doubts), <strong>Nididhyāsana</strong> (sustained contemplation until it becomes self-evident recognition).</div>
+            </div>
+          </div>
+        </div>
+        <div class="verse-tags"><span class="tag">Tat tvam asi</span><span class="tag">Mahāvākya</span><span class="tag">Jīva-Brahma identity</span><span class="tag">Four Mahāvākyas</span><span class="tag">Lakṣaṇā vṛtti</span></div>
+        <div class="study-check-row">
+          <input type="checkbox" class="study-check" id="check-tat-tvam-asi" onchange="markStudied('v-tat-tvam-asi',this)">
+          <label class="study-check-label" for="check-tat-tvam-asi">Mark as studied</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4.4 Mahavakya -->
+    <div class="verse-card" id="v-mahavakya" data-concepts="brahman moksha">
+      <div class="verse-card-header" onclick="toggleVerse(this)">
+        <div class="verse-badge"><div class="verse-num">4.4</div><div class="concept-dot" style="background:#2D6A4F"></div></div>
+        <div class="verse-header-content">
+          <div class="verse-card-top"><span class="concept-badge" style="background:#E8F5E9;color:#2E7D32">Aparokṣa Jñāna</span></div>
+          <div class="verse-devanagari">जीवब्रह्मैक्यबोधः</div>
+          <div class="verse-title-en">Jīva-Brahma Identity — Resolution and Direct Knowledge</div>
+          <div class="verse-summary">The apparent contradiction between Jīva (finite) and Brahman (infinite) is resolved through Lakṣaṇā — the method of implied meaning pointing to pure Caitanyam in both.</div>
+        </div>
+        <span class="verse-expand-icon">▾</span>
+      </div>
+      <div class="verse-body">
+        <div class="skt-block">
+          <div class="skt-label">Sanskrit</div>
+          <div class="skt-verse">एवं च जीवेश्वरयोश्चैतन्यरूपेणाभेदे बाधकाभावः ।<br>एवं च वेदान्तवाक्यैः सद्गुरूपदेशेन च सर्वेष्वपि भूतेषु<br>येषां ब्रह्मबुद्धिरुत्पन्ना ते जीवन्मुक्ता इत्यर्थः ।</div>
+          <div class="skt-transliteration">evaṃ ca jīveśvarayoścaitanyarūpeṇābhede bādhakābhāvaḥ |<br>evaṃ ca vedāntavākyaiḥ sadgurupadeśena ca sarveṣvapi bhūteṣu<br>yeṣāṃ brahmabuddhirutpannā te jīvanmuktā ityarthaḥ |</div>
+        </div>
+        <div class="overall-box"><strong>Translation:</strong> Thus there is no contradiction in the identity between Jīva and Īśvara from the standpoint of pure Consciousness. By the words of Vedānta imparted by a realized teacher, those in whom the vision of Brahman in all beings has arisen — <em>they</em> are the Jīvanmuktas (liberated while living).</div>
+        <div class="callout callout-vedanta">🔑 <strong>Vedānta's Key Insight:</strong> So long as the notion that Jīva and Īśvara are fundamentally different persists, there is no redemption from the cycle of birth, death, and rebirth. This is not a theological belief but a direct experiential recognition. The student receives the Mahāvākya from the Guru with full preparation (Sādhana Catuṣṭaya) and processes it through Śravaṇa, Manana, and Nididhyāsana until the non-dual Recognition is complete and stable. That recognition IS Liberation — not its cause, not its result, but the Recognition itself.</div>
+        <div class="verse-tags"><span class="tag">Jīva-Brahma aikya</span><span class="tag">Aparokṣa jñāna</span><span class="tag">Sadguru upadeśa</span><span class="tag">Śravaṇa-Manana-Nididhyāsana</span></div>
+        <div class="study-check-row">
+          <input type="checkbox" class="study-check" id="check-mahavakya" onchange="markStudied('v-mahavakya',this)">
+          <label class="study-check-label" for="check-mahavakya">Mark as studied</label>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ CHAPTER 5: JIVANMUKTA ═══ -->
+<div class="chapter-block" data-chapter="5" id="ch-5">
+  <div class="chapter-header" onclick="toggleChapter(this)">
+    <div class="chapter-num" style="background:#4A235A">V</div>
+    <div class="chapter-title-wrap">
+      <div class="chapter-title">Jīvanmukta — Liberation While Living</div>
+      <div class="chapter-subtitle">Three Types of Karma · Destruction of Bondage · Brahma-jñāna</div>
+    </div>
+    <div class="chapter-meta"><span class="ch-count">3 sections</span><span class="chapter-toggle">▾</span></div>
+  </div>
+  <div class="chapter-body">
+
+    <!-- 5.1 Jivanmukta -->
+    <div class="verse-card" id="v-jivanmukta" data-concepts="moksha brahman">
+      <div class="verse-card-header" onclick="toggleVerse(this)">
+        <div class="verse-badge"><div class="verse-num">5.1</div><div class="concept-dot" style="background:#4A235A"></div></div>
+        <div class="verse-header-content">
+          <div class="verse-card-top"><span class="concept-badge" style="background:#F3E5F5;color:#6A1B9A">Mokṣa</span></div>
+          <div class="verse-devanagari">जीवन्मुक्तः कः ?</div>
+          <div class="verse-title-en">Jīvanmukta — Who is Liberated While Living?</div>
+          <div class="verse-summary">One who has firm, immediate Knowledge: "I am not this body, not this mind, but the unattached, all-pervading Sat-Chit-Ānanda." Aparokṣa Jñāna — direct, unmediated recognition.</div>
+        </div>
+        <span class="verse-expand-icon">▾</span>
+      </div>
+      <div class="verse-body">
+        <div class="skt-block">
+          <div class="skt-label">Sanskrit</div>
+          <div class="skt-verse">यथा देहोऽहं पुरुषोऽहं ब्राह्मणोऽहं शूद्रोऽहमस्मीति<br>दृढनिश्चयः, तथा नाहं ब्राह्मणः न शूद्रः न पुरुषः<br>किन्तु असङ्गः सच्चिदानन्दस्वरूपः प्रकाशरूपः<br>सर्वान्तर्यामी चिदाकाशरूपोऽस्मीति दृढनिश्चयरूपः<br>अपरोक्षज्ञानवान् जीवन्मुक्तः ।</div>
+          <div class="skt-transliteration">yathā deho'haṃ puruṣo'haṃ brāhmaṇo'haṃ śūdro'hamasmīti<br>dṛḍhaniścayaḥ, tathā nāhaṃ brāhmaṇaḥ na śūdraḥ na puruṣaḥ<br>kintu asaṅgaḥ saccidānandasvarūpaḥ prakāśarūpaḥ<br>sarvāntaryāmī cidākāśarūpo'smīti dṛḍhaniścayarūpaḥ<br>aparokṣajñānavān jīvanmuktaḥ |</div>
+        </div>
+        <div class="overall-box"><strong>Translation:</strong> Just as one has the firm conviction "I am the body," "I am a man," "I am a Brahmin," "I am a Śūdra" — in the same way, one who has the firm, direct (aparokṣa) knowledge: "I am not a Brahmin, not a Śūdra, not a man — but unattached, of the nature of Sat-Chit-Ānanda, self-luminous, the indweller of all, of the form of Pure Awareness (Cidākāśa)" — that person is the Jīvanmukta.</div>
+        <div class="callout callout-vedanta">📌 <strong>Aparokṣa Jñāna vs Parokṣa Jñāna:</strong> Most people have <em>parokṣa</em> (indirect, mediated) knowledge of Brahman — they've heard or read about it. The Jīvanmukta has <em>aparokṣa</em> (direct, immediate) recognition — as self-evident as the knowledge "I exist" or "I am aware." This is not a philosophical belief held by the mind but a direct, lived, ever-present recognition of one's own nature. The body-mind continues with its Prārabdha karma, but there is no one home who mistakes the body-mind for the Self.</div>
+        <div class="commentary-section">
+          <div class="comm-section-label">Commentaries</div>
+          <div class="comm-card">
+            <div class="comm-header" onclick="toggleComm(this)">
+              <div class="comm-avatar" style="background:#4A235A">त</div>
+              <div><div class="comm-name">Swami Tapovan Maharaj</div><div class="comm-dates">1889–1957 · Uttarkāśī</div></div>
+              <span class="comm-toggle">▾</span>
+            </div>
+            <div class="comm-body">
+              <div class="comm-quote">"The Ganga does not need to proclaim that it is the Ganga — it simply flows, giving water to all. A Jīvanmukta simply IS."</div>
+              <div class="comm-text">The liberated one does not walk around announcing their liberation. The ego has dissolved, so there is no one left to claim the achievement. The body continues its activities by the momentum of Prārabdha karma. The mind functions. The world is engaged. But the one who earlier thought themselves to be the body-mind is no longer there. In their place — or rather, in the recognition that there was never a separate "their place" — Brahman alone shines, as it always has. This is Jīvanmukti: not a new achievement but the cessation of the false claim.</div>
+            </div>
+          </div>
+          <div class="comm-card">
+            <div class="comm-header" onclick="toggleComm(this)">
+              <div class="comm-avatar" style="background:#7B241C">र</div>
+              <div><div class="comm-name">Ramana Maharshi</div><div class="comm-dates">1879–1950</div></div>
+              <span class="comm-toggle">▾</span>
+            </div>
+            <div class="comm-body">
+              <div class="comm-quote">"There is no such thing as attaining Liberation. You are always the Self. The conviction that you are bound is the bondage; the recognition that you are free is freedom."</div>
+              <div class="comm-text">Bhagavan Ramana was the living proof of Jīvanmukti. After his spontaneous death-experience at sixteen, he lived as the Self for over fifty years — in full awareness of the Absolute, while the body-mind continued its activities. He refused the notion that Liberation was "experienced" — because the experiencer-experienced duality is itself dissolved in Liberation. <em>Sahaja avasthā</em> (the natural state) — that is what Liberation is. All other states are modifications, superimpositions on this natural state. Liberation is simply the removal of those superimpositions, after which the Sahaja state shines in its own light, which was never actually obscured.</div>
+            </div>
+          </div>
+        </div>
+        <div class="verse-tags"><span class="tag">Jīvanmukta</span><span class="tag">Aparokṣa jñāna</span><span class="tag">Sahaja avasthā</span><span class="tag">Liberation while living</span></div>
+        <div class="study-check-row">
+          <input type="checkbox" class="study-check" id="check-jivanmukta" onchange="markStudied('v-jivanmukta',this)">
+          <label class="study-check-label" for="check-jivanmukta">Mark as studied</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5.2 Three Karmas -->
+    <div class="verse-card" id="v-three-karmas" data-concepts="karma moksha">
+      <div class="verse-card-header" onclick="toggleVerse(this)">
+        <div class="verse-badge"><div class="verse-num">5.2</div><div class="concept-dot" style="background:#C62828"></div></div>
+        <div class="verse-header-content">
+          <div class="verse-card-top"><span class="concept-badge" style="background:#FFEBEE;color:#C62828">Karma</span></div>
+          <div class="verse-devanagari">त्रिविध-कर्म — आगामि सञ्चित प्रारब्ध</div>
+          <div class="verse-title-en">Three Types of Karma — Āgāmi, Sañcita, Prārabdha</div>
+          <div class="verse-summary">The three categories of karmic accumulation and their different relationships to the liberated sage (Jñānī).</div>
+        </div>
+        <span class="verse-expand-icon">▾</span>
+      </div>
+      <div class="verse-body">
+        <div class="skt-block">
+          <div class="skt-label">Sanskrit</div>
+          <div class="skt-verse">कर्माणि कतिविधानि सन्तीति चेत् आगामिसञ्चितप्रारब्धभेदेन त्रिविधानि सन्ति ।</div>
+          <div class="skt-transliteration">karmāṇi katividhāni santīti cet āgāmisañcitaprārabdhabheda​na trividhāni santi |</div>
+        </div>
+        <div class="word-table-wrap">
+          <div class="word-table-head"><span>Karma Type</span><span>Sanskrit Definition</span><span>Nature</span></div>
+          <div class="word-row"><span class="wd-skt">आगामि</span><span class="wd-roman">Jñāna-utpatti-anantara kṛtam</span><span class="wd-meaning">Actions performed <em>after</em> Self-knowledge. Like water on a lotus leaf — the Jñānī acts but is not touched by results (no sense of doership).</span></div>
+          <div class="word-row"><span class="wd-skt">सञ्चित</span><span class="wd-roman">Ananta-koṭi-janmanāṃ bīja-bhūtam</span><span class="wd-meaning">The accumulated result of all past births — the "karma bank." Destroyed instantly by Brahma-jñāna (like roasted seeds that cannot sprout).</span></div>
+          <div class="word-row"><span class="wd-skt">प्रारब्ध</span><span class="wd-roman">Idam śarīram utpādya…</span><span class="wd-meaning">The karma that has already begun to fructify in the current body. Must be exhausted by experience — even a Jñānī's body continues until Prārabdha is spent. Then: Videhamukti.</span></div>
+        </div>
+        <div class="overall-box"><strong>Sañcita destroyed by Jñāna:</strong> <em>Sañcitaṃ karma brahmaivāhamiti niścayātmakajñānena naśyati</em> — The accumulated karma is destroyed by the firm Knowledge "I am Brahman." <br><strong>Āgāmi does not bind:</strong> Like a lotus-leaf untouched by water — the Jñānī's actions do not generate new binding karma because there is no sense of doership (ahaṃkāra is dissolved).<br><strong>Prārabdha continues:</strong> Even Śaṅkara, Ramana, and other realized sages continued to live in their bodies until the Prārabdha that gave rise to those bodies was exhausted. The body drops at its appointed time. This is Videhamukti.</div>
+        <div class="verse-tags"><span class="tag">Āgāmi karma</span><span class="tag">Sañcita karma</span><span class="tag">Prārabdha karma</span><span class="tag">Lotus-leaf analogy</span><span class="tag">Videhamukti</span></div>
+        <div class="study-check-row">
+          <input type="checkbox" class="study-check" id="check-three-karmas" onchange="markStudied('v-three-karmas',this)">
+          <label class="study-check-label" for="check-three-karmas">Mark as studied</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5.3 Liberation from Karma -->
+    <div class="verse-card" id="v-karma-destruction" data-concepts="karma moksha brahman">
+      <div class="verse-card-header" onclick="toggleVerse(this)">
+        <div class="verse-badge"><div class="verse-num">5.3</div><div class="concept-dot" style="background:#4A235A"></div></div>
+        <div class="verse-header-content">
+          <div class="verse-card-top"><span class="concept-badge" style="background:#F3E5F5;color:#6A1B9A">Final Liberation</span></div>
+          <div class="verse-devanagari">मोक्षः — ब्रह्मानन्दप्राप्तिः</div>
+          <div class="verse-title-en">Liberation — Attainment of Brahma-Ānanda</div>
+          <div class="verse-summary">The Ātma-jñānī, having crossed saṃsāra, attains Supreme Bliss here itself. The Smṛtis confirm: liberation occurs at the moment of Knowledge itself, regardless of where the body is dropped.</div>
+        </div>
+        <span class="verse-expand-icon">▾</span>
+      </div>
+      <div class="verse-body">
+        <div class="skt-block">
+          <div class="skt-label">Sanskrit</div>
+          <div class="skt-verse">तथा च आत्मविद्वान् संसारं तीर्त्वा ब्रह्मानन्दमिहैव प्राप्नोति ।<br>तरति शोकमात्मवित् इति श्रुतेः ॥<br><br>तनुं त्यजतु वा काश्यां श्वपचस्य गृहेऽथवा ।<br>ज्ञानसम्प्राप्तिसमये मुक्तोऽसौ विगताशयः ॥</div>
+          <div class="skt-transliteration">tathā ca ātmavidvān saṃsāraṃ tīrtvā brahmānandam ihaiva prāpnoti |<br>tarati śokam ātmavid iti śruteḥ ||<br><br>tanuṃ tyajatu vā kāśyāṃ śvapacasya gṛhe'thavā |<br>jñānasampṛptasamaye mukto'sau vigatāśayaḥ ||</div>
+        </div>
+        <div class="overall-box"><strong>Translation of Smṛti verse:</strong> "Whether the Jñānī drops the body in Kāśī (the holiest of places) or in the house of an outcast (the 'impurest' of places) — at the very moment of gaining Knowledge, that person is liberated, freed from all results of action." Location does not matter; the sacred geography is internal. Liberation is the Recognition itself, not a geographical or temporal event.</div>
+        <div class="callout callout-vedanta">🌟 <strong>The Final Teaching:</strong> The Ātman was never bound. The Jīva was never in bondage. The body was never "I." Liberation is not an achievement — it is the <em>cessation of a fundamental error</em>. When the error ceases, what remains is what has always been: Pure Sat-Chit-Ānanda, self-luminous, ever-free, without beginning or end. <em>Ahaṃ Brahmāsmi. Tat tvam asi. Ayam Ātmā Brahma. Prajñānam Brahma.</em> — The teaching is complete. The journey home is over. Home was never left.</div>
+        <div class="commentary-section">
+          <div class="comm-section-label">Commentaries</div>
+          <div class="comm-card">
+            <div class="comm-header" onclick="toggleComm(this)">
+              <div class="comm-avatar" style="background:#8F4A10">आ</div>
+              <div><div class="comm-name">Ādi Śaṅkarācārya</div><div class="comm-dates">788–820 CE</div></div>
+              <span class="comm-toggle">▾</span>
+            </div>
+            <div class="comm-body">
+              <div class="comm-quote">"Mokṣa is not a future event. It is the recognition of the present fact: you are already free. What is destroyed is not bondage but the notion of bondage."</div>
+              <div class="comm-text">Vedānta's Mokṣa is unique among the world's liberation doctrines. It is not achieved by going somewhere, reaching some state, or becoming something other than what you are. It is the immediate recognition — <em>brahmaiva ahamiti jñānāt</em> — arising from the direct Knowledge that "I am Brahman." This destroys suffering at its root: birth, death, grief, fear, desire — all these arise from false identification. When false identification is removed by Knowledge, they simply cease to arise. The Jīvanmukta lives in the world but is not of it — like a drop of water on a lotus leaf, fully in contact but utterly unclinging.</div>
+            </div>
+          </div>
+          <div class="comm-card">
+            <div class="comm-header" onclick="toggleComm(this)">
+              <div class="comm-avatar" style="background:#2D6A4F">ते</div>
+              <div><div class="comm-name">Swami Tejomayananda</div><div class="comm-dates">1950–present</div></div>
+              <span class="comm-toggle">▾</span>
+            </div>
+            <div class="comm-body">
+              <div class="comm-quote">"Tatvabodha has now given you the map. The territory is within you, has always been within you. The map's job is done — now travel."</div>
+              <div class="comm-text">Tatvabodha's journey from the opening Maṅgalācaraṇa to this final verse is the complete journey of Vedāntic understanding. It began with the qualified student (mumukṣu), proceeded through the systematic dismantling of false identifications (neti neti), and arrived at the positive recognition of the Self as Sat-Chit-Ānanda. The student who has genuinely processed this text — not merely read it but allowed it to transform their understanding — is now equipped to approach the Upaniṣads, the Bhagavad Gīta, and the Brahmasūtras with the proper vocabulary and conceptual framework for the supreme enquiry: <em>Brahma-jijñāsā.</em></div>
+            </div>
+          </div>
+        </div>
+        <div class="verse-tags"><span class="tag">Brahma-ānanda</span><span class="tag">Tīrtha — crossing saṃsāra</span><span class="tag">Jñāna is liberation</span><span class="tag">Videhamukti</span><span class="tag">Conclusion</span></div>
+        <div class="study-check-row">
+          <input type="checkbox" class="study-check" id="check-karma-destruction" onchange="markStudied('v-karma-destruction',this)">
+          <label class="study-check-label" for="check-karma-destruction">Mark as studied</label>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end ch-5 body -->
+</div><!-- end ch-5 -->
+
+</div><!-- end main-content -->
+</main>
+</div><!-- end study-layout -->
+
+<button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+
+<script>
+// ══════════════════════════════════════════════════════════════
+// TATVABODHA STUDY — COMPLETE JAVASCRIPT
+// ══════════════════════════════════════════════════════════════
+
+const TOTAL = 25;
+
+// ── Verse Cards ──
+function toggleVerse(headerEl) {
+  const card = headerEl.closest('.verse-card');
+  card.classList.toggle('open');
+}
+
+// ── Chapter Blocks ──
+function toggleChapter(headerEl) {
+  const block = headerEl.closest('.chapter-block');
+  block.classList.toggle('collapsed');
+}
+
+// ── Commentary Cards ──
+function toggleComm(headerEl) {
+  const card = headerEl.closest('.comm-card');
+  card.classList.toggle('open');
+}
+
+// ── Sidebar TOC Chapter toggles ──
+function toggleTocCh(btnEl) {
+  btnEl.classList.toggle('open');
+}
+
+// ── Scroll to Verse ──
+function scrollToVerse(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // Open the card if not open
+  if (!el.classList.contains('open')) {
+    el.classList.add('open');
+  }
+  // Make sure parent chapter is not collapsed
+  const chBlock = el.closest('.chapter-block');
+  if (chBlock && chBlock.classList.contains('collapsed')) {
+    chBlock.classList.remove('collapsed');
+  }
+}
+
+// ── Search ──
+function handleSearch(query) {
+  const q = query.toLowerCase().trim();
+  const cards = document.querySelectorAll('.verse-card');
+  let shown = 0;
+  cards.forEach(card => {
+    const text = (card.dataset.concepts || '') + ' ' +
+      (card.querySelector('.verse-title-en')?.textContent || '') + ' ' +
+      (card.querySelector('.verse-devanagari')?.textContent || '') + ' ' +
+      (card.querySelector('.verse-summary')?.textContent || '') + ' ' +
+      (card.querySelector('.overall-box')?.textContent || '') + ' ' +
+      (card.querySelectorAll('.tag')
+        ? [...card.querySelectorAll('.tag')].map(t => t.textContent).join(' ') : '');
+    if (!q || text.toLowerCase().includes(q)) {
+      card.style.display = '';
+      shown++;
+    } else {
+      card.style.display = 'none';
+    }
+  });
+  document.getElementById('resultsCount').textContent =
+    q ? `Showing ${shown} of ${TOTAL}` : `Showing ${TOTAL} sections`;
+}
+
+// ── Concept Filter ──
+function setConceptFilter(tag, el) {
+  // Update chip states
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+
+  const cards = document.querySelectorAll('.verse-card');
+  let shown = 0;
+  cards.forEach(card => {
+    const concepts = (card.dataset.concepts || '');
+    if (tag === 'all' || concepts.includes(tag)) {
+      card.style.display = '';
+      shown++;
+    } else {
+      card.style.display = 'none';
+    }
+  });
+  document.getElementById('resultsCount').textContent =
+    tag === 'all' ? `Showing ${TOTAL} sections` : `Showing ${shown} sections`;
+}
+
+// ── View Modes ──
+function setView(mode, el) {
+  document.querySelectorAll('.view-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  const blocks = document.querySelectorAll('.chapter-block');
+  if (mode === 'chapter') {
+    // Collapse all chapters except current one
+    blocks.forEach(b => b.classList.remove('collapsed'));
+  } else if (mode === 'verse') {
+    blocks.forEach(b => b.classList.remove('collapsed'));
+  } else if (mode === 'concept') {
+    blocks.forEach(b => b.classList.remove('collapsed'));
+  }
+}
+
+// ── Sort ──
+function handleSort(value) {
+  const main = document.getElementById('mainContent');
+  const blocks = [...document.querySelectorAll('.chapter-block')];
+  if (value === 'default' || value === 'chapter') {
+    blocks.sort((a, b) => parseInt(a.dataset.chapter) - parseInt(b.dataset.chapter));
+  }
+  // Re-append in sorted order
+  blocks.forEach(b => main.appendChild(b));
+}
+
+// ── Expand / Collapse All ──
+function expandAll() {
+  document.querySelectorAll('.chapter-block').forEach(b => b.classList.remove('collapsed'));
+  document.querySelectorAll('.verse-card').forEach(c => c.classList.add('open'));
+}
+function collapseAll() {
+  document.querySelectorAll('.verse-card').forEach(c => c.classList.remove('open'));
+}
+
+// ── Study Progress (localStorage) ──
+const STORAGE_KEY = 'tatvabodha_studied_v1';
+
+function getStudied() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  } catch { return {}; }
+}
+
+function saveStudied(map) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); } catch {}
+}
+
+function updateProgress() {
+  const studied = getStudied();
+  const count = Object.values(studied).filter(Boolean).length;
+  const pct = Math.round((count / TOTAL) * 100);
+  document.getElementById('progressText').textContent = `${count} / ${TOTAL} studied`;
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+function markStudied(id, checkbox) {
+  const card = document.getElementById(id);
+  const studied = getStudied();
+  if (checkbox.checked) {
+    studied[id] = true;
+    card && card.classList.add('studied');
+  } else {
+    delete studied[id];
+    card && card.classList.remove('studied');
+  }
+  saveStudied(studied);
+  updateProgress();
+  updateTocActiveStates();
+}
+
+function restoreStudied() {
+  const studied = getStudied();
+  Object.entries(studied).forEach(([id, val]) => {
+    if (!val) return;
+    const card = document.getElementById(id);
+    if (card) card.classList.add('studied');
+    // Restore checkbox
+    const checkId = 'check-' + id.replace('v-', '');
+    const cb = document.getElementById(checkId);
+    if (cb) cb.checked = true;
+  });
+  updateProgress();
+}
+
+// ── TOC Active State (intersection observer) ──
+function updateTocActiveStates() {
+  const tocItems = document.querySelectorAll('.toc-item');
+  tocItems.forEach(item => item.classList.remove('active-item'));
+}
+
+function initScrollObserver() {
+  const cards = document.querySelectorAll('.verse-card');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        // Update TOC
+        document.querySelectorAll('.toc-item').forEach(item => {
+          item.classList.remove('active-item');
+          item.querySelector('.toc-dot')?.classList.remove('active-dot');
+        });
+        document.querySelectorAll('.toc-item').forEach(item => {
+          if (item.getAttribute('onclick')?.includes(id)) {
+            item.classList.add('active-item');
+          }
+        });
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '-130px 0px -40% 0px' });
+  cards.forEach(c => obs.observe(c));
+}
+
+// ── Header scroll shadow ──
+window.addEventListener('scroll', () => {
+  const header = document.getElementById('tbToolbar');
+  if (window.scrollY > 20) header.classList.add('scrolled');
+  else header.classList.remove('scrolled');
+
+  // Scroll-to-top button
+  const btn = document.getElementById('scrollTopBtn');
+  if (window.scrollY > 400) btn.classList.add('visible');
+  else btn.classList.remove('visible');
+}, { passive: true });
+
+// ── Init ──
+document.addEventListener('DOMContentLoaded', () => {
+  restoreStudied();
+  initScrollObserver();
+});
+</script><!-- ── Footer ───────────────────────────────────────── -->
+<footer class="footer" id="contact" aria-label="Site footer">
+  <div class="container">
+
+    <!-- Contact Form -->
+    <div class="footer-form-section fade-up">
+      <h3>Get in Touch</h3>
+      <p>
+        Interested in classes, speaking engagements,
+        or just want to connect? Would love to hear from you.
+      </p>
+
+      <form
+        class="contact-form"
+        id="footerContactForm"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+        method="POST"
+        target="hidden_iframe_footer"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="footerName">Name</label>
+          <input type="text" id="footerName" name="entry.1359782157" class="form-input" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMobile">Mobile</label>
+          <input type="tel" id="footerMobile" name="entry.868180908" class="form-input" placeholder="+91 00000 00000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerEmail">Email</label>
+          <input type="email" id="footerEmail" name="entry.1850310232" class="form-input" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMessage">Message</label>
+          <textarea id="footerMessage" name="entry.1412291420" class="form-input" placeholder="Write your message" rows="2" style="resize:vertical;padding-top:12px;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="sr-only" for="footerSubmit">Submit</label>
+          <button type="submit" id="footerSubmit" class="btn btn-accent" style="height:44px;border-radius:8px;white-space:nowrap;">Send Message</button>
+        </div>
+      </form>
+
+      <iframe name="hidden_iframe_footer" style="display:none;"></iframe>
+
+      <div id="footerSuccessMessage" style="display:none;margin-top:16px;">
+        <div style="background:#ecfdf3;color:#027a48;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;">
+          &#10003; Thank you! Your message has been submitted successfully.
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Grid -->
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" aria-label="Vedanta Study">
+          <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+        </a>
+        <p>
+          Bringing the timeless wisdom of Vedanta to modern life. Explore ancient philosophy
+          through writings, lectures, and interactive online classes.
+        </p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="mailto:info.vedanta.study@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../blog.html">Blogs</a></li>
+          <li><a href="../research.html">Research</a></li>
+          <li><a href="../activity.html">Activity</a></li>
+          <li><a href="../about.html">About Sekharendu</a></li>
+          <li><a href="../index.html#classes" onclick="openModal(); return false;">Online Classes</a></li>
+          <li><a href="#" onclick="openLoginModal(); return false;">Login</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
+          <li><a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer">Instagram Reels</a></li>
+          <li><a href="https://vedantaworld.org" target="_blank" rel="noopener noreferrer">Vedanta World</a></li>
+          <li><a href="mailto:info.vedanta.study@gmail.com">info.vedanta.study@gmail.com</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div style="display:flex;gap:20px;">
+        <a href="../privacy.html">Privacy Policy</a>
+          <a href="../cookies.html">Cookie Policy</a>
+        <a href="../terms.html">Terms of Use</a><a href="../sitemap.html">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Modal: Online Class Enquiry ──────────────── -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div class="modal-badge">Online Classes</div>
+    <h3 id="modalTitle">Know More About Classes</h3>
+    <p>Fill in your details and we&rsquo;ll reach out with class schedule, fees, and more.</p>
+
+    <form
+      class="modal-form"
+      id="enquiryForm"
+      action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+      method="POST"
+      target="hidden_iframe"
+    >
+      <input type="text" name="entry.1359782157" placeholder="Your Full Name *" required autocomplete="name">
+      <input type="email" name="entry.1850310232" placeholder="Email Address *" required autocomplete="email">
+      <input type="tel" name="entry.868180908" placeholder="Phone Number *" required autocomplete="tel">
+      <select name="entry.318502905" required aria-label="How did you come to know about us?">
+        <option value="" disabled selected>How did you come to know about us?</option>
+        <option value="Google Ads / Search">Google Ads / Search</option>
+        <option value="Social Media">Social Media</option>
+        <option value="Word-of-mouth">Word-of-mouth</option>
+      </select>
+      <button type="submit" class="btn btn-accent">Submit Enquiry</button>
+    </form>
+
+    <iframe name="hidden_iframe" style="display:none;"></iframe>
+
+    <div class="modal-success" id="successMessage" style="display:none;">
+      <div class="modal-success-icon">&#10003;</div>
+      <h4>Thank you!</h4>
+      <p>We&rsquo;ve received your enquiry and will get back to you within 24 hours.</p>
+    </div>
+  </div>
+</div>
+<script src="../common/js/cookieconsent.umd.js"></script>
+<script src="../common/js/cookieconsent-init.js"></script>
+<script src="../common/js/main.js"></script>
+<script src="../common/js/formguard.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,2408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Short History of Nearly Everything — A Study Companion | Vedanta.study</title>
+<meta name="description" content="A chapter-by-chapter study companion to Bill Bryson's A Short History of Nearly Everything, with concept tags, philosophical threads, searchable index and Vedāntic reflections.">
+<link rel="stylesheet" href="../common/css/styles.css">
+<style>
+  /* ── Page-specific styles, derived entirely from styles.css tokens ── */
+
+  .sh-hero { padding: 56px 0 40px; border-bottom: 1px solid var(--border); }
+  .sh-hero .byline { font-family: var(--font-heading); font-style: italic; font-size: 1.15rem; color: var(--accent-dark); margin-top: 8px; }
+  .sh-hero p.lede { font-size: 1.05rem; color: var(--text-muted); max-width: 780px; line-height: 1.75; margin-top: 14px; }
+
+  /* Signature: the deep-time rule */
+  .sh-rule-strip { margin: 34px 0 0; max-width: 860px; }
+  .sh-rule-label { display: block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 14px; }
+
+  .sh-ruler { position: relative; height: 34px; margin: 0 0 6px; }
+  .sh-ruler-bar { position: absolute; left: 0; right: 0; top: 13px; height: 8px; border-radius: 100px;
+    background: linear-gradient(90deg, var(--accent-light) 0%, var(--accent-mid) 67%, var(--accent) 100%);
+    border: 1px solid var(--border); }
+  .sh-ruler .tick { position: absolute; top: 8px; height: 18px; width: 1px; background: var(--border); }
+  .sh-ruler .dot { position: absolute; top: 8px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%;
+    background: var(--bg-card); border: 3px solid var(--accent); box-shadow: var(--shadow-sm); }
+  .sh-ruler .dot:first-of-type { border-color: var(--accent-mid); }
+  .sh-ruler-foot { display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--text-light);
+    letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 18px; }
+
+  .sh-legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .sh-legend div { border-top: 2px solid var(--accent-mid); padding-top: 10px; }
+  .sh-legend b { display: block; font-size: 0.82rem; font-weight: 700; color: var(--accent-dark); letter-spacing: 0.02em; margin-bottom: 3px; }
+  .sh-legend span { display: block; font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* Toolbar — matches the compendium pattern */
+  .toolbar { position: sticky; top: 68px; z-index: 800; background: var(--bg); border-bottom: 1px solid var(--border); padding: 14px 0; }
+  .toolbar-inner { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .search-wrap { flex: 1 1 260px; position: relative; }
+  .search-wrap input { width: 100%; padding: 11px 16px 11px 40px; border: 1.5px solid var(--border); border-radius: 100px; background: var(--bg-card); font-size: 0.95rem; color: var(--text); transition: var(--transition); }
+  .search-wrap input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+  .search-wrap svg { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; stroke: var(--text-light); }
+  .toolbar .btn { font-size: 0.8rem; padding: 9px 16px; }
+  .result-count { font-size: 0.8rem; color: var(--text-light); margin-left: auto; white-space: nowrap; }
+
+  /* Concept chips */
+  .index-nav { padding: 22px 0 6px; }
+  .index-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-size: 0.78rem; padding: 6px 14px; border-radius: 100px; background: var(--bg-surface); color: var(--text-muted); border: 1px solid var(--border-light); transition: var(--transition); cursor: pointer; }
+  .chip:hover { background: var(--accent-light); color: var(--accent-dark); border-color: var(--accent-mid); }
+  .chip.active { background: var(--accent); color: var(--white); border-color: var(--accent); font-weight: 600; }
+
+  /* Parts (groups) */
+  .part-section { padding: 34px 0 4px; }
+  details.sh-part { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-card); margin: 18px 0; overflow: hidden; box-shadow: var(--shadow-sm); }
+  details.sh-part > summary { list-style: none; cursor: pointer; padding: 18px 24px; display: flex; align-items: center; gap: 14px; transition: var(--transition); }
+  details.sh-part > summary::-webkit-details-marker { display: none; }
+  details.sh-part > summary:hover { background: var(--bg-surface); }
+  .sh-partnum { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); background: var(--accent-light); padding: 4px 11px; border-radius: 100px; white-space: nowrap; }
+  .sh-parttitle { font-family: var(--font-heading); font-size: 1.28rem; font-weight: 600; color: var(--text); }
+  .sh-partmeta { font-size: 0.75rem; color: var(--text-light); margin-left: auto; white-space: nowrap; }
+  .caret { width: 10px; height: 10px; border-right: 2px solid var(--text-light); border-bottom: 2px solid var(--text-light); transform: rotate(45deg); transition: transform var(--transition); flex-shrink: 0; }
+  details.sh-part[open] > summary .caret { transform: rotate(-135deg); }
+  details.sh-part[open] > .part-body { border-top: 1px solid var(--border-light); }
+  .part-body { padding: 8px 24px 20px; }
+  .sh-partnote { color: var(--text-muted); font-size: 0.92rem; max-width: 780px; margin: 14px 0 6px; line-height: 1.8; }
+
+  /* Chapters (concepts) */
+  details.sh-chapter { border-bottom: 1px solid var(--border-light); }
+  details.sh-chapter:last-child { border-bottom: none; }
+  details.sh-chapter > summary { list-style: none; cursor: pointer; padding: 14px 4px; display: flex; align-items: baseline; gap: 12px; transition: var(--transition); }
+  details.sh-chapter > summary::-webkit-details-marker { display: none; }
+  details.sh-chapter > summary:hover h4 { color: var(--accent-dark); }
+  details.sh-chapter[open] > summary h4 { color: var(--accent); }
+  .sh-chnum { font-size: 0.72rem; font-weight: 700; color: var(--text-light); letter-spacing: 0.08em; min-width: 22px; }
+  .sh-chhead h4 { font-family: var(--font-heading); font-size: 1.05rem; font-weight: 600; line-height: 1.4; color: var(--text); transition: var(--transition); margin-bottom: 4px; }
+  .sh-chgloss { font-size: 0.82rem; color: var(--text-light); font-style: italic; line-height: 1.5; }
+  .sh-chevron { margin-left: auto; }
+
+  .sh-chbody { padding: 2px 4px 20px 38px; }
+  .sh-lab { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin: 16px 0 6px; }
+  .sh-chbody p, .sh-chbody li { font-size: 0.94rem; color: var(--text-muted); line-height: 1.8; }
+  .sh-chbody p + p { margin-top: 10px; }
+  .sh-idea { max-width: 820px; }
+  .sh-chbody strong, .sh-chbody em strong { color: var(--text); font-weight: 600; }
+  .sh-chbody ul { margin: 6px 0 4px 22px; max-width: 820px; list-style: disc; }
+  .sh-chbody ul li { margin: 8px 0; padding-left: 4px; }
+  .sh-people { font-size: 0.86rem !important; color: var(--text-light) !important; max-width: 820px; }
+  .sh-msg { margin-top: 4px; padding: 12px 16px; background: var(--accent-light); border-radius: var(--radius); font-size: 0.9rem !important; color: var(--accent-dark) !important; line-height: 1.7; max-width: 820px; }
+  .sh-vedanta { margin-top: 16px; padding: 12px 16px 14px; background: var(--sattva-bg); border-left: 3px solid var(--sattva-color); border-radius: 0 var(--radius) var(--radius) 0; max-width: 820px; }
+  .sh-vedanta .sh-lab { color: #4c7a52; margin-top: 0; }
+  .sh-vedanta p { font-size: 0.9rem !important; color: #46584a !important; }
+  .sh-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .sh-tag { font-size: 0.7rem; padding: 3px 11px; border-radius: 100px; background: var(--bg-surface); color: var(--text-light); border: 1px solid var(--border-light); }
+
+  /* Concept index cards */
+  .idx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-top: 22px; }
+  .idx-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow-sm); transition: var(--transition); }
+  .idx-card:hover { border-color: var(--accent-mid); box-shadow: var(--shadow); }
+  .idx-card h4 { font-family: var(--font-heading); font-size: 1rem; color: var(--text); margin-bottom: 4px; }
+  .idx-card p { font-size: 0.84rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 10px; }
+  .idx-card .sh-jump { font-size: 0.76rem; font-weight: 600; color: var(--accent); }
+  .idx-card .sh-jump:hover { color: var(--accent-dark); }
+
+  /* Prose sections */
+  .prose { max-width: 820px; }
+  .prose p { color: var(--text-muted); margin-bottom: 14px; }
+  .prose h3 { margin: 26px 0 8px; color: var(--text); }
+  .prose ul { list-style: disc; margin: 6px 0 16px 22px; }
+  .prose ul li { color: var(--text-muted); margin: 6px 0; line-height: 1.7; }
+  .prose strong { color: var(--text); font-weight: 600; }
+  .pull { border-left: 3px solid var(--accent-mid); background: var(--accent-light); padding: 16px 20px; border-radius: 0 var(--radius) var(--radius) 0; margin: 24px 0; }
+  .pull p { font-family: var(--font-heading); font-style: italic; font-size: 1.02rem; color: var(--accent-dark); margin: 0; }
+  .pull cite { display: block; font-family: var(--font-body); font-style: normal; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-light); margin-top: 10px; }
+
+  .src-list { list-style: none; max-width: 860px; }
+  .src-list li { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; padding: 8px 0 8px 18px; border-bottom: 1px solid var(--border-light); position: relative; }
+  .src-list li::before { content: ""; position: absolute; left: 0; top: 17px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent-mid); }
+  .src-list li:last-child { border-bottom: none; }
+
+  .sh-hidden { display: none !important; }
+  .no-results { display: none; text-align: center; padding: 60px 0; color: var(--text-muted); }
+  .no-results.visible { display: block; }
+
+  @media (max-width: 768px) {
+    .toolbar { top: 0; }
+    .result-count { display: none; }
+    .part-body { padding: 6px 16px 16px; }
+    details.sh-part > summary { padding: 16px; flex-wrap: wrap; }
+    .sh-partmeta { display: none; }
+    .sh-chbody { padding-left: 6px; }
+    .sh-legend { grid-template-columns: 1fr; gap: 10px; }
+  }
+
+  /* ── Baseline rhythm (styles.css resets all margins, so restore them here) ── */
+  .sh-hero .hero-label { display: block; margin-bottom: 14px; }
+  .sh-hero h1 { line-height: 1.16; }
+  .sh-hero .byline { margin-top: 12px; line-height: 1.5; }
+  .sh-hero p.lede { line-height: 1.85; margin-top: 18px; }
+
+  .section { padding: 58px 0; }
+  .section + .section { border-top: 1px solid var(--border-light); }
+  .section > .container > .section-label { display: block; margin-bottom: 10px; }
+  .section > .container > h2 { line-height: 1.3; margin-bottom: 16px; }
+  .section > .container > h3 { line-height: 1.4; margin: 36px 0 12px; color: var(--text); }
+  .section > .container > p { max-width: 820px; color: var(--text-muted); font-size: 1rem; line-height: 1.85; margin-bottom: 18px; }
+  .section > .container > ul:not(.src-list) { max-width: 820px; list-style: disc; margin: 4px 0 22px 24px; }
+  .section > .container > ul:not(.src-list) > li { color: var(--text-muted); font-size: 1rem; line-height: 1.85; margin-bottom: 12px; padding-left: 4px; }
+  .section > .container > ul:not(.src-list) > li strong { color: var(--text); font-weight: 600; }
+
+  .index-nav .index-label { display: block; }
+  .sh-rule-strip .sh-rule-label { display: block; }
+  .pull cite { line-height: 1.6; }
+  .src-list { margin-top: 6px; }
+</style>
+  <link rel="stylesheet" href="../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+
+<body><!-- ── Announcement Bar ─────────────────────────────── -->
+<div class="announcement-bar" id="announcementBar">
+  <span>&#x1F514; Online Vedanta Classes Now Enrolling &mdash;
+    <a href="#" onclick="openModal(); return false;">Know More &rarr;</a>
+  </span>
+  <button class="announcement-close" onclick="closeAnnouncement()" aria-label="Close announcement">&#x2715;</button>
+</div>
+
+<!-- ── Header ──────────────────────────────────────── -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="../research.html" class="nav-link active" data-nav="research">Research</a>
+      <a href="../activity.html" class="nav-link" data-nav="activity">Activity</a>
+      <a href="../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Breathing room below the sticky header before page content begins -->
+<div class="header-spacer" aria-hidden="true"></div>
+
+<div class="page-subnav">
+  <div class="container page-subnav-inner">
+    <span class="page-subnav-crumb"><a href="../research.html">Research</a> / <span>A Short History of Nearly Everything</span></span>
+    <nav class="page-subnav-links">
+      <a href="#background">Introduction</a>
+      <a href="#chapters">Chapters</a>
+      <a href="#concepts">Concepts</a>
+      <a href="#philosophy">Philosophy</a>
+      <a href="#sources">Sources</a>
+      <a href="concept.html" class="page-subnav-cta">Concept Compendium &rarr;</a>
+    </nav>
+  </div>
+</div>
+
+<!-- ── Hero ────────────────────────────────────────── -->
+<section class="sh-hero">
+  <div class="container">
+    <span class="hero-label">Study Companion</span>
+    <h1>A Short History of Nearly Everything</h1>
+    <p class="byline">Bill Bryson, 2003 &mdash; read chapter by chapter, tagged by concept</p>
+    <p class="lede">Bryson set out to answer the questions a science textbook never bothered to answer: how do we know what we know, and who worked it out? The result is less a book about science than a book about <strong>the human effort to understand</strong> &mdash; its brilliance, its blunders, its feuds and its blind spots. This companion walks all thirty chapters, states the main idea and the message of each, tags every chapter by concept so the book can be read across its themes, and adds a short reflection on where each enquiry touches questions the Upani&#7779;ads also ask.</p>
+
+    <div class="sh-rule-strip">
+      <p class="sh-rule-label">The book's real subject &mdash; 13.8 billion years, compressed</p>
+      <div class="sh-ruler" role="img" aria-label="A scale of deep time: the universe begins at the left, the Earth forms about two-thirds along, and complex life appears only near the far right.">
+        <div class="sh-ruler-bar"></div>
+        <div class="tick" style="left:20%"></div>
+        <div class="tick" style="left:40%"></div>
+        <div class="tick" style="left:85%"></div>
+        <div class="dot" style="left:1%"></div>
+        <div class="dot" style="left:67%"></div>
+        <div class="dot" style="left:99%"></div>
+      </div>
+      <div class="sh-ruler-foot"><span>Beginning</span><span>Now</span></div>
+
+      <div class="sh-legend">
+        <div><b>13.8 billion years ago</b><span>Everything begins &mdash; Parts I&ndash;III</span></div>
+        <div><b>4.55 billion years ago</b><span>Earth forms &mdash; Parts II and IV</span></div>
+        <div><b>540 million years ago</b><span>Complex life &mdash; Parts V&ndash;VI</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Toolbar ─────────────────────────────────────── -->
+<div class="toolbar">
+  <div class="container toolbar-inner">
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+      <input type="search" id="shSearch" placeholder="Search a chapter &mdash; deep time, Darwin, extinction, Cavendish&hellip;" aria-label="Search chapters">
+    </div>
+    <button class="btn btn-outline" id="shOpen">Expand all</button>
+    <button class="btn btn-outline" id="shClose">Collapse all</button>
+    <button class="btn btn-outline" id="shClear">Clear</button>
+    <span class="result-count" id="shCount"></span>
+  </div>
+</div>
+
+<div class="container index-nav">
+  <div class="index-label">Concepts &mdash; filter the chapters</div>
+  <div class="chips" id="shTags" role="group" aria-label="Filter by concept"></div>
+</div>
+
+<!-- ===================== BACKGROUND ===================== -->
+<section class="section" id="background">
+  <div class="container">
+    <p class="section-label">Introduction</p>
+    <h2>Why this book exists</h2>
+    <p>
+      Bill Bryson is not a scientist. He is a travel writer — the author of
+      <em>Notes from a Small Island</em> and <em>A Walk in the Woods</em> — and that is the
+      point of the book. On a flight across the Pacific he realised he did not know how
+      anyone had established the age of the ocean below him, or the weight of the planet,
+      or why the sea is salty. He traced the feeling back to a school earth-science textbook
+      whose cross-section of the Earth told him <em>what</em> but never <em>how anyone found out</em>.
+      He spent roughly three years reading and interviewing scientists to repair the gap,
+      and wrote the book he had wanted at fourteen.
+    </p>
+    <p>
+      That origin shapes everything. The book is organised not around disciplines but around
+      <strong>questions of measurement and discovery</strong>: how big, how old, how heavy,
+      how did it start, how did it nearly end. Its heroes are frequently amateurs, obsessives
+      and outsiders — a country parson hunting supernovae, a surveyor reading rock strata, a
+      chemistry graduate student who dated the Earth and then spent his life getting lead out
+      of petrol. Its recurring joke, and its recurring moral, is that science advances as much
+      by luck, stubbornness and spite as by method.
+    </p>
+
+    <h3>How the book is built</h3>
+    <p>
+      Six parts, thirty chapters, moving outward-in and then forward in time: from the cosmos,
+      to the measuring of the Earth, to the physics of matter, to the planet's violence, to
+      life, to us. The structure is a funnel — each part narrows the frame, and the last
+      chapter closes it on a single species that arrived very late and has been careless with
+      what it found.
+    </p>
+
+    <h3>Three claims the whole book is making</h3>
+    <ul>
+      <li><strong>Knowledge is recent, partial and hard-won.</strong> Almost everything in
+        the book was unknown a century ago; a good deal of it was fiercely resisted when first
+        proposed.</li>
+      <li><strong>Existence is improbable and precarious.</strong> The conditions for life are
+        narrow, the planet is more dangerous than it looks, and extinction is the normal fate
+        of species.</li>
+      <li><strong>We are the part of the universe that noticed.</strong> That is presented as
+        an extraordinary privilege and a heavy obligation.</li>
+    </ul>
+
+    <div class="pull">
+      <p>“We are, in the most literal sense, arrangements — atoms borrowed briefly, assembled
+      into a form that can ask what it is made of, and then returned.”</p>
+      <cite>The book's opening argument, paraphrased</cite>
+    </div>
+
+    <h3>How to use this page</h3>
+    <ul>
+      <li><strong>Search</strong> the box above for a person, term or concept — chapters that
+        match will open automatically.</li>
+      <li><strong>Filter by concept</strong> using the tag chips to read the book thematically
+        rather than sequentially (for example, all chapters tagged <em>Deep Time</em>).</li>
+      <li><strong>Each chapter</strong> gives the main idea, the detail, the people involved,
+        the message, and a Vedāntic reflection kept clearly separate from Bryson's own claims.</li>
+      <li><strong>The concept index</strong> near the foot of the page collects the recurring
+        ideas and links back into the chapters where they appear.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== CHAPTERS ===================== -->
+<section class="section" id="chapters">
+  <div class="container">
+    <p class="section-label">The Book, Chapter by Chapter</p>
+    <h2>Thirty chapters, six movements</h2>
+    <p class="sh-partnote">Chapter titles follow the standard Doubleday/Broadway edition (2003).
+      Page numbers differ between editions, so references here are by chapter.</p>
+
+    <div id="shChapters">
+
+    <!-- ============ PART I ============ -->
+    <details class="sh-part" open>
+      <summary>
+        <span class="sh-partnum">PART I</span>
+        <span class="sh-parttitle">Lost in the Cosmos</span>
+        <span class="sh-partmeta">Ch. 1–3 · scale &amp; origins</span>
+        <span class="caret"></span>
+      </summary>
+      <div class="part-body">
+      <p class="sh-partnote">The frame is set as wide as it will go. Bryson's concern in these
+        chapters is not astronomy so much as <em>magnitude</em> — the trouble the human mind has
+        with distances and durations it did not evolve to hold.</p>
+
+      <details class="sh-chapter" id="ch1" data-tags="Cosmology|Deep Time|Scale|Scientific Method|Uncertainty">
+        <summary>
+          <span class="sh-chnum">01</span>
+          <span class="sh-chhead"><h4>How to Build a Universe</h4>
+          <p class="sh-chgloss">The Big Bang, and why "before" may be a meaningless word.</p></span>
+          <span class="caret sh-chevron"></span>
+        </summary>
+        <div class="sh-chbody">
+          <p class="sh-lab">Main idea</p>
+          <p class="sh-idea">Everything that exists emerged from a state of no size and no
+            location, in an event whose first fractions of a second determined the structure of
+            all that followed — and the evidence for it was found largely by accident.</p>
+
+          <p class="sh-lab">In detail</p>
+          <ul>
+            <li>The universe's contents are described as beginning in a singularity — a point
+              with no surroundings, since space itself was not yet there to surround it. Asking
+              what lay outside it, or what came before, is presented as a category error rather
+              than an unanswered question.</li>
+            <li>The critical action is compressed into an unimaginably brief interval. Inflation —
+              Alan Guth's proposal that the universe expanded enormously in a fraction of a
+              fraction of a second — accounts for why the cosmos is so uniform in every direction.</li>
+            <li>Light elements form early; everything heavier is manufactured later inside stars,
+              which is why Bryson can say the material of our bodies has an astrophysical
+              biography.</li>
+            <li>The decisive evidence arrived as an annoyance. In 1965, Arno Penzias and Robert
+              Wilson at Bell Labs could not eliminate a persistent hiss from their antenna,
+              suspected roosting pigeons, and had in fact detected the cosmic microwave
+              background — the residual radiation of the beginning. Nearby, a Princeton team led
+              by Robert Dicke was preparing to look for exactly that.</li>
+            <li>The name "Big Bang" was coined dismissively by Fred Hoyle, who championed the
+              rival steady-state model. Bryson uses the episode to show that the naming and
+              framing of ideas is often done by their opponents.</li>
+          </ul>
+
+          <p class="sh-lab">Key figures</p>
+          <p class="sh-people">Alan Guth (inflation) · Arno Penzias &amp; Robert Wilson (CMB, 1965) ·
+            Robert Dicke (Princeton) · Fred Hoyle (steady state; coined "Big Bang") ·
+            Georges Lemaître (the "primeval atom")</p>
+
+          <p class="sh-lab">The message</p>
+          <p class="sh-msg">Origins are not observed; they are inferred. The most secure claim in
+            modern cosmology rests on a faint residue that two engineers spent months trying to
+            clean off their equipment.</p>
+
+          <div class="sh-vedanta">
+            <p class="sh-lab">Reflection for the Vedāntin</p>
+            <p>The Nāsadīya Sūkta (Ṛg Veda X.129) asks the same question and refuses the same
+              answer: <em>ko addhā veda</em> — who truly knows whence this arose? Note the shared
+              structure and the difference in aim. Cosmology asks after the temporal first event;
+              Vedānta asks after the substratum on which any event whatever is superimposed. The
+              Big Bang is a beginning <em>in</em> time; Brahman is not a beginning at all.</p>
+          </div>
+
+          <div class="sh-tags"><span class="sh-tag">Cosmology</span><span class="sh-tag">Deep Time</span><span class="sh-tag">Scale</span><span class="sh-tag">Scientific Method</span><span class="sh-tag">Uncertainty</span></div>
+        </div>
+      </details>
+
+      <details class="sh-chapter" id="ch2" data-tags="Cosmology|Scale|Measurement|Serendipity">
+        <summary>
+          <span class="sh-chnum">02</span>
+          <span class="sh-chhead"><h4>Welcome to the Solar System</h4>
+          <p class="sh-chgloss">Space is mostly nothing, and every diagram of it lies.</p></span>
+          <span class="caret sh-chevron"></span>
+        </summary>
+        <div class="sh-chbody">
+          <p class="sh-lab">Main idea</p>
+          <p class="sh-idea">The solar system cannot be drawn to scale on any page, so every
+            picture we have ever seen of it has quietly falsified our sense of where we live.</p>
+
+          <p class="sh-lab">In detail</p>
+          <ul>
+            <li>Schoolroom diagrams place the planets in comfortable ranks. Drawn honestly, the
+              inner planets would be invisible specks and the outer planets would be off the page
+              — and off the building.</li>
+            <li>Pluto's discovery in 1930 by Clyde Tombaugh, a young Kansas farm-hand turned
+              observer, is told as a case of extraordinary diligence rewarded by a find that later
+              proved not to be the thing being looked for.</li>
+            <li>Beyond the planets lie the Kuiper Belt and, far further, the hypothesised Oort
+              Cloud — a shell of comets so distant that its existence is inferred rather than seen.</li>
+            <li>Voyager 1, travelling continuously for decades, is used to make the distances
+              physical: even at such speeds the emptiness is barely dented.</li>
+            <li>The chapter's running observation is that most of the universe is not stars or
+              planets but the gap between them — space is called space for a reason.</li>
+          </ul>
+
+          <p class="sh-lab">Key figures</p>
+          <p class="sh-people">Clyde Tombaugh (Pluto, 1930) · Percival Lowell (whose search
+            programme led there) · Gerard Kuiper · Jan Oort</p>
+
+          <p class="sh-lab">The message</p>
+          <p class="sh-msg">Our intuitions about size are trained on the human scale and fail
+            completely beyond it. Correcting them is one of science's genuine gifts — and an
+            exercise in humility.</p>
+
+          <div class="sh-vedanta">
+            <p class="sh-lab">Reflection for the Vedāntin</p>
+            <p>Compare the Bhṛgu-vallī movement of the Taittirīya Upaniṣad, where each proposed
+              answer is enlarged until it breaks. Enlarging the frame does not by itself resolve
+              anything — but it does dissolve the assumption that our default scale is the
+              measure of reality. That dissolution is the beginning of <em>vairāgya</em>, not its
+              substitute.</p>
+          </div>
+
+          <div class="sh-tags"><span class="sh-tag">Cosmology</span><span class="sh-tag">Scale</span><span class="sh-tag">Measurement</span><span class="sh-tag">Serendipity</span></div>
+        </div>
+      </details>
+
+      <details class="sh-chapter" id="ch3" data-tags="Cosmology|Scientific Method|Serendipity|Human Folly">
+        <summary>
+          <span class="sh-chnum">03</span>
+          <span class="sh-chhead"><h4>The Reverend Evans's Universe</h4>
+          <p class="sh-chgloss">An amateur with a memory for star fields, and why supernovae matter.</p></span>
+          <span class="caret sh-chevron"></span>
+        </summary>
+        <div class="sh-chbody">
+          <p class="sh-lab">Main idea</p>
+          <p class="sh-idea">Robert Evans, an Australian minister, found more supernovae by eye
+            from his back garden than most professional surveys — an illustration that a
+            trained, patient human attention is still a scientific instrument.</p>
+
+          <p class="sh-lab">In detail</p>
+          <ul>
+            <li>Evans memorised the appearance of hundreds of galaxies well enough to notice when
+              a single new point of light appeared in one. Bryson likens the feat to noticing one
+              extra grain of salt on a banquet table.</li>
+            <li>Supernovae are the forges of heavy elements. Without them there is no calcium,
+              iron or carbon in quantity — no planets of the rocky kind, and no bodies.</li>
+            <li>Type Ia supernovae burn with a characteristic brightness, which turns them into
+              "standard candles" for measuring cosmic distance — the tool that later revealed the
+              expansion of the universe to be accelerating.</li>
+            <li>Fritz Zwicky, an abrasive and often-ignored Caltech astronomer, coined the term
+              supernova, predicted neutron stars, and inferred dark matter decades before the
+              field caught up with him — a case study in a correct outsider.</li>
+          </ul>
+
+          <p class="sh-lab">Key figures</p>
+          <p class="sh-people">Rev. Robert Evans · Fritz Zwicky · Walter Baade</p>
+
+          <p class="sh-lab">The message</p>
+          <p class="sh-msg">Discovery is not the monopoly of institutions. Sustained attention,
+            unglamorous and unfunded, remains one of the most productive scientific methods
+            available.</p>
+
+          <div class="sh-vedanta">
+            <p class="sh-lab">Reflection for the Vedāntin</p>
+            <p>Evans's practice is a striking secular analogue of <em>ekāgratā</em> — the
+              single-pointedness of a mind returned to the same field until it discriminates what
+              a scattered mind cannot. The object differs; the discipline is recognisably the
+              same. Vedānta simply turns that faculty of discrimination inward, where the "new
+              point of light" is the witness rather than the witnessed.</p>
+          </div>
+
+          <div class="sh-tags"><span class="sh-tag">Cosmology</span><span class="sh-tag">Scientific Method</span><span class="sh-tag">Serendipity</span><span class="sh-tag">Human Folly</span></div>
+        </div>
+      </details>
+    </div>
+    </details>
+
+    <!-- ============ PART II ============ -->
+    <details class="sh-part" open>
+      <summary>
+        <span class="sh-partnum">PART II</span>
+        <span class="sh-parttitle">The Size of the Earth</span>
+        <span class="sh-partmeta">Ch. 4–7 · measurement &amp; rivalry</span>
+        <span class="caret"></span>
+      </summary>
+      <div class="part-body">
+      <p class="sh-partnote">How the eighteenth and nineteenth centuries weighed the planet, aged
+        the rocks, named the dinosaurs and catalogued the elements — mostly while quarrelling
+        bitterly.</p>
+
+      <details class="sh-chapter" id="ch4" data-tags="Measurement|Scientific Method|Human Folly|Serendipity">
+        <summary>
+          <span class="sh-chnum">04</span>
+          <span class="sh-chhead"><h4>The Measure of Things</h4>
+          <p class="sh-chgloss">Weighing the Earth with lead balls, mountains and a transit of Venus.</p></span>
+          <span class="caret sh-chevron"></span>
+        </summary>
+        <div class="sh-chbody">
+          <p class="sh-lab">Main idea</p>
+          <p class="sh-idea">Some of the most consequential numbers in science — the Earth's mass,
+            its shape, the scale of the solar system — were extracted by ingenious, physically
+            gruelling improvisation long before there was any technology adequate to the task.</p>
+
+          <p class="sh-lab">In detail</p>
+          <ul>
+            <li>Edmond Halley's visit to Cambridge to ask Newton about planetary orbits produced,
+              indirectly, the <em>Principia</em>: Newton had solved the problem years earlier,
+              mislaid the proof, and had to redo it. Halley funded publication himself.</li>
+            <li>To settle whether the Earth bulges at the equator, French expeditions went to Peru
+              and Lapland. The Peru party — Pierre Bouguer and Charles Marie de La Condamine —
+              spent nearly a decade in the Andes amid mutiny, illness, murder and financial ruin,
+              and were scooped on the headline result.</li>
+            <li>Observing the 1761 and 1769 transits of Venus from scattered points on Earth would
+              yield the distance to the Sun. Guillaume Le Gentil's eight-year odyssey ended in
+              clouds on both attempts, and in returning home to find himself declared dead and his
+              estate divided.</li>
+            <li>Nevil Maskelyne and Charles Hutton attempted to weigh the Earth by measuring how
+              far the Scottish mountain Schiehallion deflected a plumb line; Hutton, sorting the
+              survey data, invented contour lines in the process.</li>
+            <li>Henry Cavendish, using a delicate torsion balance designed by the late John
+              Michell, obtained a value for the Earth's density — and hence its mass and the
+              gravitational constant — accurate to within about one per cent. Cavendish himself was
+              so pathologically shy that he communicated with his housekeeper by note.</li>
+          </ul>
+
+          <p class="sh-lab">Key figures</p>
+          <p class="sh-people">Edmond Halley · Isaac Newton · Robert Hooke · Bouguer &amp;
+            La Condamine · Guillaume Le Gentil · Nevil Maskelyne · Charles Hutton ·
+            John Michell · Henry Cavendish</p>
+
+          <p class="sh-lab">The message</p>
+          <p class="sh-msg">Numbers we now recite casually cost people their careers, their health
+            and occasionally their lives. Precision is a moral achievement as well as a technical
+            one.</p>
+
+          <div class="sh-vedanta">
+            <p class="sh-lab">Reflection for the Vedāntin</p>
+            <p>All of this is <em>parokṣa jñāna</em> — mediated knowledge, arrived at by inference
+              from instruments. The Muṇḍaka's distinction between <em>aparā vidyā</em> (however
+              exact) and <em>parā vidyā</em> is not a slight on this labour; it is a statement
+              about domain. No refinement of the plumb line reaches the one holding it.</p>
+          </div>
+
+          <div class="sh-tags"><span class="sh-tag">Measurement</span><span class="sh-tag">Scientific Method</span><span class="sh-tag">Human Folly</span><span class="sh-tag">Serendipity</span></div>
+        </div>
+      </details>
+
+      <details class="sh-chapter" id="ch5" data-tags="Geology|Deep Time|Scientific Method|Human Folly">
+        <summary>
+          <span class="sh-chnum">05</span>
+          <span class="sh-chhead"><h4>The Stone-Breakers</h4>
+          <p class="sh-chgloss">Geology invents deep time — and immediately starts feuding over names.</p></span>
+          <span class="caret sh-chevron"></span>
+        </summary>
+        <div class="sh-chbody">
+          <p class="sh-lab">Main idea</p>
+          <p class="sh-idea">The single most disruptive idea of the age was not evolution but
+            <strong>deep time</strong>: the recognition that the Earth's history is
+            immeasurably longer than scripture-derived chronologies allowed, and that ordinary
+            slow processes suffice to explain it.</p>
+
+          <p class="sh-lab">In detail</p>
+          <ul>
+            <li>James Hutton saw that rock is continuously created, destroyed and recycled, and
+              that the record shows "no vestige of a beginning". His own prose was so opaque that
+              the idea only reached the public through John Playfair's clearer restatement.</li>
+            <li>Early geology split into camps — Neptunists (all rock laid down by water) against
+              Plutonists (heat and uplift) — argued with a ferocity out of proportion to the
+              evidence available to either side.</li>
+            <li>William Smith, a canal surveyor, noticed that strata occur in a fixed order and
+              carry characteristic fossils, and produced the first geological map of England. As a
+              man of trade he was snubbed by gentleman geologists, plagiarised, and spent time in
+              debtors' prison before belated recognition.</li>
+            <li>Naming the periods produced decades of bad temper — most notably the Cambrian
+              versus Silurian dispute between Adam Sedgwick and Roderick Murchison, former friends
+              who ended as lifelong enemies over where one system stopped and the next began.</li>
+            <li>Charles Lyell's uniformitarianism — the present as the key to the past — became the
+              working assumption of the field, and, handed to Darwin aboard the Beagle, supplied
+              the time that natural selection needed.</li>
+          </ul>
+
+          <p class="sh-lab">Key figures</p>
+          <p class="sh-people">James Hutton · John Playfair · William Smith · Adam Sedgwick ·
+            Roderick Murchison · Charles Lyell · William Buckland</p>
+
+          <p class="sh-lab">The message</p>
+          <p class="sh-msg">Enlarging time was the precondition for nearly every later
+            explanation. And the discipline that did it was propelled as much by vanity and
+            territorial dispute as by curiosity.</p>
+
+          <div class="sh-vedanta">
+            <p class="sh-lab">Reflection for the Vedāntin</p>
+            <p>Deep time arrives in Indian thought without controversy: the <em>yuga</em> and
+              <em>kalpa</em> cycles assume durations that made European chronology reel. Vedānta's
+              interest, though, is not in the length of the cycle but in what stands outside it.
+              Gauḍapāda's point in the Kārikā holds: however long a dream runs, its duration is
+              not evidence of its reality.</p>
+          </div>
+
+          <div class="sh-tags"><span class="sh-tag">Geology</span><span class="sh-tag">Deep Time</span><span class="sh-tag">Scientific Method</span><span class="sh-tag">Human Folly</span></div>
+        </div>
+      </details>
+
+      <details class="sh-chapter" id="ch6" data-tags="Evolution|Human Folly|Scientific Method">
+        <summary>
+          <span class="sh-chnum">06</span>
+          <span class="sh-chhead"><h4>Science Red in Tooth and Claw</h4>
+          <p class="sh-chgloss">Dinosaurs discovered, and palaeontology's least edifying decades.</p></span>
+          <span class="caret sh-chevron"></span>
+        </summary>
+        <div class="sh-chbody">
+          <p class="sh-lab">Main idea</p>
+          <p class="sh-idea">The discovery of an entire vanished order of life was accompanied by
+            some of the ugliest personal conduct in the history of science.</p>
+
+          <p class="sh-lab">In detail</p>
+          <ul>
+            <li>Gideon Mantell, a country doctor, recognised the teeth of a huge extinct
+              herbivore — the Iguanodon — and was steadily deprived of credit. His life ended in
+              chronic pain, ridicule, and the indignity of his deformed spine being kept in a jar.</li>
+            <li>Richard Owen, who coined the word <em>Dinosauria</em> and founded the Natural
+              History Museum, emerges as the book's great villain: gifted, industrious, and
+              relentless in appropriating others' work and destroying rivals' reputations.</li>
+            <li>In America, Edward Drinker Cope and Othniel Charles Marsh conducted the "Bone
+              Wars" — bribing, spying, dynamiting sites so the other could not have them, and
+              publishing with such haste that the same animal was often named repeatedly.</li>
+            <li>Despite the conduct, the output was enormous: the fossil record of North America
+              was opened up within a generation.</li>
+          </ul>
+
+          <p class="sh-lab">Key figures</p>
+          <p class="sh-people">Gideon Mantell · Richard Owen · E. D. Cope · O. C. Marsh ·
+            Mary Anning (whose finds were credited to others)</p>
+
+          <p class="sh-lab">The message</p>
+          <p class="sh-msg">Science is a human institution before it is a method. Its results
+            survive its practitioners' motives — but the cost is borne by individuals, usually the
+            ones without status.</p>
+
+          <div class="sh-vedanta">
+            <p class="sh-lab">Reflection for the Vedāntin</p>
+            <p>A clean demonstration of the Gītā's warning that action driven by
+              <em>ahaṅkāra</em> and the appetite for <em>yaśas</em> corrupts even work that is
+              objectively valuable. The knowledge was real; the knower was not free. Karma yoga's
+              claim is precisely that the second can be repaired without abandoning the first.</p>
+          </div>
+
+          <div class="sh-tags"><span class="sh-tag">Evolution</span><span class="sh-tag">Human Folly</span><span class="sh-tag">Scientific Method</span></div>
+        </div>
+      </details>
+
+      <details class="sh-chapter" id="ch7" data-tags="Atoms &amp; Matter|Measurement|Human Folly|Scientific Method">
+        <summary>
+          <span class="sh-chnum">07</span>
+          <span class="sh-chhead"><h4>Elemental Matters</h4>
+          <p class="sh-chgloss">Chemistry emerges from alchemy, at considerable cost to chemists.</p></span>
+          <span class="caret sh-chevron"></span>
+        </summary>
+        <div class="sh-chbody">
+          <p class="sh-lab">Main idea</p>
+          <p class="sh-idea">The orderly periodic table on every classroom wall is the residue of
+            two centuries of guesswork, self-poisoning and eccentricity.</p>
+
+          <p class="sh-lab">In detail</p>
+          <ul>
+            <li>Hennig Brand isolated phosphorus in the 1660s while boiling down quantities of
+              human urine in the belief that gold could be extracted from it — accidental
+              chemistry from misdirected alchemy.</li>
+            <li>Carl Wilhelm Scheele discovered element after element and habitually tasted his
+              findings, including compounds of cyanide and mercury; he died young, and much of his
+              priority was claimed by others.</li>
+            <li>Antoine-Laurent Lavoisier put chemistry on a quantitative footing, named oxygen,
+              and was guillotined during the Terror because of his role as a tax farmer.</li>
+            <li>John Dalton restored the atom as a working concept with definite relative weights;
+              Amedeo Avogadro's clarifying insight was ignored for roughly half a century.</li>
+            <li>Dmitri Mendeleyev arranged the elements into a periodic table that had gaps — and
+              the gaps were later filled by elements with the predicted properties, the strongest
+              possible vindication of a classification.</li>
+            <li>The chapter closes toward radioactivity and the Curies, whose notebooks remain too
+              contaminated to handle safely — the price of working at the edge of the known.</li>
+          </ul>
+
+          <p class="sh-lab">Key figures</p>
+          <p class="sh-people">Hennig Brand · C. W. Scheele · Antoine Lavoisier · Joseph Black ·
+            Henry Cavendish · John Dalton · Amedeo Avogadro · Dmitri Mendeleyev · Marie Curie</p>
+
+          <p class="sh-lab">The message</p>
+          <p class="sh-msg">Classification is not bookkeeping. A good arrangement of the facts
+            predicts facts not yet found — and that is how you know it is more than a filing
+            system.</p>
+
+          <div class="sh-vedanta">
+            <p class="sh-lab">Reflection for the Vedāntin</p>
+            <p>Mendeleyev's table is a triumph of <em>vibhāga</em> — analysis by orderly division —
+              the same instinct that produces the Sāṅkhya enumeration of tattvas or the
+              pañcīkaraṇa account of the five elements. Both are attempts to reduce plurality to a
+              generative order. Vedānta's further step is to ask what remains when even the
+              categories are resolved.</p>
+          </div>
+
+          <div class="sh-tags"><span class="sh-tag">Atoms &amp; Matter</span><span class="sh-tag">Measurement</span><span class="sh-tag">Human Folly</span><span class="sh-tag">Scientific Method</span></div>
+        </div>
+      </details>
+    </div>
+    </details>
+
+    <!-- ============ PART III ============ -->
+    <details class="sh-part" open>
+      <summary>
+        <span class="sh-partnum">PART III</span>
+        <span class="sh-parttitle">A New Age Dawns</span>
+        <span class="sh-partmeta">Ch. 8–12 · relativity, atoms, tectonics</span>
+        <span class="caret"></span>
+      </summary>
+      <div class="part-body">
+      <p class="sh-partnote">The twentieth century dismantles common sense: space bends, matter is
+        mostly empty, certainty becomes statistical, and the continents turn out to be moving.</p>
+
+      <details class="sh-chapter" id="ch8" data-tags="Physics|Cosmology|Deep Time|Uncertainty">
+        <summary>
+          <span class="sh-chnum">08</span>
+          <span class="sh-chhead"><h4>Einstein's Universe</h4>
+          <p class="sh-chgloss">Space and time stop being the stage and become part of the play.</p></span>
+          <span class="caret sh-chevron"></span>
+        </summary>
+        <div class="sh-chbody">
+          <p class="sh-lab">Main idea</p>
+          <p class="sh-idea">A patent clerk with no laboratory reconceived space, time, mass and
+            energy — and the universe turned out to be expanding, a conclusion Einstein initially
+            edited out of his own equations.</p>
+
+          <p class="sh-lab">In detail</p>
+          <ul>
+            <li>1905, the <em>annus mirabilis</em>: papers on the photoelectric effect, Brownian
+              motion, special relativity and mass–energy equivalence, produced in evenings and
+              spare hours at the Bern patent office.</li>
+            <li>Special relativity makes measurements of time and length dependent on the observer's
+              motion. The relation E = mc² makes matter a dense reservoir of energy — which is why
+              a very little of it, released, is catastrophic.</li>
+            <li>General relativity recasts gravity not as a force but as the curvature of spacetime
+              by mass — Bryson's image is of a heavy object depressing a stretched sheet.</li>
+            <li>Arthur Eddington's 1919 eclipse observations showed starlight bending as predicted,
+              and made Einstein a public figure overnight.</li>
+            <li>Vesto Slipher measured galactic redshifts; Edwin Hubble established that the
+              galaxies are receding and that recession scales with distance. Einstein's
+              cosmological constant, inserted to keep the universe static, was abandoned — and
+              much later returned in a different guise as dark energy.</li>
+          </ul>
+
+          <p class="sh-lab">Key figures</p>
+          <p class="sh-people">Albert Einstein · Arthur Eddington · Vesto Slipher · Edwin Hubble ·
+            Georges Lemaître · Milton Humason</p>
+
+          <p class="sh-lab">The message</p>
+          <p class="sh-msg">The most reliable-seeming features of experience — simultaneity,
+            duration, straight lines — are local approximations. Reality is not obliged to match
+            the categories in which we perceive it.</p>
+
+          <div class="sh-vedanta">
+            <p class="sh-lab">Reflection for the Vedāntin</p>
+            <p>Relativity makes <em>deśa</em> and <em>kāla</em> observer-relative — which is
+              suggestive, but stops short of the Vedāntic claim. Vedānta holds space and time to
+              be <em>adhyasta</em>, superimposed conditions of experience, not merely elastic ones.
+              A useful pairing for study, provided the analogy is not overdriven: Einstein
+              relativises the frame; Vedānta questions whether frames are ultimate at all.</p>
+          </div>
+
+          <div class="sh-tags"><span class="sh-tag">Physics</span><span class="sh-tag">Cosmology</span><span class="sh-tag">Deep Time</span><span class="sh-tag">Uncertainty</span></div>
+        </div>
+      </details>
+
+      <details class="sh-chapter" id="ch9" data-tags="Atoms &amp; Matter|Physics|Uncertainty|Scale">
+        <summary>
+          <span class="sh-chnum">09</span>
+          <span class="sh-chhead"><h4>The Mighty Atom</h4>
+          <p class="sh-chgloss">Matter is almost entirely empty, and its rules are probabilistic.</p></span>
+          <span class="caret sh-chevron"></span>
+        </summary>
+        <div class="sh-chbody">
+          <p class="sh-lab">Main idea</p>
+          <p class="sh-idea">Atoms are unimaginably numerous, effectively immortal, and mostly
+            vacancy — and at their scale the universe abandons the logic of ordinary objects.</p>
+
+          <p class="sh-lab">In detail</p>
+          <ul>
+            <li>Ernest Rutherford's gold-foil experiment found that a few alpha particles rebounded,
+              implying a tiny dense nucleus — famously as surprising as a shell bouncing back from
+              tissue paper. The atom's mass is concentrated in a nucleus that occupies a vanishing
+              fraction of its volume.</li>
+            <li>Max Planck's quanta and Niels Bohr's orbital model replaced continuous change with
+              discrete jumps: an electron moves between states without traversing the space between.</li>
+            <li>Heisenberg's uncertainty principle and Schrödinger's wave equation formalise a
+              world describable only in probabilities. Bryson stresses that this is not a
+              limitation of instruments but a feature of the description itself.</li>
+            <li>Quantum theory and general relativity both work superbly and remain mutually
+              unreconciled — the central unfinished business of physics, with string theory
+              offered as an unconfirmed candidate.</li>
+            <li>Atoms are recycled. Those composing any body have been in circulation for billions
+              of years and belonged to countless previous arrangements — the book's most quoted
+              idea.</li>
+          </ul>
+
+          <p class="sh-lab">Key figures</p>
+          <p class="sh-people">Ernest Rutherford · Max Planck · Niels Bohr · Werner Heisenberg ·
+            Erwin Schrödinger · Paul Dirac · J. J. Thomson</p>
+
+          <p class="sh-lab">The message</p>
+          <p class="sh-msg">Solidity is an effect, not a substance. What we call a thing is a
+            temporary configuration of mostly-empty units that will be configured otherwise.</p>
+
+          <div class="sh-vedanta">
+            <p class="sh-lab">Reflection for the Vedāntin</p>
+            <p>The nearest classical parallel is not any physical doctrine but the analytical
+              method of <em>nāma-rūpa</em>: the pot is name and form; the clay is what is. Bryson's
+              atoms function as the clay of that <em>dṛṣṭānta</em>. Where the analogy bends —
+              worth noting for manana — is that atoms are still objects within the field of
+              experience, whereas the <em>adhiṣṭhāna</em> of Vedānta is not an object at all.</p>
+          </div>
+
+          <div class="sh-tags"><span class="sh-tag">Atoms &amp; Matter</span><span class="sh-tag">Physics</span><span class="sh-tag">Uncertainty</span><span class="sh-tag">Scale</span></div>
+        </div>
+      </details>
+
+      <details class="sh-chapter" id="ch10" data-tags="Measurement|Deep Time|Human Folly|Stewardship">
+        <summary>
+          <span class="sh-chnum">10</span>
+          <span class="sh-chhead"><h4>Getting the Lead Out</h4>
+          <p class="sh-chgloss">Dating the Earth, and one man's forty-year fight with an industry.</p></span>
+          <span class="caret sh-chevron"></span>
+        </summary>
+        <div class="sh-chbody">
+          <p class="sh-lab">Main idea</p>
+          <p class="sh-idea">Clair Patterson established the age of the Earth at about 4.55 billion
+            years — and, in doing so, discovered how comprehensively industrial lead had
+            contaminated the planet, then spent the rest of his career forcing the point against
+            organised resistance.</p>
+
+          <p class="sh-lab">In detail</p>
+          <ul>
+            <li>Dating the Earth requires uncontaminated primordial lead. Patterson used material
+              from the Canyon Diablo meteorite, on the reasoning that meteorites and the Earth
+              formed together from the same cloud.</li>
+            <li>His samples kept showing excess lead. The contamination was not in his technique
+              but in the air, the dust, the water — everywhere. He had to build ultra-clean
+              laboratories, a lasting contribution in itself.</li>
+            <li>The source traced back to Thomas Midgley Jr., who added tetraethyl lead to petrol to
+              stop engine knock, and separately invented CFCs. Bryson notes the improbable
+              distinction of one man doing such specific damage to both the atmosphere and public
+              health.</li>
+            <li>The lead industry — with Robert Kehoe as its scientific spokesman — insisted that
+              elevated lead was natural and safe, and worked to discredit Patterson and cut off his
+              funding.</li>
+            <li>Patterson prevailed. Leaded petrol was phased out in the United States by 1986, and
+              measured blood-lead levels in the population fell sharply.</li>
+          </ul>
+
+          <p class="sh-lab">Key figures</p>
+          <p class="sh-people">Clair Patterson · Harrison Brown · Thomas Midgley Jr. ·
+            Robert Kehoe · Arthur Holmes (earlier radiometric dating)</p>
+
+          <p class="sh-lab">The message</p>
+          <p class="sh-msg">A pure question — how old is the Earth? — led directly to a public-health
+            emergency. And correcting it required not better data but personal persistence against
+            money and reputation.</p>
+
+          <div class="sh-vedanta">
+            <p class="sh-lab">Reflection for the Vedāntin</p>
+            <p>Patterson is a portrait of <em>dharma</em> pursued at cost: right action defined by
+              the situation rather than by advantage, sustained without the guarantee of a result.
+              The Gītā's <em>svadharme nidhanaṃ śreyaḥ</em> is a strong claim precisely because it
+              is tested in circumstances like his, not in comfortable ones.</p>
+          </div>
+
+          <div class="sh-tags"><span class="sh-tag">Measurement</span><span class="sh-tag">Deep Time</span><span class="sh-tag">Human Folly</span><span class="sh-tag">Stewardship</span></div>
+        </div>
+      </details>
+
+      <details class="sh-chapter" id="ch11" data-tags="Physics|Atoms &amp; Matter|Uncertainty|Scale">
+        <summary>
+          <span class="sh-chnum">11</span>
+          <span class="sh-chhead"><h4>Muster Mark's Quarks</h4>
+          <p class="sh-chgloss">The particle zoo, and a Standard Model that works but is not tidy.</p></span>
+          <span class="caret sh-chevron"></span>
+        </summary>
+        <div class="sh-chbody">
+          <p class="sh-lab">Main idea</p>
+          <p class="sh-idea">The deeper physics probes matter, the more particles it finds and the
+            less elegant the resulting picture becomes — and most of the universe's contents remain
+            entirely unaccounted for.</p>
+
+          <p class="sh-lab">In detail</p>
+          <ul>
+            <li>The mid-century proliferation of particles was so unruly that Enrico Fermi is
+              reported to have said that a physicist able to name them all should have been a
+              botanist.</li>
+            <li>Murray Gell-Mann proposed quarks and took the word from a line in Joyce's
+              <em>Finnegans Wake</em> — a naming Bryson enjoys for its arbitrariness.</li>
+            <li>The Standard Model accounts for the known particles and three of the four forces
+              with great accuracy, while requiring around twenty parameters that must be measured
+              rather than derived. It is described as functional rather than beautiful.</li>
+            <li>Investigating the very small requires the very large: accelerators of increasing
+              cost, including the cancelled Superconducting Super Collider, whose abandonment left
+              a large hole in Texas and a gap in the field.</li>
+            <li>Neutrinos pass through the planet essentially unimpeded, and detecting them
+              requires tanks of fluid buried deep underground. Beyond them lie dark matter and dark
+              energy — the overwhelming majority of the universe, identified only by its effects.</li>
+          </ul>
+
+          <p class="sh-lab">Key figures</p>
+          <p class="sh-people">Murray Gell-Mann · Enrico Fermi · Wolfgang Pauli ·
+            Carlo Rubbia · Raymond Davis Jr.</p>
+
+          <p class="sh-lab">The message</p>
+          <p class="sh-msg">A theory can be superbly predictive and still be an admission of
+            ignorance. Most of what exists is currently known only as an unexplained influence.</p>
+
+          <div class="sh-vedanta">
+            <p class="sh-lab">Reflection for the Vedāntin</p>
+            <p>Note the epistemic shape: something is affirmed because without it the observed
+              cannot be accounted for. That is <em>arthāpatti</em>, postulation, one of the
+              pramāṇas recognised in Advaita. Dark matter is an inference of the same logical type
+              as classical arguments from the fact of experience to its ground — and carries the
+              same caution, that a postulate is not yet a direct apprehension.</p>
+          </div>
+
+          <div class="sh-tags"><span class="sh-tag">Physics</span><span class="sh-tag">Atoms &amp; Matter</span><span class="sh-tag">Uncertainty</span><span class="sh-tag">Scale</span></div>
+        </div>
+      </details>
+
+      <details class="sh-chapter" id="ch12" data-tags="Geology|Scientific Method|Deep Time|Human Folly">
+        <summary>
+          <span class="sh-chnum">12</span>
+          <span class="sh-chhead"><h4>The Earth Moves</h4>
+          <p class="sh-chgloss">Continental drift: rejected for fifty years, then accepted in ten.</p></span>
+          <span class="caret sh-chevron"></span>
+        </summary>
+        <div class="sh-chbody">
+          <p class="sh-lab">Main idea</p>
+          <p class="sh-idea">Plate tectonics — the organising theory of the earth sciences — was
+            proposed early, dismissed with contempt for two generations, and then adopted almost
+            wholesale once a mechanism appeared.</p>
+
+          <p class="sh-lab">In detail</p>
+          <ul>
+            <li>Alfred Wegener assembled the evidence for drifting continents: the fit of coastlines,
+              matching rock sequences and identical fossils on separated landmasses. As a
+              meteorologist rather than a geologist, he was ridiculed by the profession.</li>
+            <li>The objection had force: nobody could say what would move a continent. Arthur Holmes
+              suggested convection in the mantle driven by radioactive heat — and was largely
+              ignored.</li>
+            <li>Harry Hess proposed sea-floor spreading: new crust forming at mid-ocean ridges and
+              descending at trenches, so continents are carried rather than ploughing through.</li>
+            <li>The confirmation came from magnetism. Fred Vine and Drummond Matthews showed that the
+              sea floor carries symmetrical magnetic stripes either side of the ridges, recording
+              reversals of the Earth's field — a tape recording of spreading.</li>
+            <li>Bryson notes what remains unsettled: why plates are the sizes they are, what
+              precisely drives them, and why plate tectonics appears to operate on this planet and
+              not, so far as we can tell, on others.</li>
+          </ul>
+
+          <p class="sh-lab">Key figures</p>
+          <p class="sh-people">Alfred Wegener · Frank Bursley Taylor · Arthur Holmes · Harry Hess ·
+            Fred Vine &amp; Drummond Matthews · Marie Tharp (mapping the ridges)</p>
+
+          <p class="sh-lab">The message</p>
+          <p class="sh-msg">Evidence alone rarely converts a field; a plausible mechanism does. And
+            the disciplinary standing of whoever offers the idea substantially determines how long
+            it waits.</p>
+
+          <div class="sh-vedanta">
+            <p class="sh-lab">Reflection for the Vedāntin</p>
+            <p>The seeming permanence of a continent is, at a longer timescale, motion. This is the
+              standard structure of Vedāntic analysis of the world as <em>jagat</em> — literally
+              "that which goes". What appears stable is only slow. The enquiry then turns to what
+              is not merely slow but unmoving.</p>
+          </div>
+
+          <div class="sh-tags"><span class="sh-tag">Geology</span><span class="sh-tag">Scientific Method</span><span class="sh-tag">Deep Time</span><span class="sh-tag">Human Folly</span></div>
+        </div>
+      </details>
+    </div>
+    </details>
+
+    <!-- ============ PART IV ============ -->
+    <details class="sh-part" open>
+      <summary>
+        <span class="sh-partnum">PART IV</span>
+        <span class="sh-parttitle">Dangerous Planet</span>
+        <span class="sh-partmeta">Ch. 13–15 · impacts, volcanoes, quakes</span>
+        <span class="caret"></span>
+      </summary>
+      <div class="part-body">
+      <p class="sh-partnote">Three chapters on the same argument from three directions: the Earth is
+        not a safe place, it merely appears calm on the timescale of a human life.</p>
+
+      <details class="sh-chapter" id="ch13" data-tags="Catastrophe|Deep Time|Scientific Method|Uncertainty">
+        <summary>
+          <span class="sh-chnum">13</span>
+          <span class="sh-chhead"><h4>Bang!</h4>
+          <p class="sh-chgloss">Impacts from space are routine, and we watch for them poorly.</p></span>
+          <span class="caret sh-chevron"></span>
+        </summary>
+        <div class="sh-chbody">
+          <p class="sh-lab">Main idea</p>
+          <p class="sh-idea">Collision is a normal feature of solar-system life; the recognition
+            that craters on Earth are impact scars rather than volcanic features is remarkably
+            recent.</p>
+
+          <p class="sh-lab">In detail</p>
+          <ul>
+            <li>Meteor Crater in Arizona was long attributed to volcanism. Eugene Shoemaker
+              established the impact origin through shocked minerals, and in doing so helped found
+              the study of impacts as a geological process.</li>
+            <li>The Manson crater in Iowa was for a time a candidate for the dinosaur-killing
+              impact, before dating ruled it out — an instructive false lead.</li>
+            <li>Tunguska, 1908: an object exploded above Siberia and flattened forest across a vast
+              area, with no crater and, because of the remoteness, little immediate scientific
+              attention.</li>
+            <li>Shoemaker–Levy 9's collision with Jupiter in 1994 gave a live demonstration of what
+              such an event looks like, and left Earth-sized marks.</li>
+            <li>Bryson's disquieting point is about detection: objects capable of doing serious
+              damage have passed close by and been noticed only afterwards, and the surveillance
+              effort has historically been small and underfunded.</li>
+          </ul>
+
+          <p class="sh-lab">Key figures</p>
+          <p class="sh-people">Eugene &amp; Carolyn Shoemaker · Daniel Barringer · Gene Shoemaker's
+            collaborators at the USGS · Tom Gehrels (Spacewatch)</p>
+
+          <p class="sh-lab">The message</p>
+          <p class="sh-msg">The calm of the sky is a sampling artefact. Rare events are certain over
+            long enough spans, and our institutions are built for the short span.</p>
+
+          <div class="sh-vedanta">
+            <p class="sh-lab">Reflection for the Vedāntin</p>
+            <p>The chapter is an unintentional commentary on the Yakṣa's question in the
+              Mahābhārata — what is the most wondrous thing? That each person sees others die and
+              believes it will not apply. Statistically certain catastrophe treated as effectively
+              impossible is the same <em>pramāda</em>, inattention, at civilisational scale.</p>
+          </div>
+
+          <div class="sh-tags"><span class="sh-tag">Catastrophe</span><span class="sh-tag">Deep Time</span><span class="sh-tag">Scientific Method</span><span class="sh-tag">Uncertainty</span></div>
+        </div>
+      </details>
+
+      <details class="sh-chapter" id="ch14" data-tags="Geology|Catastrophe|Measurement|Uncertainty">
+        <summary>
+          <span class="sh-chnum">14</span>
+          <span class="sh-chhead"><h4>The Fire Below</h4>
+          <p class="sh-chgloss">Yellowstone is a volcano, and we have never been inside the Earth.</p></span>
+          <span class="caret sh-chevron"></span>
+        </summary>
+        <div class="sh-chbody">
+          <p class="sh-lab">Main idea</p>
+          <p class="sh-idea">Our knowledge of the Earth's interior is almost entirely indirect, and
+            one of the largest volcanic systems on the planet went unrecognised because it was too
+            big to see from the ground.</p>
+
+          <p class="sh-lab">In detail</p>
+          <ul>
+            <li>Bob Christiansen realised that the reason no volcanic cone could be found at
+              Yellowstone was that the park itself sits inside the caldera — the whole basin is the
+              crater, visible properly only from the air.</li>
+            <li>The geysers, hot springs and periodic ground swelling are surface expressions of a
+              magma body beneath. Major eruptions have occurred at long, irregular intervals, and
+              "overdue" is a misleading word for a process without a schedule.</li>
+            <li>The interior is read seismically. Inge Lehmann inferred a solid inner core from the
+              behaviour of earthquake waves; Andrija Mohorovičić identified the boundary between
+              crust and mantle that carries his name.</li>
+            <li>Project Mohole, an attempt to drill through the crust to the mantle, failed
+              expensively; the deepest borehole, on the Kola Peninsula, reached only a trivial
+              fraction of the way down.</li>
+            <li>Fundamentals remain uncertain — the pattern of mantle convection, the mechanism and
+              timing of magnetic-field reversals, and how much heat is still being generated below.</li>
+          </ul>
+
+          <p class="sh-lab">Key figures</p>
+          <p class="sh-people">Bob Christiansen · Inge Lehmann · Andrija Mohorovičić ·
+            Richard Oldham · Beno Gutenberg</p>
+
+          <p class="sh-lab">The message</p>
+          <p class="sh-msg">We live on a thin, cool skin over something we cannot reach and do not
+            understand, and our confidence about it is inferred from waves passing through.</p>
+
+          <div class="sh-vedanta">
+            <p class="sh-lab">Reflection for the Vedāntin</p>
+            <p>Christiansen's difficulty is a fine <em>dṛṣṭānta</em> for the problem of self-knowledge:
+              what could not be found was not hidden but too near and too large — the seeker stood
+              within it. Compare the Kena Upaniṣad's insistence that the sought is
+              <em>that by which</em> the search is conducted, and so is never located as an object
+              in front of one.</p>
+          </div>
+
+          <div class="sh-tags"><span class="sh-tag">Geology</span><span class="sh-tag">Catastrophe</span><span class="sh-tag">Measurement</span><span class="sh-tag">Uncertainty</span></div>
+        </div>
+      </details>
+
+      <details class="sh-chapter" id="ch15" data-tags="Catastrophe|Geology|Uncertainty|Human Folly">
+        <summary>
+          <span class="sh-chnum">15</span>
+          <span class="sh-chhead"><h4>Dangerous Beauty</h4>
+          <p class="sh-chgloss">Earthquakes and eruptions, unpredictable and habitually underestimated.</p></span>
+          <span class="caret sh-chevron"></span>
+        </summary>
+        <div class="sh-chbody">
+          <p class="sh-lab">Main idea</p>
+          <p class="sh-idea">The most attractive landscapes are usually the most geologically
+            active, and human settlement patterns respond to fertility and beauty rather than to
+            risk.</p>
+
+          <p class="sh-lab">In detail</p>
+          <ul>
+            <li>The San Francisco earthquake of 1906 and the Tokyo earthquake of 1923 are used to
+              show how much of the destruction comes from what follows — fire, collapse, and
+              unprepared density — rather than from the shaking alone.</li>
+            <li>The Richter scale is logarithmic, so the difference between adjacent numbers is far
+              larger than the notation suggests to a lay reader.</li>
+            <li>Prediction remains essentially unavailable. Probabilities over decades can be
+              stated; useful warnings before a particular event generally cannot.</li>
+            <li>Volcanic risk is similarly misjudged: fertile slopes attract farming, and populations
+              accumulate in exactly the places the record marks as dangerous.</li>
+            <li>Bryson returns to Yellowstone and to the broader point that the geological clock and
+              the political clock have no relation to one another.</li>
+          </ul>
+
+          <p class="sh-lab">Key figures</p>
+          <p class="sh-people">Charles Richter · Andrew Lawson · Bob Christiansen ·
+            USGS field volcanologists</p>
+
+          <p class="sh-lab">The message</p>
+          <p class="sh-msg">We consistently mistake the absence of recent catastrophe for safety.
+            The record says otherwise, and the record is the better guide.</p>
+
+          <div class="sh-vedanta">
+            <p class="sh-lab">Reflection for the Vedāntin</p>
+            <p>Beauty and danger occupying the same ground is the plain sense of
+              <em>anitya</em> — and of the Gītā's description of pleasures that are
+              <em>duḥkha-yonaya eva te</em>, wombs of sorrow, not because they are wicked but
+              because they are unstable by nature. Detachment here is not refusal of the landscape
+              but accuracy about it.</p>
+          </div>
+
+          <div class="sh-tags"><span class="sh-tag">Catastrophe</span><span class="sh-tag">Geology</span><span class="sh-tag">Uncertainty</span><span class="sh-tag">Human Folly</span></div>
+        </div>
+      </details>
+    </div>
+    </details>
+
+    <!-- ============ PART V ============ -->
+    <details class="sh-part" open>
+      <summary>
+        <span class="sh-partnum">PART V</span>
+        <span class="sh-parttitle">Life Itself</span>
+        <span class="sh-partmeta">Ch. 16–26 · biology, from cell to species</span>
+        <span class="caret"></span>
+      </summary>
+      <div class="part-body">
+      <p class="sh-partnote">The longest part of the book. Its argument: life is far more improbable,
+        far more microbial, and far more precarious than the popular picture allows.</p>
+
+      <details class="sh-chapter" id="ch16" data-tags="Life's Origins|Scale|Uncertainty|Stewardship">
+        <summary>
+          <span class="sh-chnum">16</span>
+          <span class="sh-chhead"><h4>Lonely Planet</h4>
+          <p class="sh-chgloss">The conditions for life are narrower than they look.</p></span>
+          <span class="caret sh-chevron"></span>
+        </summary>
+        <div class="sh-chbody">
+          <p class="sh-lab">Main idea</p>
+          <p class="sh-idea">Earth is habitable because of a set of coincidences — distance, star
+            type, chemistry, timing, a stabilising moon, a molten interior — any one of which,
+            altered, would have prevented us.</p>
+
+          <p class="sh-lab">In detail</p>
+          <ul>
+            <li>Bryson lists the requirements plainly: the right distance from a well-behaved star,
+              the right raw materials, a molten interior generating a protective magnetic field, and
+              enough undisturbed time.</li>
+            <li>The habitable band is narrow. Modest shifts in solar distance or output would leave
+              the planet frozen or boiled.</li>
+            <li>Even here, the habitable volume is thin — a shallow film at the surface. Most of the
+              planet by volume and most of the ocean by depth are hostile to us.</li>
+            <li>Oxygen, essential to us, is also corrosive; the chapter emphasises that life's
+              relationship with its own chemistry is a managed tension rather than a comfort.</li>
+            <li>The counterweight is extremophiles — organisms thriving in acid, in boiling vents, in
+              rock — which broaden what "habitable" might mean elsewhere without making Earth's
+              case less fortunate.</li>
+          </ul>
+
+          <p class="sh-lab">Key figures</p>
+          <p class="sh-people">Astrobiologists and geochemists cited generally; Thomas Gold's deep
+            biosphere argument sits behind the extremophile discussion</p>
+
+          <p class="sh-lab">The message</p>
+          <p class="sh-msg">Our existence is not the expected outcome of the universe. It is a
+            narrow local accommodation that we did not arrange and cannot assume will persist.</p>
+
+          <div class="sh-vedanta">
+            <p class="sh-lab">Reflection for the Vedāntin</p>
+            <p>Vedānta reads such a convergence of conditions as the rarity of
+              <em>manuṣyatva</em> — the human birth, which Śaṅkara in the Vivekacūḍāmaṇi calls
+              exceedingly hard to obtain and unwise to squander. Bryson establishes the
+              improbability; the tradition asks the consequent question, which he does not: given
+              that it is this rare, what is it <em>for</em>?</p>
+          </div>
+
+          <div class="sh-tags"><span class="sh-tag">Life's Origins</span><span class="sh-tag">Scale</span><span class="sh-tag">Uncertainty</span><span class="sh-tag">Stewardship</span></div>
+        </div>
+      </details>
+
+      <details class="sh-chapter" id="ch17" data-tags="Climate &amp; Atmosphere|Measurement|Stewardship|Catastrophe">
+        <summary>
+          <span class="sh-chnum">17</span>
+          <span class="sh-chhead"><h4>Into the Troposphere</h4>
+          <p class="sh-chgloss">The atmosphere is thinner than it feels, and the weather is chaos.</p></span>
+          <span class="caret sh-chevron"></span>
+        </summary>
+        <div class="sh-chbody">
+          <p class="sh-lab">Main idea</p>
+          <p class="sh-idea">Everything that keeps the planet liveable happens in a shallow layer of
+            gas whose behaviour is energetic, chaotic and only partly predictable.</p>
+
+          <p class="sh-lab">In detail</p>
+          <ul>
+            <li>The atmosphere is layered — troposphere, stratosphere and above — and essentially all
+              weather, and all breathing, occurs in the lowest and thinnest of these.</li>
+            <li>Convection drives the circulation of heat and moisture; the energy involved in an
+              ordinary thunderstorm is on a scale that a calm day gives no hint of.</li>
+            <li>Weather is genuinely chaotic — sensitive to initial conditions in a way that places a
+              hard horizon on forecasting, however good the instruments.</li>
+            <li>The greenhouse effect is presented as long-established physics. Bryson traces early
+              recognition of rising carbon dioxide to Guy Callendar, working largely alone in the
+              1930s.</li>
+            <li>Ice-core and geological records show that climate has swung between states, sometimes
+              rapidly — which makes the current stability the exception being relied upon.</li>
+          </ul>
+
+          <p class="sh-lab">Key figures</p>
+          <p class="sh-people">Guy Callendar · Edward Lorenz (chaos, behind the discussion) ·
+            Thomas Midgley Jr. (CFCs, again) · James Lovelock (CFC detection)</p>
+
+          <p class="sh-lab">The message</p>
+          <p class="sh-msg">The atmosphere is small enough for us to alter and complex enough that we
+            cannot predict the result. That combination is the definition of a bad risk.</p>
+
+          <div class="sh-vedanta">
+            <p class="sh-lab">Reflection for the Vedāntin</p>
+            <p>The <em>pañca-mahābhūta</em> scheme places <em>vāyu</em> as the subtle medium on which
+              gross existence depends and which is never in the foreground of attention — a fair
+              description of the troposphere. The Praśna Upaniṣad's treatment of prāṇa as sustaining
+              yet unnoticed makes the pedagogical point better than any statistic: dependence and
+              inattention usually go together.</p>
+          </div>
+
+          <div class="sh-tags"><span class="sh-tag">Climate &amp; Atmosphere</span><span class="sh-tag">Measurement</span><span class="sh-tag">Stewardship</span><span class="sh-tag">Catastrophe</span></div>
+        </div>
+      </details>
+
+      <details class="sh-chapter" id="ch18" data-tags="Oceans|Measurement|Stewardship|Scale">
+        <summary>
+          <span class="sh-chnum">18</span>
+          <span class="sh-chhead"><h4>The Bounding Main</h4>
+          <p class="sh-chgloss">The oceans: the planet's largest habitat, and its least explored.</p></span>
+          <span class="caret sh-chevron"></span>
+        </summary>
+        <div class="sh-chbody">
+          <p class="sh-lab">Main idea</p>
+          <p class="sh-idea">The deep sea is the largest living space on Earth and among the least
+            visited — and we began exploiting it seriously long before we began understanding it.</p>
+
+          <p class="sh-lab">In detail</p>
+          <ul>
+            <li>William Beebe and Otis Barton descended in a bathysphere on a cable, with almost no
+              margin for error, and returned the first eyewitness accounts of deep-water life.</li>
+            <li>In 1960 Jacques Piccard and Don Walsh took the <em>Trieste</em> to the bottom of the
+              Challenger Deep — and, Bryson notes wryly, no one returned there for decades
+              afterwards.</li>
+            <li>Ocean chemistry — salinity, dissolved gases, the slow overturning circulation
+              sometimes called the conveyor belt — regulates climate on a scale far beyond weather.</li>
+            <li>Whales, and the history of whaling, illustrate how fast an abundant population can be
+              reduced when there is no accounting for what is taken.</li>
+            <li>The collapse of the Grand Banks cod fishery is given as the modern example: a
+              resource assumed inexhaustible, managed on optimistic assumptions, and gone.</li>
+          </ul>
+
+          <p class="sh-lab">Key figures</p>
+          <p class="sh-people">William Beebe &amp; Otis Barton · Jacques Piccard &amp; Don Walsh ·
+            Sylvia Earle · the <em>Challenger</em> expedition</p>
+
+          <p class="sh-lab">The message</p>
+          <p class="sh-msg">Ignorance and exploitation have run in parallel. We have removed more from
+            the oceans than we have ever described.</p>
+
+          <div class="sh-vedanta">
+            <p class="sh-lab">Reflection for the Vedāntin</p>
+            <p>The ocean is Vedānta's most-used <em>dṛṣṭānta</em> — waves as name and form, water as
+              substance. Bryson's ocean is the literal one, and the pairing is instructive: the
+              scriptural ocean is invoked to teach non-difference, while the physical ocean here
+              teaches the limits of what we have actually examined. Different work, same image.</p>
+          </div>
+
+          <div class="sh-tags"><span class="sh-tag">Oceans</span><span class="sh-tag">Measurement</span><span class="sh-tag">Stewardship</span><span class="sh-tag">Scale</span></div>
+        </div>
+      </details>
+
+      <details class="sh-chapter" id="ch19" data-tags="Life's Origins|Microbes|Deep Time|Uncertainty">
+        <summary>
+          <span class="sh-chnum">19</span>
+          <span class="sh-chhead"><h4>The Rise of Life</h4>
+          <p class="sh-chgloss">How life began — the honest answer is that nobody knows.</p></span>
+          <span class="caret sh-chevron"></span>
+        </summary>
+        <div class="sh-chbody">
+          <p class="sh-lab">Main idea</p>
+          <p class="sh-idea">Life appeared early and then changed very little for a very long time;
+            how the first self-replicating system assembled remains unexplained.</p>
+
+          <p class="sh-lab">In detail</p>
+          <ul>
+            <li>The Miller–Urey experiment showed that amino acids form readily from simple
+              precursors and energy — but the gap between amino acids and a self-replicating,
+              metabolising cell is enormous and unbridged.</li>
+            <li>Bryson conveys the improbability arithmetic of assembling a functional protein by
+              chance, and notes that any adequate explanation must therefore involve chemistry that
+              is not merely random.</li>
+            <li>Life's earliest signatures are microbial mats. Stromatolites — living examples
+              survive at Shark Bay in Western Australia — are among the oldest continuous evidence of
+              life on Earth.</li>
+            <li>Cyanobacteria, by photosynthesising, released oxygen; for a long period this was
+              taken up by dissolved iron, laying down the banded iron formations that later became
+              the world's ore.</li>
+            <li>Once the sinks were saturated, free oxygen accumulated — a poisoning of the existing
+              biosphere by its own waste that also made complex, energetic life possible.</li>
+          </ul>
+
+          <p class="sh-lab">Key figures</p>
+          <p class="sh-people">Stanley Miller &amp; Harold Urey · Alexander Oparin ·
+            Sidney Fox · researchers on early Australian stromatolites</p>
+
+          <p class="sh-lab">The message</p>
+          <p class="sh-msg">The single most important transition in the planet's history is the one
+            we can least account for — and the transformation of the atmosphere was carried out by
+            organisms too small to see.</p>
+
+          <div class="sh-vedanta">
+            <p class="sh-lab">Reflection for the Vedāntin</p>
+            <p>Here the two enquiries genuinely diverge, and the divergence is worth keeping clear.
+              Biology asks how living matter arose from non-living matter. Vedānta denies that
+              consciousness is a product of matter at all — <em>caitanya</em> is not an emergent
+              property but the prior condition in which the enquiry itself occurs. The unsolved
+              status of abiogenesis is not evidence for that position; but it does mark the point
+              where the two frameworks are asking different questions rather than competing ones.</p>
+          </div>
+
+          <div class="sh-tags"><span class="sh-tag">Life's Origins</span><span class="sh-tag">Microbes</span><span class="sh-tag">Deep Time</span><span class="sh-tag">Uncertainty</span></div>
+        </div>
+      </details>
+
+      <details class="sh-chapter" id="ch20" data-tags="Microbes|Scale|Uncertainty|Stewardship">
+        <summary>
+          <span class="sh-chnum">20</span>
+          <span class="sh-chhead"><h4>Small World</h4>
+          <p class="sh-chgloss">This is a microbial planet; we are recent guests on it.</p></span>
+          <span class="caret sh-chevron"></span>
+        </summary>
+        <div class="sh-chbody">
+          <p class="sh-lab">Main idea</p>
+          <p class="sh-idea">By number, mass, antiquity and metabolic range, bacteria are the
+            dominant form of life — and complex organisms exist by their permission and with their
+            help.</p>
+
+          <p class="sh-lab">In detail</p>
+          <ul>
+            <li>Microbes are present in quantities that defeat intuition: in soil, in water, in the
+              air, in the crust at depth, and in and on every human body in numbers comparable to
+              our own cells.</li>
+            <li>They perform the chemistry that keeps the biosphere running — nitrogen fixation,
+              decomposition, digestion — none of which we could do for ourselves.</li>
+            <li>Their reproductive speed means evolution can be observed in real time, which is
+              precisely why antibiotic resistance emerged so quickly and why the pharmaceutical
+              answer is always temporary.</li>
+            <li>Viruses occupy a strange category — inert outside a host, ruthlessly effective inside
+              one. The 1918 influenza pandemic is recounted as an instance of how much damage a
+              simple agent can do, and how poorly understood it was at the time.</li>
+            <li>Only a small fraction of microbial species has been described; most cannot be
+              cultured by conventional methods, so most of life remains formally unknown.</li>
+          </ul>
+
+          <p class="sh-lab">Key figures</p>
+          <p class="sh-people">Antonie van Leeuwenhoek · Louis Pasteur · Alexander Fleming ·
+            Carl Woese (in the classification discussion)</p>
+
+          <p class="sh-lab">The message</p>
+          <p class="sh-msg">The dominant life on Earth is invisible to us, indifferent to us, and
+            indispensable to us. Our sense of being the main event is a matter of size, not of
+            standing.</p>
+
+          <div class="sh-vedanta">
+            <p class="sh-lab">Reflection for the Vedāntin</p>
+            <p>The body is revealed as a shared ecology rather than a bounded possession — which is
+              simply the <em>annamaya kośa</em> examined honestly. The Taittirīya's sheath-analysis
+              is not a metaphor for ownership but a stripping of it: what is called "mine" is on
+              inspection borrowed, populated, and continuously exchanged.</p>
+          </div>
+
+          <div class="sh-tags"><span class="sh-tag">Microbes</span><span class="sh-tag">Scale</span><span class="sh-tag">Uncertainty</span><span class="sh-tag">Stewardship</span></div>
+        </div>
+      </details>
+
+      <details class="sh-chapter" id="ch21" data-tags="Evolution|Deep Time|Scientific Method|Uncertainty">
+        <summary>
+          <span class="sh-chnum">21</span>
+          <span class="sh-chhead"><h4>Life Goes On</h4>
+          <p class="sh-chgloss">The Cambrian explosion, the Burgess Shale, and the argument over contingency.</p></span>
+          <span class="caret sh-chevron"></span>
+        </summary>
+        <div class="sh-chbody">
+          <p class="sh-lab">Main idea</p>
+          <p class="sh-idea">The fossil record is fragmentary almost beyond usefulness, and the
+            richest window into early complex life — the Burgess Shale — sat misclassified in a
+            museum drawer for half a century.</p>
+
+          <p class="sh-lab">In detail</p>
+          <ul>
+            <li>Fossilisation is extraordinarily rare; the overwhelming majority of species that have
+              lived left no trace. What we possess is a thin and biased sample.</li>
+            <li>The Cambrian period saw the comparatively rapid appearance of most major body plans —
+              though "rapid" here means many millions of years, and the apparent suddenness is partly
+              a preservation effect.</li>
+            <li>Charles Doolittle Walcott discovered the Burgess Shale in 1909 and filed its
+              extraordinary specimens into existing categories, so their strangeness went unnoticed
+              until re-examination decades later.</li>
+            <li>Stephen Jay Gould, in <em>Wonderful Life</em>, read the Burgess fauna as evidence that
+              evolutionary outcomes are radically contingent — rerun the tape and you get something
+              else entirely.</li>
+            <li>Simon Conway Morris, whose work Gould drew on, later argued the opposite:
+              convergence is strong, and something like us was likely. Bryson leaves the dispute
+              open, which is itself the point.</li>
+          </ul>
+
+          <p class="sh-lab">Key figures</p>
+          <p class="sh-people">Charles Doolittle Walcott · Stephen Jay Gould · Simon Conway Morris ·
+            Harry Whittington</p>
+
+          <p class="sh-lab">The message</p>
+          <p class="sh-msg">What we find depends on what we are prepared to see. Walcott had the
+            evidence in hand and could not perceive it, because he had already decided what
+            categories existed.</p>
+
+          <div class="sh-vedanta">
+            <p class="sh-lab">Reflection for the Vedāntin</p>
+            <p>Walcott's failure is textbook <em>adhyāsa</em>: prior <em>saṃskāra</em> supplied the
+              category, and the category overwrote the datum. The rope-and-snake analysis makes the
+              same claim about perception generally — we very rarely see; we mostly recognise. This
+              is why śravaṇa in the tradition is not information-gathering but the deliberate
+              suspension of an inherited classification.</p>
+          </div>
+
+          <div class="sh-tags"><span class="sh-tag">Evolution</span><span class="sh-tag">Deep Time</span><span class="sh-tag">Scientific Method</span><span class="sh-tag">Uncertainty</span></div>
+        </div>
+      </details>
+
+      <details class="sh-chapter" id="ch22" data-tags="Extinction|Catastrophe|Deep Time|Scientific Method">
+        <summary>
+          <span class="sh-chnum">22</span>
+          <span class="sh-chhead"><h4>Good-bye to All That</h4>
+          <p class="sh-chgloss">Mass extinctions, and the iridium layer that changed the argument.</p></span>
+          <span class="caret sh-chevron"></span>
+        </summary>
+        <div class="sh-chbody">
+          <p class="sh-lab">Main idea</p>
+          <p class="sh-idea">Extinction is the normal condition of species, and the planet has
+            several times come close to losing nearly all complex life.</p>
+
+          <p class="sh-lab">In detail</p>
+          <ul>
+            <li>The record shows a background rate of extinction punctuated by a handful of mass
+              events, of which the end-Permian was by far the worst — the closest life has come to
+              ending.</li>
+            <li>Luis Alvarez and his son Walter found an anomalous iridium layer at the
+              Cretaceous–Tertiary boundary. Iridium is scarce in the crust and common in asteroids,
+              which pointed to an impact.</li>
+            <li>The crater was eventually identified at Chicxulub in the Yucatán, buried and
+              previously noted in oil-company survey data without its significance being recognised.</li>
+            <li>The impact hypothesis was resisted, partly on evidence and partly because
+              catastrophism carried an old disciplinary stigma after uniformitarianism's victory.</li>
+            <li>Bryson notes what stays unresolved: whether the impact acted alone, how much the
+              Deccan volcanism contributed, and why survival was so uneven across groups.</li>
+          </ul>
+
+          <p class="sh-lab">Key figures</p>
+          <p class="sh-people">Luis &amp; Walter Alvarez · Frank Asaro · Glen Penfield &amp;
+            Antonio Camargo (Chicxulub) · Gerta Keller (dissenting)</p>
+
+          <p class="sh-lab">The message</p>
+          <p class="sh-msg">Survival is not a reward for fitness in any moral sense. In a mass
+            extinction, what persists is largely a matter of luck.</p>
+
+          <div class="sh-vedanta">
+            <p class="sh-lab">Reflection for the Vedāntin</p>
+            <p>Species-level <em>pralaya</em>, read from rock. The Gītā's <em>jātasya hi dhruvo
+              mṛtyuḥ</em> is usually applied to the individual; the fossil record extends it to
+              whole orders of life. What Vedānta adds is that dissolution is not the terminus of the
+              account — the cycle presupposes something with respect to which it is a cycle at all.</p>
+          </div>
+
+          <div class="sh-tags"><span class="sh-tag">Extinction</span><span class="sh-tag">Catastrophe</span><span class="sh-tag">Deep Time</span><span class="sh-tag">Scientific Method</span></div>
+        </div>
+      </details>
+
+      <details class="sh-chapter" id="ch23" data-tags="Evolution|Scientific Method|Uncertainty|Stewardship">
+        <summary>
+          <span class="sh-chnum">23</span>
+          <span class="sh-chhead"><h4>The Richness of Being</h4>
+          <p class="sh-chgloss">Taxonomy: nobody knows how many species there are, or agrees how to count.</p></span>
+          <span class="caret sh-chevron"></span>
+        </summary>
+        <div class="sh-chbody">
+          <p class="sh-lab">Main idea</p>
+          <p class="sh-idea">The catalogue of life is radically incomplete, inconsistently maintained
+            and chronically underfunded — we do not know within an order of magnitude how many
+            species share the planet.</p>
+
+          <p class="sh-lab">In detail</p>
+          <ul>
+            <li>Linnaeus supplied the binomial system that made systematic naming possible; Bryson
+              also notes his considerable vanity and his preoccupation with sexual classification.</li>
+            <li>Estimates of the total number of species range across a wide span, with insects and
+              microbes dominating and both poorly sampled.</li>
+            <li>There is no single register. Species are described in scattered journals, sometimes
+              named more than once, sometimes lost track of entirely after description.</li>
+            <li>Museum collections hold vast quantities of undescribed material because the work of
+              description is slow, specialised and unfashionable to fund.</li>
+            <li>Carl Woese's molecular work reorganised the tree of life into three domains, showing
+              that the visible diversity of plants and animals is a small twig on a mostly microbial
+              tree.</li>
+          </ul>
+
+          <p class="sh-lab">Key figures</p>
+          <p class="sh-people">Carl Linnaeus · Carl Woese · Edward O. Wilson ·
+            Terry Erwin (canopy insect estimates)</p>
+
+          <p class="sh-lab">The message</p>
+          <p class="sh-msg">We are losing species faster than we are naming them. A great deal of
+            what disappears will never have been recorded as having existed.</p>
+
+          <div class="sh-vedanta">
+            <p class="sh-lab">Reflection for the Vedāntin</p>
+            <p>The endless proliferation of <em>nāma-rūpa</em> and the impossibility of completing
+              its enumeration is precisely why Vedānta shifts strategy. The Chāndogya's clay
+              instruction is methodological, not mystical: know the substance and you are not
+              obliged to catalogue every article made from it. Taxonomy's unfinishability is the
+              practical illustration.</p>
+          </div>
+
+          <div class="sh-tags"><span class="sh-tag">Evolution</span><span class="sh-tag">Scientific Method</span><span class="sh-tag">Uncertainty</span><span class="sh-tag">Stewardship</span></div>
+        </div>
+      </details>
+
+      <details class="sh-chapter" id="ch24" data-tags="Genetics|Scale|Life's Origins|Uncertainty">
+        <summary>
+          <span class="sh-chnum">24</span>
+          <span class="sh-chhead"><h4>Cells</h4>
+          <p class="sh-chgloss">A city of activity, running flawlessly, with no one in charge.</p></span>
+          <span class="caret sh-chevron"></span>
+        </summary>
+        <div class="sh-chbody">
+          <p class="sh-lab">Main idea</p>
+          <p class="sh-idea">Every cell is a site of furious, precisely coordinated chemical activity
+            conducted entirely without a controller — and the coordination is the deep mystery, not
+            the chemistry.</p>
+
+          <p class="sh-lab">In detail</p>
+          <ul>
+            <li>The scale is presented vividly: a body's cell count runs into the tens of trillions,
+              and each cell carries out millions of reactions per second.</li>
+            <li>Proteins are assembled, folded and dispatched with extraordinary fidelity; ATP is
+              produced and consumed continuously, in quantities that over a day approach body weight.</li>
+            <li>Cells commit programmed suicide — apoptosis — on cue, for the benefit of the whole
+              organism. Cancer is described as the failure of exactly that discipline.</li>
+            <li>None of the components is alive in itself. Life is the behaviour of the assembly, not
+              a property of any part of it.</li>
+            <li>Bryson's repeated note is that nothing directs this. There is no supervisor; the
+              order is emergent, and how it holds together is not fully explained.</li>
+          </ul>
+
+          <p class="sh-lab">Key figures</p>
+          <p class="sh-people">Robert Hooke (naming cells) · Theodor Schwann · cell biologists cited
+            collectively</p>
+
+          <p class="sh-lab">The message</p>
+          <p class="sh-msg">Life is organisation. Take the same atoms and arrange them differently
+            and you have no life at all — which raises the question of what exactly it is that the
+            arrangement possesses.</p>
+
+          <div class="sh-vedanta">
+            <p class="sh-lab">Reflection for the Vedāntin</p>
+            <p>This is where the Vedāntic student should read most carefully. Bryson's honest report
+              is that order appears without an identifiable orderer. Advaita does not answer this by
+              installing a manager inside the cell; the claim is subtler — that
+              <em>caitanya</em> is not an agent among components but the illumination in whose
+              presence the whole functions, as the Kena has it, <em>prāṇasya prāṇaḥ</em>. Whether
+              that is explanation or redescription is a fair question to sit with.</p>
+          </div>
+
+          <div class="sh-tags"><span class="sh-tag">Genetics</span><span class="sh-tag">Scale</span><span class="sh-tag">Life's Origins</span><span class="sh-tag">Uncertainty</span></div>
+        </div>
+      </details>
+
+      <details class="sh-chapter" id="ch25" data-tags="Evolution|Scientific Method|Human Folly|Genetics">
+        <summary>
+          <span class="sh-chnum">25</span>
+          <span class="sh-chhead"><h4>Darwin's Singular Notion</h4>
+          <p class="sh-chgloss">Twenty years of delay, a letter from Malaysia, and a monk nobody read.</p></span>
+          <span class="caret sh-chevron"></span>
+        </summary>
+        <div class="sh-chbody">
+          <p class="sh-lab">Main idea</p>
+          <p class="sh-idea">Natural selection was formulated early, withheld for two decades out of
+            caution, and published only when someone else independently arrived at the same idea.</p>
+
+          <p class="sh-lab">In detail</p>
+          <ul>
+            <li>The <em>Beagle</em> voyage supplied observations; Lyell's geology supplied the time;
+              Malthus supplied the mechanism of pressure. Darwin had the essentials by the late
+              1830s.</li>
+            <li>He then spent eight years on barnacles — meticulous, exhausting work that established
+              his credentials as a systematist and postponed the confrontation.</li>
+            <li>Alfred Russel Wallace, working in the Malay Archipelago, sent Darwin an essay setting
+              out the same theory. A joint presentation was arranged in 1858, and
+              <em>On the Origin of Species</em> appeared in 1859.</li>
+            <li>Darwin's fatal gap was inheritance: he had no mechanism, and the blending model of his
+              day would have diluted any advantageous variation away.</li>
+            <li>Gregor Mendel had supplied exactly the missing piece, and his work sat unread for
+              some thirty-five years. Bryson makes the case that the two men never connected as one
+              of science's costliest near-misses.</li>
+          </ul>
+
+          <p class="sh-lab">Key figures</p>
+          <p class="sh-people">Charles Darwin · Alfred Russel Wallace · Charles Lyell ·
+            Thomas Malthus · Gregor Mendel · Thomas Henry Huxley</p>
+
+          <p class="sh-lab">The message</p>
+          <p class="sh-msg">Ideas arrive when the conditions are ready, often to more than one person
+            at once — and the pieces needed to complete them may already be published, unread.</p>
+
+          <div class="sh-vedanta">
+            <p class="sh-lab">Reflection for the Vedāntin</p>
+            <p>Two points of contact worth distinguishing. First, on transmission: Mendel's paper
+              existed but had no <em>sampradāya</em> to carry it — the tradition's insistence on a
+              living line of teaching is a practical answer to exactly this failure mode. Second, on
+              content: evolution describes the transformation of forms, which the doctrine of
+              <em>pariṇāma</em> is comfortable with. It says nothing about the status of the
+              knower, and does not need to.</p>
+          </div>
+
+          <div class="sh-tags"><span class="sh-tag">Evolution</span><span class="sh-tag">Scientific Method</span><span class="sh-tag">Human Folly</span><span class="sh-tag">Genetics</span></div>
+        </div>
+      </details>
+
+      <details class="sh-chapter" id="ch26" data-tags="Genetics|Evolution|Human Folly|Life's Origins">
+        <summary>
+          <span class="sh-chnum">26</span>
+          <span class="sh-chhead"><h4>The Stuff of Life</h4>
+          <p class="sh-chgloss">DNA, the double helix, and how much of us is not uniquely ours.</p></span>
+          <span class="caret sh-chevron"></span>
+        </summary>
+        <div class="sh-chbody">
+          <p class="sh-lab">Main idea</p>
+          <p class="sh-idea">The instructions for every organism are written in a four-letter chemical
+            alphabet — and the same alphabet, with much of the same text, runs through nearly all
+            living things.</p>
+
+          <p class="sh-lab">In detail</p>
+          <ul>
+            <li>Johann Friedrich Miescher isolated DNA in the 1860s; for decades it was assumed too
+              chemically monotonous to carry heredity, and proteins were the favoured candidate.</li>
+            <li>James Watson and Francis Crick published the double-helix structure in 1953. Rosalind
+              Franklin's X-ray crystallography was decisive, and her contribution was used without
+              adequate acknowledgement; she died before the Nobel was awarded.</li>
+            <li>The structure explains the function: complementary strands allow faithful copying,
+              and the sequence is a set of instructions rather than a blueprint of the finished
+              organism.</li>
+            <li>Only a fraction of the genome codes for proteins. The remainder was for a long time
+              dismissed as junk, which Bryson flags as more likely a statement about our
+              understanding than about the DNA.</li>
+            <li>The similarity across species is striking — genetic overlap with other primates, and
+              a substantial proportion of genes shared even with organisms of wholly different
+              form. Uniqueness turns out to be a matter of a very small margin.</li>
+          </ul>
+
+          <p class="sh-lab">Key figures</p>
+          <p class="sh-people">Friedrich Miescher · James Watson · Francis Crick · Rosalind Franklin ·
+            Maurice Wilkins · Oswald Avery · Barbara McClintock</p>
+
+          <p class="sh-lab">The message</p>
+          <p class="sh-msg">At the level of instructions, the boundaries between species are far
+            thinner than they appear. We are variations on a text that is largely shared.</p>
+
+          <div class="sh-vedanta">
+            <p class="sh-lab">Reflection for the Vedāntin</p>
+            <p>A shared substrate expressing itself as apparently separate forms is the structure of
+              the Gītā's <em>samaṃ paśyan</em> — seeing the same in all — though the verse means it
+              at the level of the Self, not the genome. The genetic continuity is a useful teaching
+              image for the equality of beings, but it establishes common material, not common
+              essence. Worth holding the distinction firmly rather than letting the analogy do
+              philosophical work it cannot do.</p>
+          </div>
+
+          <div class="sh-tags"><span class="sh-tag">Genetics</span><span class="sh-tag">Evolution</span><span class="sh-tag">Human Folly</span><span class="sh-tag">Life's Origins</span></div>
+        </div>
+      </details>
+    </div>
+    </details>
+
+    <!-- ============ PART VI ============ -->
+    <details class="sh-part" open>
+      <summary>
+        <span class="sh-partnum">PART VI</span>
+        <span class="sh-parttitle">The Road to Us</span>
+        <span class="sh-partmeta">Ch. 27–30 · ice, hominids, responsibility</span>
+        <span class="caret"></span>
+      </summary>
+      <div class="part-body">
+      <p class="sh-partnote">The funnel closes. Four chapters bring the story to a species that
+        arrived in the last instant of the record and has already reshaped it.</p>
+
+      <details class="sh-chapter" id="ch27" data-tags="Climate &amp; Atmosphere|Deep Time|Catastrophe|Scientific Method">
+        <summary>
+          <span class="sh-chnum">27</span>
+          <span class="sh-chhead"><h4>Ice Time</h4>
+          <p class="sh-chgloss">We are living in an ice age, in one of its warm intervals.</p></span>
+          <span class="caret sh-chevron"></span>
+        </summary>
+        <div class="sh-chbody">
+          <p class="sh-lab">Main idea</p>
+          <p class="sh-idea">The present climate is not the norm but an interglacial pause, and the
+            transitions between states have sometimes been startlingly fast.</p>
+
+          <p class="sh-lab">In detail</p>
+          <ul>
+            <li>Louis Agassiz argued from erratic boulders, scoured valleys and moraines that ice
+              sheets had once covered much of the northern hemisphere — an idea initially treated as
+              absurd, and one he later pushed to excess.</li>
+            <li>James Croll and then Milutin Milanković worked out that variations in Earth's orbit,
+              tilt and precession modulate the sunlight reaching high latitudes and pace the glacial
+              cycles.</li>
+            <li>Bryson makes the counter-intuitive point that ice ages need cool summers that fail to
+              melt winter snow more than they need extreme cold.</li>
+            <li>Ice sheets kilometres thick reshaped whole continents — carving lakes, moving soil,
+              depressing the crust — and did so repeatedly.</li>
+            <li>Ice-core records show shifts of several degrees within remarkably short intervals,
+              which undermines any assumption that climate changes only gradually.</li>
+          </ul>
+
+          <p class="sh-lab">Key figures</p>
+          <p class="sh-people">Louis Agassiz · James Croll · Milutin Milanković ·
+            Jean de Charpentier · Willi Dansgaard (ice cores)</p>
+
+          <p class="sh-lab">The message</p>
+          <p class="sh-msg">Civilisation was built during an unusually stable warm window. Treating
+            that window as the permanent condition of the planet is an error of sampling.</p>
+
+          <div class="sh-vedanta">
+            <p class="sh-lab">Reflection for the Vedāntin</p>
+            <p>Cyclic advance and retreat with no final state is the cosmological picture the
+              <em>yuga</em> scheme already assumes, and the Gītā's <em>bhūtvā bhūtvā pralīyate</em>
+              states it directly. The tradition's interest in the cycle is diagnostic: it is offered
+              as grounds for seeking what does not turn, not as an object of fascination in itself.</p>
+          </div>
+
+          <div class="sh-tags"><span class="sh-tag">Climate &amp; Atmosphere</span><span class="sh-tag">Deep Time</span><span class="sh-tag">Catastrophe</span><span class="sh-tag">Scientific Method</span></div>
+        </div>
+      </details>
+
+      <details class="sh-chapter" id="ch28" data-tags="Human Origins|Scientific Method|Uncertainty|Human Folly">
+        <summary>
+          <span class="sh-chnum">28</span>
+          <span class="sh-chhead"><h4>The Mysterious Biped</h4>
+          <p class="sh-chgloss">Hominid fossils: very few bones, very many opinions.</p></span>
+          <span class="caret sh-chevron"></span>
+        </summary>
+        <div class="sh-chbody">
+          <p class="sh-lab">Main idea</p>
+          <p class="sh-idea">The entire physical record of human ancestry is small enough to be
+            deeply ambiguous, which is why the field argues so much and settles so little.</p>
+
+          <p class="sh-lab">In detail</p>
+          <ul>
+            <li>Eugène Dubois went to the Dutch East Indies specifically to find a transitional form,
+              found "Java Man", and then spent years defending and eventually concealing it amid
+              disputes.</li>
+            <li>Raymond Dart identified the Taung Child as an early hominid; the claim was rejected
+              for decades, partly because Piltdown — a forgery — had set false expectations about
+              what an ancestor should look like.</li>
+            <li>The Leakey family's work at Olduvai Gorge, and Donald Johanson's discovery of "Lucy"
+              in Ethiopia, transformed the record and confirmed that upright walking preceded large
+              brains.</li>
+            <li>Why bipedalism arose remains unsettled; it is costly, slow, and hard on the back and
+              pelvis, and the proposed advantages are all contested.</li>
+            <li>Bryson notes the structural problem: with so few specimens, a single new find can
+              recast the whole tree, and personal authority tends to fill the space that evidence
+              leaves empty.</li>
+          </ul>
+
+          <p class="sh-lab">Key figures</p>
+          <p class="sh-people">Eugène Dubois · Raymond Dart · Robert Broom · Louis, Mary &amp;
+            Richard Leakey · Donald Johanson · Tim White</p>
+
+          <p class="sh-lab">The message</p>
+          <p class="sh-msg">Where evidence is scarce, confidence is supplied by personality. The
+            history of our own origins is the field where this is most visible.</p>
+
+          <div class="sh-vedanta">
+            <p class="sh-lab">Reflection for the Vedāntin</p>
+            <p>The question "what is a human being?" is being answered here by skeletal morphology —
+              a legitimate answer to a particular question, and the wrong instrument for another.
+              Vedānta's enquiry into <em>ko'ham</em> is not competing with palaeoanthropology; it
+              is refusing the assumption that an inventory of the body settles the matter of
+              identity.</p>
+          </div>
+
+          <div class="sh-tags"><span class="sh-tag">Human Origins</span><span class="sh-tag">Scientific Method</span><span class="sh-tag">Uncertainty</span><span class="sh-tag">Human Folly</span></div>
+        </div>
+      </details>
+
+      <details class="sh-chapter" id="ch29" data-tags="Human Origins|Evolution|Uncertainty|Extinction">
+        <summary>
+          <span class="sh-chnum">29</span>
+          <span class="sh-chhead"><h4>The Restless Ape</h4>
+          <p class="sh-chgloss">Out of Africa — or several times over? The dispute, and the Neanderthals.</p></span>
+          <span class="caret sh-chevron"></span>
+        </summary>
+        <div class="sh-chbody">
+          <p class="sh-lab">Main idea</p>
+          <p class="sh-idea">Early humans travelled far earlier and far further than expected, and how
+            modern humans replaced or absorbed everyone else remains genuinely open.</p>
+
+          <p class="sh-lab">In detail</p>
+          <ul>
+            <li><em>Homo erectus</em> left Africa and reached Asia long before the dates once assumed,
+              apparently without advanced tools — a mobility that is difficult to explain.</li>
+            <li>The Out-of-Africa model holds that modern humans emerged once and replaced other
+              populations; the multiregional model holds that regional populations evolved in
+              parallel with gene flow between them. Bryson presents the argument as unresolved and
+              often heated.</li>
+            <li>Mitochondrial DNA studies pointed to a relatively recent common maternal ancestor,
+              strengthening the replacement case — with the caveat that the method's assumptions were
+              themselves contested.</li>
+            <li>Neanderthals were physically robust, large-brained, tool-using and cold-adapted, and
+              disappeared after coexisting with modern humans. Why they went and we stayed is not
+              established.</li>
+            <li>The larger puzzle is behavioural: anatomically modern humans existed for a long
+              period before the appearance of art, ornament and elaborate technology, and what
+              changed is unknown.</li>
+          </ul>
+
+          <p class="sh-lab">Key figures</p>
+          <p class="sh-people">Chris Stringer (Out of Africa) · Milford Wolpoff (multiregional) ·
+            Allan Wilson &amp; Rebecca Cann (mitochondrial studies) · Alan Thorne</p>
+
+          <p class="sh-lab">The message</p>
+          <p class="sh-msg">We were one hominid among several, not an inevitable culmination. The
+            others are gone, and we do not know whether that was competition, climate or chance.</p>
+
+          <div class="sh-vedanta">
+            <p class="sh-lab">Reflection for the Vedāntin</p>
+            <p>The unexplained emergence of symbol, art and ritual is where the chapter runs out of
+              mechanism. Vedānta locates the human distinction not in tool-making but in
+              <em>viveka</em> — the capacity to discriminate the real from the apparent, and to turn
+              attention back on the one attending. That is a claim about a faculty, not about a
+              fossil, which is exactly why the two accounts do not collide.</p>
+          </div>
+
+          <div class="sh-tags"><span class="sh-tag">Human Origins</span><span class="sh-tag">Evolution</span><span class="sh-tag">Uncertainty</span><span class="sh-tag">Extinction</span></div>
+        </div>
+      </details>
+
+      <details class="sh-chapter" id="ch30" data-tags="Extinction|Stewardship|Human Folly|Deep Time">
+        <summary>
+          <span class="sh-chnum">30</span>
+          <span class="sh-chhead"><h4>Good-bye</h4>
+          <p class="sh-chgloss">The closing argument: we are the only species that can know, and we have been careless.</p></span>
+          <span class="caret sh-chevron"></span>
+        </summary>
+        <div class="sh-chbody">
+          <p class="sh-lab">Main idea</p>
+          <p class="sh-idea">Wherever humans have arrived, extinctions have followed — and the book's
+            final claim is that the capacity to understand this carries an obligation to act on it.</p>
+
+          <p class="sh-lab">In detail</p>
+          <ul>
+            <li>The pattern of megafaunal disappearance tracks human arrival across continents and
+              islands with uncomfortable regularity.</li>
+            <li>The dodo is the emblem: a bird that had no reason to fear anything, eliminated within
+              a human lifetime, and so poorly recorded that no complete specimen survives.</li>
+            <li>The great auk and the thylacine repeat the story, with the additional detail that
+              collectors sometimes hurried to secure specimens of species precisely because they were
+              becoming rare.</li>
+            <li>Bryson's ledger is blunt: we are the newest of species, the only one able to
+              reconstruct the history in this book, and the only one capable of ending others
+              deliberately or through inattention.</li>
+            <li>The book closes on the observation that we have been extraordinarily lucky — luck
+              being, on the evidence of the preceding chapters, not a renewable resource.</li>
+          </ul>
+
+          <p class="sh-lab">Key figures</p>
+          <p class="sh-people">Collectors and naturalists discussed collectively; Walter Rothschild's
+            acquisitive natural history features in the specimen-hunting account</p>
+
+          <p class="sh-lab">The message</p>
+          <p class="sh-msg">Knowledge confers responsibility. Being the part of the universe that
+            understands the universe is not a distinction to be enjoyed passively.</p>
+
+          <div class="sh-vedanta">
+            <p class="sh-lab">Reflection for the Vedāntin</p>
+            <p>Bryson arrives, empirically, at the doorstep of <em>dharma</em>: given rare capacity,
+              what is owed? Vedānta answers that the capacity itself is the clue —
+              <em>vicāra</em> is what the human birth is for, and right action toward the world
+              follows from seeing oneself in it rather than from calculation about consequences.
+              The book states the obligation with real force; it does not, and does not claim to,
+              ground it.</p>
+          </div>
+
+          <div class="sh-tags"><span class="sh-tag">Extinction</span><span class="sh-tag">Stewardship</span><span class="sh-tag">Human Folly</span><span class="sh-tag">Deep Time</span></div>
+        </div>
+      </details>
+    </div>
+    </details>
+
+    </div><!-- /#shChapters -->
+    <div class="container no-results" id="shNoRes"><p>No chapters match that search or filter. Clear the filters to see all thirty.</p></div>
+  </div>
+</section>
+
+<!-- ===================== CONCEPT INDEX ===================== -->
+<section class="section" id="concepts">
+  <div class="container">
+    <p class="section-label">Search by concept</p>
+    <h2>The concept index</h2>
+    <p>Each concept below runs through several chapters. Use the buttons to filter the chapter
+      list to that theme — a way of reading the book across its structure rather than through it.</p>
+
+    <div class="idx-grid">
+      <div class="idx-card"><h4>Deep Time</h4><p>Duration so long that ordinary processes explain extraordinary results.</p><button class="sh-jump" data-tag="Deep Time">Show chapters →</button></div>
+      <div class="idx-card"><h4>Scale</h4><p>Sizes and distances the mind cannot hold, and the errors that follow.</p><button class="sh-jump" data-tag="Scale">Show chapters →</button></div>
+      <div class="idx-card"><h4>Measurement</h4><p>How quantities were actually established, and at what cost.</p><button class="sh-jump" data-tag="Measurement">Show chapters →</button></div>
+      <div class="idx-card"><h4>Atoms &amp; Matter</h4><p>What things are made of, and why solidity is an effect.</p><button class="sh-jump" data-tag="Atoms &amp; Matter">Show chapters →</button></div>
+      <div class="idx-card"><h4>Uncertainty</h4><p>The book's honest refrain: this is not settled, and here is why.</p><button class="sh-jump" data-tag="Uncertainty">Show chapters →</button></div>
+      <div class="idx-card"><h4>Scientific Method</h4><p>How claims are made, resisted, and eventually accepted.</p><button class="sh-jump" data-tag="Scientific Method">Show chapters →</button></div>
+      <div class="idx-card"><h4>Human Folly</h4><p>Vanity, feuds, plagiarism and denial inside the enterprise of knowledge.</p><button class="sh-jump" data-tag="Human Folly">Show chapters →</button></div>
+      <div class="idx-card"><h4>Serendipity</h4><p>Findings arrived at sideways, by accident or by stubborn amateurs.</p><button class="sh-jump" data-tag="Serendipity">Show chapters →</button></div>
+      <div class="idx-card"><h4>Catastrophe</h4><p>Impacts, eruptions, quakes — rare events that are certain over time.</p><button class="sh-jump" data-tag="Catastrophe">Show chapters →</button></div>
+      <div class="idx-card"><h4>Extinction</h4><p>The normal fate of species, and our own contribution to it.</p><button class="sh-jump" data-tag="Extinction">Show chapters →</button></div>
+      <div class="idx-card"><h4>Life's Origins</h4><p>The unexplained transition from chemistry to self-replication.</p><button class="sh-jump" data-tag="Life's Origins">Show chapters →</button></div>
+      <div class="idx-card"><h4>Microbes</h4><p>The real majority: invisible, indispensable, largely undescribed.</p><button class="sh-jump" data-tag="Microbes">Show chapters →</button></div>
+      <div class="idx-card"><h4>Genetics</h4><p>Instructions, inheritance, and how much of us is shared.</p><button class="sh-jump" data-tag="Genetics">Show chapters →</button></div>
+      <div class="idx-card"><h4>Evolution</h4><p>Descent with modification — contested, incomplete, foundational.</p><button class="sh-jump" data-tag="Evolution">Show chapters →</button></div>
+      <div class="idx-card"><h4>Human Origins</h4><p>Few bones, strong opinions, unresolved questions.</p><button class="sh-jump" data-tag="Human Origins">Show chapters →</button></div>
+      <div class="idx-card"><h4>Stewardship</h4><p>What follows from knowing: the obligation Bryson ends on.</p><button class="sh-jump" data-tag="Stewardship">Show chapters →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PHILOSOPHY ===================== -->
+<section class="section" id="philosophy">
+  <div class="container">
+    <p class="section-label">Philosophical threads</p>
+    <h2>Where the book touches philosophy</h2>
+    <p>Bryson does not argue philosophically, and it would be unfair to make him do so. But the
+      material keeps pressing on a small number of classical questions. These are the threads
+      worth following, with the point of contact and the point of departure both marked.</p>
+
+    <h3>1. The problem of the observer</h3>
+    <p>Quantum mechanics makes the act of measurement part of the description of what is measured
+      (Ch. 9), and relativity makes duration and simultaneity depend on the observer's frame
+      (Ch. 8). Both stop short of any claim about consciousness. Advaita's claim is different in
+      kind: the <em>sākṣī</em> is not a participant in the system but that in whose presence any
+      system is known at all. The overlap is real but narrow, and the popular literature that
+      collapses the two is doing neither discipline a favour.</p>
+
+    <h3>2. Appearance and substance</h3>
+    <p>The book repeatedly dissolves apparently solid things into arrangements: matter into mostly
+      empty atoms, continents into slow motion, organisms into borrowed microbial ecologies, species
+      into shared genetic text. This is structurally the <em>nāma-rūpa</em> analysis, and the clay
+      instruction of Chāndogya VI is its classical form. The departure: physics resolves objects into
+      subtler objects, and can continue doing so indefinitely. Vedānta resolves the object-field
+      itself into that which is never an object.</p>
+
+    <h3>3. The limits of an instrument</h3>
+    <p>Nearly every chapter records something known only indirectly — the Earth's interior from
+      seismic waves, dark matter from orbital anomalies, the beginning from background radiation.
+      The Muṇḍaka's <em>parā</em> / <em>aparā</em> division is not a ranking of importance but of
+      domain: no refinement of an instrument that measures objects will deliver the one for whom
+      the measurement appears.</p>
+
+    <h3>4. Contingency, order and the absent controller</h3>
+    <p>Two of the book's strongest chapters (21 and 24) leave a genuine tension: outcomes look
+      radically contingent, yet the order within a cell is exquisite and unsupervised. Bryson
+      reports both without resolving them. Vedānta's response is not to insert a designer but to
+      deny that <em>caitanya</em> is a component that could be located inside the mechanism — which
+      is a real position, and one worth examining rather than assuming.</p>
+
+    <h3>5. Rarity and obligation</h3>
+    <p>Chapters 16 and 30 establish empirically what the Vivekacūḍāmaṇi asserts scripturally: this
+      birth, in this window, on this planet, is improbable to the point of absurdity. Bryson draws
+      an ethical conclusion — do not waste it, do not destroy what surrounds it — without a
+      grounding for the "ought". That gap is where the two traditions meet most usefully, and it is
+      the honest place to leave them: the book supplies the astonishment, and the enquiry into the
+      Self supplies the question of what to do with it.</p>
+
+    <div class="pull">
+      <p>A caution for study: analogies between modern science and Vedānta are useful for arousing
+      interest and dangerous for establishing conclusions. Where an analogy bends, say so — the
+      bend is usually more instructive than the fit.</p>
+      <cite>A note on method</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SOURCES ===================== -->
+<section class="section" id="sources">
+  <div class="container">
+    <p class="section-label">Sources &amp; further reading</p>
+    <h2>What this companion is based on</h2>
+
+    <h3>The book itself</h3>
+    <ul class="src-list">
+      <li>Bryson, Bill. <em>A Short History of Nearly Everything.</em> London: Doubleday /
+        New York: Broadway Books, 2003. Six parts, thirty chapters. An illustrated edition (2005)
+        and a young readers' edition (2008) also exist; pagination differs, chapter numbering does
+        not.</li>
+      <li>Bryson's own notes and bibliography run to several hundred entries and are the best next
+        step for any single chapter.</li>
+    </ul>
+
+    <h3>Primary works discussed in the book</h3>
+    <ul class="src-list">
+      <li>Newton, Isaac. <em>Philosophiæ Naturalis Principia Mathematica</em> (1687) — Ch. 4.</li>
+      <li>Hutton, James. <em>Theory of the Earth</em> (1795); Playfair, John.
+        <em>Illustrations of the Huttonian Theory</em> (1802) — Ch. 5.</li>
+      <li>Lyell, Charles. <em>Principles of Geology</em> (1830–33) — Ch. 5, 22.</li>
+      <li>Darwin, Charles. <em>On the Origin of Species</em> (1859) — Ch. 25.</li>
+      <li>Mendel, Gregor. "Experiments on Plant Hybridization" (1866) — Ch. 25.</li>
+      <li>Wegener, Alfred. <em>The Origin of Continents and Oceans</em> (1915) — Ch. 12.</li>
+      <li>Watson, J. D. &amp; Crick, F. H. C. "Molecular Structure of Nucleic Acids."
+        <em>Nature</em> 171 (1953) — Ch. 26.</li>
+      <li>Alvarez, L. W. et al. "Extraterrestrial Cause for the Cretaceous–Tertiary Extinction."
+        <em>Science</em> 208 (1980) — Ch. 22.</li>
+      <li>Gould, Stephen Jay. <em>Wonderful Life</em> (1989); Conway Morris, Simon.
+        <em>The Crucible of Creation</em> (1998) — Ch. 21.</li>
+    </ul>
+
+    <h3>Vedāntic texts referenced in the reflections</h3>
+    <ul class="src-list">
+      <li>Ṛg Veda X.129 (Nāsadīya Sūkta) — Ch. 1.</li>
+      <li>Muṇḍaka Upaniṣad I.i.4–5 (<em>parā</em> and <em>aparā vidyā</em>) — Ch. 4, and the
+        philosophy section.</li>
+      <li>Chāndogya Upaniṣad VI.i.4–6 (the clay instruction) — Ch. 9, 23.</li>
+      <li>Kena Upaniṣad I.1–2 (<em>prāṇasya prāṇaḥ</em>) — Ch. 14, 24.</li>
+      <li>Taittirīya Upaniṣad II–III (the <em>kośas</em>; the Bhṛgu enquiry) — Ch. 2, 20.</li>
+      <li>Praśna Upaniṣad II (prāṇa) — Ch. 17.</li>
+      <li>Bhagavad Gītā II.27, V.22, IX.7, VI.29 — Ch. 6, 10, 15, 22, 26, 27.</li>
+      <li>Gauḍapāda, <em>Māṇḍūkya Kārikā</em> II (the dream analysis) — Ch. 5.</li>
+      <li>Śaṅkara (attrib.), <em>Vivekacūḍāmaṇi</em> 2–3 (rarity of human birth) — Ch. 16, 30.</li>
+    </ul>
+
+    <p style="margin-top:22px; font-size:.9rem; color:var(--ink-soft);">
+      Note on method: chapter summaries here are restatements in our own words, not extracts.
+      Quotation from the book has been avoided deliberately; where Bryson's phrasing is famous,
+      it is described rather than reproduced. Readers are encouraged to work from a copy of the
+      original alongside this page.
+    </p>
+  </div>
+</section>
+
+<div class="container" style="padding-bottom:40px;">
+  <p style="font-size:0.85rem;color:var(--text-light);line-height:1.7;">
+    <a href="../research.html" style="color:var(--accent);font-weight:600;">&larr; Back to Research</a><br>
+    <em>A Short History of Nearly Everything</em> is &copy; Bill Bryson. This page is independent
+    commentary and summary prepared for study; no text from the book is reproduced.
+  </p>
+</div>
+
+<footer class="footer" id="contact" aria-label="Site footer">
+  <div class="container">
+
+    <!-- Contact Form -->
+    <div class="footer-form-section fade-up">
+      <h3>Get in Touch</h3>
+      <p>
+        Interested in classes, speaking engagements,
+        or just want to connect? Would love to hear from you.
+      </p>
+
+      <form
+        class="contact-form"
+        id="footerContactForm"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+        method="POST"
+        target="hidden_iframe_footer"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="footerName">Name</label>
+          <input type="text" id="footerName" name="entry.1359782157" class="form-input" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMobile">Mobile</label>
+          <input type="tel" id="footerMobile" name="entry.868180908" class="form-input" placeholder="+91 00000 00000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerEmail">Email</label>
+          <input type="email" id="footerEmail" name="entry.1850310232" class="form-input" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMessage">Message</label>
+          <textarea id="footerMessage" name="entry.1412291420" class="form-input" placeholder="Write your message" rows="2" style="resize:vertical;padding-top:12px;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="sr-only" for="footerSubmit">Submit</label>
+          <button type="submit" id="footerSubmit" class="btn btn-accent" style="height:44px;border-radius:8px;white-space:nowrap;">Send Message</button>
+        </div>
+      </form>
+
+      <iframe name="hidden_iframe_footer" style="display:none;"></iframe>
+
+      <div id="footerSuccessMessage" style="display:none;margin-top:16px;">
+        <div style="background:#ecfdf3;color:#027a48;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;">
+          &#10003; Thank you! Your message has been submitted successfully.
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Grid -->
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" aria-label="Vedanta Study">
+          <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+        </a>
+        <p>
+          Bringing the timeless wisdom of Vedanta to modern life. Explore ancient philosophy
+          through writings, lectures, and interactive online classes.
+        </p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="mailto:info.vedanta.study@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../blog.html">Blogs</a></li>
+          <li><a href="../research.html">Research</a></li>
+          <li><a href="../activity.html">Activity</a></li>
+          <li><a href="../about.html">About Sekharendu</a></li>
+          <li><a href="../index.html#classes" onclick="openModal(); return false;">Online Classes</a></li>
+          <li><a href="#" onclick="openLoginModal(); return false;">Login</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
+          <li><a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer">Instagram Reels</a></li>
+          <li><a href="https://vedantaworld.org" target="_blank" rel="noopener noreferrer">Vedanta World</a></li>
+          <li><a href="mailto:info.vedanta.study@gmail.com">info.vedanta.study@gmail.com</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div style="display:flex;gap:20px;">
+        <a href="../privacy.html">Privacy Policy</a>
+          <a href="../cookies.html">Cookie Policy</a>
+        <a href="../terms.html">Terms of Use</a><a href="../sitemap.html">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Modal: Online Class Enquiry ──────────────── -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div class="modal-badge">Online Classes</div>
+    <h3 id="modalTitle">Know More About Classes</h3>
+    <p>Fill in your details and we&rsquo;ll reach out with class schedule, fees, and more.</p>
+
+    <form
+      class="modal-form"
+      id="enquiryForm"
+      action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+      method="POST"
+      target="hidden_iframe"
+    >
+      <input type="text" name="entry.1359782157" placeholder="Your Full Name *" required autocomplete="name">
+      <input type="email" name="entry.1850310232" placeholder="Email Address *" required autocomplete="email">
+      <input type="tel" name="entry.868180908" placeholder="Phone Number *" required autocomplete="tel">
+      <select name="entry.318502905" required aria-label="How did you come to know about us?">
+        <option value="" disabled selected>How did you come to know about us?</option>
+        <option value="Google Ads / Search">Google Ads / Search</option>
+        <option value="Social Media">Social Media</option>
+        <option value="Word-of-mouth">Word-of-mouth</option>
+      </select>
+      <button type="submit" class="btn btn-accent">Submit Enquiry</button>
+    </form>
+
+    <iframe name="hidden_iframe" style="display:none;"></iframe>
+
+    <div class="modal-success" id="successMessage" style="display:none;">
+      <div class="modal-success-icon">&#10003;</div>
+      <h4>Thank you!</h4>
+      <p>We&rsquo;ve received your enquiry and will get back to you within 24 hours.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var TAGS = ["Deep Time","Scale","Measurement","Cosmology","Physics","Atoms & Matter",
+              "Geology","Catastrophe","Climate & Atmosphere","Oceans","Life's Origins",
+              "Microbes","Evolution","Genetics","Extinction","Human Origins",
+              "Scientific Method","Human Folly","Serendipity","Uncertainty","Stewardship"];
+
+  var searchEl  = document.getElementById("shSearch");
+  var tagBar    = document.getElementById("shTags");
+  var countEl   = document.getElementById("shCount");
+  var noResEl   = document.getElementById("shNoRes");
+  var chapters  = Array.prototype.slice.call(document.querySelectorAll(".sh-chapter"));
+  var parts     = Array.prototype.slice.call(document.querySelectorAll(".sh-part"));
+  var activeTag = null;
+
+  // Cache searchable text once (static content, so this is safe).
+  chapters.forEach(function (ch) {
+    ch._text = (ch.textContent + " " + (ch.getAttribute("data-tags") || ""))
+                 .toLowerCase().replace(/\s+/g, " ");
+  });
+
+  // Build tag chips
+  TAGS.forEach(function (t) {
+    var b = document.createElement("button");
+    b.className = "chip";
+    b.type = "button";
+    b.textContent = t;
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function () {
+      activeTag = (activeTag === t) ? null : t;
+      syncChips();
+      apply();
+    });
+    b._tag = t;
+    tagBar.appendChild(b);
+  });
+
+  function syncChips() {
+    Array.prototype.forEach.call(tagBar.children, function (b) {
+      var on = (b._tag === activeTag);
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function apply() {
+    var q = searchEl.value.trim().toLowerCase();
+    var shown = 0;
+
+    chapters.forEach(function (ch) {
+      var tags = (ch.getAttribute("data-tags") || "").replace(/&amp;/g, "&");
+      var tagOk = !activeTag || tags.split("|").indexOf(activeTag) !== -1;
+      var textOk = !q || ch._text.indexOf(q) !== -1;
+      var visible = tagOk && textOk;
+
+      ch.classList.toggle("sh-hidden", !visible);
+      if (visible) {
+        shown++;
+        if (q || activeTag) { ch.open = true; }
+      } else {
+        ch.open = false;
+      }
+    });
+
+    // Hide a part heading whose chapters are all filtered out
+    parts.forEach(function (p) {
+      var any = p.querySelector(".sh-chapter:not(.sh-hidden)");
+      p.classList.toggle("sh-hidden", !any);
+      if (any && (q || activeTag)) { p.open = true; }
+    });
+
+    noResEl.classList.toggle("visible", shown === 0);
+
+    if (!q && !activeTag) {
+      countEl.textContent = "30 chapters";
+    } else {
+      countEl.textContent = shown + " of 30 chapters" +
+        (activeTag ? " · " + activeTag : "") +
+        (q ? " · “" + searchEl.value.trim() + "”" : "");
+    }
+  }
+
+  searchEl.addEventListener("input", apply);
+
+  document.getElementById("shOpen").addEventListener("click", function () {
+    parts.forEach(function (p) { p.open = true; });
+    chapters.forEach(function (c) { if (!c.classList.contains("sh-hidden")) c.open = true; });
+  });
+
+  document.getElementById("shClose").addEventListener("click", function () {
+    chapters.forEach(function (c) { c.open = false; });
+  });
+
+  document.getElementById("shClear").addEventListener("click", function () {
+    searchEl.value = "";
+    activeTag = null;
+    syncChips();
+    apply();
+    chapters.forEach(function (c) { c.open = false; });
+    parts.forEach(function (p) { p.open = true; });
+  });
+
+  // Concept index buttons
+  Array.prototype.forEach.call(document.querySelectorAll(".sh-jump"), function (btn) {
+    btn.addEventListener("click", function () {
+      activeTag = btn.getAttribute("data-tag").replace(/&amp;/g, "&");
+      searchEl.value = "";
+      syncChips();
+      apply();
+      document.getElementById("chapters").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  // Deep links: research/short.html#ch22 opens that chapter
+  function openHash() {
+    var id = window.location.hash.replace("#", "");
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (el && el.classList.contains("sh-chapter")) {
+      var parent = el.closest(".sh-part");
+      if (parent) parent.open = true;
+      el.open = true;
+      el.scrollIntoView({ block: "start" });
+    }
+  }
+  window.addEventListener("hashchange", openHash);
+
+  // Start collapsed for a calm first view, then honour any hash.
+  chapters.forEach(function (c) { c.open = false; });
+  openHash();
+  apply();
+})();
+</script>
+
+<script src="../common/js/cookieconsent.umd.js"></script>
+<script src="../common/js/cookieconsent-init.js"></script>
+<script src="../common/js/main.js"></script>
+<script src="../common/js/formguard.js" defer></script>
+</body>
+</html>

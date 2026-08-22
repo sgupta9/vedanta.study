@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Discover your spiritual personality through the three Gunas - Sattva, Rajas, and Tamas. An interactive Vedantic self-assessment tool.">
+    <title>Guna Personality Chart | Vedanta.study</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../common/css/styles.css">
+
+    <style>
+        /* ==========================================================================
+           General Guna Elements
+           ========================================================================== */
+        .guna-intro {
+            background-color: var(--bg-warm);
+            padding: 40px;
+            border-radius: 8px;
+            margin-bottom: 50px;
+        }
+
+        .guna-intro h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .guna-definitions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .guna-def {
+            background-color: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid;
+        }
+
+        .guna-def.sattva {
+            border-color: var(--sattva-color);
+        }
+
+        .guna-def.rajas {
+            border-color: var(--rajas-color);
+        }
+
+        .guna-def.tamas {
+            border-color: var(--tamas-color);
+        }
+
+        .guna-def h4 {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .guna-def p {
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* ==========================================================================
+           Chart Container & Tables
+           ========================================================================== */
+        .chart-container {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-soft);
+            overflow-x: auto;
+            margin-bottom: 40px;
+        }
+
+        .chart-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .chart-table thead {
+            background-color: var(--bg-warm);
+        }
+
+        .chart-table th {
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--text-dark);
+            border-bottom: 2px solid var(--border-light);
+        }
+
+        .chart-table td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .parameter-name {
+            text-align: left !important;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .input-cell input {
+            width: 80px;
+            padding: 10px;
+            border: 1px solid var(--border-light);
+            border-radius: 4px;
+            text-align: center;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .input-cell input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+        }
+
+        .total-cell {
+            font-weight: 600;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .total-cell.valid {
+            background-color: #C8E6C9;
+            color: #1B5E20;
+        }
+
+        .total-cell.invalid {
+            background-color: #FFCDD2;
+            color: #B71C1C;
+        }
+
+        .footer-row {
+            background-color: var(--bg-warm);
+            font-weight: 600;
+        }
+
+        .sattva-col {
+            color: var(--sattva-color);
+        }
+
+        .rajas-col {
+            color: var(--rajas-color);
+        }
+
+        .tamas-col {
+            color: var(--tamas-color);
+        }
+
+        /* ==========================================================================
+           Buttons & Errors
+           ========================================================================== */
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .calculate-btn {
+            background-color: var(--primary-color);
+            color: var(--black);
+        }
+
+        .calculate-btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .reset-btn {
+            background-color: var(--text-light);
+            color: var(--white);
+        }
+
+        .reset-btn:hover {
+            background-color: var(--text-medium);
+        }
+
+        .error-message {
+            background-color: #FFEBEE;
+            color: #C62828;
+            padding: 15px 20px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: none;
+            border-left: 4px solid #C62828;
+        }
+
+        .error-message.visible {
+            display: block;
+        }
+
+        /* ==========================================================================
+           Chart Results Section
+           ========================================================================== */
+        .chart-results {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-soft);
+            display: none;
+        }
+
+        .chart-results.visible {
+            display: block;
+        }
+
+        .results-title {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+            color: var(--text-dark);
+        }
+
+        .result-item {
+            margin-bottom: 30px;
+        }
+
+        .result-label {
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .result-label.sattva {
+            color: var(--sattva-color);
+        }
+
+        .result-label.rajas {
+            color: var(--rajas-color);
+        }
+
+        .result-label.tamas {
+            color: var(--tamas-color);
+        }
+
+        .result-bar {
+            height: 30px;
+            background-color: var(--bg-warm);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .bar-fill {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: width 0.6s ease;
+        }
+
+        .bar-fill.sattva {
+            background-color: var(--sattva-color);
+        }
+
+        .bar-fill.rajas {
+            background-color: var(--rajas-color);
+        }
+
+        .bar-fill.tamas {
+            background-color: var(--tamas-color);
+        }
+
+        .result-percentage {
+            font-size: 0.9rem;
+            color: var(--text-medium);
+        }
+
+        /* ==========================================================================
+           Parameter Explanations
+           ========================================================================== */
+        .parameters-explanation {
+            background-color: var(--bg-warm);
+            padding: 40px;
+            border-radius: 8px;
+            margin-top: 60px;
+        }
+
+        .parameters-explanation h3 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: var(--text-dark);
+        }
+
+        .parameter-explanation {
+            background-color: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary-light);
+        }
+
+        .parameter-explanation h4 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .parameter-explanation p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .sattvic,
+        .rajasic,
+        .tamasic {
+            margin-bottom: 10px;
+        }
+
+        .sattvic strong {
+            color: var(--sattva-color);
+        }
+
+        .rajasic strong {
+            color: var(--rajas-color);
+        }
+
+        .tamasic strong {
+            color: var(--tamas-color);
+        }
+
+        /* ==========================================================================
+           GP Custom Elements
+           ========================================================================== */
+        .gp-wrap {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+
+        .gp-intro {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .gp-intro h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.6rem;
+            margin-bottom: 14px;
+        }
+
+        .gp-intro p {
+            color: var(--muted);
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .gp-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: #fff;
+            border: 1px solid #e8e2d5;
+            border-radius: 10px;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .gp-table th,
+        .gp-table td {
+            padding: 14px 12px;
+            text-align: center;
+            border-bottom: 1px solid #efeae0;
+            font-size: .95rem;
+        }
+
+        .gp-table th {
+            background: #f7f3ea;
+            font-weight: 600;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+            font-size: .75rem;
+            color: #6b5a3e;
+        }
+
+        .gp-table th.sattva {
+            background: #e6f2e1;
+            color: #2e6b3e;
+        }
+
+        .gp-table th.rajas {
+            background: #f7dede;
+            color: #9b3030;
+        }
+
+        .gp-table th.tamas {
+            background: #e0ddd9;
+            color: #333;
+        }
+
+        .gp-table td.param {
+            text-align: left;
+            font-weight: 600;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: #3a2f1c;
+        }
+
+        .gp-table input {
+            width: 60px;
+            padding: 8px;
+            border: 1px solid #d8cfb8;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 1rem;
+            font-family: inherit;
+            background: #fdfcf8;
+        }
+
+        .gp-table input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .gp-row-total {
+            font-weight: 600;
+            color: #6b5a3e;
+        }
+
+        .gp-row-total.err {
+            color: #c0392b;
+        }
+
+        .gp-row-total.ok {
+            color: #2e6b3e;
+        }
+
+        .gp-actions {
+            margin: 30px 0;
+            text-align: center;
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .gp-error {
+            background: #fdecec;
+            color: #9b3030;
+            border: 1px solid #f3c8c8;
+            border-radius: 8px;
+            padding: 12px 18px;
+            margin: 20px 0;
+            display: none;
+            text-align: center;
+        }
+
+        .gp-results {
+            display: none;
+            margin-top: 40px;
+        }
+
+        .gp-bars {
+            display: grid;
+            gap: 18px;
+            margin-top: 24px;
+        }
+
+        .gp-bar {
+            background: #fff;
+            border: 1px solid #e8e2d5;
+            border-radius: 10px;
+            padding: 18px 22px;
+        }
+
+        .gp-bar-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .gp-bar-head .name {
+            font-size: 1.4rem;
+        }
+
+        .gp-bar-head .pct {
+            font-size: 1.6rem;
+            font-weight: 600;
+        }
+
+        .gp-bar-track {
+            height: 14px;
+            background: #f3eee2;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .gp-bar-fill {
+            height: 100%;
+            width: 0;
+            transition: width .8s ease;
+        }
+
+        .gp-bar.sattva .gp-bar-fill {
+            background: #9ec99a;
+        }
+
+        .gp-bar.sattva .pct {
+            color: #2e6b3e;
+        }
+
+        .gp-bar.rajas .gp-bar-fill {
+            background: #e09a9a;
+        }
+
+        .gp-bar.rajas .pct {
+            color: #9b3030;
+        }
+
+        .gp-bar.tamas .gp-bar-fill {
+            background: #8a8680;
+        }
+
+        .gp-bar.tamas .pct {
+            color: #333;
+        }
+
+        .gp-summary {
+            margin-top: 24px;
+            padding: 20px;
+            background: #faf6ec;
+            border-left: 3px solid var(--accent);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: #3a2f1c;
+        }
+
+        .gp-chart-card {
+            background: #fff;
+            border: 1px solid #e8e2d5;
+            border-radius: 10px;
+            padding: 22px;
+            margin-top: 30px;
+        }
+
+        .gp-chart-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            margin: 0 0 8px;
+            text-align: center;
+            color: #3a2f1c;
+        }
+
+        .gp-chart-card .gp-legend {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            font-family: 'Inter', sans-serif;
+            font-size: .85rem;
+            color: #5b4a2e;
+            margin-bottom: 14px;
+        }
+
+        .gp-legend span i {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+
+        .gp-canvas-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .gp-canvas-wrap canvas {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 0 auto;
+        }
+
+        .gp-dl {
+            margin-top: 14px;
+            text-align: center;
+        }
+
+        .gp-dl button {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-family: 'Inter', sans-serif;
+            font-size: .85rem;
+            cursor: pointer;
+        }
+
+        .gp-dl button:hover {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .gp-note {
+            margin-top: 14px;
+            font-size: .85rem;
+            color: var(--muted);
+            text-align: center;
+            font-style: italic;
+        }
+
+        /* ==========================================================================
+           Media Queries
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .chart-table {
+                font-size: 0.85rem;
+            }
+
+            .chart-table th,
+            .chart-table td {
+                padding: 10px 5px;
+            }
+
+            .input-cell input {
+                width: 60px;
+                padding: 8px;
+            }
+
+            .guna-definitions {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .parameters-explanation {
+                padding: 20px;
+            }
+        }
+
+        @media(max-width: 640px) {
+            .gp-table input {
+                width: 48px;
+                padding: 6px;
+            }
+
+            .gp-table th,
+            .gp-table td {
+                padding: 10px 6px;
+                font-size: .85rem;
+            }
+
+            .gp-table td.param {
+                font-size: .95rem;
+            }
+        }
+    </style>
+  <link rel="stylesheet" href="../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+
+<body><!-- ── Announcement Bar ─────────────────────────────── -->
+<div class="announcement-bar" id="announcementBar">
+  <span>&#x1F514; Online Vedanta Classes Now Enrolling &mdash;
+    <a href="#" onclick="openModal(); return false;">Know More &rarr;</a>
+  </span>
+  <button class="announcement-close" onclick="closeAnnouncement()" aria-label="Close announcement">&#x2715;</button>
+</div>
+
+<!-- ── Header ──────────────────────────────────────── -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="../research.html" class="nav-link" data-nav="research">Research</a>
+      <a href="../activity.html" class="nav-link active" data-nav="activity">Activity</a>
+      <a href="../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Breathing room below the sticky header before page content begins -->
+<div class="header-spacer" aria-hidden="true"></div>
+
+<div class="page-subnav">
+  <div class="container page-subnav-inner">
+    <span class="page-subnav-crumb"><a href="../activity.html">Activity</a> / <span>Guna Personality Chart</span></span>
+  </div>
+</div>
+<main>
+        <section class="section blogs-section" id="blogs" aria-label="Latest writings">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <div>
+                        <div class="section-label">Personality Chart</div>
+                        <h1 class="section-title">Guna Chart Assessment</h1>
+                        <p>Discover your spiritual constitution through the three Gunas</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-section section" style="background:var(--bg-surface);" aria-label="Gunas">
+            <div class="container">
+
+                <div class="guna-intro">
+                    <div class="class-badge">GUNAS - 3 Mental-Temperaments</div>
+                    <h3>Understanding the Three Gunas</h3>
+
+                    <p>Vedanta explains, about the 3 mental temparaments, <strong>Gunas</strong>. Every human being is
+                        constituted of the 3 gunas, in different proportion.
+                        <br>3 Gunas are <b>Satva</b> - Grade A, <b>Rajas</b> - Grade B and <b>Tamas</b> - Grade C.
+                        Every action, emotion and thought reflects a combination of these three aspects in ones
+                        personality. Understanding ones personal Guna profile can help one identify ones strengths,
+                        recognize areas for growth, and guide ones spiritual practice.
+                    </p>
+
+                    <br>
+                    <p>Inspired by Chapter 18 of the Bhagavad Gita, this self-inquiry chart reflects the play of the
+                        three gunas — <strong>Sattva</strong> (clarity), <strong>Rajas</strong> (activity) and
+                        <strong>Tamas</strong> (inertia) — across seven dimensions of ones personality,
+                        Knowledge-Action-Actor-Intellect-Steadfastness-Happiness-Renunciation.</p>
+                </div>
+
+                <div class="guna-definitions">
+                    <div class="guna-def sattva">
+                        <h4>Sattva (Purity)</h4>
+                        <p>State of the mind, being balanced, poised, equanimous in any situations. It is the quality of
+                            clarity and wisdom, leading to spiritual growth and self-realization.</p>
+                    </div>
+                    <div class="guna-def rajas">
+                        <h4>Rajas (Agitated Activity)</h4>
+                        <p>The quality of passion, action, and desire. Rajasic nature is driven by ego, ambition, and
+                            attachment to results. It creates activity with agitation, restlessness, craving, and
+                            confusion.</p>
+                    </div>
+                    <div class="guna-def tamas">
+                        <h4>Tamas (Inertia)</h4>
+                        <p>State of the Mind which is indolent, heedless, reckless, steeped in ignorance. Tamasic nature
+                            leads to lethargy, delusion, and lack of discernment. It creates obstruction and resistance
+                            to growth.</p>
+                    </div>
+                </div>
+                <br>
+
+                <div class="assessment-chart-wrapper">
+                    <div class="gp-error" id="gpError"></div>
+
+                    <form id="gpForm">
+                        <table class="gp-table">
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th class="sattva">Sattva</th>
+                                    <th class="rajas">Rajas</th>
+                                    <th class="tamas">Tamas</th>
+                                    <th>Row Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="gpBody"></tbody>
+                        </table>
+
+                        <div class="gp-actions">
+                            <button type="submit" class="btn btn-primary">Reveal My Chart</button>
+                            <button type="reset" class="btn btn-ghost" id="gpReset">Reset</button>
+                        </div>
+                    </form>
+
+                    <section class="gp-results" id="gpResults">
+                        <div class="gp-chart-card">
+                            <h3>Guna Distribution Across the Seven Parameters</h3>
+                            <div class="gp-legend">
+                                <span><i style="background:#4d759b"></i>Sattva</span>
+                                <span><i style="background:#d44435"></i>Rajas</span>
+                                <span><i style="background:#252424"></i>Tamas</span>
+                            </div>
+                            <div class="gp-canvas-wrap"><canvas id="gpRowsChart" width="900" height="520"></canvas>
+                            </div>
+                            <div class="gp-dl"><button type="button" id="dlRows">Download PNG</button></div>
+                        </div>
+
+                        <h2
+                            style="font-family:'Cormorant Garamond',serif;font-size:2rem;text-align:center;margin-top:40px;">
+                            Your Inner Composition</h2>
+                        <div class="gp-bars">
+                            <div class="gp-bar sattva">
+                                <div class="gp-bar-head"><span class="name">Sattva — Clarity & Harmony</span><span
+                                        class="pct" id="sPct">0%</span></div>
+                                <div class="gp-bar-track">
+                                    <div class="gp-bar-fill" id="sFill"></div>
+                                </div>
+                            </div>
+                            <div class="gp-bar rajas">
+                                <div class="gp-bar-head"><span class="name">Rajas — Activity & Passion</span><span
+                                        class="pct" id="rPct">0%</span></div>
+                                <div class="gp-bar-track">
+                                    <div class="gp-bar-fill" id="rFill"></div>
+                                </div>
+                            </div>
+                            <div class="gp-bar tamas">
+                                <div class="gp-bar-head"><span class="name">Tamas — Inertia & Dullness</span><span
+                                        class="pct" id="tPct">0%</span></div>
+                                <div class="gp-bar-track">
+                                    <div class="gp-bar-fill" id="tFill"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gp-chart-card">
+                            <h3>Overall Sattva · Rajas · Tamas</h3>
+                            <div class="gp-canvas-wrap"><canvas id="gpOverallChart" width="900" height="260"></canvas>
+                            </div>
+                            <div class="gp-dl"><button type="button" id="dlOverall">Download PNG</button></div>
+                        </div>
+                        <div class="gp-summary" id="gpSummary"></div>
+                        <p class="gp-note">This is a contemplative mirror, not a diagnosis. Return to it from time to
+                            time as your sadhana deepens.</p>
+                    </section>
+                </div>
+
+                <div class="parameters-explanation">
+                    <div class="class-badge">Assessment of Seven Aspects of the personality</div>
+                    <h3>Understanding the Seven Parameters</h3>
+
+                    <div class="parameter-explanation">
+                        <h4>i. Knowledge (Jnana)</h4>
+                        <p>How do you perceive the world?</p>
+                        <p class="sattvic"><strong>Sattvic:</strong> Sees unity in diversity, understands
+                            interconnectedness of all beings.</p>
+                        <p class="rajasic"><strong>Rajasic:</strong> Sees everything as separate entities, focused on
+                            individual gain and success.</p>
+                        <p class="tamasic"><strong>Tamasic:</strong> Clings to one idea as the whole truth, resistant to
+                            new perspectives.</p>
+                    </div>
+
+                    <div class="parameter-explanation">
+                        <h4>ii. Action (Karma)</h4>
+                        <p>How do you perform actions?</p>
+                        <p class="sattvic"><strong>Sattvic:</strong> Performed without attachment to results, in
+                            accordance with duty and ethics.</p>
+                        <p class="rajasic"><strong>Rajasic:</strong> Driven by desire for rewards, recognition, and
+                            personal gain.</p>
+                        <p class="tamasic"><strong>Tamasic:</strong> Performed carelessly, harmfully, without
+                            consideration for consequences.</p>
+                    </div>
+
+                    <div class="parameter-explanation">
+                        <h4>iii. Actor (Karta)</h4>
+                        <p>What kind of doer are you?</p>
+                        <p class="sattvic"><strong>Sattvic:</strong> Free from ego, sees actions as service, humble and
+                            balanced.</p>
+                        <p class="rajasic"><strong>Rajasic:</strong> Driven by ego and desire for results, seeks credit
+                            and recognition.</p>
+                        <p class="tamasic"><strong>Tamasic:</strong> Lazy and procrastinating, blames others, lacks
+                            responsibility.</p>
+                    </div>
+
+                    <div class="parameter-explanation">
+                        <h4>iv. Intellect (Buddhi)</h4>
+                        <p>How clear is your thinking?</p>
+                        <p class="sattvic"><strong>Sattvic:</strong> Discriminates between right and wrong, eternal and
+                            temporary.</p>
+                        <p class="rajasic"><strong>Rajasic:</strong> Confuses right and wrong based on personal gain and
+                            loss.</p>
+                        <p class="tamasic"><strong>Tamasic:</strong> Perceives wrong as right, lacks discernment and
+                            clarity.</p>
+                    </div>
+
+                    <div class="parameter-explanation">
+                        <h4>v. Steadfastness (Dhriti)</h4>
+                        <p>How consistent is your resolve?</p>
+                        <p class="sattvic"><strong>Sattvic:</strong> Maintains unwavering focus on spiritual practice
+                            and righteous living.</p>
+                        <p class="rajasic"><strong>Rajasic:</strong> Steadfastness motivated by rewards, easily shaken
+                            by setbacks.</p>
+                        <p class="tamasic"><strong>Tamasic:</strong> Clings to fear, sorrow, and unhealthy habits
+                            stubbornly.</p>
+                    </div>
+
+                    <div class="parameter-explanation">
+                        <h4>vi. Happiness (Sukha)</h4>
+                        <p>What brings you joy?</p>
+                        <p class="sattvic"><strong>Sattvic:</strong> Comes from inner peace, spiritual understanding,
+                            and service.</p>
+                        <p class="rajasic"><strong>Rajasic:</strong> Comes from sense pleasures, achievements, and
+                            external possessions.</p>
+                        <p class="tamasic"><strong>Tamasic:</strong> Comes from sleep, laziness, and avoiding
+                            challenges.</p>
+                    </div>
+
+                    <div class="parameter-explanation">
+                        <h4>vii. Renunciation (Tyaga)</h4>
+                        <p>How do you let go?</p>
+                        <p class="sattvic"><strong>Sattvic:</strong> Gives up attachment to results while continuing
+                            righteous action.</p>
+                        <p class="rajasic"><strong>Rajasic:</strong> Abandons difficult duties when they don't bring
+                            personal benefit.</p>
+                        <p class="tamasic"><strong>Tamasic:</strong> Neglects all responsibilities under the guise of
+                            renunciation.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main><!-- ── Footer ───────────────────────────────────────── -->
+<footer class="footer" id="contact" aria-label="Site footer">
+  <div class="container">
+
+    <!-- Contact Form -->
+    <div class="footer-form-section fade-up">
+      <h3>Get in Touch</h3>
+      <p>
+        Interested in classes, speaking engagements,
+        or just want to connect? Would love to hear from you.
+      </p>
+
+      <form
+        class="contact-form"
+        id="footerContactForm"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+        method="POST"
+        target="hidden_iframe_footer"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="footerName">Name</label>
+          <input type="text" id="footerName" name="entry.1359782157" class="form-input" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMobile">Mobile</label>
+          <input type="tel" id="footerMobile" name="entry.868180908" class="form-input" placeholder="+91 00000 00000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerEmail">Email</label>
+          <input type="email" id="footerEmail" name="entry.1850310232" class="form-input" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMessage">Message</label>
+          <textarea id="footerMessage" name="entry.1412291420" class="form-input" placeholder="Write your message" rows="2" style="resize:vertical;padding-top:12px;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="sr-only" for="footerSubmit">Submit</label>
+          <button type="submit" id="footerSubmit" class="btn btn-accent" style="height:44px;border-radius:8px;white-space:nowrap;">Send Message</button>
+        </div>
+      </form>
+
+      <iframe name="hidden_iframe_footer" style="display:none;"></iframe>
+
+      <div id="footerSuccessMessage" style="display:none;margin-top:16px;">
+        <div style="background:#ecfdf3;color:#027a48;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;">
+          &#10003; Thank you! Your message has been submitted successfully.
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Grid -->
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" aria-label="Vedanta Study">
+          <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+        </a>
+        <p>
+          Bringing the timeless wisdom of Vedanta to modern life. Explore ancient philosophy
+          through writings, lectures, and interactive online classes.
+        </p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="mailto:info.vedanta.study@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../blog.html">Blogs</a></li>
+          <li><a href="../research.html">Research</a></li>
+          <li><a href="../activity.html">Activity</a></li>
+          <li><a href="../about.html">About Sekharendu</a></li>
+          <li><a href="../index.html#classes" onclick="openModal(); return false;">Online Classes</a></li>
+          <li><a href="#" onclick="openLoginModal(); return false;">Login</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
+          <li><a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer">Instagram Reels</a></li>
+          <li><a href="https://vedantaworld.org" target="_blank" rel="noopener noreferrer">Vedanta World</a></li>
+          <li><a href="mailto:info.vedanta.study@gmail.com">info.vedanta.study@gmail.com</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div style="display:flex;gap:20px;">
+        <a href="../privacy.html">Privacy Policy</a>
+          <a href="../cookies.html">Cookie Policy</a>
+        <a href="../terms.html">Terms of Use</a><a href="../sitemap.html">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Modal: Online Class Enquiry ──────────────── -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div class="modal-badge">Online Classes</div>
+    <h3 id="modalTitle">Know More About Classes</h3>
+    <p>Fill in your details and we&rsquo;ll reach out with class schedule, fees, and more.</p>
+
+    <form
+      class="modal-form"
+      id="enquiryForm"
+      action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+      method="POST"
+      target="hidden_iframe"
+    >
+      <input type="text" name="entry.1359782157" placeholder="Your Full Name *" required autocomplete="name">
+      <input type="email" name="entry.1850310232" placeholder="Email Address *" required autocomplete="email">
+      <input type="tel" name="entry.868180908" placeholder="Phone Number *" required autocomplete="tel">
+      <select name="entry.318502905" required aria-label="How did you come to know about us?">
+        <option value="" disabled selected>How did you come to know about us?</option>
+        <option value="Google Ads / Search">Google Ads / Search</option>
+        <option value="Social Media">Social Media</option>
+        <option value="Word-of-mouth">Word-of-mouth</option>
+      </select>
+      <button type="submit" class="btn btn-accent">Submit Enquiry</button>
+    </form>
+
+    <iframe name="hidden_iframe" style="display:none;"></iframe>
+
+    <div class="modal-success" id="successMessage" style="display:none;">
+      <div class="modal-success-icon">&#10003;</div>
+      <h4>Thank you!</h4>
+      <p>We&rsquo;ve received your enquiry and will get back to you within 24 hours.</p>
+    </div>
+  </div>
+</div>
+<script src="../common/js/cookieconsent.umd.js"></script>
+<script src="../common/js/cookieconsent-init.js"></script>
+<script src="../common/js/main.js"></script>
+    <script>
+        /* ==========================================================================
+           Footer & Modal Form Handlers
+           ========================================================================== */
+        const footerForm = document.getElementById("footerContactForm");
+        if (footerForm) {
+            footerForm.addEventListener("submit", function () {
+                setTimeout(() => {
+                    footerForm.style.display = "none";
+                    document.getElementById("footerSuccessMessage").style.display = "block";
+                }, 1000);
+            });
+        }
+
+        const modalForm = document.getElementById("enquiryForm");
+        if (modalForm) {
+            modalForm.addEventListener("submit", function () {
+                setTimeout(() => {
+                    modalForm.style.display = "none";
+                    document.getElementById("successMessage").style.display = "block";
+                }, 1000);
+            });
+        }
+
+        /* ==========================================================================
+           Guna Assessment Logic & Chart Rendering
+           ========================================================================== */
+        (function () {
+            var params = ["Knowledge ", "Action", "Actor", "Intellect", "Steadfastness", "Happiness", "Renunciation"];
+            var body = document.getElementById('gpBody');
+
+            // Build Table Rows
+            params.forEach(function (p, i) {
+                var tr = document.createElement('tr');
+                tr.innerHTML = '<td class="param">' + p + '</td>' +
+                    '<td><input type="number" min="0" max="10" data-row="' + i + '" data-col="s" required></td>' +
+                    '<td><input type="number" min="0" max="10" data-row="' + i + '" data-col="r" required></td>' +
+                    '<td><input type="number" min="0" max="10" data-row="' + i + '" data-col="t" required></td>' +
+                    '<td class="gp-row-total" id="rt' + i + '">0</td>';
+                body.appendChild(tr);
+            });
+
+            // Handle Row Totals
+            function rowTotal(i) {
+                var s = +document.querySelector('input[data-row="' + i + '"][data-col="s"]').value || 0;
+                var r = +document.querySelector('input[data-row="' + i + '"][data-col="r"]').value || 0;
+                var t = +document.querySelector('input[data-row="' + i + '"][data-col="t"]').value || 0;
+                return { s: s, r: r, t: t, total: s + r + t };
+            }
+
+            function updateRow(i) {
+                var rt = rowTotal(i).total;
+                var el = document.getElementById('rt' + i);
+                el.textContent = rt;
+                el.className = 'gp-row-total ' + (rt === 10 ? 'ok' : (rt === 0 ? '' : 'err'));
+            }
+
+            body.addEventListener('input', function (e) {
+                if (e.target.matches('input[type=number]')) {
+                    updateRow(+e.target.dataset.row);
+                }
+            });
+
+            // Form Submit Logic
+            document.getElementById('gpForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                var err = document.getElementById('gpError');
+                var bad = [];
+                var rows = [];
+                var totals = { s: 0, r: 0, t: 0 };
+
+                for (var i = 0; i < params.length; i++) {
+                    var rt = rowTotal(i);
+                    rows.push(rt);
+                    if (rt.total !== 10) bad.push(params[i] + ' (' + rt.total + ')');
+                    totals.s += rt.s; totals.r += rt.r; totals.t += rt.t;
+                }
+
+                if (bad.length) {
+                    err.style.display = 'block';
+                    err.textContent = 'Each row must add up to exactly 10. Please correct: ' + bad.join(', ');
+                    document.getElementById('gpResults').style.display = 'none';
+                    window.scrollTo({ top: err.offsetTop - 80, behavior: 'smooth' });
+                    return;
+                }
+
+                err.style.display = 'none';
+
+                var sPct = Math.round((totals.s / 7) * 10);
+                var rPct = Math.round((totals.r / 7) * 10);
+                var tPct = Math.round((totals.t / 7) * 10);
+
+                document.getElementById('sPct').textContent = sPct + '%';
+                document.getElementById('rPct').textContent = rPct + '%';
+                document.getElementById('tPct').textContent = tPct + '%';
+                document.getElementById('sFill').style.width = sPct + '%';
+                document.getElementById('rFill').style.width = rPct + '%';
+                document.getElementById('tFill').style.width = tPct + '%';
+
+                drawRowsChart(rows);
+                drawOverallChart(sPct, rPct, tPct);
+
+                var dom = [['Sattva', sPct], ['Rajas', rPct], ['Tamas', tPct]].sort(function (a, b) { return b[1] - a[1]; })[0];
+                var msg = {
+                    Sattva: 'Sattva is presently the most luminous current within you. Continue your study, silence and selfless service — let clarity ripen into wisdom.',
+                    Rajas: 'Rajas runs strongest in you today — abundant energy, ambition and movement. Channel this fire through karma yoga, offering each action to a higher purpose.',
+                    Tamas: 'Tamas weighs upon you at this moment. Gentle discipline — early rising, sattvic food, regular study and the company of the wise — will lift the veil.'
+                }[dom[0]];
+
+                document.getElementById('gpSummary').innerHTML = '<strong>' + dom[0] + '</strong> is dominant in your present nature. ' + msg;
+
+                var res = document.getElementById('gpResults');
+                res.style.display = 'block';
+                window.scrollTo({ top: res.offsetTop - 60, behavior: 'smooth' });
+            });
+
+            // Form Reset Logic
+            document.getElementById('gpReset').addEventListener('click', function () {
+                setTimeout(function () {
+                    for (var i = 0; i < params.length; i++) updateRow(i);
+                    document.getElementById('gpResults').style.display = 'none';
+                    document.getElementById('gpError').style.display = 'none';
+                }, 0);
+            });
+
+            // Canvas Drawing Logic
+            var COLORS = { s: '#3b82c4', r: '#c0392b', t: '#1c1c1c' };
+
+            function setupHiDPI(canvas, cssW, cssH) {
+                var dpr = window.devicePixelRatio || 1;
+                canvas.width = cssW * dpr;
+                canvas.height = cssH * dpr;
+                canvas.style.width = cssW + 'px';
+                canvas.style.height = cssH + 'px';
+                var ctx = canvas.getContext('2d');
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, cssW, cssH);
+                return ctx;
+            }
+
+            function drawRowsChart(rows) {
+                var canvas = document.getElementById('gpRowsChart');
+                var W = 900, H = 520;
+                var ctx = setupHiDPI(canvas, W, H);
+                var padL = 60, padR = 30, padT = 30, padB = 70;
+                var plotW = W - padL - padR;
+                var plotH = H - padT - padB;
+                var groupW = plotW / params.length;
+                var barW = (groupW - 16) / 3;
+                var maxVal = 10;
+
+                ctx.strokeStyle = '#e8e2d5'; ctx.lineWidth = 1;
+                for (var g = 0; g <= 10; g += 2) {
+                    var y = padT + plotH - (g / maxVal) * plotH;
+                    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+                    ctx.fillStyle = '#9b8c6e'; ctx.font = '11px Inter, sans-serif';
+                    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+                    ctx.fillText(g, padL - 8, y);
+                }
+
+                rows.forEach(function (rt, i) {
+                    var gx = padL + i * groupW + 8;
+                    var vals = [{ v: rt.s, c: COLORS.s }, { v: rt.r, c: COLORS.r }, { v: rt.t, c: COLORS.t }];
+                    vals.forEach(function (d, j) {
+                        var bx = gx + j * barW;
+                        var bh = (d.v / maxVal) * plotH;
+                        var by = padT + plotH - bh;
+                        ctx.fillStyle = d.c;
+                        ctx.fillRect(bx, by, barW - 2, bh);
+                        ctx.fillStyle = '#3a2f1c';
+                        ctx.font = '11px Inter, sans-serif';
+                        ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+                        ctx.fillText(d.v, bx + (barW - 2) / 2, by - 2);
+                    });
+
+                    ctx.fillStyle = '#3a2f1c';
+                    ctx.font = '600 12px Inter, sans-serif';
+                    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+                    ctx.fillText(params[i], padL + i * groupW + groupW / 2, padT + plotH + 8);
+                });
+
+                ctx.strokeStyle = '#3a2f1c';
+                ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH); ctx.lineTo(W - padR, padT + plotH); ctx.stroke();
+
+                var legend = [{ n: 'Sattva', c: COLORS.s }, { n: 'Rajas', c: COLORS.r }, { n: 'Tamas', c: COLORS.t }];
+                var lx = padL, ly = H - 22;
+                legend.forEach(function (d) {
+                    ctx.fillStyle = d.c; ctx.fillRect(lx, ly, 14, 12);
+                    ctx.fillStyle = '#3a2f1c'; ctx.font = '12px Inter, sans-serif';
+                    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+                    ctx.fillText(d.n, lx + 20, ly + 6);
+                    lx += 90;
+                });
+            }
+
+            function drawOverallChart(s, r, t) {
+                var canvas = document.getElementById('gpOverallChart');
+                var W = 900, H = 260;
+                var ctx = setupHiDPI(canvas, W, H);
+                var padL = 110, padR = 80, padT = 20, padB = 40;
+                var plotW = W - padL - padR;
+                var items = [{ n: 'Sattva', v: s, c: COLORS.s }, { n: 'Rajas', v: r, c: COLORS.r }, { n: 'Tamas', v: t, c: COLORS.t }];
+                var rowH = (H - padT - padB) / items.length;
+                var barH = rowH * 0.55;
+
+                ctx.strokeStyle = '#e8e2d5'; ctx.lineWidth = 1;
+                for (var g = 0; g <= 100; g += 20) {
+                    var x = padL + (g / 100) * plotW;
+                    ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, H - padB); ctx.stroke();
+                    ctx.fillStyle = '#9b8c6e'; ctx.font = '11px Inter, sans-serif';
+                    ctx.textAlign = 'center'; ctx.fillText(g + '%', x, H - padB + 16);
+                }
+
+                items.forEach(function (d, i) {
+                    var y = padT + i * rowH + (rowH - barH) / 2;
+                    var bw = (d.v / 100) * plotW;
+                    ctx.fillStyle = '#3a2f1c';
+                    ctx.font = '600 14px Inter, sans-serif';
+                    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+                    ctx.fillText(d.n, padL - 12, y + barH / 2);
+                    ctx.fillStyle = d.c;
+                    ctx.fillRect(padL, y, bw, barH);
+                    ctx.fillStyle = '#3a2f1c';
+                    ctx.font = '600 13px Inter, sans-serif';
+                    ctx.textAlign = 'left';
+                    ctx.fillText(d.v + '%', padL + bw + 8, y + barH / 2);
+                });
+
+                ctx.strokeStyle = '#3a2f1c';
+                ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, H - padB); ctx.lineTo(W - padR, H - padB); ctx.stroke();
+            }
+
+            function downloadCanvas(id, filename) {
+                var c = document.getElementById(id);
+                var link = document.createElement('a');
+                link.download = filename;
+                link.href = c.toDataURL('image/png');
+                link.click();
+            }
+
+            function getTimestampedFileName(baseName) {
+                const now = new Date();
+                const dd = String(now.getDate()).padStart(2, '0');
+                const mm = String(now.getMonth() + 1).padStart(2, '0');
+                const yy = String(now.getFullYear()).slice(-2);
+                const hh = String(now.getHours()).padStart(2, '0');
+                const min = String(now.getMinutes()).padStart(2, '0');
+                return `${dd}-${mm}-${yy}-${hh}-${min}-${baseName}.png`;
+            }
+
+            // Export Actions
+            document.getElementById('dlRows').addEventListener('click', function () {
+                downloadCanvas('gpRowsChart', getTimestampedFileName('guna-parameters-chart'));
+            });
+
+            document.getElementById('dlOverall').addEventListener('click', function () {
+                downloadCanvas('gpOverallChart', getTimestampedFileName('guna-overall-chart'));
+            });
+        })();
+    </script>
+<script src="../common/js/formguard.js" defer></script>
+</body>
+
+</html>

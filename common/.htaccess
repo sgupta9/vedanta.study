@@ -1,0 +1,5 @@
+# Static assets: served, but never browsable as a folder listing.
+Options -Indexes
+<FilesMatch "\.(json|md|py|sh|bak|old|orig|log|DS_Store)$">
+  Require all denied
+</FilesMatch>

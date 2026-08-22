@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cognitive psychology and Vedānta — 39 paradoxes, biases and effects mapped onto Vedāntic doctrine, with primary academic sources, Sanskrit correlates, scriptural citations, and honest notes on where each analogy breaks down.">
+  <title>Cognitive Psychology &amp; Vedānta — Research | Vedanta Study</title>
+  <link rel="stylesheet" href="../common/css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ── Page-specific: Cognitive Psychology × Vedānta ── */
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;500;600&display=swap');
+
+    .dev { font-family: 'Noto Serif Devanagari', var(--font-heading), serif; }
+    .skt { font-style: italic; }
+
+    .cp-controls {
+      position: sticky;
+      top: 68px;
+      z-index: 500;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .cp-controls-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .cp-controls .blog-search-bar { margin-top: 0; flex: 1; min-width: 240px; }
+    .cp-count {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      white-space: nowrap;
+    }
+    .cp-toolbtns { display: flex; gap: 8px; }
+    .cp-toolbtns .btn-ghost { padding: 7px 16px; }
+
+    .cat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .cat-chip {
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      border-radius: 100px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--text-muted);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .cat-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .cat-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--white);
+    }
+    .cat-chip .chip-count { opacity: 0.65; font-size: 0.72rem; margin-left: 4px; }
+
+    .cp-section { margin-bottom: 56px; scroll-margin-top: 150px; }
+    .cp-section-head {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .cp-section-head h2 { font-size: 1.35rem; font-weight: 600; margin: 0; }
+    .cp-section-head .dev-sub { color: var(--accent); font-size: 1.1rem; }
+    .cp-section-head span.sec-count { font-size: 0.85rem; color: var(--text-light); }
+    .cp-section-intro {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      max-width: 820px;
+      line-height: 1.75;
+    }
+
+    /* Accordion card */
+    .cp-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      margin-bottom: 14px;
+      overflow: hidden;
+      transition: box-shadow var(--transition);
+      scroll-margin-top: 160px;
+    }
+    .cp-card:hover { box-shadow: var(--shadow-sm); }
+    .cp-card.open { box-shadow: var(--shadow); }
+
+    .cp-head {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 22px;
+      text-align: left;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .cp-head-main { flex: 1; }
+    .cp-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .cp-title .cp-year {
+      font-weight: 400;
+      font-size: 0.86rem;
+      color: var(--text-light);
+      margin-left: 8px;
+      white-space: nowrap;
+    }
+    .cp-correlate {
+      font-size: 0.9rem;
+      color: var(--accent-dark);
+      margin-top: 4px;
+    }
+    .cp-correlate i { color: var(--accent-mid); margin: 0 7px; font-size: 0.7rem; }
+    .cp-head-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .cp-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 2px 9px;
+      border-radius: 100px;
+    }
+    .cp-toggle-icon {
+      flex-shrink: 0;
+      width: 30px; height: 30px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      transition: var(--transition);
+      margin-top: 4px;
+    }
+    .cp-card.open .cp-toggle-icon { transform: rotate(180deg); background: var(--accent-light); color: var(--accent); }
+
+    .cp-body { display: none; padding: 0 22px 24px; }
+    .cp-card.open .cp-body { display: block; }
+
+    .cp-block-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin: 18px 0 9px;
+    }
+    .cp-block-label:first-child { margin-top: 4px; }
+    .cp-prose {
+      font-size: 0.96rem;
+      line-height: 1.8;
+      color: var(--text);
+    }
+    .cp-prose + .cp-prose { margin-top: 10px; }
+
+    .cp-ved {
+      background: var(--bg-surface);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      font-size: 0.96rem;
+      line-height: 1.8;
+      color: var(--text);
+    }
+
+    .cp-verse {
+      margin-top: 12px;
+      padding: 12px 15px;
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+    }
+    .cp-verse .v-ref {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      display: block;
+      margin-bottom: 5px;
+    }
+    .cp-verse .v-skt {
+      font-style: italic;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: var(--accent-dark);
+      display: block;
+    }
+    .cp-verse .v-tr {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 4px;
+    }
+
+    .cp-bend {
+      margin-top: 18px;
+      padding: 14px 17px;
+      background: var(--rajas-bg, #FDECEA);
+      border: 1px solid var(--rajas-color, #E5A199);
+      border-radius: var(--radius);
+      font-size: 0.92rem;
+      line-height: 1.75;
+      color: var(--text-muted);
+    }
+    .cp-bend .bend-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #C62828;
+      margin-bottom: 6px;
+    }
+    .cp-bend strong { color: var(--text); }
+
+    .cp-source {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.8rem;
+      line-height: 1.7;
+      color: var(--text-light);
+    }
+    .cp-source em { color: var(--text-muted); }
+
+    .method-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      margin-bottom: 48px;
+      font-size: 0.93rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+    }
+    .method-panel h3 { margin-bottom: 10px; font-size: 1.15rem; color: var(--text); }
+    .method-panel p + p { margin-top: 12px; }
+    .method-panel strong { color: var(--text); }
+
+    .closing-panel {
+      background: var(--bg-surface);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      margin-top: 20px;
+      font-size: 0.95rem;
+      line-height: 1.85;
+      color: var(--text-muted);
+    }
+    .closing-panel h3 { margin-bottom: 12px; font-size: 1.15rem; color: var(--text); }
+    .closing-panel p + p { margin-top: 14px; }
+    .closing-panel strong { color: var(--text); }
+
+    .no-results {
+      display: none;
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-light);
+    }
+
+    @media (max-width: 768px) {
+      .cp-controls { top: 68px; }
+      .cp-head { padding: 15px 16px; }
+      .cp-body { padding: 0 16px 20px; }
+      .cp-title { font-size: 1rem; }
+      .cp-title .cp-year { display: block; margin-left: 0; margin-top: 2px; }
+    }
+  </style>
+  <link rel="stylesheet" href="../common/css/cookieconsent.css">
+  <script>
+  /* Apply theme (System Default, Light, Dark) BEFORE page renders */
+  (function(){
+    var t = localStorage.getItem('spTheme') || (localStorage.getItem('spDark') === '1' ? 'dark' : localStorage.getItem('spDark') === '0' ? 'light' : 'system');
+    var isDark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.add('cc--darkmode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.remove('cc--darkmode');
+    }
+  })();
+  </script>
+</head>
+<body><!-- ── Announcement Bar ─────────────────────────────── -->
+<div class="announcement-bar" id="announcementBar">
+  <span>&#x1F514; Online Vedanta Classes Now Enrolling &mdash;
+    <a href="#" onclick="openModal(); return false;">Know More &rarr;</a>
+  </span>
+  <button class="announcement-close" onclick="closeAnnouncement()" aria-label="Close announcement">&#x2715;</button>
+</div>
+
+<!-- ── Header ──────────────────────────────────────── -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="../index.html" class="logo" aria-label="Vedanta Study Home">
+      <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="../index.html" class="nav-link" data-nav="home">Home</a>
+      <a href="../blog.html" class="nav-link" data-nav="blogs">Blogs</a>
+      <a href="../research.html" class="nav-link active" data-nav="research">Research</a>
+      <a href="../activity.html" class="nav-link" data-nav="activity">Activity</a>
+      <a href="../about.html" class="nav-link" data-nav="about">About</a>
+      <a href="../index.html#contact" class="nav-link nav-cta" data-nav="contact">Contact</a>
+      <a href="../app/index.html" class="nav-link nav-login" data-nav="login"><i class="fas fa-user" aria-hidden="true"></i> App Login</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle theme" aria-label="Toggle dark mode"><span class="icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span><span class="icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span></button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Breathing room below the sticky header before page content begins -->
+<div class="header-spacer" aria-hidden="true"></div>
+
+<div class="page-subnav">
+  <div class="container page-subnav-inner">
+    <span class="page-subnav-crumb"><a href="../research.html">Research</a> / <span>Cognitive Psychology &amp; Vedānta</span></span>
+  </div>
+</div>
+
+<!-- ── Sub-navigation: theme jump links ─────────── -->
+<nav class="page-subnav" aria-label="Themes">
+  <div class="container" id="subnavLinks">
+    <span class="subnav-label">Themes</span>
+    <!-- populated by JS -->
+  </div>
+</nav>
+
+<div class="header-spacer" aria-hidden="true"></div>
+
+<main>
+  <!-- ── Page hero ─────────────────────────────────── -->
+  <section class="page-hero">
+    <div class="container page-hero-inner">
+      <div class="section-label">Research</div>
+      <h1>Cognitive Psychology &amp; Vedānta <span class="dev" style="color:var(--accent);">— मनोविज्ञान एवं वेदान्त</span></h1>
+      <p>
+        Forty paradoxes, biases and effects from experimental psychology, arranged
+        by the Vedāntic function they illuminate. Each entry gives the finding's background
+        and originator, its primary academic source, the corresponding Vedāntic principle
+        with exact textual citation &mdash; and, in every case, an explicit note on
+        <strong>where the analogy breaks down</strong>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Sticky controls: search / filter / expand ── -->
+  <div class="cp-controls">
+    <div class="container">
+      <div class="cp-controls-inner">
+        <div class="blog-search-bar">
+          <span class="search-icon"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></span>
+          <input type="search" id="cpSearch" placeholder="Search — effect, scientist, Sanskrit term, verse… (e.g. Kahneman, adhyāsa, Gītā 3.27, ego)" aria-label="Search concepts">
+        </div>
+        <span class="cp-count" id="cpCount"></span>
+        <div class="cp-toolbtns">
+          <button class="btn btn-ghost" id="expandAll">Expand all</button>
+          <button class="btn btn-ghost" id="collapseAll">Collapse all</button>
+        </div>
+      </div>
+      <div class="cat-chips" id="catChips"></div>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:48px;">
+    <div class="container">
+
+      <!-- ── Method note ── -->
+      <div class="method-panel">
+        <h3><i class="fas fa-scale-balanced" style="color:var(--accent);margin-right:8px;"></i>A note on method</h3>
+        <p>
+          Empirical psychology describes the behaviour of the <span class="skt">antaḥkaraṇa</span> under
+          observation. Vedānta describes the <span class="skt">sākṣī</span> in whose light the
+          <span class="skt">antaḥkaraṇa</span> is observed. The two therefore intersect only in the region of
+          <span class="skt">anātma-vicāra</span> &mdash; the analysis of what the Self is not. An experiment can
+          confirm that identification with the body is manipulable; it cannot establish
+          <span class="skt">aham brahmāsmi</span>, because the <span class="skt">pramāṇa</span> for the latter is
+          <span class="skt">śruti</span> together with <span class="skt">anubhava</span>, not measurement.
+        </p>
+        <p>
+          Every entry below is therefore offered as a <strong><span class="skt">dṛṣṭānta</span></strong> &mdash;
+          an illustrative analogy for teaching &mdash; and never as proof. Each carries a
+          <strong>&ldquo;where it bends&rdquo;</strong> note for exactly that reason. The recurring pattern is worth
+          watching for: in most cases modern research establishes the <span class="skt">anātmā</span> half of the
+          argument with precision, and is structurally silent on the <span class="skt">ātmā</span> half, because its
+          method cannot reach a subject that never becomes an object.
+        </p>
+        <p>
+          Vedāntic interpretation throughout follows the teachings of <strong>Swami A. Parthasarathy</strong>.
+          Sanskrit citations give chapter and verse; translations are given, not paraphrased. Where a popular
+          concept lacks a single canonical originator, or where a famous study has since been qualified or failed
+          replication, this is stated rather than passed over.
+        </p>
+      </div>
+
+      <div id="cpRoot"></div>
+
+      <div class="no-results" id="noResults">
+        <i class="fas fa-wind" style="font-size:1.6rem;margin-bottom:12px;display:block;"></i>
+        No entries match your search. Try a broader term &mdash; a scientist's name, a Sanskrit word, or a theme.
+      </div>
+
+      <!-- ── Closing note ── -->
+      <div class="closing-panel" id="closing">
+        <h3>Why the correspondences stop where they do</h3>
+        <p>
+          The strongest entries here &mdash; Solomon's paradox, the rubber hand, the white bear, the bare room with
+          the shock button, Kena against Dunning&ndash;Kruger &mdash; share one feature. Modern psychology has arrived,
+          by measurement, at a <strong>description</strong> Vedānta arrived at by <span class="skt">vicāra</span>, and
+          has stopped one step short of the conclusion. In each case the science establishes that the ego's
+          self-report is unreliable, that identification is constructed, that objects do not yield lasting happiness.
+          In no case does it reach the <span class="skt">adhiṣṭhāna</span> &mdash; because the instrument it uses is
+          the very faculty under investigation.
+        </p>
+        <p>
+          Used carefully, that asymmetry does real pedagogical work: it lets a modern listener grant the diagnosis on
+          evidence they already accept, at which point the Vedāntic prescription is being offered to a mind that has
+          stopped resisting the premise. Used carelessly, the same material produces the familiar claim that
+          <strong>&ldquo;science has now proved Vedānta&rdquo;</strong> &mdash; which is false, which weakens the
+          tradition's actual epistemic claim, and which hands critics an easy target. Keep the
+          <span class="skt">pramāṇa</span> boundaries explicit and the correspondences hold.
+        </p>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<!-- ── Footer ───────────────────────────────────────── -->
+<footer class="footer" id="contact" aria-label="Site footer">
+  <div class="container">
+
+    <!-- Contact Form -->
+    <div class="footer-form-section fade-up">
+      <h3>Get in Touch</h3>
+      <p>
+        Interested in classes, speaking engagements,
+        or just want to connect? Would love to hear from you.
+      </p>
+
+      <form
+        class="contact-form"
+        id="footerContactForm"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+        method="POST"
+        target="hidden_iframe_footer"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="footerName">Name</label>
+          <input type="text" id="footerName" name="entry.1359782157" class="form-input" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMobile">Mobile</label>
+          <input type="tel" id="footerMobile" name="entry.868180908" class="form-input" placeholder="+91 00000 00000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerEmail">Email</label>
+          <input type="email" id="footerEmail" name="entry.1850310232" class="form-input" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="footerMessage">Message</label>
+          <textarea id="footerMessage" name="entry.1412291420" class="form-input" placeholder="Write your message" rows="2" style="resize:vertical;padding-top:12px;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="sr-only" for="footerSubmit">Submit</label>
+          <button type="submit" id="footerSubmit" class="btn btn-accent" style="height:44px;border-radius:8px;white-space:nowrap;">Send Message</button>
+        </div>
+      </form>
+
+      <iframe name="hidden_iframe_footer" style="display:none;"></iframe>
+
+      <div id="footerSuccessMessage" style="display:none;margin-top:16px;">
+        <div style="background:#ecfdf3;color:#027a48;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5;">
+          &#10003; Thank you! Your message has been submitted successfully.
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Grid -->
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" aria-label="Vedanta Study">
+          <span class="logo-text">vedanta.<span class="logo-accent">study</span></span>
+        </a>
+        <p>
+          Bringing the timeless wisdom of Vedanta to modern life. Explore ancient philosophy
+          through writings, lectures, and interactive online classes.
+        </p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="mailto:info.vedanta.study@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../blog.html">Blogs</a></li>
+          <li><a href="../research.html">Research</a></li>
+          <li><a href="../activity.html">Activity</a></li>
+          <li><a href="../about.html">About Sekharendu</a></li>
+          <li><a href="../index.html#classes" onclick="openModal(); return false;">Online Classes</a></li>
+          <li><a href="#" onclick="openLoginModal(); return false;">Login</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@vedanta-study" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
+          <li><a href="https://www.instagram.com/vedanta.studies/" target="_blank" rel="noopener noreferrer">Instagram Reels</a></li>
+          <li><a href="https://vedantaworld.org" target="_blank" rel="noopener noreferrer">Vedanta World</a></li>
+          <li><a href="mailto:info.vedanta.study@gmail.com">info.vedanta.study@gmail.com</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div style="display:flex;gap:20px;">
+        <a href="../privacy.html">Privacy Policy</a>
+          <a href="../cookies.html">Cookie Policy</a>
+        <a href="../terms.html">Terms of Use</a><a href="../sitemap.html">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Modal: Online Class Enquiry ──────────────── -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div class="modal-badge">Online Classes</div>
+    <h3 id="modalTitle">Know More About Classes</h3>
+    <p>Fill in your details and we&rsquo;ll reach out with class schedule, fees, and more.</p>
+
+    <form
+      class="modal-form"
+      id="enquiryForm"
+      action="https://docs.google.com/forms/d/e/1FAIpQLSfhaEgmc3oGCxt_I1rU9GzpByJb6a-nxkClQzF0JDfXisl2Zg/formResponse"
+      method="POST"
+      target="hidden_iframe"
+    >
+      <input type="text" name="entry.1359782157" placeholder="Your Full Name *" required autocomplete="name">
+      <input type="email" name="entry.1850310232" placeholder="Email Address *" required autocomplete="email">
+      <input type="tel" name="entry.868180908" placeholder="Phone Number *" required autocomplete="tel">
+      <select name="entry.318502905" required aria-label="How did you come to know about us?">
+        <option value="" disabled selected>How did you come to know about us?</option>
+        <option value="Google Ads / Search">Google Ads / Search</option>
+        <option value="Social Media">Social Media</option>
+        <option value="Word-of-mouth">Word-of-mouth</option>
+      </select>
+      <button type="submit" class="btn btn-accent">Submit Enquiry</button>
+    </form>
+
+    <iframe name="hidden_iframe" style="display:none;"></iframe>
+
+    <div class="modal-success" id="successMessage" style="display:none;">
+      <div class="modal-success-icon">&#10003;</div>
+      <h4>Thank you!</h4>
+      <p>We&rsquo;ve received your enquiry and will get back to you within 24 hours.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   Cognitive Psychology × Vedānta — data
+   cat: theme · title · who/year · correlate: Sanskrit principle
+   bg: background & origin · mean: what it says · ved: Vedāntic reading
+   verses: [[reference, sanskrit, translation]] · bend: where the analogy fails
+   src: primary academic source
+============================================================ */
+const CATEGORIES = [
+  { id:"drg",  en:"The Knower Cannot Be Known", dev:"दृग्-दृश्य-विवेक",
+    intro:"Whatever the mind reports on becomes an object of report. Modern research repeatedly finds the self-observing mind to be an unreliable narrator of its own operations — which is precisely the ground of dṛg-dṛśya-viveka, the discrimination of the seer from the seen." },
+  { id:"adhyasa", en:"Superimposition on the Not-Self", dev:"अध्यास",
+    intro:"Adhyāsa is the taking of one thing for another — the rope for the snake, the body for the Self. Experimental psychology can now manipulate the boundary of 'me' in under two minutes, making the constructed nature of identification demonstrable rather than merely argued." },
+  { id:"aham", en:"The Ego's Self-Portrait", dev:"अहंकार",
+    intro:"A cluster of biases with a single signature: every one of them distorts in the direction that protects and enlarges the self-image. Taken together they form the most thoroughly documented object in social psychology — and the most thoroughly diagnosed object in Vedānta." },
+  { id:"sukha", en:"Where Happiness Is Not", dev:"सुख-मीमांसा",
+    intro:"Vedānta's claim that ānanda is one's own nature and not a property of objects generates testable predictions about the behaviour of acquired pleasure. Six independent research programmes have returned findings consistent with those predictions — while offering entirely different explanations for them." },
+  { id:"vasana", en:"Conditioning Shapes Perception", dev:"वासना-संस्कार",
+    intro:"Vāsanās are not merely urges to act; they are filters on what is seen at all. Several well-established biases describe the same mechanism from the outside: accumulated impressions determine which fraction of reality reaches awareness." },
+  { id:"nigraha", en:"The Mind Cannot Be Coerced", dev:"दमन बनाम शमन",
+    intro:"The distinction between damana — forcible suppression — and śamana — dissolution at the root through understanding — is the practical heart of Vedāntic sādhanā. Two research traditions independently establish why the first fails." },
+  { id:"avidya", en:"Ignorance of Ignorance", dev:"अविद्या",
+    intro:"Avidyā in Vedānta is not the absence of knowledge but a positive veiling power (āvaraṇa-śakti) which, by its nature, conceals its own operation — for if it did not, it would already be undone. Four findings describe self-concealing error from the empirical side." },
+  { id:"abhinivesa", en:"Fear, Bondage & the Alone", dev:"अभिनिवेश",
+    intro:"Abhiniveśa — clinging to life, 'firmly rooted even in the learned' — and the conditioning that keeps a free being behaving as a captive. Here the research is at its most uncomfortable and its most useful for teaching vairāgya." },
+  { id:"sopana", en:"Ascent, Absorption & Innate Leaning", dev:"साधना-सोपान",
+    intro:"Three constructs that appear to point upward — and require the most careful handling, because each is routinely over-read as an equivalent of samādhi or mokṣa when it is nothing of the kind." }
+];
+
+const ITEMS = [
+
+/* ═════════ 1. DṚG-DṚŚYA ═════════ */
+{ cat:"drg", title:"The Introspection Illusion", who:"Nisbett &amp; Wilson", year:"1977",
+  correlate:"dṛg-dṛśya-viveka", tags:["self-knowledge","witness","confabulation"],
+  bg:"Richard Nisbett and Timothy Wilson at Michigan reviewed decades of experiments in which subjects' choices were demonstrably driven by factors they could not report — position effects, priming, ambient mood — yet subjects produced confident causal explanations for those choices. In one study, shoppers evaluating identical stockings overwhelmingly preferred the rightmost pair and explained their choice by superior texture or knit. Their conclusion: we have privileged access to the <em>contents</em> of thought but not to the <em>processes</em> that generate it.",
+  mean:"Introspective reports are not observations of an inner mechanism. They are theories the mind constructs about itself, using the same limited public evidence available to an outside observer, and they feel exactly as certain as genuine observation would.",
+  ved:"This is the empirical shadow of <span class='skt'>dṛg-dṛśya-viveka</span>. Whatever is reported has already become <span class='skt'>dṛśya</span> — the seen. The moment the mind turns to examine itself, it has produced one more object, and the seer has receded behind that object. The Upaniṣad states the impossibility directly, and Svāmī Vidyāraṇya's short text opens with the same distinction.",
+  verses:[["Bṛhadāraṇyaka Upaniṣad 3.4.2","na dṛṣṭer draṣṭāraṃ paśyeḥ, na śruteḥ śrotāraṃ śṛṇuyāḥ","You cannot see the seer of seeing; you cannot hear the hearer of hearing."],
+          ["Dṛg-Dṛśya-Viveka 1","dṛśyā dhīvṛttayaḥ sākṣī dṛg eva na tu dṛśyate","The modifications of the intellect are the seen; the witness is the seer alone and is never seen."]],
+  bend:"Nisbett and Wilson conclude that self-knowledge is unreliable. Vedānta concludes something different and sharper: self-knowledge by <strong>objectification</strong> is impossible in principle — but the Self is <span class='skt'>svayaṃ-prakāśa</span>, self-luminous, and therefore never in doubt as <em>existence</em>, only as <em>identity</em>. The failure of introspection is, for Vedānta, evidence of the witness's nature, not of its absence. Read as scepticism about consciousness, the finding is being pushed past what it supports.",
+  src:"Nisbett, R. E., &amp; Wilson, T. D. (1977). &ldquo;Telling more than we can know: Verbal reports on mental processes.&rdquo; <em>Psychological Review</em>, 84(3), 231&ndash;259." },
+
+{ cat:"drg", title:"Solomon's Paradox", who:"Grossmann &amp; Kross", year:"2014",
+  correlate:"sākṣī-bhāva", tags:["wisdom","self-distance","ego"],
+  bg:"Named for the biblical king who dispensed legendary wisdom to petitioners while his own household and succession collapsed around him. Igor Grossmann and Ethan Kross tested the asymmetry directly. Participants reasoned about a personal conflict — a partner's infidelity — either from an immersed first-person perspective or from a self-distanced third-person perspective. Self-immersed reasoning about one's own problem showed markedly less wisdom: less intellectual humility, less recognition that circumstances change, less consideration of others' viewpoints. Reasoning about an <em>identical</em> problem belonging to a friend showed all of these. Crucially, self-distancing eliminated the asymmetry entirely.",
+  mean:"Wisdom is not principally a quantity a person possesses. It is a function of distance from the ego-stake. The same intellect, applied to the same problem, performs at two different levels depending only on whether the outcome touches the self.",
+  ved:"This is the closest experimental analogue to <span class='skt'>sākṣī-bhāva</span> in the literature. The Gītā's remedy for self-defeat is precisely a split of the self into two positions — the lifter and the lifted — and it makes the same claim Grossmann demonstrates: the resource needed was already present, only mispositioned. Grossmann's manipulation, 'describe your problem in the third person', is a crude and temporary laboratory version of standing as observer of the <span class='skt'>antaḥkaraṇa</span>.",
+  verses:[["Bhagavad Gītā 6.5","uddhared ātmanātmānaṃ nātmānam avasādayet / ātmaiva hy ātmano bandhur ātmaiva ripur ātmanaḥ","Let one lift oneself by oneself; let one not degrade oneself. For the self alone is the friend of the self, and the self alone its enemy."]],
+  bend:"Self-distancing shifts the ego to a <strong>different vantage point</strong>; it does not dissolve <span class='skt'>ahaṅkāra</span>. The wise-reasoning gains are real but bounded — they produce better <span class='skt'>vyāvahārika</span> judgement, not <span class='skt'>ātma-jñāna</span>. Vedānta would classify the technique as excellent <span class='skt'>citta-śuddhi</span> practice and claim nothing beyond that. Note too that the effect is state-dependent: the moment the stake reasserts itself, the distance collapses.",
+  src:"Grossmann, I., &amp; Kross, E. (2014). &ldquo;Exploring Solomon's Paradox: Self-Distancing Eliminates the Self-Other Asymmetry in Wise Reasoning Over Close Relationships in Younger and Older Adults.&rdquo; <em>Psychological Science</em>, 25(8), 1571&ndash;1580." },
+
+{ cat:"drg", title:"The Interpreter Module", who:"Gazzaniga &amp; LeDoux", year:"1978",
+  correlate:"kartṛtva-abhimāna", tags:["agency","split-brain","doership"],
+  bg:"Michael Gazzaniga and Joseph LeDoux worked with patients whose corpus callosum had been surgically severed to control epilepsy, leaving the two hemispheres unable to communicate. When an instruction was flashed only to the right hemisphere — 'walk' — the patient stood and walked. Asked why, the <em>left</em> hemisphere, which had no access whatever to the instruction, instantly supplied a reason: he was going to get a drink. It did not say 'I don't know.' Gazzaniga named this the <strong>interpreter</strong>: a left-hemisphere system whose function is to weave incoming behaviour into a coherent first-person narrative, fabricating where necessary and without any sense of fabricating.",
+  mean:"The sense of being the author of one's actions may in many cases be a narrative constructed <em>after</em> the action, rather than a cause preceding it. The feeling of authorship and the fact of authorship are separable, and only the first is directly available to us.",
+  ved:"<span class='skt'>Ahaṅkāra</span> operating as <span class='skt'>abhimāna</span> — a claim of ownership superimposed upon activity that proceeds from <span class='skt'>prakṛti</span> and accumulated <span class='skt'>saṃskāra</span>. The Gītā's statement is not metaphorical caution but a structural claim, and the split-brain patient is that claim caught mid-sentence.",
+  verses:[["Bhagavad Gītā 3.27","prakṛteḥ kriyamāṇāni guṇaiḥ karmāṇi sarvaśaḥ / ahaṅkāra-vimūḍhātmā kartāham iti manyate","Actions are performed in every way by the guṇas of prakṛti. One whose self is deluded by egoism thinks, &lsquo;I am the doer.&rsquo;"]],
+  bend:"Neuroscience replaces the conscious agent with an unconscious mechanism — an <strong>eliminativist</strong> conclusion. Vedānta removes agency from the <em>ego</em> but does not remove consciousness from the field: the witness remains, illumining both the mechanism and the false claim laid over it. Vedānta also retains <span class='skt'>puruṣārtha</span> and moral responsibility at the level of the discriminating intellect, which strictly mechanistic readings deny. The interpreter finding supports <span class='skt'>anātma-vicāra</span>; it does not support fatalism.",
+  src:"Gazzaniga, M. S., &amp; LeDoux, J. E. (1978). <em>The Integrated Mind</em>. Plenum Press. See also Gazzaniga, M. (2011). <em>Who's in Charge? Free Will and the Science of the Brain</em>. Ecco." },
+
+{ cat:"drg", title:"The Libet Delay", who:"Benjamin Libet", year:"1983",
+  correlate:"vāsanā-impulse vs. buddhi-veto", tags:["free will","impulse","restraint"],
+  bg:"Benjamin Libet at UCSF asked subjects to flex a wrist whenever they wished, and to note on a fast-moving clock the precise instant they became aware of the urge to move. EEG revealed a <em>readiness potential</em> in motor cortex beginning roughly 350 milliseconds <em>before</em> the reported moment of conscious decision. The finding was widely taken as evidence against free will. Libet himself did not draw that conclusion: he proposed a residual <strong>&lsquo;free won't&rsquo;</strong> — a veto power operating in the final 100 to 200 milliseconds, after the impulse has arisen but before the action completes.",
+  mean:"The arising of an impulse is not chosen. What remains open is assent or refusal, in a narrow window after the impulse has already presented itself to awareness.",
+  ved:"Almost exactly the Vedāntic division of labour. Impulse arises in <span class='skt'>manas</span> out of <span class='skt'>vāsanā</span> — unbidden, mechanical, prior to any deliberation. Freedom resides not in the arising but in the <span class='skt'>buddhi's</span> assent or refusal. The Gītā concedes the arising in plain terms and locates the choice downstream, which is Libet's 'free won't' stated twenty-three centuries earlier.",
+  verses:[["Bhagavad Gītā 3.34","indriyasyendriyasyārthe rāga-dveṣau vyavasthitau / tayor na vaśam āgacchet tau hy asya paripanthinau","Attraction and aversion are seated in each sense with respect to its object. Let one not come under their sway, for they are one's adversaries."]],
+  bend:"Libet's paradigm concerns <strong>trivial, unmotivated finger movements</strong>; extending it to deliberated moral action is a leap the data do not license. Later work (Schurger, Sitt &amp; Dehaene, 2012) reinterprets the readiness potential as ordinary spontaneous neural fluctuation crossing a threshold rather than a decision being formed — which weakens the original interpretation considerably. Use this as illustration in the classroom, never as evidence, and cite the reinterpretation alongside it.",
+  src:"Libet, B., Gleason, C. A., Wright, E. W., &amp; Pearl, D. K. (1983). &ldquo;Time of conscious intention to act in relation to onset of cerebral activity.&rdquo; <em>Brain</em>, 106(3), 623&ndash;642. Critique: Schurger, A., Sitt, J. D., &amp; Dehaene, S. (2012). <em>PNAS</em>, 109(42), E2904&ndash;13." },
+
+{ cat:"drg", title:"The Peak&ndash;End Rule &amp; the Remembering Self", who:"Kahneman et al.", year:"1993",
+  correlate:"ahaṅkāra as smṛti-construct", tags:["memory","narrative self","time"],
+  bg:"Daniel Kahneman and colleagues had subjects hold a hand in painfully cold water for 60 seconds; in a second trial, for the same 60 seconds plus a further 30 seconds during which the water was slightly — but still unpleasantly — warmed. Asked which trial they would repeat, most chose the <em>longer</em> one, which contained strictly more total pain. Memory of an episode proved to be dominated by its most intense moment and its ending, with <strong>duration almost entirely neglected</strong>. Kahneman formalised the implication as a split between the <em>experiencing self</em>, which lives in the present and whose life is mostly forgotten, and the <em>remembering self</em>, which keeps score and makes every decision.",
+  mean:"We do not choose between experiences. We choose between memories of experiences — and the memory systematically misrepresents the experience it claims to record.",
+  ved:"A clean empirical wedge between <span class='skt'>anubhava</span> and <span class='skt'>smṛti</span>, and a demonstration that the 'I' which plans and decides is a <em>narrative construction</em> — precisely <span class='skt'>ahaṅkāra</span> as a <span class='skt'>vṛtti</span> assembled out of <span class='skt'>saṃskāras</span>. The person we take ourselves to be is a story built from memory traces, and it demonstrably misrepresents the very experience it claims to own. Kahneman's own conclusion is a modern gloss on the Vedāntic observation that the ego lives entirely in <span class='skt'>bhūta</span> and <span class='skt'>bhaviṣyat</span> — never in the present, where the Self alone is.",
+  verses:[["Bhagavad Gītā 2.16","nāsato vidyate bhāvo nābhāvo vidyate sataḥ","The unreal has no being; the real never ceases to be."]],
+  bend:"This is the most commonly mishandled entry in the set. Kahneman's <strong>experiencing self is still an object</strong> — a stream of qualia unfolding in time, fully within <span class='skt'>anātmā</span>. The Vedāntic <span class='skt'>sākṣī</span> is not a third self standing alongside the other two; it is that in whose light both appear. Presenting <span class='skt'>sākṣī</span> as Kahneman's 'experiencing self', or urging students to 'live as the experiencing self', is a serious category error dressed as a bridge.",
+  src:"Kahneman, D., Fredrickson, B. L., Schreiber, C. A., &amp; Redelmeier, D. A. (1993). &ldquo;When more pain is preferred to less: Adding a better end.&rdquo; <em>Psychological Science</em>, 4(6), 401&ndash;405. See also Kahneman, D. (2011). <em>Thinking, Fast and Slow</em>, Part V." },
+
+/* ═════════ 2. ADHYĀSA ═════════ */
+{ cat:"adhyasa", title:"The Rubber Hand Illusion", who:"Botvinick &amp; Cohen", year:"1998",
+  correlate:"dehādhyāsa", tags:["body identification","pañca-kośa","mamatva"],
+  bg:"Matthew Botvinick and Jonathan Cohen hid a subject's real hand behind a screen and placed a lifelike rubber hand in view, positioned as the real one would be. Both were stroked with fine brushes in perfect synchrony. Within roughly a minute, most subjects reported feeling the touch <em>in the rubber hand</em>, and when asked to indicate the position of their own hand, pointed toward the rubber one. When the rubber hand was subsequently threatened with a knife, subjects flinched and showed measurable skin-conductance stress responses. Later variants by Ehrsson, Lenggenhager and Metzinger extended the effect to entire virtual bodies, producing out-of-body experiences on demand.",
+  mean:"The boundary of 'my body' is not given. It is continuously computed from correlated sensory streams, and it can be relocated within ninety seconds onto an object that is demonstrably not you — after which that object is defended as if it were.",
+  ved:"The most vivid modern demonstration of <span class='skt'>dehādhyāsa</span> available for teaching. If ninety seconds of synchronous brushing can transfer <span class='skt'>mamatva</span> onto a piece of moulded latex, the plausibility of a lifetime of synchronous sensation producing 'I am this body' requires no further argument. Directly serviceable in <span class='skt'>pañca-kośa-viveka</span>: the <span class='skt'>annamaya</span> identification is empirically a construction, not a datum. The classical <span class='skt'>rajju-sarpa</span> analogy gains a laboratory version.",
+  verses:[["Vivekacūḍāmaṇi 160 (attrib. Śaṅkara)","dehendriya-prāṇa-mano-'hamādayaḥ … sarve vikārā viṣayāḥ sukhādayaḥ","Body, senses, prāṇa, mind, ego and the rest — all are modifications, objects, like pleasure and the others."],
+          ["Bhagavad Gītā 2.22","vāsāṃsi jīrṇāni yathā vihāya navāni gṛhṇāti naro 'parāṇi","As a man casts off worn-out garments and takes on new ones …"]],
+  bend:"The illusion shifts identification from one <strong>object to another object</strong>. It never demonstrates the presence of an unattached witness — the subject remains fully identified throughout, merely with different latex. The experiment establishes that <span class='skt'>adhyāsa</span> <em>occurs</em> and is manipulable; it says nothing whatever about an <span class='skt'>adhiṣṭhāna</span>. Do not let a demonstration of false identification masquerade as a demonstration of the true one.",
+  src:"Botvinick, M., &amp; Cohen, J. (1998). &ldquo;Rubber hands &lsquo;feel&rsquo; touch that eyes see.&rdquo; <em>Nature</em>, 391, 756. See also Lenggenhager, B., Tadi, T., Metzinger, T., &amp; Blanke, O. (2007). <em>Science</em>, 317(5841), 1096&ndash;1099." },
+
+{ cat:"adhyasa", title:"The Illusion of Control", who:"Ellen Langer", year:"1975",
+  correlate:"kartṛtva-abhimāna &amp; phala-āsakti", tags:["doership","results","karma yoga"],
+  bg:"Ellen Langer at Harvard ran a series of lottery experiments. Participants who were permitted to <em>choose</em> their own ticket later demanded roughly four times more money to sell it back than those who had simply been handed a ticket — though the odds were identical and known to be so. Across further studies, adding trivial elements of choice, familiarity, competition or practice to a purely chance task reliably produced confidence proportionate to nothing at all. Related work found that people throw dice harder when they want high numbers and more gently for low ones.",
+  mean:"Where an action has been performed, the mind infers a causal link to the outcome, even when it knows on reflection that the outcome is determined by chance. Participation is mistaken for causation.",
+  ved:"<span class='skt'>Kartṛtva-abhimāna</span> meeting <span class='skt'>phala-āsakti</span>. The whole of <span class='skt'>karma-yoga</span> is a correction of exactly this misjudgement: jurisdiction extends to action, never to result. Langer's subjects were making the reverse error — claiming jurisdiction over the result on the strength of having performed a token action. The Gītā later enumerates the factors of any outcome, of which the ego is one of five, yet claims all five.",
+  verses:[["Bhagavad Gītā 2.47","karmaṇy evādhikāras te mā phaleṣu kadācana / mā karma-phala-hetur bhūr mā te saṅgo 'stv akarmaṇi","Your right is to action alone, never to its fruits. Let not the fruits of action be your motive, nor let attachment to inaction take hold."],
+          ["Bhagavad Gītā 18.14","adhiṣṭhānaṃ tathā kartā karaṇaṃ ca pṛthag-vidham / vividhāś ca pṛthak ceṣṭā daivaṃ caivātra pañcamam","The seat of action, the doer, the various instruments, the different kinds of effort, and divine providence as the fifth."]],
+  bend:"Langer treats the illusion as a calibration error to be corrected — the goal is <em>accurate</em> estimation of one's causal contribution. Vedānta treats it as a symptom of a deeper misidentification and prescribes not calibration but <span class='skt'>īśvara-arpaṇa-buddhi</span>, the offering of both action and result. The diagnoses converge; the remedies diverge sharply, and a Vedāntic listener should not be told that better statistical thinking is what the Gītā is asking for.",
+  src:"Langer, E. J. (1975). &ldquo;The illusion of control.&rdquo; <em>Journal of Personality and Social Psychology</em>, 32(2), 311&ndash;328." },
+
+{ cat:"adhyasa", title:"The Fundamental Attribution Error", who:"Lee Ross", year:"1977",
+  correlate:"guṇa-determined action", tags:["character","situation","svabhāva"],
+  bg:"Named by Lee Ross, consolidating findings from Edward Jones and Victor Harris (1967), in which subjects continued to infer a speaker's genuine political beliefs from an essay even after being explicitly told the position had been assigned at random and the writer had no choice. The general pattern: we explain others' behaviour by disposition — 'he is dishonest' — and our own by situation — 'I had no choice.' The Milgram obedience studies and the Stanford prison study, whatever their methodological problems, both delivered the same lesson at scale: situational force dwarfs the character estimates observers confidently make.",
+  mean:"Observers systematically overweight stable personality and underweight circumstance when explaining what another person did.",
+  ved:"The Gītā's position is neither dispositionist nor situationist, and this is the interesting part. Action issues from the <span class='skt'>guṇa</span> configuration — which is neither 'the man' as a fixed essence nor 'the circumstance' as an external force, but the conditioning that generates the person's reading of, and response to, the circumstance. Kṛṣṇa tells Arjuna plainly that his own <span class='skt'>svabhāva</span> will compel the very action his ego is currently refusing.",
+  verses:[["Bhagavad Gītā 3.33","sadṛśaṃ ceṣṭate svasyāḥ prakṛter jñānavān api / prakṛtiṃ yānti bhūtāni nigrahaḥ kiṃ kariṣyati","Even a person of knowledge acts in accordance with his own nature. Beings follow their nature — what will restraint accomplish?"],
+          ["Bhagavad Gītā 18.60","svabhāva-jena kaunteya nibaddhaḥ svena karmaṇā / kartuṃ necchasi yan mohāt kariṣyasy avaśo 'pi tat","Bound by your own action born of your nature, that which through delusion you do not wish to do, you will do even against your will."]],
+  bend:"Social psychology replaces character with situation. Vedānta replaces both with <span class='skt'>guṇa-vāsanā</span> — and then makes a move neither pole of the Western debate makes: this conditioning is itself <strong>modifiable by sādhanā</strong>, and the Self stands wholly outside it. Gītā 3.33 is often quoted as fatalism; read with 6.5 and 18.63, it is a description of the starting position, not the permanent one.",
+  src:"Ross, L. (1977). &ldquo;The intuitive psychologist and his shortcomings: Distortions in the attribution process.&rdquo; <em>Advances in Experimental Social Psychology</em>, 10, 173&ndash;220. Jones, E. E., &amp; Harris, V. A. (1967). <em>Journal of Experimental Social Psychology</em>, 3(1), 1&ndash;24." },
+
+{ cat:"adhyasa", title:"Actor&ndash;Observer Bias", who:"Jones &amp; Nisbett", year:"1971",
+  correlate:"ego self-defence; samatva", tags:["attribution","impartiality","self-observation"],
+  bg:"Edward Jones and Richard Nisbett formulated the asymmetry as a distinct principle: actors attribute their own behaviour to situational requirements, while observers attribute the same behaviour to the actor's stable dispositions. Their proposed mechanisms were two — a difference in <em>information</em> (I know my own history and the pressures on me; you see only this episode) and a difference in <em>perceptual salience</em> (my attention faces outward at the situation; yours faces inward at me). Later meta-analysis (Malle, 2006) found the classic effect to be much smaller than assumed and to reverse for negative events, which is itself the interesting result: the asymmetry is strongest precisely where self-protection is at stake.",
+  mean:"The same act receives two different explanations depending on which side of it one stands, and the difference reliably favours the self.",
+  ved:"The <span class='skt'>ahaṅkāra</span> maintaining two ledgers. Vedāntic <span class='skt'>sādhanā</span> requires <span class='skt'>samatva</span> — an even eye — applied first to the evaluation of oneself and others by a single standard. Kabir's line, that setting out to find the wicked he found none until he searched his own heart, is the same discovery arrived at devotionally. Malle's finding that the bias intensifies for negative outcomes is diagnostic: the asymmetry is not an information problem but an <span class='skt'>abhimāna</span> problem.",
+  verses:[["Bhagavad Gītā 6.32","ātmaupamyena sarvatra samaṃ paśyati yo 'rjuna / sukhaṃ vā yadi vā duḥkhaṃ sa yogī paramo mataḥ","He who, through the likeness of the Self, sees equality everywhere — whether in pleasure or in pain — that yogī is deemed the highest."]],
+  bend:"Malle's 2006 meta-analysis substantially deflated the classic effect; <strong>cite it as qualified rather than settled</strong>. And the psychological remedy — better perspective-taking — produces fairer social judgement, still made by an ego, about other egos. Vedāntic <span class='skt'>samatva</span> rests on an ontological claim (<span class='skt'>ātmaupamya</span> — the sameness of the Self in all) that no attribution research asserts.",
+  src:"Jones, E. E., &amp; Nisbett, R. E. (1971). <em>The Actor and the Observer: Divergent Perceptions of the Causes of Behavior</em>. General Learning Press. Qualification: Malle, B. F. (2006). <em>Psychological Bulletin</em>, 132(6), 895&ndash;919." },
+
+{ cat:"adhyasa", title:"Intuitive Mind&ndash;Body Dualism", who:"Paul Bloom", year:"2004",
+  correlate:"deha-ātma-viveka (a parallel, not a proof)", tags:["dualism","intuition","development"],
+  bg:"Paul Bloom, a developmental psychologist at Yale, argued in <em>Descartes' Baby</em> that human beings are 'natural-born dualists': children intuitively treat minds and bodies as distinct kinds of thing, and do so before any religious instruction. Preschoolers will readily accept that a mouse's mind could be transferred to another body, and studies of children's reasoning about death (Bering &amp; Bjorklund, 2004) show that biological functions are understood to cease while mental functions — knowing, wanting, feeling — are judged to continue. Bloom's explanation is architectural: we possess two separate cognitive systems, one for physical objects and one for intentional agents, and they do not naturally integrate.",
+  mean:"The felt distinction between 'me' and 'my body' is a developmental default of human cognition, not a conclusion reached by philosophical reflection.",
+  ved:"Cited in the source table as a parallel to the Vedāntic distinction between consciousness and body, and it is worth including — but it demands the most careful handling of any entry here. What Bloom documents is the universality of the <em>intuition</em>, which is at most a datum about human cognitive architecture. The Vedāntic <span class='skt'>viveka</span> between <span class='skt'>ātmā</span> and <span class='skt'>anātmā</span> is not this intuition; it is a systematically argued discrimination that <em>also</em> dismantles the folk intuition, since the intuited 'mind' is itself placed firmly on the <span class='skt'>anātmā</span> side.",
+  verses:[["Kaṭha Upaniṣad 1.3.3","ātmānaṃ rathinaṃ viddhi śarīraṃ ratham eva tu / buddhiṃ tu sārathiṃ viddhi manaḥ pragraham eva ca","Know the Self as the rider in the chariot, the body as the chariot, the intellect as the charioteer and the mind as the reins."]],
+  bend:"This is the entry most open to misuse, and the direction of the argument matters. Bloom presents intuitive dualism as a <strong>cognitive bias that explains why supernatural beliefs arise</strong> — his framing is deflationary, and citing him as support for Vedānta inverts his thesis. Further, folk dualism sets mind against body; Vedānta sets <span class='skt'>ātmā</span> against <span class='skt'>manas</span> <em>and</em> body together. A student who identifies with the mind because dualism feels natural has not begun <span class='skt'>viveka</span>; they have relocated the error one <span class='skt'>kośa</span> inward.",
+  src:"Bloom, P. (2004). <em>Descartes' Baby: How the Science of Child Development Explains What Makes Us Human</em>. Basic Books. See also Bering, J. M., &amp; Bjorklund, D. F. (2004). <em>Developmental Psychology</em>, 40(2), 217&ndash;233." },
+
+/* ═════════ 3. AHAṄKĀRA ═════════ */
+{ cat:"aham", title:"The Spotlight Effect", who:"Gilovich, Medvec &amp; Savitsky", year:"2000",
+  correlate:"ahaṅkāra-centric perception", tags:["ego","self-consciousness","attention"],
+  bg:"Thomas Gilovich, Victoria Medvec and Kenneth Savitsky had students wear a conspicuously embarrassing T-shirt into a room of peers and then estimate how many people had noticed it. Subjects predicted roughly half; the actual figure was about a quarter. The effect held for flattering attributes as well as unflattering ones, and for actions as well as appearance — subjects also overestimated how much others noticed variations in their contributions to a group discussion. The mechanism is <em>anchoring on one's own vivid inner experience</em> followed by insufficient adjustment for the fact that everyone else is equally absorbed in theirs.",
+  mean:"We systematically overestimate how much of other people's attention we occupy, because our own experience of ourselves is the most salient thing in our field and cannot be fully discounted.",
+  ved:"A quantified measure of ego-inflation. More precisely, it exhibits the structure of <span class='skt'>ahaṅkāra</span> as such: the 'I' is not merely one thought among others but a <strong>magnifying lens</strong> that scales the importance of whatever passes through it. The audience that self-consciousness performs for does not, in the relevant sense, exist. Swami Parthasarathy's recurring observation — that the self-important person is the least noticed — becomes a number.",
+  verses:[["Bhagavad Gītā 13.8","amānitvam adambhitvam ahiṃsā kṣāntir ārjavam","Humility, unpretentiousness, non-injury, forbearance, uprightness …"]],
+  bend:"Correcting the spotlight effect produces a calmer, better-calibrated social agent — still an agent, still an ego, merely less anxious. Vedānta does not aim at <strong>accurate self-estimation</strong> but at the dissolution of the estimator. The therapeutic use is legitimate and valuable; it should simply not be presented as <span class='skt'>ahaṅkāra-nāśa</span>.",
+  src:"Gilovich, T., Medvec, V. H., &amp; Savitsky, K. (2000). &ldquo;The spotlight effect in social judgment: An egocentric bias in estimates of the salience of one's own actions and appearance.&rdquo; <em>Journal of Personality and Social Psychology</em>, 78(2), 211&ndash;222." },
+
+{ cat:"aham", title:"Illusory Superiority (Above-Average Effect)", who:"Alicke &amp; Govorun", year:"2005",
+  correlate:"ahaṅkāra's flattering self-image", tags:["self-image","pride","honesty"],
+  bg:"The classic demonstration is Ola Svenson's 1981 survey in which 93% of American drivers rated themselves above the median in driving skill — a statistical impossibility. Mark Alicke and Olesya Govorun consolidated three decades of such findings in <em>The Self in Social Judgment</em>, showing the effect is strongest for <strong>ambiguous, self-defined traits</strong> — morality, kindness, fairness, wisdom — and weakest or reversed for concrete skills with clear feedback. College Board data famously found 25% of students rating themselves in the top 1% for ability to get along with others. The mechanism is partly definitional freedom: each person selects the criterion on which they happen to excel.",
+  mean:"On any trait vague enough to permit self-serving definition, most people place themselves above most people.",
+  ved:"The ego constructing and maintaining a flattering self-image, and the finding that the bias is strongest on <em>moral and spiritual</em> traits is directly relevant to the <span class='skt'>sādhaka</span>. Self-assessment of one's own detachment, humility or progress is the least reliable measurement in the system, precisely because those are the traits with the most definitional slack. Hence the tradition's insistence on a <span class='skt'>guru</span> as external <span class='skt'>pramāṇa</span> for progress, and Kabir's <span class='skt'>burā jo dekhan maiṁ calā</span>.",
+  verses:[["Bhagavad Gītā 16.17","ātma-sambhāvitāḥ stabdhā dhana-māna-madānvitāḥ / yajante nāma-yajñais te dambhenāvidhi-pūrvakam","Self-conceited, stubborn, filled with the pride and arrogance of wealth, they perform sacrifices in name only, ostentatiously and against prescription."]],
+  bend:"The correction offered by the research is realistic self-appraisal — a <strong>recalibrated</strong> self-image rather than none. Vedānta's <span class='skt'>amānitva</span> is not accurate self-rating but the withdrawal of interest from the rating itself. There is also a documented reverse — the worse-than-average effect on difficult tasks — so 'everyone thinks they are above average' is an overstatement to be avoided in teaching.",
+  src:"Alicke, M. D., &amp; Govorun, O. (2005). &ldquo;The better-than-average effect,&rdquo; in <em>The Self in Social Judgment</em>, eds. Alicke, Dunning &amp; Krueger. Psychology Press. Origin: Svenson, O. (1981). <em>Acta Psychologica</em>, 47(2), 143&ndash;148." },
+
+{ cat:"aham", title:"Self-Serving Bias", who:"Miller &amp; Ross", year:"1975",
+  correlate:"abhimāna in success and failure", tags:["success","failure","karma yoga"],
+  bg:"Dale Miller and Michael Ross reviewed the evidence for the pattern in which success is attributed internally — to ability and effort — while failure is attributed externally, to luck, circumstance or others. Their review was notably sceptical, arguing that some of the asymmetry could be explained by rational information-processing rather than motivated self-enhancement, and this debate ran for two decades. The current consensus, following Mezulis et al.'s 2004 meta-analysis of 266 studies, is that the effect is real, large, culturally variable — weaker in East Asian samples — and reduced or reversed in depression.",
+  mean:"The ledger of causes is kept asymmetrically: credit flows inward, blame outward.",
+  ved:"This is the exact psychology that <span class='skt'>karma-yoga</span> addresses. The Gītā's prescription is not to reverse the bias — taking blame for success and credit for failure — but to <strong>withdraw from the accounting altogether</strong> through <span class='skt'>īśvara-arpaṇa</span>, offering both action and result. Notably, Gītā 18.14's five factors cut in both directions: the ego is one of five in triumph and one of five in disaster, which removes the ground for both inflation and self-flagellation.",
+  verses:[["Bhagavad Gītā 5.10","brahmaṇy ādhāya karmāṇi saṅgaṃ tyaktvā karoti yaḥ / lipyate na sa pāpena padma-patram ivāmbhasā","He who acts having surrendered actions to Brahman, abandoning attachment, is untainted by sin, as a lotus leaf by water."]],
+  bend:"That the bias is <strong>reduced in depression</strong> is the crucial caution. Removing self-serving attribution without the accompanying <span class='skt'>ātma-niṣṭhā</span> does not produce a <span class='skt'>sthitaprajña</span>; it can produce someone who simply absorbs all blame. Vedāntic non-attachment to results is symmetrical and rests on knowledge, not on lowered self-regard. Teach the two together or not at all.",
+  src:"Miller, D. T., &amp; Ross, M. (1975). &ldquo;Self-serving biases in the attribution of causality: Fact or fiction?&rdquo; <em>Psychological Bulletin</em>, 82(2), 213&ndash;225. Meta-analysis: Mezulis, A. H., et al. (2004). <em>Psychological Bulletin</em>, 130(5), 711&ndash;747." },
+
+{ cat:"aham", title:"Cognitive Dissonance", who:"Leon Festinger", year:"1957",
+  correlate:"rationalisation of vāsanā-driven action", tags:["rationalisation","belief","integrity"],
+  bg:"Leon Festinger's theory began with fieldwork: he and colleagues infiltrated a small doomsday group that had predicted the end of the world on a specific date. When the date passed uneventfully, the members did not abandon their belief — they intensified it and began proselytising, a response documented in <em>When Prophecy Fails</em> (1956). The laboratory demonstration came with Festinger and Carlsmith (1959): subjects paid $1 to tell someone that a tedious task was enjoyable later reported <em>actually</em> finding it more enjoyable than subjects paid $20. With ample external justification, no dissonance arises; with insufficient justification, the belief itself moves to fit the behaviour.",
+  mean:"Holding two inconsistent cognitions produces genuine discomfort, and the mind reliably resolves it along the path of least resistance — which is usually adjusting the belief rather than the behaviour.",
+  ved:"The mechanism by which <span class='skt'>vāsanā</span>-driven action manufactures its own justification, and therefore the mechanism by which conduct silently rewrites conviction. The Gītā's <span class='skt'>mithyācāra</span> verse describes the visible half of this; dissonance research describes the invisible half, in which the intellect is quietly recruited to defend what the senses have already done. The practical implication for <span class='skt'>sādhanā</span> is unwelcome and important: repeated compromise does not merely leave the conviction intact, it erodes it while preserving the feeling of integrity.",
+  verses:[["Bhagavad Gītā 2.63","krodhād bhavati sammohaḥ sammohāt smṛti-vibhramaḥ / smṛti-bhraṃśād buddhi-nāśo buddhi-nāśāt praṇaśyati","From anger comes delusion; from delusion, confusion of memory; from confusion of memory, destruction of the intellect; and from that, one perishes."]],
+  bend:"Festinger's theory is <strong>value-neutral about direction</strong> — dissonance can equally well pull behaviour up to match a belief, which is precisely how vows and public commitments work in <span class='skt'>sādhanā</span>. It is therefore not simply a mechanism of corruption. Note also that the effect requires <em>felt inconsistency</em>; the person with no articulated conviction experiences none, which is why <span class='skt'>śravaṇa</span> makes practice harder before it makes it easier.",
+  src:"Festinger, L. (1957). <em>A Theory of Cognitive Dissonance</em>. Stanford University Press. Festinger, L., &amp; Carlsmith, J. M. (1959). <em>Journal of Abnormal and Social Psychology</em>, 58(2), 203&ndash;210." },
+
+{ cat:"aham", title:"Projection Bias", who:"Loewenstein, O'Donoghue &amp; Rabin", year:"2003",
+  correlate:"ego projecting its vāsanās outward", tags:["projection","desire","forecasting"],
+  bg:"Two distinct concepts share this name and should not be confused. In behavioural economics, George Loewenstein, Ted O'Donoghue and Matthew Rabin formalised <em>projection bias</em> as the tendency to project one's <strong>current</strong> preferences onto one's <strong>future</strong> self — hungry shoppers buy more food than they will want, people underestimate how fully they will adapt to a change. In social psychology, the older <em>false consensus effect</em> (Ross, Greene &amp; House, 1977) is the tendency to project one's own attitudes onto <strong>other people</strong> and overestimate how widely they are shared. The source table's framing — projecting one's <span class='skt'>vāsanās</span> onto the world — corresponds to the second.",
+  mean:"The current state of one's own mind is treated as a neutral description of reality rather than as one perspective among many — whether the reality in question is one's future self or other people.",
+  ved:"The world one perceives is substantially a report on one's own <span class='skt'>antaḥkaraṇa</span>. This is why Vedānta treats the complaint about the world as data about the complainant, and why <span class='skt'>guṇa</span>-diagnosis begins with observing what one habitually notices in others. The Gītā's account of how the three <span class='skt'>guṇas</span> generate three different perceptions of the same object (Ch. 18) is a systematic version of the same claim.",
+  verses:[["Bhagavad Gītā 18.20&ndash;22","sarva-bhūteṣu yenaikaṃ bhāvam avyayam īkṣate … tat jñānaṃ viddhi sāttvikam","That knowledge by which one sees the one imperishable Being in all beings — know that knowledge to be sāttvika."]],
+  bend:"Loewenstein's version is a <strong>forecasting error about oneself</strong>, not an ego-defence, and using the economic citation to support a claim about projecting onto others is a mismatch of sources — cite Ross, Greene &amp; House (1977) for that. More broadly, projection research describes distortion in perceiving <em>other minds</em>; Vedānta's claim about <span class='skt'>guṇa</span>-conditioned perception extends to the whole field of experience, which is a far larger assertion and not established by these studies.",
+  src:"Loewenstein, G., O'Donoghue, T., &amp; Rabin, M. (2003). &ldquo;Projection Bias in Predicting Future Utility.&rdquo; <em>Quarterly Journal of Economics</em>, 118(4), 1209&ndash;1248. False consensus: Ross, L., Greene, D., &amp; House, P. (1977). <em>Journal of Experimental Social Psychology</em>, 13(3), 279&ndash;301." },
+
+/* ═════════ 4. SUKHA ═════════ */
+{ cat:"sukha", title:"The Paradox of Hedonism", who:"Henry Sidgwick", year:"1874",
+  correlate:"ānanda as svarūpa", tags:["happiness","pursuit","ānanda"],
+  bg:"Henry Sidgwick named 'the fundamental paradox of Hedonism' in <em>The Methods of Ethics</em>: the impulse toward pleasure, if too predominant, defeats its own aim. He drew directly on John Stuart Mill's <em>Autobiography</em> (1873), in which Mill records his mental collapse at the age of twenty — asking himself whether the achievement of all his social reforms would make him happy, and hearing an irrepressible inner 'No' — and his eventual conclusion that those alone are happy who fix their minds on some object other than their own happiness. Viktor Frankl restated it in the twentieth century: happiness cannot be pursued, it must ensue.",
+  mean:"Direct pursuit of one's own pleasure is self-defeating, because the pursuing attention is itself the obstacle to the state pursued.",
+  ved:"Structurally identical to the Vedāntic account of <span class='skt'>ānanda</span>. Happiness is not an object to be acquired but the very <span class='skt'>svarūpa</span> of the Self, veiled by the agitation of seeking. The seeker's error is <strong>directional, not quantitative</strong> — more searching in the same direction cannot succeed. The Kaṭha states the direction problem exactly: the senses were bored outward, so one looks outward and not at the inner Self.",
+  verses:[["Taittirīya Upaniṣad 2.7","ko hy evānyāt kaḥ prāṇyāt yad eṣa ākāśa ānando na syāt / eṣa hy evānandayāti","Who indeed could live, who could breathe, if this ānanda were not in the space of the heart? For it is this alone that bestows joy."],
+          ["Kaṭha Upaniṣad 2.1.1","parāñci khāni vyatṛṇat svayambhūs tasmāt parāṅ paśyati nāntarātman / kaścid dhīraḥ pratyag-ātmānam aikṣad āvṛtta-cakṣur amṛtatvam icchan","The self-existent bored the senses outward; therefore one looks outward and not at the inner Self. Some wise one, desiring immortality, turned his eyes inward and beheld the indwelling Self."]],
+  bend:"Sidgwick and Mill offer a <strong>strategic</strong> correction: aim elsewhere and pleasure arrives as a by-product — which still leaves pleasure as the criterion of success. Vedānta makes an ontological claim of a different order: the happiness experienced in objects was never in the object at all, but a momentary reflection of one's own nature in a temporarily still mind. These are not the same thesis, and Mill's remedy (devotion to a cause) is not <span class='skt'>mokṣa</span>.",
+  src:"Sidgwick, H. (1874). <em>The Methods of Ethics</em>, Book I, Ch. IV. Macmillan. Mill, J. S. (1873). <em>Autobiography</em>, Ch. V. Frankl, V. (1946/1959). <em>Man's Search for Meaning</em>." },
+
+{ cat:"sukha", title:"The Hedonic Treadmill", who:"Brickman &amp; Campbell", year:"1971",
+  correlate:"kāma is never quenched by enjoyment", tags:["adaptation","desire","kāma"],
+  bg:"Philip Brickman and Donald Campbell coined 'hedonic relativism', arguing that pleasure and pain are judged against a continuously resetting adaptation level, so improvements in circumstance yield only transient gains. The famous test came in 1978, when Brickman, Coates and Janoff-Bulman compared three groups: recent major lottery winners, recent accident victims with paraplegia or quadriplegia, and matched controls. Winners were not significantly happier overall than controls and — the striking finding — rated ordinary daily pleasures as <em>less</em> enjoyable. Accident victims, though less happy than controls, had rebounded far above the level observers predict for such a condition.",
+  mean:"The mind recalibrates its baseline to whatever it has, so that acquisitions raise expectation as fast as they raise satisfaction, and the net gain trends back toward zero.",
+  ved:"The Gītā's account of contact-born pleasures, and the classical statement of desire's escalation. The treadmill is <span class='skt'>kāma</span> described by regression analysis: not merely that pleasures end, but that enjoyment <em>strengthens</em> the very appetite it was meant to satisfy — the fire fed with clarified butter.",
+  verses:[["Bhagavad Gītā 5.22","ye hi saṃsparśajā bhogā duḥkha-yonaya eva te / ādyantavantaḥ kaunteya na teṣu ramate budhaḥ","The enjoyments born of contact are verily wombs of sorrow; they have a beginning and an end. The wise one does not revel in them."],
+          ["Manusmṛti 2.94 (also Mahābhārata, Ādi Parva 75.49)","na jātu kāmaḥ kāmānām upabhogena śāmyati / haviṣā kṛṣṇa-vartmeva bhūya evābhivardhate","Desire is never quenched by the enjoyment of desired objects; like fire fed with clarified butter, it only flares up the more."]],
+  bend:"Strict set-point theory has since been substantially qualified. Lucas, Clark, Georgellis and Diener (2003, 2004) showed that some life events — long-term unemployment, widowhood, acquired disability — produce <strong>permanent baseline shifts</strong>. Adaptation is real but incomplete. The 1978 lottery study also had a small sample and crude measures; it should be cited as a landmark, not as a settled finding, and Vedānta's case does not depend on it.",
+  src:"Brickman, P., &amp; Campbell, D. T. (1971). &ldquo;Hedonic relativism and planning the good society,&rdquo; in <em>Adaptation-Level Theory</em>, ed. M. H. Appley. Academic Press. Brickman, P., Coates, D., &amp; Janoff-Bulman, R. (1978). <em>JPSP</em>, 36(8), 917&ndash;927." },
+
+{ cat:"sukha", title:"The Easterlin Paradox", who:"Richard Easterlin", year:"1974",
+  correlate:"bhūmā vs. alpa", tags:["wealth","the infinite","puruṣārtha"],
+  bg:"Richard Easterlin, an economist at Pennsylvania, examined happiness survey data both across countries and across time, and found a striking asymmetry. <em>Within</em> a country at a given moment, richer people report greater happiness. But <em>across</em> decades, as entire nations grew several times wealthier in real terms, average reported happiness stayed flat — Japan's post-war data being the most dramatic case. Income appeared to purchase relative position rather than absolute wellbeing. The finding remains genuinely contested: Stevenson and Wolfers (2008) challenged it using broader datasets; Easterlin (2010, 2022) has defended the long-run version.",
+  mean:"Rising national prosperity does not raise national happiness, though at any single moment the wealthier within a society report more of it.",
+  ved:"Sanatkumāra's instruction to Nārada states the principle the data exhibit: multiply the finite by ten and it remains finite. This is also the precise structure of <span class='skt'>artha</span> and <span class='skt'>kāma</span> as <span class='skt'>puruṣārthas</span> that cannot terminate the search — requiring <span class='skt'>mokṣa</span> not as a further increment but as a <strong>category difference</strong>.",
+  verses:[["Chāndogya Upaniṣad 7.23.1","yo vai bhūmā tat sukham / nālpe sukham asti / bhūmaiva sukham","That which is infinite, that is happiness. There is no happiness in the finite. The infinite alone is happiness."],
+          ["Muṇḍaka Upaniṣad 1.2.12","parīkṣya lokān karma-citān brāhmaṇo nirvedam āyāt / nāsty akṛtaḥ kṛtena","Having examined the worlds won by action, let the seeker arrive at dispassion: the uncreated is not attained by the created."]],
+  bend:"Easterlin's proposed mechanism is <strong>social comparison</strong> — a horizontal, relative explanation: I am no happier because my neighbour also grew richer. Vedānta's is the <em>ontological insufficiency of the finite</em> — a vertical, absolute one. The data are compatible with both, and only the second implies anything about renunciation. The paradox is also empirically disputed; present it as contested.",
+  src:"Easterlin, R. A. (1974). &ldquo;Does Economic Growth Improve the Human Lot? Some Empirical Evidence,&rdquo; in <em>Nations and Households in Economic Growth</em>, eds. David &amp; Reder. Academic Press, 89&ndash;125. Challenge: Stevenson, B., &amp; Wolfers, J. (2008). <em>Brookings Papers on Economic Activity</em>." },
+
+{ cat:"sukha", title:"The Focusing Illusion", who:"Kahneman &amp; Schkade", year:"1998",
+  correlate:"mind projecting exaggerated value onto objects", tags:["attention","value","viveka"],
+  bg:"David Schkade and Daniel Kahneman asked students in the Midwest and in California to rate their own life satisfaction and to predict that of a student in the other region. Both groups predicted Californians would be substantially happier. Actual reported satisfaction was <strong>indistinguishable</strong> between the two. Climate mattered a great deal when it was the salient point of comparison and almost nothing in the lived life, where it is simply background. Kahneman summarised the general principle memorably: nothing in life is as important as you think it is while you are thinking about it.",
+  mean:"Attending to any single factor inflates its apparent contribution to wellbeing, because attention itself is what supplies the sense of importance.",
+  ved:"Directly the Vedāntic analysis of <span class='skt'>kāma</span>: the object acquires its enormous apparent value from the mind's dwelling on it, not from any property it possesses. This is why the Gītā places <span class='skt'>dhyāna</span> on objects at the head of the causal chain that ends in ruin — the brooding is not a response to the object's value, it is the <em>manufacture</em> of that value. <span class='skt'>Viveka</span> works by examining the object's actual capacity to deliver, which is exactly the comparison Schkade's students never made.",
+  verses:[["Bhagavad Gītā 2.62","dhyāyato viṣayān puṃsaḥ saṅgas teṣūpajāyate / saṅgāt sañjāyate kāmaḥ kāmāt krodho 'bhijāyate","For a person dwelling on objects, attachment to them is born; from attachment desire is born; from desire, anger arises."]],
+  bend:"Kahneman's remedy is <strong>better forecasting</strong> — recognising that the salient factor is overweighted, so as to make wiser choices among worldly options. It is a correction <em>within</em> the pursuit of wellbeing through circumstance. Vedānta's <span class='skt'>viveka</span> concludes that the entire class of finite objects lacks the property being sought. The finding supports the diagnosis; the prescriptions are not interchangeable.",
+  src:"Schkade, D. A., &amp; Kahneman, D. (1998). &ldquo;Does living in California make people happy? A focusing illusion in judgments of life satisfaction.&rdquo; <em>Psychological Science</em>, 9(5), 340&ndash;346." },
+
+{ cat:"sukha", title:"Affective Forecasting Error &amp; the Arrival Fallacy", who:"Wilson &amp; Gilbert; Ben-Shahar", year:"2003 / 2007",
+  correlate:"the saṃsāra-cakra of desire", tags:["desire","anticipation","saṃsāra"],
+  bg:"Timothy Wilson and Daniel Gilbert established that people systematically mispredict their future emotional states — overestimating both the <em>intensity</em> and the <em>duration</em> of reactions to future events, a pattern they named the <strong>impact bias</strong>. Assistant professors predicted that tenure denial would devastate them for years; those who had been denied were, five years on, no less happy than those granted it. The proposed mechanism is <em>immune neglect</em>: we fail to anticipate the psychological system that rationalises, reframes and adapts. Tal Ben-Shahar coined the related <em>arrival fallacy</em> in <em>Happier</em> (2007), drawing on his own experience as a national squash champion whose long-awaited victory produced a few hours of elation followed by emptiness.",
+  mean:"Desire operates on a forecast of how attainment will feel, and that forecast is systematically wrong in a specific direction — too intense, too lasting.",
+  ved:"The experiential engine of <span class='skt'>saṃsāra</span>, and the reason the wheel keeps turning. Each <span class='skt'>kāma</span> is undertaken on a forecast; the forecast is structurally mistaken; the resulting disappointment is attributed to the <em>particular</em> object rather than to objecthood as such; a new object is selected and the cycle repeats. Vedānta's diagnosis is that the error is <strong>not corrigible by better forecasting</strong>, because no member of the class of finite attainments possesses the property being forecast.",
+  verses:[["Bhagavad Gītā 2.62&ndash;63","dhyāyato viṣayān puṃsaḥ saṅgas teṣūpajāyate … buddhi-nāśāt praṇaśyati","For one dwelling on objects, attachment is born … and from the destruction of the intellect, one perishes."],
+          ["Kaṭha Upaniṣad 1.1.26","śvo-bhāvā martyasya yad antakaitat sarvendriyāṇāṃ jarayanti tejaḥ / api sarvaṃ jīvitam alpam eva tavaiva vāhās tava nṛtya-gīte","Ephemeral are these, O Death; they wear out the vigour of all the senses. Even the longest life is short. Keep your chariots, your dance and song."]],
+  bend:"Ben-Shahar's remedy is to value the journey rather than the destination — a <strong>reallocation of attention within saṃsāra</strong>, not an exit from it. Gilbert's is more deflationary still: since we adapt to everything, we may as well worry less. Neither reaches <span class='skt'>vairāgya</span>, which is not a coping adjustment but a conclusion about the nature of the objects. Naciketas, offered every forecast good, refuses all of them — that refusal is what the psychology has no category for.",
+  src:"Wilson, T. D., &amp; Gilbert, D. T. (2003). &ldquo;Affective forecasting.&rdquo; <em>Advances in Experimental Social Psychology</em>, 35, 345&ndash;411. Gilbert, D. T., et al. (1998). <em>JPSP</em>, 75(3), 617&ndash;638. Ben-Shahar, T. (2007). <em>Happier</em>. McGraw-Hill." },
+
+{ cat:"sukha", title:"Sour Grapes (Adaptive Preference Formation)", who:"Aesop; Jon Elster", year:"1983",
+  correlate:"śmaśāna-vairāgya vs. true vairāgya", tags:["renunciation","self-deception","dispassion"],
+  bg:"From Aesop's fox, who declares the unreachable grapes sour and departs satisfied. Jon Elster gave the phenomenon rigorous treatment in <em>Sour Grapes</em>: preferences may be formed by a <strong>causal, non-conscious process of adjustment to what is feasible</strong>, as distinct from a deliberate act of character. His concern was welfare economics — if the contented slave's contentment is an artefact of the constraint, preference-satisfaction theories of wellbeing collapse. Elster distinguished this sharply from genuine <em>character planning</em>, in which a person deliberately reshapes what they want.",
+  mean:"When a desire is thwarted, the mind may simply stop wanting the thing and then manufacture a justification — producing something that looks exactly like equanimity from the outside.",
+  ved:"This is the precise criterion separating true <span class='skt'>vairāgya</span> from what the tradition calls <span class='skt'>śmaśāna-vairāgya</span> — cremation-ground dispassion, the renunciation felt vividly at a funeral and evaporating at the gate. Genuine <span class='skt'>vairāgya</span> is the <em>consequence</em> of <span class='skt'>viveka</span>: having examined the object and seen its finitude, desire falls away. Adaptive preference is the exact reverse — desire falls away first, from thwarting, and the justification is fabricated afterwards. The two are behaviourally identical and psychologically opposite. The Gītā supplies the diagnostic test.",
+  verses:[["Bhagavad Gītā 2.59","viṣayā vinivartante nirāhārasya dehinaḥ / rasa-varjaṃ raso 'py asya paraṃ dṛṣṭvā nivartate","Objects turn away from the abstinent person, but not the taste for them. Even the taste falls away on seeing the Supreme."]],
+  bend:"Elster's interest is in whether adapted preferences should count for welfare purposes; Vedānta's is diagnostic — how a <span class='skt'>sādhaka</span> distinguishes self-deception from attainment. The Vedāntic test is in effect Elster's own: <strong>restore the option and observe what happens</strong>. Note also that Elster's category includes cases where adaptation is benign and even necessary; not every relinquished desire is a rationalisation, and the framework should not be turned into a tool for suspecting all contentment.",
+  src:"Elster, J. (1983). <em>Sour Grapes: Studies in the Subversion of Rationality</em>. Cambridge University Press." },
+
+/* ═════════ 5. VĀSANĀ ═════════ */
+{ cat:"vasana", title:"Confirmation Bias", who:"Peter Wason; Raymond Nickerson", year:"1960 / 1998",
+  correlate:"vāsanās shaping perception", tags:["belief","evidence","conditioning"],
+  bg:"Peter Wason demonstrated the effect in 1960 with his 2-4-6 task: subjects were given a number triple that conformed to a hidden rule and asked to discover the rule by proposing further triples. Almost all generated only triples consistent with their current hypothesis — 8-10-12, 20-22-24 — and announced 'ascending even numbers' with confidence. The actual rule was simply 'any three ascending numbers', discoverable only by proposing a triple one expected to <em>fail</em>. Raymond Nickerson's 1998 review consolidated four decades of evidence, arguing the bias is 'ubiquitous and strong' and implicated in phenomena from medical misdiagnosis to persistent social conflict.",
+  mean:"We seek, notice, weigh and remember evidence that supports what we already hold, and do not spontaneously search for what would refute it. The bias operates in gathering, in interpretation and in recall independently.",
+  ved:"<span class='skt'>Vāsanās</span> are not merely urges to act; they are <strong>filters on what is perceived at all</strong>. The mind returns from the world carrying what it went out expecting, and the resulting experience is then offered to the intellect as independent evidence. This is why Vedānta does not treat 'my own experience' as a sufficient <span class='skt'>pramāṇa</span> in matters of the Self, and why <span class='skt'>śravaṇa</span> from an external source is placed first — an unrefuted conditioning cannot audit itself.",
+  verses:[["Bhagavad Gītā 6.35","abhyāsena tu kaunteya vairāgyeṇa ca gṛhyate","By practice, O son of Kuntī, and by dispassion, it is brought under control."],
+          ["Muṇḍaka Upaniṣad 1.2.12","tad-vijñānārthaṃ sa gurum evābhigacchet samit-pāṇiḥ śrotriyaṃ brahma-niṣṭham","For the sake of that knowledge, let him approach, fuel in hand, a guru who is learned in the scriptures and established in Brahman."]],
+  bend:"Confirmation bias concerns <strong>propositional beliefs</strong> and can be measurably reduced by training in disconfirmation, consider-the-opposite techniques and adversarial review. <span class='skt'>Vāsanā</span> is a far broader category — a disposition of the whole <span class='skt'>antaḥkaraṇa</span> including emotion, attention and action-tendency — and is not removed by argument. Treating the two as one thing suggests that <span class='skt'>sādhanā</span> is a debiasing exercise, which understates it considerably.",
+  src:"Wason, P. C. (1960). &ldquo;On the failure to eliminate hypotheses in a conceptual task.&rdquo; <em>Quarterly Journal of Experimental Psychology</em>, 12(3), 129&ndash;140. Review: Nickerson, R. S. (1998). &ldquo;Confirmation bias: A ubiquitous phenomenon in many guises.&rdquo; <em>Review of General Psychology</em>, 2(2), 175&ndash;220." },
+
+{ cat:"vasana", title:"The Frequency Illusion (Baader&ndash;Meinhof Effect)", who:"Arnold Zwicky", year:"2005",
+  correlate:"selective attention according to saṃskāra", tags:["attention","noticing","impressions"],
+  bg:"Arnold Zwicky, a Stanford linguist, named and analysed the phenomenon in 2005 on <em>Language Log</em>: having noticed something once, one begins encountering it everywhere. The popular name comes from a 1994 newspaper commenter who mentioned the Baader&ndash;Meinhof gang twice in short succession. Zwicky identified two components: <strong>selective attention</strong>, in which the newly-noticed item is now flagged by the perceptual system, and <strong>confirmation bias</strong>, in which each subsequent encounter is registered as evidence of a real increase in frequency while the non-encounters go uncounted.",
+  mean:"The world does not become populated with the thing; one's filter changes, and the filter's output is then misread as a report about the world.",
+  ved:"A small, benign and easily demonstrated instance of the general principle that <span class='skt'>saṃskāra</span> determines perception. Its pedagogical value is exactly its triviality — everyone has experienced it with a car model or an unfamiliar word, which makes it a low-cost entry point to the much larger claim that what one habitually notices in people, in situations and in oneself is similarly a report on accumulated impressions rather than on what is there.",
+  verses:[["Bṛhadāraṇyaka Upaniṣad 4.4.5","yathā-kārī yathā-cārī tathā bhavati / sādhu-kārī sādhur bhavati pāpa-kārī pāpo bhavati","As one acts, as one conducts oneself, so one becomes. The doer of good becomes good; the doer of evil becomes evil."]],
+  bend:"This is the <strong>weakest entry in the collection as evidence</strong> and should be presented as illustration only. Zwicky's is a linguistic observation, not an experimental programme; the effect has limited controlled study, and the citation is a blog post by a serious scholar rather than a peer-reviewed finding. It illustrates selective attention; it establishes nothing about <span class='skt'>vāsanā</span> in the technical sense.",
+  src:"Zwicky, A. (2005&ndash;2006). &ldquo;Just Between Dr. Language and I&rdquo; and related posts, <em>Language Log</em>, Stanford University. See also Mack, A., &amp; Rock, I. (1998) on selective attention generally." },
+
+{ cat:"vasana", title:"The Availability Heuristic", who:"Tversky &amp; Kahneman", year:"1973",
+  correlate:"vividness mistaken for truth; viveka", tags:["judgement","vividness","discrimination"],
+  bg:"Amos Tversky and Daniel Kahneman demonstrated that people judge the frequency or probability of an event by the ease with which instances come to mind. Asked whether more English words begin with 'r' or have 'r' in third position, most answer the first — because words beginning with 'r' are easier to retrieve, though the second is in fact more common. The heuristic explains why people overestimate deaths from dramatic causes (shark attacks, air crashes, homicide) and underestimate statistically common ones (stroke, diabetes), and why risk perception tracks media coverage rather than mortality tables.",
+  mean:"Ease of recall is substituted for actual frequency. Vivid, recent and emotionally charged instances are retrieved more easily and are therefore judged more probable.",
+  ved:"The mind mistaking <em>vividness</em> for <em>truth</em> — precisely the substitution that <span class='skt'>viveka</span> exists to interrupt. The vivid pleasure of a remembered enjoyment is retrieved effortlessly; the tedium, the aftermath and the hundred equivalent enjoyments that yielded nothing are not. Desire's case is therefore always argued before a stacked jury. Vedānta's insistence on <span class='skt'>vicāra</span> — deliberate, structured inquiry — is a demand that the intellect override retrieval-ease with examination.",
+  verses:[["Kaṭha Upaniṣad 1.2.2","śreyaś ca preyaś ca manuṣyam etas tau samparītya vivinakti dhīraḥ / śreyo hi dhīro 'bhi preyaso vṛṇīte","The good and the pleasant approach a person; the wise one, examining both, discriminates between them. The wise chooses the good over the pleasant."]],
+  bend:"The availability heuristic is <strong>not simply an error</strong> — Tversky and Kahneman presented heuristics as generally efficient shortcuts that fail in identifiable circumstances, and later work (Gigerenzer) argues they are well-adapted to natural environments. Vedāntic <span class='skt'>viveka</span> is also not the same operation as statistical debiasing: it is discrimination between the <span class='skt'>ātmā</span> and the <span class='skt'>anātmā</span>, not between accurate and inaccurate frequency estimates. The parallel is at the level of structure, not content.",
+  src:"Tversky, A., &amp; Kahneman, D. (1973). &ldquo;Availability: A heuristic for judging frequency and probability.&rdquo; <em>Cognitive Psychology</em>, 5(2), 207&ndash;232." },
+
+{ cat:"vasana", title:"The Zeigarnik Effect", who:"Bluma Zeigarnik", year:"1927",
+  correlate:"vāsanā as undischarged tension", tags:["incompletion","tension","memory"],
+  bg:"Bluma Zeigarnik, a Lithuanian student of Kurt Lewin in Berlin, noticed that waiters in a caf&eacute; could recall complex unpaid orders in precise detail but forgot them entirely the moment the bill was settled. Her experiments confirmed the pattern: participants interrupted midway through a task recalled those tasks roughly twice as well as tasks they had completed. Lewin's theoretical account was a <em>tension system</em> — a quasi-need established by the undertaking, persisting until the goal is discharged. Replication has been mixed, with the effect proving sensitive to motivation and to how interruption is framed.",
+  mean:"An unfinished intention does not lie dormant. It maintains an active tension that biases memory and attention until it is resolved.",
+  ved:"A laboratory model of <span class='skt'>vāsanā</span> as residual tension. An unfulfilled desire does not evaporate; it persists in the <span class='skt'>citta</span>, colouring perception and memory until discharged or dissolved. This is the mechanism underlying the Gītā's teaching on the last thought at death — the terminal thought is not random but the resultant of accumulated undischarged tensions, which is why the verse that follows prescribes <em>lifelong</em> practice rather than deathbed effort.",
+  verses:[["Bhagavad Gītā 8.6","yaṃ yaṃ vāpi smaran bhāvaṃ tyajaty ante kalevaram / taṃ tam evaiti kaunteya sadā tad-bhāva-bhāvitaḥ","Whatever state one dwells upon while leaving the body at the end, that alone one attains — ever absorbed in that state."]],
+  bend:"This is the sharpest divergence in the collection and is frequently missed. Zeigarnik's tension <strong>discharges on completion</strong> — finish the task and the memory releases. Vedāntic <span class='skt'>vāsanā</span> of the <span class='skt'>kāma</span> type is <em>strengthened</em> by completion, per Manu 2.94: the fire fed with ghee. Vedānta therefore requires a third route, <span class='skt'>jñāna</span>, which removes the tension by removing the valuation of the goal rather than by attaining or suppressing it. Anyone teaching 'finish what you start to clear your vāsanās' has inverted the doctrine.",
+  src:"Zeigarnik, B. (1927). &ldquo;Das Behalten erledigter und unerledigter Handlungen.&rdquo; <em>Psychologische Forschung</em>, 9, 1&ndash;85." },
+
+{ cat:"vasana", title:"The Rhyme-as-Reason Effect", who:"McGlone &amp; Tofighbakhsh", year:"2000",
+  correlate:"fluency mistaken for truth", tags:["fluency","rhetoric","discernment"],
+  bg:"Matthew McGlone and Jessica Tofighbakhsh presented participants with unfamiliar aphorisms in rhyming and non-rhyming forms with identical meaning — for instance, 'woes unite foes' versus 'woes unite enemies'. The rhyming versions were judged more accurate as descriptions of human behaviour. When participants were explicitly instructed to disregard poetic form in their judgements, the effect disappeared, indicating the influence operates below deliberate assessment. The underlying mechanism is <em>processing fluency</em>: statements that are easier to process feel more true, and rhyme, rhythm and familiarity all increase fluency.",
+  mean:"The ease with which a statement is processed is misread by the mind as evidence of its truth.",
+  ved:"Directly relevant to a tradition transmitted in verse, and cutting in two directions at once. Vedāntic pedagogy uses metre, repetition and memorable formulation deliberately, because fluency aids retention — but the same fluency can produce assent without comprehension, which is exactly the danger the tradition names as <span class='skt'>śabda-jāla</span>, the net of words. Śaṅkara's warning is unusually blunt on this point: verbal facility is entertainment for the learned, not liberation.",
+  verses:[["Vivekacūḍāmaṇi 60 (attrib. Śaṅkara)","śabda-jālaṃ mahāraṇyaṃ citta-bhramaṇa-kāraṇam / ataḥ prayatnāj jñātavyaṃ tattva-jñais tattvam ātmanaḥ","The net of words is a great forest, a cause of the mind's wandering. Therefore the truth of the Self should be diligently known from those who know it."],
+          ["Bhagavad Gītā 2.42","yām imāṃ puṣpitāṃ vācaṃ pravadanty avipaścitaḥ","This flowery speech which the unwise utter …"]],
+  bend:"This is a modest laboratory effect about <strong>judgements of aphorisms</strong>, and should not be inflated into a general theory of religious persuasion. Nor does it license suspicion of verse as such — the Upaniṣads and the Gītā are in metre for mnemonic and liturgical reasons that predate any question of persuasion. The useful application is narrow and self-directed: a <span class='skt'>sādhaka</span> who finds a beautifully phrased teaching self-evidently true should check whether the intellect has actually examined it or merely enjoyed it.",
+  src:"McGlone, M. S., &amp; Tofighbakhsh, J. (2000). &ldquo;Birds of a feather flock conjointly: Rhyme as reason in aphorisms.&rdquo; <em>Psychological Science</em>, 11(5), 424&ndash;428." },
+
+/* ═════════ 6. NIGRAHA ═════════ */
+{ cat:"nigraha", title:"Ironic Process Theory (The White Bear)", who:"Daniel Wegner", year:"1987",
+  correlate:"damana vs. śamana", tags:["suppression","control","practice"],
+  bg:"Daniel Wegner took his cue from Dostoevsky's <em>Winter Notes on Summer Impressions</em> (1863): try not to think of a polar bear, and the cursed thing will come to mind every minute. Wegner tested it directly — subjects instructed to suppress thoughts of a white bear both thought of it <em>during</em> suppression and showed a marked <strong>rebound</strong> afterwards, exceeding the rate of subjects who had never been asked to suppress anything. His proposed mechanism is elegant: suppression requires a monitoring process that continuously scans for the forbidden content, and that monitor keeps the content perpetually primed. The effort of not-thinking guarantees the thinking.",
+  mean:"Deliberate thought suppression is self-defeating by its own architecture, and its failure is worst precisely when cognitive resources are depleted — under stress, fatigue or distraction.",
+  ved:"Gītā 6.35 is the entire finding compressed into one line, arriving at the same place by a different road. Arjuna objects that the mind is restless, turbulent, strong and obstinate — harder to control than the wind. Kṛṣṇa does not dispute this and, crucially, does <strong>not prescribe stronger restraint</strong>. He prescribes <span class='skt'>abhyāsa</span> and <span class='skt'>vairāgya</span>. This is the classical distinction between <span class='skt'>damana</span>, forcible suppression which produces Wegner's rebound, and <span class='skt'>śamana</span>, dissolution of the desire at its root through seeing its worthlessness.",
+  verses:[["Bhagavad Gītā 6.34","cañcalaṃ hi manaḥ kṛṣṇa pramāthi balavad dṛḍham / tasyāhaṃ nigrahaṃ manye vāyor iva suduṣkaram","The mind is restless, turbulent, powerful and obstinate, O Kṛṣṇa. To control it, I think, is as difficult as controlling the wind."],
+          ["Bhagavad Gītā 6.35","asaṃśayaṃ mahā-bāho mano durnigrahaṃ calam / abhyāsena tu kaunteya vairāgyeṇa ca gṛhyate","Undoubtedly the mind is restless and difficult to restrain. But by practice and by dispassion it is brought under control."]],
+  bend:"Wegner concludes that suppression fails and that <strong>acceptance</strong> of the thought is the alternative — the route taken by mindfulness-based and acceptance-based therapies. Vedānta agrees that suppression fails, but does not recommend acceptance of the <span class='skt'>vāsanā</span>: it recommends <em>substitution and sublimation</em>, redirecting the same energy toward a higher object, with the taste itself falling away on seeing the Supreme (Gītā 2.59). 'Just observe the thought without judgement' is a different prescription from <span class='skt'>abhyāsa</span> plus <span class='skt'>vairāgya</span>, and the difference should not be smoothed over.",
+  src:"Wegner, D. M., Schneider, D. J., Carter, S. R., &amp; White, T. L. (1987). &ldquo;Paradoxical effects of thought suppression.&rdquo; <em>Journal of Personality and Social Psychology</em>, 53(1), 5&ndash;13. See also Wegner, D. M. (1994). <em>Psychological Review</em>, 101(1), 34&ndash;52." },
+
+{ cat:"nigraha", title:"Psychological Reactance", who:"Jack Brehm", year:"1966",
+  correlate:"mithyācāra — outward restraint without inner assent", tags:["freedom","vows","hypocrisy"],
+  bg:"Jack Brehm proposed that when a person perceives a behavioural freedom to be threatened or eliminated, a motivational state arises whose function is to restore that freedom — and one consequence is that the forbidden option becomes <em>more</em> attractive purely by virtue of being forbidden. The effect has been demonstrated with censored messages, restricted products, prohibited toys and, at population scale, in the well-documented failures of prohibition regimes. Reactance is proportional to the importance of the freedom and the magnitude of the threat.",
+  mean:"Restriction generates a counter-force aimed at the restriction itself, quite independent of any prior interest in the thing restricted.",
+  ved:"Gītā 3.6 is among the sharpest verses in the text and describes reactance precisely — with the additional charge that the state is not merely ineffective but <strong>dishonest</strong>. Kṛṣṇa's objection is not that outward restraint is difficult but that it is counter-productive and self-deceiving when the mind's assent is absent. The entire architecture of Vedāntic <span class='skt'>sādhanā</span> — <span class='skt'>viveka</span> preceding <span class='skt'>vairāgya</span>, understanding preceding renunciation — is designed to avoid generating reactance in the first place.",
+  verses:[["Bhagavad Gītā 3.6","karmendriyāṇi saṃyamya ya āste manasā smaran / indriyārthān vimūḍhātmā mithyācāraḥ sa ucyate","He who restrains the organs of action while dwelling in mind upon the objects of the senses — that deluded one is called a hypocrite."]],
+  bend:"Brehm's theory concerns <strong>external agents</strong> restricting one's freedom. The Vedāntic application is subtler and goes beyond his data: reactance also fires against <em>one's own</em> imposed vows when the intellect has not genuinely assented to them. This is why forced <span class='skt'>sādhanā</span> collapses, and why <span class='skt'>śravaṇa</span> and <span class='skt'>manana</span> are prescribed before <span class='skt'>nididhyāsana</span> — but note that this extension is an inference from the framework, not something Brehm established.",
+  src:"Brehm, J. W. (1966). <em>A Theory of Psychological Reactance</em>. Academic Press. See also Brehm, S. S., &amp; Brehm, J. W. (1981). <em>Psychological Reactance: A Theory of Freedom and Control</em>. Academic Press." },
+
+/* ═════════ 7. AVIDYĀ ═════════ */
+{ cat:"avidya", title:"The Dunning&ndash;Kruger Effect", who:"Kruger &amp; Dunning", year:"1999",
+  correlate:"avidyā as self-concealing āvaraṇa", tags:["ignorance","humility","metacognition"],
+  bg:"Justin Kruger and David Dunning at Cornell tested students on logical reasoning, English grammar and humour, then asked each to estimate their own percentile ranking. Those in the bottom quartile scored around the 12th percentile and estimated themselves near the 62nd. The proposed mechanism is the philosophically interesting part: <strong>the skills required to produce a correct answer are the same skills required to recognise a correct answer</strong>. Incompetence is therefore self-concealing — the deficit conceals itself using the very faculty that would detect it. Training the low performers improved not only their scores but, tellingly, their self-assessments.",
+  mean:"Lack of competence in a domain removes the capacity to perceive that lack. The error is closed to inspection from the inside.",
+  ved:"The Kena states the same structure with greater force, and in the second person. <span class='skt'>Avidyā</span> in Vedānta is not the mere absence of knowledge but a positive <span class='skt'>āvaraṇa-śakti</span>, a veiling power which by its nature conceals its own operation — for if it revealed itself, it would already be undone. Kruger and Dunning's finding that instruction improved self-assessment corresponds exactly to the tradition's remedy: the veil is lifted not by introspection but by <span class='skt'>upadeśa</span> from outside.",
+  verses:[["Kena Upaniṣad 2.3","yasyāmataṃ tasya mataṃ mataṃ yasya na veda saḥ / avijñātaṃ vijānatāṃ vijñātam avijānatām","He who thinks he does not know It, knows It. He who thinks he knows It, knows It not. It is unknown to those who know, and known to those who do not know."],
+          ["Kaṭha Upaniṣad 1.2.5","avidyāyām antare vartamānāḥ svayaṃ dhīrāḥ paṇḍitaṃ manyamānāḥ / dandramyamāṇāḥ pariyanti mūḍhā andhenaiva nīyamānā yathāndhāḥ","Dwelling in the midst of ignorance, thinking themselves wise and learned, the deluded go round and round, like blind men led by the blind."]],
+  bend:"A substantial portion of the classic effect has been shown to be a <strong>statistical artefact</strong> — regression to the mean combined with the general better-than-average effect will produce the characteristic graph even from random data (Nuhfer et al., 2017; Gignac &amp; Zajenkowski, 2020). Cite it as contested. More importantly, Vedāntic <span class='skt'>mūla-avidyā</span> is beginningless and structural, removable only by knowledge from a <span class='skt'>pramāṇa</span> outside the deluded faculty — which is why <span class='skt'>śruti</span> and a <span class='skt'>guru</span> are held necessary. A statistical correction to a psychology paper does not touch that claim in either direction.",
+  src:"Kruger, J., &amp; Dunning, D. (1999). &ldquo;Unskilled and unaware of it: How difficulties in recognizing one's own incompetence lead to inflated self-assessments.&rdquo; <em>JPSP</em>, 77(6), 1121&ndash;1134. Critique: Nuhfer, E., et al. (2017). <em>Numeracy</em>, 10(1)." },
+
+{ cat:"avidya", title:"The Illusion of Explanatory Depth", who:"Rozenblit &amp; Keil", year:"2002",
+  correlate:"parokṣa-jñāna mistaken for aparokṣa-jñāna", tags:["understanding","realisation","knowledge"],
+  bg:"Leonid Rozenblit and Frank Keil at Yale asked participants to rate how well they understood everyday devices — a zip, a flush toilet, a bicycle, a helicopter. They then asked them to write a detailed step-by-step causal explanation. Ratings collapsed. Participants discovered, in the act of attempting the explanation, that their confident sense of understanding had been a <em>felt quality</em> rather than an actual model. The effect was specific to causal-mechanical knowledge: it did not appear for facts, procedures or narratives. Fernbach and colleagues (2013) later showed the same manipulation moderates political extremity — asking people to explain a policy mechanism reduces the confidence of their position, where asking for reasons does not.",
+  mean:"A vague, top-level familiarity with a system is routinely mistaken for possession of the system's actual explanatory structure — and the mistake is only exposed by being required to produce the explanation.",
+  ved:"The most precise available analogue for the distinction between <span class='skt'>parokṣa-jñāna</span> — indirect, informational knowledge — and <span class='skt'>aparokṣa-jñāna</span>, immediate realisation. The <span class='skt'>sādhaka</span> who has heard the Upaniṣads for years may carry a strong, and strongly misleading, feeling of having understood. The traditional remedy is structurally identical to Rozenblit's diagnostic: <span class='skt'>manana</span> — being required to reason it out, articulate it, defend it against objection — which is what converts felt familiarity into examined conviction.",
+  verses:[["Chāndogya Upaniṣad 6.14.2","evam evehācāryavān puruṣo veda / tasya tāvad eva ciraṃ yāvan na vimokṣye 'tha sampatsya iti","Just so, a person who has a teacher knows. For him the delay is only so long as he is not liberated; then he attains."],
+          ["Bhagavad Gītā 4.34","tad viddhi praṇipātena paripraśnena sevayā / upadekṣyanti te jñānaṃ jñāninas tattva-darśinaḥ","Know that by prostration, by inquiry, by service; the wise who have realised the truth will instruct you in that knowledge."]],
+  bend:"The analogy is good but not exact, and the difference matters. The illusion of explanatory depth is cured by <strong>acquiring the missing mechanical detail</strong> — more and better <span class='skt'>parokṣa-jñāna</span>. <span class='skt'>Aparokṣa-jñāna</span> is not a more detailed version of <span class='skt'>parokṣa-jñāna</span>; it is a change in the locus of knowing, not an increase in its resolution. Someone who resolves to study harder after encountering this parallel has taken the right lesson at the wrong level.",
+  src:"Rozenblit, L., &amp; Keil, F. (2002). &ldquo;The misunderstood limits of folk science: An illusion of explanatory depth.&rdquo; <em>Cognitive Science</em>, 26(5), 521&ndash;562. See also Fernbach, P. M., et al. (2013). <em>Psychological Science</em>, 24(6), 939&ndash;946." },
+
+{ cat:"avidya", title:"Inattentional Blindness", who:"Simons &amp; Chabris", year:"1999",
+  correlate:"the mind as the true organ of perception", tags:["attention","perception","manas"],
+  bg:"Daniel Simons and Christopher Chabris asked viewers to count passes among basketball players wearing white shirts. Midway through the video, a person in a gorilla suit walks into frame, turns to the camera, thumps their chest, and walks out — visible for roughly nine seconds. Approximately half of observers did not see it, and were frankly incredulous when shown the tape a second time. The precursor work is Arien Mack and Irvin Rock's <em>Inattentional Blindness</em> (1998). The finding has held up robustly, including in professional settings — radiologists searching scans for nodules missed a gorilla image inserted into the film.",
+  mean:"Perception requires attention. What is unattended is not dimly registered; it is frequently not seen at all, however large, however central, however long present.",
+  ved:"The Bṛhadāraṇyaka states the finding and draws the further conclusion the experiment implies but cannot itself assert: perception is a function of the <span class='skt'>antaḥkaraṇa</span> and not of the sense-organ, which is merely an instrument. Pedagogically the gorilla is unmatched for demonstrating why the ever-present <span class='skt'>ātmā</span> goes unnoticed — <strong>it is not hidden; it is unattended</strong>. Nothing needs to be added, brought near, or produced.",
+  verses:[["Bṛhadāraṇyaka Upaniṣad 1.5.3","manasā hy eva paśyati manasā śṛṇoti / anyatra-manā abhūvaṃ nādarśam anyatra-manā abhūvaṃ nāśrauṣam","It is by the mind alone that one sees, by the mind that one hears. &lsquo;My mind was elsewhere, I did not see; my mind was elsewhere, I did not hear.&rsquo;"]],
+  bend:"The gorilla is a <span class='skt'>dṛśya</span> missed among other <span class='skt'>dṛśyas</span> — a failure of attention <em>among objects</em>. The Self is missed for a categorically different reason: it is the subject, and attention is precisely the instrument that cannot be turned upon it. The analogy must not be allowed to suggest that <strong>looking harder would reveal ātmā</strong>. If anything the correct inference runs the other way: the one thing never missed, in the gorilla video and out of it, is the awareness in which both the counting and the missing appeared.",
+  src:"Simons, D. J., &amp; Chabris, C. F. (1999). &ldquo;Gorillas in our midst: Sustained inattentional blindness for dynamic events.&rdquo; <em>Perception</em>, 28(9), 1059&ndash;1074. See also Mack, A., &amp; Rock, I. (1998). <em>Inattentional Blindness</em>. MIT Press." },
+
+{ cat:"avidya", title:"Teleological Bias", who:"Deborah Kelemen", year:"2004",
+  correlate:"the innate leaning toward purpose", tags:["purpose","cosmos","interpretation"],
+  bg:"Deborah Kelemen's developmental research found that young children are 'promiscuously teleological' — they readily explain natural phenomena by function and purpose, saying rocks are pointy so animals won't sit on them, or that rain exists so plants can grow. The disposition appears without instruction and across cultures. Her later work (Kelemen, Rottman &amp; Seston, 2013) showed the tendency is <strong>suppressed but not eliminated</strong> in adults: professional physical scientists at elite universities, placed under time pressure, endorsed unwarranted teleological explanations at significantly elevated rates. The default persists beneath the training.",
+  mean:"Explanation by purpose is a human cognitive default that formal scientific education overlays without erasing.",
+  ved:"The source table's note is fair — this helps explain the universal tendency toward metaphysical and cosmic-purpose belief. Within Vedānta it is worth pairing with the doctrine of <span class='skt'>ṛta</span> and <span class='skt'>dharma</span> as intrinsic order, and with the <span class='skt'>karma</span> framework, in which the universe is <em>lawful</em> rather than arbitrary. Note carefully that Advaita's <span class='skt'>Brahman</span> is <span class='skt'>niṣprayojana</span> — without purpose or motive; creation is described as <span class='skt'>līlā</span>, not as a project with an aim.",
+  verses:[["Brahma Sūtra 2.1.33","lokavat tu līlā-kaivalyam","But creation is mere sport, as in the world."],
+          ["Taittirīya Upaniṣad 1.11.1","satyaṃ vada dharmaṃ cara","Speak the truth; practise dharma."]],
+  bend:"This entry runs in the <strong>opposite direction from the others</strong> and must be handled honestly. Kelemen presents teleological bias as a cognitive error that explains why humans find design explanations compelling <em>whether or not they are true</em> — it is a debunking argument, and citing it as support for a purposive cosmos inverts her thesis. It also sits awkwardly with Advaita specifically: a tradition whose absolute is purposeless cannot lean on an innate bias toward purpose. The honest statement is that Kelemen explains the appeal of a class of belief, and appeal is not evidence.",
+  src:"Kelemen, D. (2004). &ldquo;Are children &lsquo;intuitive theists&rsquo;?&rdquo; <em>Psychological Science</em>, 15(5), 295&ndash;301. See also Kelemen, D., Rottman, J., &amp; Seston, R. (2013). <em>Journal of Experimental Psychology: General</em>, 142(4), 1074&ndash;1083." },
+
+/* ═════════ 8. ABHINIVEŚA ═════════ */
+{ cat:"abhinivesa", title:"Terror Management Theory", who:"Greenberg, Pyszczynski &amp; Solomon", year:"1986",
+  correlate:"abhiniveśa — clinging to life", tags:["death","fear","immortality"],
+  bg:"Built by Jeff Greenberg, Tom Pyszczynski and Sheldon Solomon on the anthropology of Ernest Becker's <em>The Denial of Death</em> (1973). The thesis: human beings alone know with certainty that they will die, and unmediated awareness of this would be paralysing; culture therefore functions as a system of <strong>immortality projects</strong> — nations, monuments, reputations, children, ideologies — that lend symbolic permanence to a perishable animal. Hundreds of <em>mortality salience</em> experiments have shown that subtly reminding people of death intensifies defence of their worldview, in-group favouritism, and hostility toward those holding differing beliefs. Judges primed with mortality reminders set higher bail for prostitutes.",
+  mean:"A very large fraction of ordinary cultural, political and religious behaviour may be understood as machinery for managing an unbearable piece of knowledge.",
+  ved:"<span class='skt'>Abhiniveśa</span>, the fifth <span class='skt'>kleśa</span>, described as self-sustaining and firmly rooted even in the learned. The correspondence is remarkable chiefly in its <em>asymmetry</em>: TMT documents the elaborate machinery that Vedānta says arises from a single error, the taking of oneself to be the perishable. The Kaṭha Upaniṣad opens by dramatising the alternative — a boy is offered every immortality-substitute in Yama's inventory, wealth, sons, long life, celestial pleasures — and refuses all of them in favour of the direct question. The Yakṣa Praśna states TMT's premise as a riddle.",
+  verses:[["Yoga Sūtra 2.9","sva-rasa-vāhī viduṣo 'pi tathā rūḍho 'bhiniveśaḥ","Abhiniveśa — clinging to life — flowing on by its own force, is firmly established even in the learned."],
+          ["Bṛhadāraṇyaka Upaniṣad 1.4.2","dvitīyād vai bhayaṃ bhavati","Fear arises verily from a second."],
+          ["Mahābhārata, Vana Parva (Yakṣa Praśna)","ahany ahani bhūtāni gacchantīha yamālayam / śeṣāḥ sthāvaram icchanti kim āścaryam ataḥ param","Day after day beings depart to the abode of Yama; those remaining wish to live forever. What is more astonishing than this?"]],
+  bend:"TMT's implicit prescription is <strong>better, more inclusive immortality projects</strong> — self-esteem and cultural worldviews that manage the terror with less hostility. Vedānta's is the removal of the fear at its source through recognition of the unborn, eternal Self (Gītā 2.20), a solution for which TMT has no category and which it would most likely classify as one more defence. That classification is itself worth discussing openly with a sceptical audience rather than avoiding.",
+  src:"Greenberg, J., Pyszczynski, T., &amp; Solomon, S. (1986). &ldquo;The causes and consequences of a need for self-esteem: A terror management theory,&rdquo; in <em>Public Self and Private Self</em>, ed. R. F. Baumeister. Springer. Becker, E. (1973). <em>The Denial of Death</em>. Free Press." },
+
+{ cat:"abhinivesa", title:"Learned Helplessness", who:"Seligman &amp; Maier", year:"1967 / 2016",
+  correlate:"tamas; daiva vs. puruṣakāra", tags:["conditioning","bondage","effort"],
+  bg:"Martin Seligman and Steven Maier exposed dogs to inescapable shock; when later placed in an apparatus where escape required only stepping over a low barrier, many did not attempt it. The conclusion — that organisms learn helplessness from experienced uncontrollability — became a foundation of the cognitive model of depression. Fifty years later the two authors published a striking reversal based on the intervening neuroscience: <strong>passivity is the default</strong> response of the dorsal raphe nucleus to prolonged aversive stimulation, not something learned at all. What is actually learned is <em>control</em>, mediated by prefrontal circuits that detect controllability and inhibit the default.",
+  mean:"Inaction under adversity is the untrained baseline of the organism. Agency is the acquired state, and it is acquired by the experience of effective action.",
+  ved:"The revised 2016 version is far closer to Vedānta than the original. Inertia — <span class='skt'>tamas</span> — is the default of the conditioned system; what must be cultivated is the <span class='skt'>buddhi's</span> regulation of it, and it is cultivated by exercise. This is also the substance of the <span class='skt'>daiva</span> versus <span class='skt'>puruṣakāra</span> discussion: <span class='skt'>prārabdha</span> determines the situation, never the response. The Gītā's formulation makes the self simultaneously the only obstacle and the only resource.",
+  verses:[["Bhagavad Gītā 6.5&ndash;6","bandhur ātmātmanas tasya yenātmaivātmanā jitaḥ / anātmanas tu śatrutve vartetātmaiva śatru-vat","For one who has conquered the self by the Self, the self is a friend. But for one who has not, the self remains hostile, like an enemy."],
+          ["Bhagavad Gītā 14.8","tamas tv ajñāna-jaṃ viddhi mohanaṃ sarva-dehinām / pramādālasya-nidrābhis tan nibadhnāti bhārata","Know tamas, born of ignorance, to be the deluder of all embodied beings. It binds through heedlessness, indolence and sleep."]],
+  bend:"Seligman's remedy is <strong>attributional reframing</strong> — learning to see setbacks as temporary, specific and external so as to restore a sense of control over circumstances. Vedānta moves in the opposite direction on that point: it asks for <em>surrender</em> of the claim over results combined with <em>total</em> assumption of responsibility for response. Vedānta grants far less control than positive psychology, and yet far more freedom. The two prescriptions are not additive.",
+  src:"Seligman, M. E. P., &amp; Maier, S. F. (1967). &ldquo;Failure to escape traumatic shock.&rdquo; <em>Journal of Experimental Psychology</em>, 74(1), 1&ndash;9. Revision: Maier, S. F., &amp; Seligman, M. E. P. (2016). &ldquo;Learned helplessness at fifty: Insights from neuroscience.&rdquo; <em>Psychological Review</em>, 123(4), 349&ndash;367." },
+
+{ cat:"abhinivesa", title:"The Pike Syndrome", who:"folk anecdote; attributed to K. M&ouml;bius", year:"c. 1873 &middot; unverified",
+  correlate:"saṃskāra as self-imposed bondage", tags:["conditioning","caution","flagged"],
+  bg:"The story circulates widely in management and motivational literature: a pike is placed in a tank with minnows separated by a glass partition; it strikes repeatedly, is hurt each time, and eventually stops. The partition is then removed, and the pike starves surrounded by food. The tale is usually traced to the German zoologist Karl Möbius, who did conduct glass-partition experiments with pike around 1873. <strong>His actual results do not match the story.</strong> Möbius reported that the pike ceased striking during the partition phase but resumed feeding once the glass was removed, in some accounts within days. The 'starves amid plenty' ending appears to be a later embellishment.",
+  mean:"As told, the story claims that conditioning outlasts the constraint that produced it, to the point of fatality. As experimentally recorded, it shows temporary suppression followed by relearning.",
+  ved:"The <em>image</em> is a genuinely apt one for <span class='skt'>saṃskāra</span>-bondage: the barrier is gone and the behaviour persists — <span class='skt'>bandha</span> maintained by nothing but accumulated impression. Vedānta's entire claim about <span class='skt'>mokṣa</span> is of this shape: liberation is not achieved but <em>recognised</em>, since the bondage was never structural to begin with. Śaṅkara's standing analogy for the same point is the man wearing the necklace he is searching for.",
+  verses:[["Bhagavad Gītā 2.22","vāsāṃsi jīrṇāni yathā vihāya navāni gṛhṇāti naro 'parāṇi","As a man casts off worn-out garments and takes on others that are new …"],
+          ["Amṛtabindu Upaniṣad 2","mana eva manuṣyāṇāṃ kāraṇaṃ bandha-mokṣayoḥ","The mind alone is the cause of bondage and liberation for human beings."]],
+  bend:"<strong>Flagged as unsubstantiated.</strong> This entry is retained because the anecdote is in wide circulation and a teacher will encounter it — but it should be presented as a parable, never as an experiment. Möbius's pike relearned. Citing it as science is the kind of claim that discredits an otherwise careful argument, and the well-documented learned helplessness literature above makes the same point on real evidence. If the image is used, say plainly that it is a fable.",
+  src:"Attributed to Möbius, K. (1873). &ldquo;Die Bewegungen der Thiere und ihr psychischer Horizont.&rdquo; <em>Schriften des Naturwissenschaftlichen Vereins für Schleswig-Holstein</em>. The popular version's ending is not supported by the original report; see Seligman &amp; Maier (1967) for the documented phenomenon." },
+
+{ cat:"abhinivesa", title:"Aversion to Solitary Thought", who:"Wilson et al.", year:"2014",
+  correlate:"the mind's flight from itself; ekānta", tags:["solitude","meditation","extroversion"],
+  bg:"Timothy Wilson and colleagues, publishing in <em>Science</em>, ran eleven studies in which participants were left alone in a bare room for six to fifteen minutes with nothing to do but think. Most found it unpleasant and reported difficulty concentrating. In the final study, participants who had earlier stated they would <strong>pay money to avoid</strong> receiving a mild electric shock were left alone with the shock device. Sixty-seven per cent of men and twenty-five per cent of women administered the shock to themselves at least once rather than sit quietly with their own thoughts. One man shocked himself 190 times.",
+  mean:"For a substantial fraction of ordinary people, unstructured solitude with one's own mind is aversive enough that self-administered pain is preferred to it.",
+  ved:"Perhaps the single most useful datum in modern psychology for teaching <span class='skt'>vairāgya</span> and the necessity of <span class='skt'>citta-śuddhi</span>. The Gītā's instruction begins with words that this study quantifies the distance from. It also illuminates why extroversion of the sense-organs is not merely a preference but an <strong>escape</strong>: the mind fears its own contents, so it manufactures objects to occupy itself with — which is precisely why the Kaṭha describes the senses as bored outward and the turning inward as requiring a rare kind of courage.",
+  verses:[["Bhagavad Gītā 6.10","yogī yuñjīta satatam ātmānaṃ rahasi sthitaḥ / ekākī yata-cittātmā nirāśīr aparigrahaḥ","Let the yogī constantly engage the mind, remaining in solitude, alone, with mind and body controlled, free from expectation and from possessions."],
+          ["Kaṭha Upaniṣad 1.3.14","uttiṣṭhata jāgrata prāpya varān nibodhata","Arise, awake; having approached the excellent ones, learn."]],
+  bend:"The study measures difficulty with <strong>unstructured</strong> solitude in an unfamiliar laboratory room, not with trained meditation, and its participants were mostly undergraduates. It establishes the diagnosis, not the prognosis: the same subjects after sustained <span class='skt'>abhyāsa</span> would presumably show a different curve, though that comparison has not been run. Use it to show why the instruction is hard, not to claim that it is impossible.",
+  src:"Wilson, T. D., Reinhard, D. A., Westgate, E. C., Gilbert, D. T., Ellerbeck, N., Hahn, C., Brown, C. L., &amp; Shaked, A. (2014). &ldquo;Just think: The challenges of the disengaged mind.&rdquo; <em>Science</em>, 345(6192), 75&ndash;77." },
+
+/* ═════════ 9. SOPĀNA ═════════ */
+{ cat:"sopana", title:"Flow", who:"Mihaly Csikszentmihalyi", year:"1975",
+  correlate:"ekāgratā — NOT samādhi", tags:["absorption","concentration","karma yoga"],
+  bg:"Mihaly Csikszentmihalyi at Chicago began by studying artists who worked with total obsession and then abandoned the finished painting without further interest — the reward was evidently in the activity rather than the product. Using the experience sampling method, in which pagers prompted participants to record their state at random moments, he identified a condition arising when challenge and skill are both high and closely matched: intense focus, merging of action and awareness, distortion of the sense of time, <em>loss of self-consciousness</em>, and intrinsic reward requiring no external justification.",
+  mean:"When difficulty precisely meets capacity, self-referential thought quiets and activity becomes its own reward.",
+  ved:"The nearest secular description of <span class='skt'>karma-yoga</span> in operation, and of the <span class='skt'>ekāgra</span> mind. The renunciation of <span class='skt'>phala</span> in Gītā 2.47 is experientially what flow subjects report — attention wholly in the action, none in the result — and 6.23 describes a disjunction from sorrow through absorption. As an entry point for a modern audience, flow is unrivalled: nearly everyone has experienced it and can therefore be shown that fulfilment does not require the object of desire.",
+  verses:[["Bhagavad Gītā 6.23","taṃ vidyād duḥkha-saṃyoga-viyogaṃ yoga-saṃjñitam","Let that be known as yoga — the disjunction from union with sorrow."],
+          ["Bhagavad Gītā 2.48","yoga-sthaḥ kuru karmāṇi saṅgaṃ tyaktvā dhanañjaya / siddhy-asiddhyoḥ samo bhūtvā samatvaṃ yoga ucyate","Established in yoga, perform actions abandoning attachment, remaining even-minded in success and failure. Evenness of mind is called yoga."]],
+  bend:"<strong>This is the most important caution on the page.</strong> Flow is absorption of the mind <em>in an object</em>; it is at best <span class='skt'>ekāgratā</span>, a form of <span class='skt'>savikalpa</span> concentration, and it lapses the instant the activity ends. Vedāntic <span class='skt'>ānanda</span> is not absorption in an object but abidance as the subject, and it does not depend on any activity continuing. Flow can be achieved by a burglar mid-burglary: it carries no <span class='skt'>dharmic</span> content whatever and produces no <span class='skt'>jñāna</span>. Csikszentmihalyi's 'loss of self' is the temporary quieting of self-referential thought, not the dissolution of <span class='skt'>ahaṅkāra</span> — the ego returns intact, and often reinforced, the moment the task stops. Presenting flow as <span class='skt'>samādhi</span> is the single most common error in popular Vedānta&ndash;psychology writing.",
+  src:"Csikszentmihalyi, M. (1975). <em>Beyond Boredom and Anxiety: Experiencing Flow in Work and Play</em>. Jossey-Bass. Csikszentmihalyi, M. (1990). <em>Flow: The Psychology of Optimal Experience</em>. Harper &amp; Row." },
+
+{ cat:"sopana", title:"Maslow's Self-Transcendence", who:"Abraham Maslow", year:"1969",
+  correlate:"mokṣa as puruṣārtha (partially transmitted)", tags:["hierarchy","transcendence","transpersonal"],
+  bg:"The familiar five-level pyramid derives from Maslow's 1943 paper — and Maslow himself never drew it as a pyramid. Far less known is that he <strong>repudiated self-actualisation as the summit</strong>. In 'Theory Z' (1969), published in the <em>Journal of Transpersonal Psychology</em>, a journal he helped found after extensive reading in Vedānta, Buddhism and the mystical traditions, he added a sixth level, <em>self-transcendence</em>, and wrote that treating self-actualisation as the highest value was a limitation, since the fully developed person is motivated by values beyond the self. He also distinguished 'merely healthy' self-actualisers from <em>transcenders</em>, who have peak experiences and live by Being-values.",
+  mean:"The developmental ceiling is not the fully realised individual but the individual whose motivation has ceased to be organised around the individual.",
+  ved:"This is less a parallel than a <strong>partial transmission</strong>. Maslow was reading Indian and mystical sources when he made the revision, and transpersonal psychology emerged directly from that current; the resemblance is not independent convergence and should not be presented as such. The sixth level corresponds loosely to the shift from a life organised by <span class='skt'>artha</span> and <span class='skt'>kāma</span> to one organised by <span class='skt'>mokṣa</span>, and his B-values — truth, wholeness, aliveness, uniqueness, self-sufficiency — sit close to a psychological rendering of <span class='skt'>sat-cit-ānanda</span>.",
+  verses:[["Bhagavad Gītā 3.17","yas tv ātma-ratir eva syād ātma-tṛptaś ca mānavaḥ / ātmany eva ca santuṣṭas tasya kāryaṃ na vidyate","But for the one who delights only in the Self, who is satisfied with the Self and content in the Self alone — for him there is nothing to be done."]],
+  bend:"Self-transcendence in Maslow remains a <strong>motivational state of a person</strong> — the highest condition an individual can occupy. Vedānta's <span class='skt'>mokṣa</span> is not a state of the individual at all but the recognition that the individual was never the entity in question. A hierarchy, however tall, still has the <span class='skt'>jīva</span> climbing it; Vedānta's move is off the ladder entirely. Note also that the empirical support for the hierarchy as a hierarchy — that lower needs must be satisfied before higher ones emerge — is weak, and the sixth level was never operationalised or tested.",
+  src:"Maslow, A. H. (1969). &ldquo;The farther reaches of human nature&rdquo; and &ldquo;Theory Z,&rdquo; <em>Journal of Transpersonal Psychology</em>, 1(1) and 1(2). Collected in Maslow, A. H. (1971). <em>The Farther Reaches of Human Nature</em>. Viking. Original: Maslow, A. H. (1943). <em>Psychological Review</em>, 50(4), 370&ndash;396." },
+
+{ cat:"sopana", title:"The Comfort Zone &amp; the Yerkes&ndash;Dodson Law", who:"Yerkes &amp; Dodson; Bardwick", year:"1908 / 1991",
+  correlate:"abhyāsa at the edge of capacity", tags:["growth","practice","effort"],
+  bg:"Two separate strands are usually merged under the popular name. The empirical strand is the <strong>Yerkes&ndash;Dodson law</strong>: Robert Yerkes and John Dodson, working with mice at Harvard, found that performance improves with arousal up to a point and then declines — an inverted U, with the optimum shifting lower as task difficulty rises. The management strand is Judith Bardwick's <em>Danger in the Comfort Zone</em> (1991), which popularised the term in organisational life, and Alasdair White's 2009 white paper, which gave the now-standard three-zone model. Vygotsky's <em>zone of proximal development</em> (1930s) is the closest respectable educational parallel.",
+  mean:"The range in which anxiety is low and performance is steady is also the range in which no development occurs. Growth happens in a band just outside it, where difficulty demands adaptation without producing collapse.",
+  ved:"The structural principle underlying <span class='skt'>abhyāsa</span> as the Gītā prescribes it: sustained, uninterrupted practice pitched at the edge of current capacity, with <span class='skt'>vairāgya</span> preventing the collapse into either complacency or strain. Patañjali's definition of <span class='skt'>abhyāsa</span> specifies the three conditions that keep practice in the productive band — long duration, without interruption, with reverent attention.",
+  verses:[["Yoga Sūtra 1.14","sa tu dīrgha-kāla-nairantarya-satkārāsevito dṛḍha-bhūmiḥ","That practice becomes firmly grounded when attended to for a long time, without interruption, and with earnestness."],
+          ["Bhagavad Gītā 6.16&ndash;17","nāty-aśnatas tu yogo 'sti na caikāntam anaśnataḥ … yuktāhāra-vihārasya … yogo bhavati duḥkha-hā","Yoga is not for one who eats too much, nor for one who does not eat at all … for one moderate in food and recreation, yoga becomes the destroyer of sorrow."]],
+  bend:"The popular slogan that <strong>everything one wants lies outside the comfort zone</strong> overstates a modest empirical finding: Yerkes and Dodson worked with mice and electric shock, and the inverted U does not hold uniformly across task types. Bardwick and White are management writers, not researchers. More substantively, Vedāntic <span class='skt'>sādhanā</span> is not a discomfort-seeking discipline — Gītā 6.16&ndash;17 explicitly rejects extremity in both directions, and 17.5&ndash;6 condemns self-torturing austerity outright. The useful principle is <span class='skt'>madhyama-mārga</span> discipline, not maximal strain.",
+  src:"Yerkes, R. M., &amp; Dodson, J. D. (1908). &ldquo;The relation of strength of stimulus to rapidity of habit-formation.&rdquo; <em>Journal of Comparative Neurology and Psychology</em>, 18(5), 459&ndash;482. Bardwick, J. M. (1991). <em>Danger in the Comfort Zone</em>. AMACOM. White, A. (2009). <em>From Comfort Zone to Performance Management</em>." },
+
+{ cat:"sopana", title:"Delayed Gratification (The Marshmallow Test)", who:"Walter Mischel", year:"1970",
+  correlate:"indriya-nigraha through attention, not force", tags:["self-control","attention","restraint"],
+  bg:"Walter Mischel at Stanford, working with children at the Bing Nursery School, left a child alone with one marshmallow and the promise that waiting roughly fifteen minutes for the researcher's return would yield two. Mischel's actual interest was not willpower as a trait but the <strong>strategies</strong> children used. Those who succeeded did not grit their teeth: they looked away, sang, covered their eyes, or mentally reframed the marshmallow as a picture of a marshmallow, a cloud, something not-food. Shoda, Mischel and Peake (1990) followed the children into adolescence and reported correlations with academic and social outcomes.",
+  mean:"Successful restraint is achieved not by opposing the desire directly but by <em>changing what occupies attention</em> — a technique of representation rather than of force.",
+  ved:"The correspondence is with the Gītā's method, not merely its goal. Mischel's finding that direct resistance fails while attentional redirection succeeds is <span class='skt'>damana</span> versus <span class='skt'>śamana</span> demonstrated in four-year-olds. The Gītā's own practical instruction is identical in structure: when disturbed by a contrary thought, cultivate the opposite (<span class='skt'>pratipakṣa-bhāvana</span>, YS 2.33), and withdraw the senses as a tortoise withdraws its limbs — a redirection, not a struggle.",
+  verses:[["Bhagavad Gītā 2.58","yadā saṃharate cāyaṃ kūrmo 'ṅgānīva sarvaśaḥ / indriyāṇīndriyārthebhyas tasya prajñā pratiṣṭhitā","When, like a tortoise withdrawing its limbs on all sides, one withdraws the senses from their objects, that person's wisdom is firmly established."],
+          ["Yoga Sūtra 2.33","vitarka-bādhane pratipakṣa-bhāvanam","When disturbed by contrary thoughts, cultivate the opposite."]],
+  bend:"A large replication by Watts, Duncan and Quan (2018), with a far more diverse and better-controlled sample, found the long-term predictive effects to be roughly <strong>half the original size</strong> and largely explained by family background and socioeconomic status. Delay ability is at least partly a marker of growing up in a stable environment where promises are kept — not purely an inner virtue. Cite the original and the correction together, always. The methodological point matters for Vedānta too: what looks like <span class='skt'>vairāgya</span> may be circumstance.",
+  src:"Mischel, W., &amp; Ebbesen, E. B. (1970). &ldquo;Attention in delay of gratification.&rdquo; <em>JPSP</em>, 16(2), 329&ndash;337. Shoda, Y., Mischel, W., &amp; Peake, P. K. (1990). <em>Developmental Psychology</em>, 26(6), 978&ndash;986. Correction: Watts, T. W., Duncan, G. J., &amp; Quan, H. (2018). <em>Psychological Science</em>, 29(7), 1159&ndash;1177." }
+
+];
+
+/* ============================================================
+   Render + interactions
+============================================================ */
+(function(){
+  const root = document.getElementById('cpRoot');
+  const chipsEl = document.getElementById('catChips');
+  const subnav = document.getElementById('subnavLinks');
+  const countEl = document.getElementById('cpCount');
+  const noRes = document.getElementById('noResults');
+
+  let activeCat = 'all';
+
+  const strip = s => String(s).replace(/<[^>]+>/g,' ');
+  /* diacritic-insensitive search: śruti → sruti, vairāgya → vairagya */
+  const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+                     .replace(/[ṁṃṅñṇṭḍṣśḥṛḷ]/g, m => ({'ṁ':'m','ṃ':'m','ṅ':'n','ñ':'n','ṇ':'n','ṭ':'t','ḍ':'d','ṣ':'s','ś':'s','ḥ':'h','ṛ':'r','ḷ':'l'}[m]))
+                     .toLowerCase();
+
+  CATEGORIES.forEach(cat => {
+    const items = ITEMS.filter(d => d.cat === cat.id);
+    if (!items.length) return;
+
+    const sec = document.createElement('div');
+    sec.className = 'cp-section';
+    sec.id = 'cat-' + cat.id;
+    sec.dataset.cat = cat.id;
+    sec.innerHTML =
+      '<div class="cp-section-head"><h2>' + cat.en +
+      ' <span class="dev dev-sub">' + cat.dev + '</span></h2>' +
+      '<span class="sec-count">' + items.length + ' entries</span></div>' +
+      '<p class="cp-section-intro">' + cat.intro + '</p>';
+
+    items.forEach((d, i) => {
+      const card = document.createElement('article');
+      card.className = 'cp-card';
+      card.id = 'c-' + cat.id + '-' + (i+1);
+      card.dataset.cat = cat.id;
+
+      const verses = (d.verses || []).map(v =>
+        '<div class="cp-verse">' +
+          '<span class="v-ref">' + v[0] + '</span>' +
+          '<span class="v-skt">' + v[1] + '</span>' +
+          '<span class="v-tr">&ldquo;' + v[2] + '&rdquo;</span>' +
+        '</div>').join('');
+
+      card.innerHTML =
+        '<button class="cp-head" aria-expanded="false">' +
+          '<div class="cp-head-main">' +
+            '<div class="cp-title">' + d.title +
+              '<span class="cp-year">' + d.who + ' &middot; ' + d.year + '</span></div>' +
+            '<div class="cp-correlate"><i class="fas fa-arrow-right-long" aria-hidden="true"></i>' +
+              '<span class="skt">' + d.correlate + '</span></div>' +
+            '<div class="cp-head-meta">' +
+              d.tags.map(t => '<span class="cp-tag">' + t + '</span>').join('') +
+            '</div>' +
+          '</div>' +
+          '<span class="cp-toggle-icon"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>' +
+        '</button>' +
+        '<div class="cp-body">' +
+          '<div class="cp-block-label">Background &amp; origin</div>' +
+          '<p class="cp-prose">' + d.bg + '</p>' +
+          '<div class="cp-block-label">What it means</div>' +
+          '<p class="cp-prose">' + d.mean + '</p>' +
+          '<div class="cp-block-label">Vedāntic correspondence</div>' +
+          '<div class="cp-ved">' + d.ved + verses + '</div>' +
+          '<div class="cp-bend"><span class="bend-label">' +
+            '<i class="fas fa-triangle-exclamation" aria-hidden="true" style="margin-right:6px;"></i>Where it bends</span>' +
+            d.bend + '</div>' +
+          '<div class="cp-source"><i class="fas fa-book-open" aria-hidden="true" style="margin-right:6px;"></i>' +
+            d.src + '</div>' +
+        '</div>';
+
+      card.querySelector('.cp-head').addEventListener('click', () => {
+        const open = card.classList.toggle('open');
+        card.querySelector('.cp-head').setAttribute('aria-expanded', open);
+      });
+
+      /* searchable text cache — includes Sanskrit, verses, sources, category */
+      const raw = [d.title, d.who, d.year, d.correlate, d.tags.join(' '),
+                   d.bg, d.mean, d.ved, d.bend, d.src,
+                   (d.verses||[]).map(v => v.join(' ')).join(' '),
+                   cat.en, cat.dev].join(' ');
+      const plain = strip(raw);
+      card.dataset.search = (plain + ' ' + fold(plain)).toLowerCase();
+
+      sec.appendChild(card);
+    });
+
+    root.appendChild(sec);
+
+    const chip = document.createElement('button');
+    chip.className = 'cat-chip';
+    chip.dataset.cat = cat.id;
+    chip.innerHTML = cat.en + '<span class="chip-count">' + items.length + '</span>';
+    chipsEl.appendChild(chip);
+
+    const a = document.createElement('a');
+    a.href = '#cat-' + cat.id;
+    a.textContent = cat.en;
+    subnav.appendChild(a);
+  });
+
+  /* "All" chip */
+  const allChip = document.createElement('button');
+  allChip.className = 'cat-chip active';
+  allChip.dataset.cat = 'all';
+  allChip.innerHTML = 'All<span class="chip-count">' + ITEMS.length + '</span>';
+  chipsEl.prepend(allChip);
+
+  chipsEl.addEventListener('click', e => {
+    const chip = e.target.closest('.cat-chip');
+    if (!chip) return;
+    activeCat = chip.dataset.cat;
+    chipsEl.querySelectorAll('.cat-chip').forEach(c => c.classList.toggle('active', c === chip));
+    applyFilters();
+  });
+
+  const searchEl = document.getElementById('cpSearch');
+  searchEl.addEventListener('input', applyFilters);
+
+  function applyFilters(){
+    const qRaw = searchEl.value.trim().toLowerCase();
+    const q = qRaw ? fold(qRaw) : '';
+    let visible = 0;
+    document.querySelectorAll('.cp-card').forEach(card => {
+      const okCat = activeCat === 'all' || card.dataset.cat === activeCat;
+      const okQ = !qRaw || card.dataset.search.includes(qRaw) || card.dataset.search.includes(q);
+      const show = okCat && okQ;
+      card.style.display = show ? '' : 'none';
+      if (show) visible++;
+      if (show && qRaw) card.classList.add('open');   /* auto-open matches while searching */
+    });
+    document.querySelectorAll('.cp-section').forEach(sec => {
+      const any = [...sec.querySelectorAll('.cp-card')].some(c => c.style.display !== 'none');
+      sec.style.display = any ? '' : 'none';
+    });
+    countEl.textContent = visible + ' of ' + ITEMS.length + ' entries';
+    noRes.style.display = visible ? 'none' : 'block';
+  }
+
+  document.getElementById('expandAll').addEventListener('click', () =>
+    document.querySelectorAll('.cp-card').forEach(c => {
+      c.classList.add('open');
+      c.querySelector('.cp-head').setAttribute('aria-expanded', true);
+    }));
+  document.getElementById('collapseAll').addEventListener('click', () =>
+    document.querySelectorAll('.cp-card').forEach(c => {
+      c.classList.remove('open');
+      c.querySelector('.cp-head').setAttribute('aria-expanded', false);
+    }));
+
+  /* Deep link: open card if URL hash targets one */
+  if (location.hash) {
+    const target = document.querySelector(location.hash);
+    if (target && target.classList.contains('cp-card')) {
+      target.classList.add('open');
+      setTimeout(() => target.scrollIntoView({behavior:'smooth', block:'center'}), 200);
+    }
+  }
+
+  /* Mobile menu toggle (standalone, in case main.js absent) */
+  const mt = document.getElementById('menuToggle');
+  if (mt) mt.addEventListener('click', () => {
+    document.getElementById('mainNav').classList.toggle('open');
+  });
+
+  applyFilters();
+})();
+</script>
+<script src="../common/js/cookieconsent.umd.js"></script>
+<script src="../common/js/cookieconsent-init.js"></script>
+<script src="../common/js/main.js"></script>
+<script src="../common/js/formguard.js" defer></script>
+</body>
+</html>
